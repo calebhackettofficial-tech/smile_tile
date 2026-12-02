@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import { Flip } from 'gsap/Flip'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
@@ -64,6 +64,7 @@ export function HeaderDesktop() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [submenuMaxHeight, setSubmenuMaxHeight] = useState(0)
   const [submenuContentMaxHeight, setSubmenuContentMaxHeight] = useState(0)
+  const openIndexRef = useRef<number | null>(null)
 
   // Keyboard users open the submenus by focusing into the nav, the same as hovering it.
   const activeHasMenu = activeIndex !== null && Boolean(NAV_ITEMS[activeIndex]?.submenu?.length)
@@ -90,6 +91,23 @@ export function HeaderDesktop() {
       contentMax = Math.max(contentMax, section.offsetHeight)
     }
     if (!Number.isFinite(top)) return
+    // Panel anchored to the hovered item (owner 2026-12-02): the links sit under the item's label with
+    // the same inset left and right as above them, and the panel fits the longest link.
+    if (active) {
+      const item = active.parentElement
+      const inner = wrapper.parentElement
+      if (item && inner) {
+        const range = document.createRange()
+        range.selectNodeContents(active)
+        const textWidth = range.getBoundingClientRect().width
+        const listLeft = item.offsetLeft + active.offsetLeft
+        const pad = Math.max(24, top)
+        const width = Math.min(inner.clientWidth, Math.ceil(textWidth + pad * 2))
+        const left = Math.min(Math.max(0, listLeft - pad), inner.clientWidth - width)
+        wrapper.style.setProperty('--submenu-left', left + 'px')
+        wrapper.style.setProperty('--submenu-width', width + 'px')
+      }
+    }
     setSubmenuContentMaxHeight(contentMax)
     // Never shorter than the tallest list plus the panel padding.
     setSubmenuMaxHeight(Math.ceil(Math.max(bottom + top, contentMax + 36)))
@@ -150,8 +168,20 @@ export function HeaderDesktop() {
 
   // The panel and the lists open and close together from one flag (data-submenu-visible on navInner,
   // CSS in Header.module.css), so the links can never outlive the panel. Re-measure on every open.
-  useEffect(() => {
-    if (!isSubmenuVisible) return
+  // Layout effect: the panel takes its place before paint. It slides only when the pointer moves from
+  // one open menu to another (data-switching); a fresh open appears in place.
+  useLayoutEffect(() => {
+    const wrapper = wrapperRef.current
+    if (!isSubmenuVisible) {
+      openIndexRef.current = null
+      return
+    }
+    if (wrapper) {
+      const prev = openIndexRef.current
+      if (prev !== null && prev !== activeIndex) wrapper.dataset['switching'] = 'true'
+      else delete wrapper.dataset['switching']
+    }
+    openIndexRef.current = activeIndex
     const measure = () => checkSubmenuHeight(activeIndex)
     measure()
     void document.fonts.ready.then(measure)

@@ -889,3 +889,19 @@
   opacity: 1;
   transform: scale(1.3);
 }
+
+/* The panel sits under the hovered item and fits its links (owner 2026-12-02); it slides and resizes
+   between items. --submenu-left / --submenu-width come from HeaderDesktop.checkSubmenuHeight. */
+.submenuWrapper.submenuWrapper {
+  right: auto;
+  left: var(--submenu-left, 0px);
+  width: var(--submenu-width, 100%);
+}
+
+.submenuWrapper.submenuWrapper[data-visible='true'][data-switching='true'] {
+  transition:
+    max-height var(--duration-long) cubic-bezier(0.42, 0, 0, 1),
+    opacity var(--duration-long) ease,
+    left var(--duration-long) cubic-bezier(0.22, 1, 0.36, 1),
+    width var(--duration-long) cubic-bezier(0.22, 1, 0.36, 1);
+}

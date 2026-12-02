@@ -11,6 +11,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getImageProps } from 'next/image'
 
 import { Button, Carousel as DsCarousel, type CarouselSlide, Motion } from '@otesse/design-system'
 
@@ -55,8 +56,11 @@ export type CarouselProps = {
 /* fade-up text swap: .25s out, then .25s in (mode out-in). */
 const FADE_MS = 250
 
-/* Image crossfade: the reference's 666 ms opacity transition, split into the library's out-then-in halves (seconds). */
-const IMAGE_FADE_S = 0.333
+/* Image swap: the library fades out, then in (seconds per half). 0.2 + 0.2 lands with the 0.4 s nav
+   marker, so the picture keeps pace with the button (owner 2026-12-02: the old 0.666 s swap lagged). */
+const IMAGE_FADE_S = 0.2
+
+const ASSET_SIZES = '(min-width: 768px) 50vw, 100vw'
 
 export function CarouselModule({ heading, text, items, showNav = true, id }: CarouselProps) {
   const markerRef = useRef<HTMLSpanElement>(null)
@@ -67,6 +71,22 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
   const [shownIndex, setShownIndex] = useState(activeIndex)
   const [textVisible, setTextVisible] = useState(true)
   const pendingIndex = useRef(activeIndex)
+
+  // Only the shown slide is mounted, so warm the others' images (the same srcset next/image will ask
+  // for) once the page is idle: a click never waits on a download.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      for (const item of items) {
+        if (!item.image) continue
+        const { props } = getImageProps({ src: item.image.src, alt: '', fill: true, sizes: ASSET_SIZES })
+        const img = new window.Image()
+        if (props.sizes) img.sizes = props.sizes
+        if (props.srcSet) img.srcset = props.srcSet
+        img.src = props.src
+      }
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [items])
 
   /* Text swap: fade the old text out, then the new text in (design-system content-swap). */
   const goToIndex = (i: number) => {
@@ -174,7 +194,7 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
                 <AssetPlaceholder
                   label={items[i]?.asset ?? ''}
                   image={items[i]?.image}
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes={ASSET_SIZES}
                   className={c('asset')}
                 />
               )}

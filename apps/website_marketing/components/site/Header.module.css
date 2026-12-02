@@ -74,10 +74,11 @@
 }
 
 /* Logo artwork is 544 x 80 (6.8:1); components/site/Logo.tsx. */
+/* Logo viewBox 7332 x 3714 (about 1.974:1): height drives the size. */
 .mainLogoAsset {
   display: block;
-  width: calc(34px * 6.8);
-  height: 34px;
+  width: calc(44px * 1.974);
+  height: 44px;
 }
 
 /* The logo is dark on off-white pages and white when the page opens on a photo hero
@@ -189,8 +190,8 @@
 /* Inside the dark pill: white, 6.8:1 artwork. */
 .navLogoAsset {
   display: block;
-  width: calc(1.1em * 6.8);
-  height: 1.1em;
+  width: calc(1.6em * 1.974);
+  height: 1.6em;
 }
 
 .navItem {
@@ -397,8 +398,8 @@
 
 .mobileLogoAsset {
   display: block;
-  width: calc(22px * 6.8);
-  height: 22px;
+  width: calc(30px * 1.974);
+  height: 30px;
 }
 
 .toggle {
@@ -797,4 +798,29 @@
   border-radius: 0;
   background: transparent;
   overflow: visible;
+}
+
+/* Scrolled past the hero: a compact bar close to the top (owner 2026-12-02). The Flip in
+   HeaderDesktop animates between the two states. */
+.nav[data-scrolled='true'] {
+  padding-top: 12px;
+  font-size: calc(var(--size-body) * 0.86);
+}
+
+.nav[data-scrolled='true'] .navInner {
+  gap: var(--margin-xl);
+  min-height: 36px;
+  padding: 6px var(--margin-lg);
+}
+
+.nav[data-scrolled='true'] .contactPill {
+  padding: 4px;
+}
+
+.nav[data-scrolled='true'] .phone.phone {
+  padding: 0.45em 0.8em;
+}
+
+.nav[data-scrolled='true'] .cta.cta {
+  padding: 0.7em 1.1em;
 }

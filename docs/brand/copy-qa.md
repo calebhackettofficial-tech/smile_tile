@@ -116,3 +116,11 @@ unchanged.
 4. Lit glass panels and LED runs: who does the electrical work (Smile Tile or a licensed electrician) is not in the sources. The copy now says a permit applies; it does not say who wires it.
 5. Glass and grout product claims ("tempered safety glass", "glow-in-the-dark grout" behaviour) are generic product facts. Confirm the materials the crew actually uses.
 6. Work-12 (travertine glass shower) and work-01 (niche glass bench) stay excluded until the owner confirms the glass panel is Smile Tile's own and the shower is complete.
+
+## Project brief form (/contact), added 2026-12-02
+
+Copy: apps/website_marketing/content/pages/project-brief.ts. Confirm with the client:
+1. "What happens next": call to talk it through, then a visit to see the room and measure, then a written scope.
+   Is that their real process?
+2. Investment ranges (under $15k, $15–30k, $30–60k, over $60k): do these bands suit their work?
+3. "Email first" as a contact option: do they want to offer it?

@@ -21,7 +21,7 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   `lib/site.ts` (source: `brand/company_info.txt`). Voice and research: `docs/brand/`, `docs/seo/`.
 - Images: real job photos (graded) are proof; everything else is generated with fal (stills only, no video)
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
-  Generated images never pose as a specific real job. Logo: `brand/logo/B2-*` (site copies in `public/brand`).
+  Generated images never pose as a specific real job. Logo: the client's own artwork (`brand/IMG_2277.PNG`), traced to `brand/logo/smile-tile-*.svg` (site copies in `public/brand`); never redesign it.
 
 ## URLs (BINDING)
 

@@ -5,6 +5,7 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { SiteLink } from '@/components/site/SiteLink'
 import { blogIndexContent } from '@/content/pages/blog'
+import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
@@ -49,6 +50,17 @@ const GROUPS: SitemapGroup[] = [
       ...blogIndexContent.posts.map((post) => ({
         label: post.title,
         href: routes.article(post.slug),
+      })),
+    ],
+  },
+  {
+    title: 'Mosaic',
+    links: [
+      { label: 'Mosaic and glass', href: routes.mosaic },
+      { label: 'How a mosaic is made', href: routes.mosaicProcess },
+      ...mosaicDesignStudies.map((study) => ({
+        label: `${study.shortName} (design study)`,
+        href: routes.mosaicDesign(study.slug),
       })),
     ],
   },

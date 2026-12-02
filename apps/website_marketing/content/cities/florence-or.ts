@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'florence-or',
   name: 'Florence',
   metaTitle: 'Bathroom Remodeling & Tile in Florence, OR',
   metaDescription:
-    'Tile showers and bathroom remodels for Florence, Oregon homes, detailed for coastal salt air and heavy rain. Smile Tile, Oregon CCB #250535.',
+    'Tile showers and bathroom remodels for Florence, Oregon homes, detailed for coastal salt air and heavy rain. Smile Tile, Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Florence',
   intro:
     'Highway 126 runs about 61 miles from Eugene to Florence, a coastal city of 9,396 people. Smile Tile serves Florence from Creswell, and our tile showers and bathroom remodels here are planned for coastal humidity and salt air.',

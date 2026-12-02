@@ -29,8 +29,8 @@ export const privacyContent = {
       `${site.legalName} (“Smile Tile,” “we”) runs this website and handles the requests it receives. This policy says what personal information we collect, why, and what we do with it.`
     ),
     H2('What We Collect'),
-    H3('1. Quote requests'),
-    P('If you ask for a quote, the form asks for:'),
+    H3('1. Project requests'),
+    P('If you send a project request, the form asks for:'),
     UL(
       'Your name and phone number',
       'Your email address (optional, but we need it to reply by email)',
@@ -45,15 +45,15 @@ export const privacyContent = {
     ),
     H2('Why We Use It'),
     P(
-      'We use quote request details to answer you, write your estimate, and arrange the work. We use server records to keep the site running and to find and stop abuse.'
+      'We use project request details to answer you, write your estimate, and arrange the work. We use server records to keep the site running and to find and stop abuse.'
     ),
-    H2('How Quote Requests Are Sent'),
+    H2('How Project Requests Are Sent'),
     P(
-      `Each quote request is emailed to ${site.name} through Resend, an email delivery service that we use to send the message. The email goes to our business inbox. If you gave an email address, we set it as the reply address so we can answer you directly.`
+      `Each project request is emailed to ${site.name} through Resend, an email delivery service that we use to send the message. The email goes to our business inbox. If you gave an email address, we set it as the reply address so we can answer you directly.`
     ),
     H2('How Long We Keep It'),
     P(
-      'We keep quote requests in our business email for as long as we need them to write a quote and do the work, and for our own business records. You can ask us to delete yours at any time. We will delete it from our inbox unless the law requires us to keep it.'
+      'We keep project requests in our business email for as long as we need them to write a quote and do the work, and for our own business records. You can ask us to delete yours at any time. We will delete it from our inbox unless the law requires us to keep it.'
     ),
     H2('Selling and Sharing'),
     P(
@@ -91,7 +91,7 @@ export const termsContent = {
     P('You agree to use the site only for lawful purposes. Do not try to break into the site or its systems, or post anything harmful.'),
     H3('2. Estimates are not contracts'),
     P(
-      'Anything we send you before work starts, including an estimate, a quote, or a reply to a quote request, is an offer to talk about the work. It is not a contract. Our work is governed by a written contract signed by you and by us, which sets out the scope, price, schedule, and payment terms. If the contract and these terms differ about the work itself, the contract governs.'
+      'Anything we send you before work starts, including an estimate, a quote, or a reply to a project request, is an offer to talk about the work. It is not a contract. Our work is governed by a written contract signed by you and by us, which sets out the scope, price, schedule, and payment terms. If the contract and these terms differ about the work itself, the contract governs.'
     ),
     H3('3. Licence'),
     P(
@@ -157,7 +157,7 @@ export const cookiesContent = {
     ),
     H2('Managing It'),
     P(
-      'You can clear the session storage by closing the tab. You can also block or delete cookies in your browser settings. Blocking them will not affect the quote form or the pages on this site.'
+      'You can clear the session storage by closing the tab. You can also block or delete cookies in your browser settings. Blocking them will not affect the project form or the pages on this site.'
     ),
     H2('Contact Us'),
     P(`Questions about this policy: ${site.email}, or ${site.phone.display}.`),

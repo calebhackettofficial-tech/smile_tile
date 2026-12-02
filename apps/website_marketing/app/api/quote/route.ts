@@ -1,6 +1,22 @@
 import { NextResponse } from 'next/server'
 
-import { isHoneypotFilled, projectLabel, timelineLabel, validateQuote } from '@/lib/quote'
+import {
+  brief,
+  CONDITION,
+  CONTACT_PREFERENCE,
+  DETAILS,
+  EXISTING,
+  INVESTMENT,
+  START,
+} from '@/content/pages/project-brief'
+import {
+  choiceLabel,
+  isHoneypotFilled,
+  roomLabel,
+  townLabel,
+  validateQuote,
+  type QuoteData,
+} from '@/lib/quote'
 
 /**
  * POST /api/quote: validates a quote request and emails it through the Resend REST API.
@@ -96,6 +112,42 @@ function oneLine(value: string): string {
   return value.replace(/[\r\n\t]+/g, ' ')
 }
 
+/** Every answer with its human label, under the brief's step headings. Plain text. */
+function buildNotificationLines(quote: QuoteData): string[] {
+  const lines: string[] = [
+    brief.steps[0].title.toUpperCase(),
+    `${brief.summary.labels.room}: ${roomLabel(quote.room)}`,
+  ]
+  if (quote.existing) {
+    lines.push(`${brief.summary.labels.existing}: ${choiceLabel(EXISTING, quote.existing)}`)
+  }
+
+  lines.push('', brief.steps[1].title.toUpperCase())
+  if (quote.details.length > 0) {
+    const names = quote.details.map((value) => choiceLabel(DETAILS[quote.room], value))
+    lines.push(`${brief.summary.labels.details}: ${names.join(', ')}`)
+  }
+  if (quote.vision) lines.push(`${brief.vision.label}:`, quote.vision)
+  if (quote.condition) {
+    lines.push(`${brief.summary.labels.condition}: ${choiceLabel(CONDITION, quote.condition)}`)
+  }
+
+  lines.push('', brief.steps[2].title.toUpperCase())
+  lines.push(`${brief.summary.labels.start}: ${choiceLabel(START, quote.start)}`)
+  if (quote.investment) {
+    lines.push(`${brief.summary.labels.investment}: ${choiceLabel(INVESTMENT, quote.investment)}`)
+  }
+
+  lines.push('', brief.steps[3].title.toUpperCase())
+  lines.push(`${brief.name.label}: ${oneLine(quote.name)}`)
+  lines.push(`${brief.phone.label}: ${oneLine(quote.phone)}`)
+  lines.push(`${brief.email.label}: ${quote.email ? oneLine(quote.email) : '-'}`)
+  lines.push(`${brief.summary.labels.town}: ${townLabel(quote.town)}`)
+  lines.push(`${brief.preference.legend} ${choiceLabel(CONTACT_PREFERENCE, quote.preference)}`)
+  lines.push(`${brief.photos.label}: ${quote.photos ? 'Yes' : 'No'}`)
+  return lines
+}
+
 export async function POST(request: Request) {
   const bytes = await readCappedBody(request)
   if (bytes === null) {
@@ -129,7 +181,7 @@ export async function POST(request: Request) {
     return json(
       {
         error: 'not_configured',
-        message: 'Quote requests are not available right now. Call the phone number on this page.',
+        message: 'Project requests are not available right now. Call the phone number on this page.',
       },
       503
     )
@@ -150,18 +202,10 @@ export async function POST(request: Request) {
     .map((address) => address.trim())
     .filter((address) => address.length > 0)
 
+  const subject = oneLine(`Project request: ${roomLabel(quote.room)} in ${townLabel(quote.town)}`)
+
   // Plain text only (no HTML part), so field values are never rendered as markup.
-  const lines = [
-    `Name: ${oneLine(quote.name)}`,
-    `Phone: ${oneLine(quote.phone)}`,
-    `Email: ${quote.email ? oneLine(quote.email) : 'not given'}`,
-    `City: ${oneLine(quote.city)}`,
-    `Work: ${projectLabel(quote.project)}`,
-    `Timeline: ${timelineLabel(quote.timeline)}`,
-    `Photos by text later: ${quote.photosByText ? 'yes' : 'no'}`,
-    '',
-    quote.message,
-  ]
+  const lines = buildNotificationLines(quote)
 
   let upstream: Response
   try {
@@ -175,7 +219,7 @@ export async function POST(request: Request) {
         from,
         to: recipients,
         ...(quote.email ? { reply_to: quote.email } : {}),
-        subject: oneLine(`Quote request: ${projectLabel(quote.project)}, ${quote.city}`),
+        subject,
         text: lines.join('\n'),
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),

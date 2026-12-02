@@ -138,16 +138,18 @@
   width: 40%;
 }
 
-/* The logo svg (viewBox 544 x 80) fills the logo cell up to the reference width. */
+/* The inline client logo (components/site/Logo, viewBox 7332 x 3714): ink parts take this white, aqua stays. */
 .logoLink {
   display: block;
-  max-width: 470px;
+  max-width: 300px;
+  color: var(--color-white);
 }
 
 .logoAsset {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 7332 / 3714;
 }
 
 .copyright {

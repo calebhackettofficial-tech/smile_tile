@@ -1,141 +1,200 @@
 /**
- * Quote request rules, shared by the form (client) and app/api/quote (server) so both enforce the
- * same checks. Hand-rolled on purpose: no schema library in this app.
+ * Project brief rules, shared by the form (client) and app/api/quote (server) so both enforce the
+ * same checks. Option values and labels come from content/pages/project-brief.ts; this file adds
+ * only the checks. Hand-rolled on purpose: no schema library in this app.
  */
 
-import { CITIES, SERVICES } from '@/lib/site'
+import {
+  brief,
+  CONDITION,
+  CONTACT_PREFERENCE,
+  DETAILS,
+  EXISTING,
+  INVESTMENT,
+  ROOMS,
+  START,
+  type BriefChoice,
+  type RoomValue,
+} from '@/content/pages/project-brief'
+import { CITIES } from '@/lib/site'
 
-export const OTHER = 'Other'
-export const OTHER_PROJECT = 'other'
+/** Town value for "Outside Lane County". */
+export const OUTSIDE_TOWN = 'outside'
 
-export const TIMELINES = [
-  { value: 'asap', label: 'As soon as possible' },
-  { value: '1-3-months', label: '1–3 months' },
-  { value: '3-6-months', label: '3–6 months' },
-  { value: 'just-planning', label: 'Just planning' },
-] as const
+/** Rooms that ask what is there now. */
+const EXISTING_ROOMS: readonly string[] = ['shower', 'bathroom']
 
-export type TimelineValue = (typeof TIMELINES)[number]['value']
+const MESSAGE_MAX = 2000
+const NAME_MIN = 2
+const NAME_MAX = 100
 
-export type QuoteValues = {
+/** The answers as the server reads them. Optional fields are absent when not given. */
+export type QuoteData = {
+  room: RoomValue
+  existing?: string
+  details: string[]
+  vision?: string
+  condition?: string
+  start: string
+  investment?: string
   name: string
   phone: string
-  email: string
-  /** City name from CITIES, or OTHER. */
-  city: string
-  /** Service slug from SERVICES, or OTHER_PROJECT. */
-  project: string
-  timeline: string
-  message: string
-  photosByText: boolean
+  email?: string
+  town: string
+  preference: string
+  photos: boolean
   /** Honeypot. Real visitors never see or fill it. */
   website: string
 }
 
-export const EMPTY_QUOTE: QuoteValues = {
-  name: '',
-  phone: '',
-  email: '',
-  city: '',
-  project: '',
-  timeline: '',
-  message: '',
-  photosByText: false,
-  website: '',
-}
-
-export type QuoteField = Exclude<keyof QuoteValues, 'photosByText' | 'website'>
+/** Field names used in errors and in the API's `fields` object. */
+export type QuoteField = Exclude<keyof QuoteData, 'photos' | 'website'>
 
 export type QuoteErrors = Partial<Record<QuoteField, string>>
 
-export type QuoteResult = { ok: true; data: QuoteValues } | { ok: false; errors: QuoteErrors }
+export type QuoteResult = { ok: true; data: QuoteData } | { ok: false; errors: QuoteErrors }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const CITY_NAMES: readonly string[] = [...CITIES.map((city) => city.name), OTHER]
-const PROJECT_SLUGS: readonly string[] = [...SERVICES.map((service) => service.slug), OTHER_PROJECT]
-const TIMELINE_VALUES: readonly string[] = TIMELINES.map((timeline) => timeline.value)
+const roomValues: readonly string[] = ROOMS.map((room) => room.value)
+const townValues: readonly string[] = [...CITIES.map((city) => city.slug), OUTSIDE_TOWN]
 
-/** Human label for a project value, for the notification email. */
-export function projectLabel(value: string): string {
-  if (value === OTHER_PROJECT) return 'Other or not sure'
-  return SERVICES.find((service) => service.slug === value)?.name ?? value
+function valuesOf(choices: readonly BriefChoice[]): readonly string[] {
+  return choices.map((choice) => choice.value)
 }
 
-/** Human label for a timeline value, for the notification email. */
-export function timelineLabel(value: string): string {
-  return TIMELINES.find((timeline) => timeline.value === value)?.label ?? value
+export function isRoomValue(value: string): value is RoomValue {
+  return roomValues.includes(value)
 }
 
-/**
- * True when the honeypot field carries text. Checked on the raw body, before validation, so a bot
- * gets the same success reply whatever else it sent.
- */
+/** Human label for a room value. */
+export function roomLabel(value: string): string {
+  return ROOMS.find((room) => room.value === value)?.label ?? value
+}
+
+/** Human label for a choice from a list, or the raw value if it is unknown. */
+export function choiceLabel(choices: readonly BriefChoice[], value: string): string {
+  return choices.find((choice) => choice.value === value)?.label ?? value
+}
+
+/** Human label for a town value. */
+export function townLabel(value: string): string {
+  if (value === OUTSIDE_TOWN) return brief.town.outside
+  return CITIES.find((city) => city.slug === value)?.name ?? value
+}
+
+/** Detail options that belong to a room. Empty for 'other'. */
+export function detailsFor(room: RoomValue): readonly BriefChoice[] {
+  return DETAILS[room]
+}
+
+/** True when the honeypot field carries text. Checked on the raw body, before validation. */
 export function isHoneypotFilled(raw: unknown): boolean {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return false
   const value = (raw as Record<string, unknown>)['website']
   return typeof value === 'string' && value.trim().length > 0
 }
 
-function str(input: Record<string, unknown>, key: keyof QuoteValues): string {
+function text(input: Record<string, unknown>, key: string): string {
   const value = input[key]
   return typeof value === 'string' ? value.trim() : ''
 }
 
 /**
- * Validates a quote request. Accepts anything (the server reads an untrusted JSON body) and returns
- * normalised values or one message per bad field.
+ * Validates a project brief. Accepts anything (the server reads an untrusted JSON body) and returns
+ * normalised values or one error per bad field. Empty strings count as "not given" for optional
+ * fields. Every message is brief.errors copy.
  */
 export function validateQuote(raw: unknown): QuoteResult {
   const input: Record<string, unknown> =
     typeof raw === 'object' && raw !== null && !Array.isArray(raw)
       ? (raw as Record<string, unknown>)
       : {}
-
-  const data: QuoteValues = {
-    name: str(input, 'name'),
-    phone: str(input, 'phone'),
-    email: str(input, 'email'),
-    city: str(input, 'city'),
-    project: str(input, 'project'),
-    timeline: str(input, 'timeline'),
-    message: str(input, 'message'),
-    photosByText: input['photosByText'] === true,
-    website: str(input, 'website'),
-  }
-
   const errors: QuoteErrors = {}
 
-  if (data.name.length < 2 || data.name.length > 100) {
-    errors.name = 'Enter your name.'
+  const roomText = text(input, 'room')
+  if (!isRoomValue(roomText)) errors.room = brief.errors.room
+  const room: RoomValue = isRoomValue(roomText) ? roomText : 'other'
+
+  const existing = text(input, 'existing')
+  if (existing) {
+    if (!EXISTING_ROOMS.includes(room) || !valuesOf(EXISTING).includes(existing)) {
+      errors.existing = brief.errors.choice
+    }
   }
+
+  const rawDetails = input['details']
+  const details: string[] = []
+  if (rawDetails !== undefined && !Array.isArray(rawDetails)) {
+    errors.details = brief.errors.choice
+  } else if (Array.isArray(rawDetails)) {
+    const allowed = valuesOf(detailsFor(room))
+    for (const item of rawDetails) {
+      if (typeof item !== 'string' || !allowed.includes(item)) {
+        errors.details = brief.errors.choice
+        break
+      }
+      if (!details.includes(item)) details.push(item)
+    }
+  }
+
+  const vision = text(input, 'vision')
+  if (vision.length > MESSAGE_MAX) errors.vision = brief.errors.visionLength
+
+  const condition = text(input, 'condition')
+  if (condition && !valuesOf(CONDITION).includes(condition)) errors.condition = brief.errors.choice
+
+  const start = text(input, 'start')
+  if (!valuesOf(START).includes(start)) errors.start = brief.errors.start
+
+  const investment = text(input, 'investment')
+  if (investment && !valuesOf(INVESTMENT).includes(investment)) {
+    errors.investment = brief.errors.choice
+  }
+
+  const name = text(input, 'name')
+  if (name.length < NAME_MIN || name.length > NAME_MAX) errors.name = brief.errors.name
 
   // A US number: 10 digits, or 11 digits starting with 1.
-  const digits = data.phone.replace(/\D/g, '')
+  const digits = text(input, 'phone').replace(/\D/g, '')
   if (!(digits.length === 10 || (digits.length === 11 && digits.startsWith('1')))) {
-    errors.phone = 'Enter a phone number with area code, like 541-914-1249.'
+    errors.phone = brief.errors.phone
   }
 
-  if (data.email && (data.email.length > 254 || !EMAIL_RE.test(data.email))) {
-    errors.email = 'Enter an email like name@example.com, or leave it empty.'
-  }
+  const email = text(input, 'email')
+  if (email && (email.length > 254 || !EMAIL_RE.test(email))) errors.email = brief.errors.email
 
-  if (!CITY_NAMES.includes(data.city)) {
-    errors.city = 'Choose the city closest to the job.'
-  }
+  const town = text(input, 'town')
+  if (!townValues.includes(town)) errors.town = brief.errors.town
 
-  if (!PROJECT_SLUGS.includes(data.project)) {
-    errors.project = 'Choose the kind of work.'
-  }
-
-  if (!TIMELINE_VALUES.includes(data.timeline)) {
-    errors.timeline = 'Choose a timeline.'
-  }
-
-  if (data.message.length < 10 || data.message.length > 2000) {
-    errors.message = 'Describe the job in a sentence, up to 2000 characters.'
-  }
+  const preference = text(input, 'preference')
+  if (!valuesOf(CONTACT_PREFERENCE).includes(preference)) errors.preference = brief.errors.choice
 
   if (Object.keys(errors).length > 0) return { ok: false, errors }
+
+  const data: QuoteData = {
+    room,
+    details,
+    start,
+    name,
+    phone: text(input, 'phone'),
+    town,
+    preference,
+    photos: input['photos'] === true,
+    website: text(input, 'website'),
+  }
+  if (existing) data.existing = existing
+  if (vision) data.vision = vision
+  if (condition) data.condition = condition
+  if (investment) data.investment = investment
+  if (email) data.email = email
   return { ok: true, data }
 }
+
+/** Fields that the form checks when Continue is pressed, per step. */
+export const STEP_FIELDS: readonly (readonly QuoteField[])[] = [
+  ['room', 'existing'],
+  ['details', 'vision', 'condition'],
+  ['start', 'investment'],
+  ['name', 'phone', 'email', 'town', 'preference'],
+]

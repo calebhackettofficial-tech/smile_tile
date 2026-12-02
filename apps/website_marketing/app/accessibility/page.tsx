@@ -32,7 +32,7 @@ export default function AccessibilityPage() {
             {
               type: 'paragraph',
               content:
-                'Smile Tile wants every visitor to read this site, find the work we do and ask for a quote without difficulty. This page says what we aim for, what has not been checked yet, and how to tell us when something does not work.',
+                'Smile Tile wants every visitor to read this site, find the work we do and start a project without difficulty. This page says what we aim for, what has not been checked yet, and how to tell us when something does not work.',
             },
             { type: 'heading', level: 2, text: 'What we aim for' },
             {

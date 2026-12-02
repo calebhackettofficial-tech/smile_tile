@@ -7,7 +7,7 @@ export const service: ServiceCopy = {
     'Custom mosaic and glass tile art by Smile Tile: shower floors, niche art, glow-in-the-dark grout and light-up stained-glass panels in Lane County.',
   headline: 'Mosaic and glass tile art',
   intro:
-    'Smile Tile builds custom mosaic and glass tile art into showers and walls: a niche lit from behind, a floor laid as a pattern, a stained-glass panel set where light can reach it. Each piece is drawn for one wall or floor and set by hand. Designs are agreed before any glass is cut.',
+    'Smile Tile builds custom mosaic and glass tile art into showers and walls: a niche lit from behind, a floor laid as a pattern, a stained-glass panel set where light can reach it. Each piece is drawn for one wall or floor and set by hand. Designs are agreed before any glass is cut. The mosaic pages show how a piece is made, and the design studies show what is possible.',
   features: [
     {
       title: 'Custom mosaic design',

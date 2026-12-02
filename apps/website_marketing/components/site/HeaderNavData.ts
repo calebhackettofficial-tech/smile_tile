@@ -3,7 +3,7 @@
  * that the header and footer share. Every business value reads lib/site.ts; every path reads lib/routes.ts.
  */
 
-import { CITIES, site, SERVICES, telHref, mailHref } from '@/lib/site'
+import { site, SERVICES, telHref, mailHref } from '@/lib/site'
 import { routes } from '@/lib/routes'
 
 export type NavLink = {
@@ -25,22 +25,23 @@ const SERVICE_LINKS: NavLink[] = [
   { label: 'All services', href: routes.services },
 ]
 
-const AREA_LINKS: NavLink[] = [
-  ...CITIES.map((city) => ({ label: city.name, href: routes.location(city.slug) })),
-  { label: 'All areas', href: routes.locations },
+const MOSAIC_LINKS: NavLink[] = [
+  { label: 'Mosaic and glass art', href: routes.mosaic },
+  { label: 'How a mosaic is made', href: routes.mosaicProcess },
+  { label: 'Mosaic tile installation', href: routes.service('mosaic-and-glass-tile-art') },
 ]
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: routes.services, submenu: SERVICE_LINKS },
   { label: 'Projects', href: routes.projects },
-  { label: 'Service areas', href: routes.locations, submenu: AREA_LINKS },
+  { label: 'Mosaic', href: routes.mosaic, submenu: MOSAIC_LINKS },
   { label: 'About', href: routes.about },
   { label: 'Guides', href: routes.blog },
 ]
 
-/** Right-hand contact group: the phone link (tel:) and the primary quote pill. */
+/** Right-hand contact group: the phone link (tel:) and the primary pill that starts a project. */
 export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
-export const NAV_QUOTE: NavLink = { label: 'Get a quote', href: routes.contact }
+export const NAV_QUOTE: NavLink = { label: 'Start your project', href: routes.contact }
 
 export const NAV_FOOTER: NavFooterSection[] = [
   {
@@ -53,7 +54,8 @@ export const NAV_FOOTER: NavFooterSection[] = [
       { label: 'About', href: routes.about },
       { label: 'Projects', href: routes.projects },
       { label: 'Guides', href: routes.blog },
-      { label: 'Get a quote', href: routes.contact },
+      { label: 'Service locations', href: routes.locations },
+      { label: 'Start your project', href: routes.contact },
     ],
   },
   {

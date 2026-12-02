@@ -35,7 +35,7 @@ function inertPageExcept(keep: HTMLElement): () => void {
 
 /**
  * Mobile and tablet header (reference component HeaderMobile, js/d66f3a0.js module 502):
- * logo, then on the right a call icon, the "Get a quote" pill and a "Menu" toggle that stay visible
+ * logo, then on the right a call icon, the "Start your project" pill and a "Menu" toggle that stay visible
  * in the bar. The toggle drops a full-screen black menu (max-height 0 -> viewport, items fade down in
  * a stagger), with accordion submenus behind chevrons.
  *

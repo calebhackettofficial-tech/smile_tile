@@ -20,7 +20,7 @@ export const servicesHeadline = {
 
 export const servicesIntro = {
   text: 'Smile Tile is a tile contractor in Creswell, Oregon. We build custom tile showers, remodel bathrooms and kitchens, and make mosaic and glass tile art. Every job is planned before demolition and checked at the final walkthrough.',
-  cta: { label: 'Get a quote', href: routes.contact },
+  cta: { label: 'Start your project', href: routes.contact },
 } satisfies TextModuleProps
 
 export const servicesCards: MediaCardProps[] = SERVICES.map((service) => {
@@ -38,7 +38,7 @@ export const servicesArea = {
 } satisfies TextModuleProps
 
 export const servicesPrefooter = {
-  heading: 'Get a quote',
+  heading: 'Start your project',
   mediaLabel: 'Finished tile shower, wide photo',
   ...withImage(serviceImages['services']?.['prefooter']),
   ...quoteActions,

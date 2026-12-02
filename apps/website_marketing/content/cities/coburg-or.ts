@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'coburg-or',
   name: 'Coburg',
   metaTitle: 'Bathroom Remodeling & Tile in Coburg, OR',
   metaDescription:
-    'Tile showers, curbless entries and bathroom remodels for Coburg homes, from Smile Tile in Creswell. Historic houses and city well water. CCB #250535.',
+    'Tile showers, curbless entries and bathroom remodels for Coburg homes, from Smile Tile in Creswell. Historic houses and city well water. CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Coburg',
   intro:
     'On the north side of Eugene, Coburg is a town of about 1,300 people with a National Register historic core. Smile Tile drives in from Creswell to build tile showers, curbless entries and bathroom remodels, and to repair the framing that older bathrooms hide.',

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { Footer } from '@/components/site/Footer'
+import { HeroModule } from '@/components/site/Hero'
 import { Header } from '@/components/site/Header'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { routes } from '@/lib/routes'
@@ -16,10 +17,20 @@ export default function NotFound() {
     <>
       <Header />
       <main id="main-content">
-        <TextFormatted
-          heading="This page has moved or never existed"
-          align="center"
+        <HeroModule
+          mediaLabel="404: tiled shower wall with mosaic 404 inlay, 16:9"
+          mediaAspect={16 / 9}
+          image={{
+            src: '/images/site/not-found/hero.webp',
+            alt: 'Tiled shower wall with darker mosaic tiles set into the pattern to spell 404',
+            priority: true,
+          }}
+          headline="This page has moved or never existed"
+          cta={{ label: 'Start your project', href: routes.contact }}
           isFirst
+        />
+        <TextFormatted
+          align="center"
           blocks={[
             {
               type: 'paragraph',
@@ -30,11 +41,10 @@ export default function NotFound() {
                 { text: 'services', href: routes.services },
                 ' or the ',
                 { text: 'guides', href: routes.blog },
-                `. For a quote, call or text ${site.phone.display}.`,
+                `. To start a project, call ${site.phone.display}.`,
               ],
             },
           ]}
-          cta={{ label: 'Get a quote', href: routes.contact }}
         />
       </main>
       <Footer />

@@ -174,3 +174,24 @@ export function serializeJsonLd(data: JsonLdValue): string {
     .replace(/>/g, '\\u003e')
     .replace(/&/g, '\\u0026')
 }
+
+/**
+ * ItemList of pages, in display order: one entry per listed route, each with its position and absolute
+ * URL. Returned without @context so it nests inside a CollectionPage or another parent node.
+ */
+export function itemListSchema(
+  name: string,
+  items: readonly { name: string; path: string }[]
+): JsonLdNode {
+  return {
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  }
+}

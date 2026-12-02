@@ -56,7 +56,11 @@ export default async function ServicePage({ params }: Params) {
       <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.service(content.service)} />
         <HeroModule {...content.hero} />
-        <TextModule {...content.intro} />
+        {content.introLinked ? (
+          <TextFormatted {...content.introLinked} />
+        ) : (
+          <TextModule {...content.intro} />
+        )}
         <MediaGroup layout={content.featureGroup.layout}>
           {content.featureGroup.cards.map((card) => (
             <MediaCard key={card.asset} {...card} />

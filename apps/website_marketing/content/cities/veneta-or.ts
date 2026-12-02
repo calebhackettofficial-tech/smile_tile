@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'veneta-or',
   name: 'Veneta',
   metaTitle: 'Bathroom Remodeling & Tile in Veneta, OR',
   metaDescription:
-    'Tile showers, glass shower doors and bathroom remodels in Veneta, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
+    'Tile showers, glass shower doors and bathroom remodels in Veneta, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Veneta',
   intro:
     'Incorporated in 1962, Veneta had 5,214 residents in the 2020 census. It is about 14.7 road miles from Eugene, roughly 27 minutes. Smile Tile takes bathroom remodels and tile showers here, including glass shower doors, pony walls and niches.',

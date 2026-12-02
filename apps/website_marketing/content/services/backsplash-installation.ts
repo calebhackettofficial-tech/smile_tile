@@ -1,10 +1,11 @@
 import type { ServiceCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const service: ServiceCopy = {
   slug: 'backsplash-installation',
   metaTitle: 'Backsplash Installation in Lane County',
   metaDescription:
-    'Backsplash installation in Lane County by Smile Tile: tile and glass backsplashes, backsplash art, and repair of water-damaged walls. Oregon CCB #250535.',
+    'Backsplash installation in Lane County by Smile Tile: tile and glass backsplashes, backsplash art, and repair of water-damaged walls. Oregon CCB #' + site.license.number + '.',
   headline: 'Backsplash installation',
   intro:
     'A backsplash is a small wall with a large job: it takes heat, grease and water every day. Smile Tile removes old backsplash tile, repairs the wall behind it, and sets new tile, glass or stone with the joints planned from the counter up. Backsplash art can be built into the same wall when the owner wants one feature.',

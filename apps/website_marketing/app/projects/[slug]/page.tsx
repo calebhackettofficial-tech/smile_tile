@@ -15,7 +15,7 @@ import { SiteLink } from '@/components/site/SiteLink'
 import { type RichBlock, TextFormatted } from '@/components/site/TextFormatted'
 import { blogIndexContent } from '@/content/pages/blog'
 import { projectsPrefooter } from '@/content/pages/projects'
-import { CASE_STUDY_SLUGS, type CaseStudy, getCaseStudy } from '@/content/projects/case-studies'
+import { CASE_STUDY_SLUGS, getCaseStudy } from '@/content/projects/case-studies'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
 import { caseStudySchema } from '@/lib/schema'
@@ -51,17 +51,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 function paragraphBlocks(paragraphs: readonly string[]): RichBlock[] {
   return paragraphs.map((content) => ({ type: 'paragraph', content }))
-}
-
-/** Numbered steps in one ordered list: each step title is bold, then its text. All steps stay visible. */
-function stepBlocks(study: CaseStudy): RichBlock[] {
-  return [
-    {
-      type: 'list',
-      ordered: true,
-      items: study.process.steps.map((step) => [{ text: `${step.title}. `, bold: true }, step.text]),
-    },
-  ]
 }
 
 export default async function ProjectPage({ params }: Params) {
@@ -171,11 +160,48 @@ export default async function ProjectPage({ params }: Params) {
 
         <TextFormatted
           heading={study.process.heading}
-          blocks={[
-            { type: 'paragraph', content: study.process.intro },
-            ...stepBlocks(study),
-          ]}
+          blocks={[{ type: 'paragraph', content: study.process.intro }]}
         />
+        <ol className={c('steps')}>
+          {study.process.steps.map((step) => (
+            <li key={step.title} className={c('step')}>
+              <p className={c('stepText')}>
+                <strong>{step.title}.</strong> {step.text}
+              </p>
+              {step.image && (
+                <figure className={c('stepFigure')}>
+                  <AssetPlaceholder
+                    label={step.image.alt}
+                    image={step.image}
+                    sizes="(min-width: 1081px) 40vw, 100vw"
+                    className={c('stepAsset')}
+                    style={{ aspectRatio: '4 / 3' }}
+                  />
+                  <figcaption className={c('caption')}>How this step is built (illustration)</figcaption>
+                </figure>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        {study.look && (
+          <>
+            <TextFormatted
+              heading={study.look.heading}
+              blocks={[{ type: 'paragraph', content: study.look.text }]}
+            />
+            <figure className={c('lookFigure')}>
+              <AssetPlaceholder
+                label={study.look.palette.alt}
+                image={study.look.palette}
+                sizes="(min-width: 1081px) 80vw, 100vw"
+                className={c('lookAsset')}
+                style={{ aspectRatio: '3 / 2' }}
+              />
+              <figcaption className={c('caption')}>Material palette (illustration)</figcaption>
+            </figure>
+          </>
+        )}
 
         <TextFormatted
           heading={study.outcome.heading}

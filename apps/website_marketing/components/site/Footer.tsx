@@ -3,10 +3,9 @@
 import { Link, Motion } from '@otesse/design-system'
 import NextLink from 'next/link'
 
-import Image from 'next/image'
-
+import { Logo } from '@/components/site/Logo'
 import { routes } from '@/lib/routes'
-import { CITIES, mailHref, SERVICES, site, telHref } from '@/lib/site'
+import { mailHref, SERVICES, site, telHref } from '@/lib/site'
 
 import styles from './Footer.module.css'
 import { REVEAL, REVEAL_STAGGER } from './TextFormattedAnimate'
@@ -21,19 +20,14 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'All services', href: routes.services },
       ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-    ],
-  },
-  {
-    title: 'Service areas',
-    links: [
-      { label: 'All service areas', href: routes.locations },
-      ...CITIES.map((city) => ({ label: city.name, href: routes.location(city.slug) })),
+      { label: 'Mosaic', href: routes.mosaic },
     ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About', href: routes.about },
+      { label: 'Service locations', href: routes.locations },
       { label: 'Projects', href: routes.projects },
       { label: 'Guides', href: routes.blog },
       { label: 'Contact', href: routes.contact },
@@ -57,7 +51,7 @@ const revealDelay = (index: number): number => 200 + index * REVEAL_STAGGER
 /**
  * Site footer. Keeps the reference footer's layout and motion: a black panel, numbered link
  * columns that rise in on view (Motion `in-view-up`, staggered), a logo box and a copyright line.
- * Columns: Services, Service areas (all twelve cities), Company, and Contact (tel, mailto, the
+ * Columns: Services, Company (with one Service locations link to the overview page), and Contact (tel, mailto, the
  * registered address and the CCB licence). The bottom row carries the legal pages and sitemap.xml.
  */
 export function Footer() {
@@ -150,16 +144,10 @@ export function Footer() {
               color="inherit"
               underline="never"
               linkComponent={NextLink}
+              aria-label="Smile Tile home"
               className={styles.logoLink}
             >
-              <Image
-                src="/brand/logo-light.svg"
-                alt="Smile Tile"
-                width={544}
-                height={80}
-                unoptimized
-                className={styles.logoAsset}
-              />
+              <Logo className={styles.logoAsset} />
             </Link>
           </div>
           <div className={styles.copyright}>

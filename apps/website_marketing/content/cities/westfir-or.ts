@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'westfir-or',
   name: 'Westfir',
   metaTitle: 'Bathroom Remodeling & Tile in Westfir, OR',
   metaDescription:
-    'Tile showers, curbs and bathroom remodels in Westfir, Oregon, from Smile Tile in Creswell. Mosaic and glass tile work. Oregon CCB #250535.',
+    'Tile showers, curbs and bathroom remodels in Westfir, Oregon, from Smile Tile in Creswell. Mosaic and glass tile work. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Westfir',
   intro:
     'Westfir is a town of 259 people (2020 Census), about 4 miles west of Oakridge on Highway 58. Smile Tile takes tile shower and bathroom remodel work here, from tub-to-shower conversions to custom mosaic and glass tile.',

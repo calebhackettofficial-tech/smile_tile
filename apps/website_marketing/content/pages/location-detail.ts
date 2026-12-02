@@ -99,7 +99,7 @@ function buildContent(city: City, copy: CityCopy): LocationDetailContent {
     headline: { headline: copy.headline, isFirst: true },
     intro: {
       text: `${copy.intro} Call ${site.phone.display}.`,
-      cta: { label: 'Get a quote', href: routes.contact },
+      cta: { label: 'Start your project', href: routes.contact },
     },
     localContext: {
       align: 'left',
@@ -170,7 +170,7 @@ function buildContent(city: City, copy: CityCopy): LocationDetailContent {
       ],
     },
     prefooter: {
-      heading: `Get a quote in ${name}`,
+      heading: `Start your project in ${name}`,
       mediaLabel: `${name} finished tile shower, wide photo 2528:1228`,
       ...(prefooterImage ? { image: prefooterImage } : {}),
       ...quoteActions,

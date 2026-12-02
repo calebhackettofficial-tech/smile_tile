@@ -1,10 +1,11 @@
 import type { ServiceCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const service: ServiceCopy = {
   slug: 'bathroom-remodeling',
   metaTitle: 'Bathroom Remodeling in Lane County, Oregon',
   metaDescription:
-    'Bathroom remodeling in Lane County by Smile Tile: demolition, water-damage repair, tile showers, curbless floors and grab bars. Oregon CCB #250535.',
+    'Bathroom remodeling in Lane County by Smile Tile: demolition, water-damage repair, tile showers, curbless floors and grab bars. Oregon CCB #' + site.license.number + '.',
   headline: 'Bathroom remodeling',
   intro:
     'A bathroom remodel in an older Lane County house usually starts behind the walls. Smile Tile opens the room, repairs framing and water-damaged wood, and rebuilds the shower, floor and fixtures to a plan agreed before demolition. Smile Tile also does general contracting, so a remodel can run under one contract.',
@@ -93,7 +94,7 @@ export const service: ServiceCopy = {
     },
     {
       q: 'Can one contract cover the whole remodel?',
-      a: 'Yes. Smile Tile also does general contracting, so a bathroom remodel can run under one contract. Smile Tile is licensed with the Oregon Construction Contractors Board under CCB #250535. Call with the scope, and we will say what we carry ourselves.',
+      a: 'Yes. Smile Tile also does general contracting, so a bathroom remodel can run under one contract. Smile Tile is licensed with the Oregon Construction Contractors Board under CCB #' + site.license.number + '. Call with the scope, and we will say what we carry ourselves.',
     },
   ],
   relatedArticles: [

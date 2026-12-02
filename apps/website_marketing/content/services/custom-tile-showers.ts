@@ -1,10 +1,11 @@
 import type { ServiceCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const service: ServiceCopy = {
   slug: 'custom-tile-showers',
   metaTitle: 'Custom Tile Showers in Eugene and Lane County',
   metaDescription:
-    'Custom tile showers built in Lane County by Smile Tile: curbless entries, niches, benches, grab bars and full waterproofing. Oregon CCB #250535.',
+    'Custom tile showers built in Lane County by Smile Tile: curbless entries, niches, benches, grab bars and full waterproofing. Oregon CCB #' + site.license.number + '.',
   headline: 'Custom tile showers',
   intro:
     'A tile shower is a waterproof box built inside a wall, and most of its quality sits behind the tile. Smile Tile builds custom showers in Lane County homes, from framing and membrane up to the last grout line. Each shower is planned around how the room is used, the age of the house, and the tile the owner chooses.',

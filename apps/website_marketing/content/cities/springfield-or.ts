@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'springfield-or',
   name: 'Springfield',
   metaTitle: 'Bathroom Remodeling & Tile in Springfield, OR',
   metaDescription:
-    'Bathroom remodels, tile showers and mosaic glass work in Springfield, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
+    'Bathroom remodels, tile showers and mosaic glass work in Springfield, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Bathroom remodels and tile showers in Springfield',
   intro:
     'Springfield is the ninth-largest city in Oregon, with 61,851 residents in the 2020 census, and it sits directly east of Eugene. Smile Tile takes full bathroom remodels, tile showers, curbless floors and custom mosaic and glass tile here.',

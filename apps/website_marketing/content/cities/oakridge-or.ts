@@ -1,12 +1,13 @@
 import type { CityCopy } from '@/content/copy-types'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'oakridge-or',
   name: 'Oakridge',
   metaTitle: 'Bathroom Remodeling & Tile in Oakridge, OR',
   metaDescription:
-    'Tile showers and bathroom remodels in Oakridge, Oregon, from Smile Tile in Creswell. A completed onyx-look porcelain shower in town. Oregon CCB #250535.',
+    'Tile showers and bathroom remodels in Oakridge, Oregon, from Smile Tile in Creswell. A completed onyx-look porcelain shower in town. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Oakridge',
   intro:
     'We have completed an onyx-look porcelain shower in Oakridge, with a window, a hex mosaic floor and a tiled curb. Smile Tile takes tile shower and bathroom remodel work in the town, which sits 41.9 road miles from Eugene on Highway 58.',

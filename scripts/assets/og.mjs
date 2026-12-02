@@ -19,7 +19,7 @@ const LOGO_GAP = 36
 const FONT_SIZE = 28
 
 const heroPath = path.join(siteDir, 'public/images/site/home/hero.webp')
-const logoPath = path.join(siteDir, 'public/brand/logo-light.svg')
+const logoPath = path.join(siteDir, 'public/brand/smile-tile-logo-light.svg')
 const outputs = [
   // Served at /og/default.png; lib/seo.ts socialMetadata() points every page at it.
   path.join(siteDir, 'public/og/default.png'),
@@ -41,12 +41,12 @@ const shade = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${WIDT
   <rect width="${WIDTH}" height="${HEIGHT}" fill="url(#g)"/>
 </svg>`)
 
-const logo = await sharp(logoPath, { density: 600 })
+const logo = await sharp(logoPath, { density: 72 })
   .resize({ width: LOGO_WIDTH })
   .png()
   .toBuffer()
 const logoMeta = await sharp(logo).metadata()
-const logoHeight = logoMeta.height ?? Math.round((LOGO_WIDTH * 92) / 552)
+const logoHeight = logoMeta.height ?? Math.round((LOGO_WIDTH * 3714) / 7332)
 
 const textBaseline = HEIGHT - MARGIN
 const logoTop = textBaseline - FONT_SIZE - LOGO_GAP - logoHeight

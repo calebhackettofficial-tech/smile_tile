@@ -40,7 +40,7 @@ export type PrefooterProps = {
   image?: SiteImage
   /** Inline newsletter form on the right. Omit to hide it. */
   newsletter?: PrefooterNewsletter
-  /** Primary call to action on the right (e.g. Get a quote). Shown instead of, or above, the newsletter. */
+  /** Primary call to action on the right (e.g. Start your project). Shown instead of, or above, the newsletter. */
   cta?: CtaLink
   /** Secondary line under the CTA, e.g. the phone number as a tel: link. */
   secondary?: CtaLink

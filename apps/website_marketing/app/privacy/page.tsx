@@ -7,9 +7,9 @@ import { privacyContent } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
-const privacyTitle = 'Privacy Policy for Quote Requests and Site Visits'
+const privacyTitle = 'Privacy Policy for Project Requests and Site Visits'
 const privacyDescription =
-  'How Smile Tile collects, uses and keeps the information you send through this site, including quote requests and Oregon privacy rights.'
+  'How Smile Tile collects, uses and keeps the information you send through this site, including project requests and Oregon privacy rights.'
 
 export const metadata: Metadata = {
   title: privacyTitle,

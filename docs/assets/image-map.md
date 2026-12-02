@@ -87,3 +87,73 @@ Spend recorded in `scripts/assets/ledger.jsonl` for this batch: $3.2713 across 8
 | art-niche-body | `site/articles/shower-niche-guide-body` | spare (no article body image slot) | Article body photo | Article body photo (spare, no slot yet) |
 | art-waterproofing-body | `site/articles/shower-waterproofing-explained-body` | spare (no article body image slot) | Article body photo | Article body photo (spare, no slot yet) |
 | art-tub-conversion-body | `site/articles/tub-to-shower-conversion-cost-body` | spare (no article body image slot) | Article body photo | Article body photo (spare, no slot yet) |
+
+## Mosaic
+
+Mosaic and light-up glass images for `/mosaic`, `/mosaic/process` and the six design studies. Paths are under
+`apps/website_marketing/public/images/mosaic/` (2400px `<path>.webp`, 1200px `<path>-1200.webp`). The eight process
+images and six design heroes are generated stills (Seedream v5 Lite, `scripts/assets/jobs/mosaic.json`), graded by
+`scripts/assets/grade.mjs`. Every design image is a design study: it is labelled "Design study" on the page and is
+never an installed Smile Tile job. Process images are illustrations of the steps, not photos of a job.
+
+| Id | Path | Slot(s) | Subject | Alt text |
+| --- | --- | --- | --- | --- |
+| mosaic-process-1-idea | `mosaic/process/step-1-idea` | /mosaic/process step 1 | Mosaic sketch and colour study beside glass samples | Process illustration: a mosaic sketch with a colour study beside glass samples |
+| mosaic-process-2-glass | `mosaic/process/step-2-glass` | /mosaic/process step 2 | Glass smalti sorted by colour in trays | Process illustration: glass smalti sorted by colour into trays |
+| mosaic-process-3-cutting | `mosaic/process/step-3-cutting` | /mosaic/process step 3 | Wheeled nippers and cut tesserae | Process illustration: wheeled nippers beside cut glass tesserae |
+| mosaic-process-4-mesh | `mosaic/process/step-4-mesh` | /mosaic/process step 4 | Pattern laid face-up on mesh over a drawing | Process illustration: mosaic pieces laid face-up on mesh over a drawing |
+| mosaic-process-5-backer | `mosaic/process/step-5-backer` | /mosaic/process step 5 | Waterproofed backer with recessed LED channel and diffuser | Process illustration: waterproofed backer with a recessed LED channel and diffuser |
+| mosaic-process-6-setting | `mosaic/process/step-6-setting` | /mosaic/process step 6 | White thinset combed on a backer with sheets set | Process illustration: white thinset combed on a backer with mosaic sheets set |
+| mosaic-process-7-grout | `mosaic/process/step-7-grout` | /mosaic/process step 7 | Grouted glass mosaic wall, surface wiped clean | Process illustration: a grouted glass mosaic wall with the surface wiped clean |
+| mosaic-process-8-light | `mosaic/process/step-8-light` | /mosaic/process step 8; process hero | Lit stained-glass panel in a dark shower niche | Design study: a lit stained-glass panel in a dark shower niche |
+| mosaic-hero-pacific-tide | `mosaic/designs/pacific-tide-shower-wall-hero` | /mosaic/pacific-tide-shower-wall hero; hub card; hub prefooter | Glass wave across a shower wall | Design study: a glass wave mosaic across a shower wall |
+| mosaic-detail-pacific-tide-1 | `mosaic/designs/pacific-tide-shower-wall-detail-1` | /mosaic/pacific-tide-shower-wall detail | Teal and white glass along a curved edge | Design study: teal and white glass mosaic along a curved edge |
+| mosaic-detail-pacific-tide-2 | `mosaic/designs/pacific-tide-shower-wall-detail-2` | /mosaic/pacific-tide-shower-wall detail | Mosaic shower floor sloping to a drain | Design study: a mosaic shower floor sloping to a drain |
+| mosaic-hero-forest-canopy | `mosaic/designs/forest-canopy-niche-hero` | /mosaic/forest-canopy-niche hero; hub card | Lit glass mosaic niche | Design study: a lit glass mosaic niche in an Oregon bathroom |
+| mosaic-detail-forest-canopy-1 | `mosaic/designs/forest-canopy-niche-detail-1` | /mosaic/forest-canopy-niche detail | Niche edge with light channel | Design study: green and amber mosaic at a niche edge with a light channel |
+| mosaic-detail-forest-canopy-2 | `mosaic/designs/forest-canopy-niche-detail-2` | /mosaic/forest-canopy-niche detail | Niche interior with leaf-pattern glass | Design study: a niche interior with leaf-pattern glass and a matching shelf edge |
+| mosaic-hero-night-garden | `mosaic/designs/night-garden-floor-hero` | /mosaic/night-garden-floor hero; hub card | Pebble floor with glow grout | Design study: a pebble floor with glow grout in the joints |
+| mosaic-detail-night-garden-1 | `mosaic/designs/night-garden-floor-detail-1` | /mosaic/night-garden-floor detail | Pebble mosaic with glow grout joints | Design study: pebble mosaic with pale glow grout joints |
+| mosaic-detail-night-garden-2 | `mosaic/designs/night-garden-floor-detail-2` | /mosaic/night-garden-floor detail | Curbless shower entry on pebble floor | Design study: a curbless shower entry on a pebble mosaic floor |
+| mosaic-hero-river-stone | `mosaic/designs/river-stone-medallion-hero` | /mosaic/river-stone-medallion hero; hub card | Round stone and glass floor medallion | Design study: a floor medallion in tumbled stone and glass |
+| mosaic-detail-river-stone-1 | `mosaic/designs/river-stone-medallion-detail-1` | /mosaic/river-stone-medallion detail | Medallion edge in stone and grey glass | Design study: the edge of a river stone and grey glass medallion |
+| mosaic-detail-river-stone-2 | `mosaic/designs/river-stone-medallion-detail-2` | /mosaic/river-stone-medallion detail | Medallion centred in a bathroom floor | Design study: a round medallion centred in a bathroom floor |
+| mosaic-hero-sunrise | `mosaic/designs/sunrise-backsplash-hero` | /mosaic/sunrise-backsplash hero; hub card | Glass fan over a kitchen range | Design study: a fan of glass over a kitchen range |
+| mosaic-detail-sunrise-1 | `mosaic/designs/sunrise-backsplash-detail-1` | /mosaic/sunrise-backsplash detail | Graded orange to cream glass fan | Design study: a glass mosaic fan with graded orange to cream tesserae |
+| mosaic-detail-sunrise-2 | `mosaic/designs/sunrise-backsplash-detail-2` | /mosaic/sunrise-backsplash detail | Backsplash edge beside a window | Design study: a kitchen backsplash edge beside a window |
+| mosaic-hero-leaded-light | `mosaic/designs/leaded-light-panel-hero` | /mosaic/leaded-light-panel hero; hub card | Backlit stained-glass shower window | Design study: a backlit stained-glass shower window |
+| mosaic-detail-leaded-light-1 | `mosaic/designs/leaded-light-panel-detail-1` | /mosaic/leaded-light-panel detail | Leaded amber and blue panel, lit | Design study: a leaded panel in amber and blue, lit from behind |
+| mosaic-detail-leaded-light-2 | `mosaic/designs/leaded-light-panel-detail-2` | /mosaic/leaded-light-panel detail | Stained-glass window beside a shower bench | Design study: a stained-glass shower window beside a shower bench |
+| work-02-mosaic-band-pebble-floor | `projects/work-02-mosaic-band-pebble-floor` | /mosaic installed work (real photo, old-site) | Mosaic band over a pebble floor | Mosaic work photographed on an installed Smile Tile job |
+| work-04-stone-mosaic-niche | `projects/work-04-stone-mosaic-niche` | /mosaic installed work (real photo, old-site) | Stone mosaic niche | Mosaic work photographed on an installed Smile Tile job |
+| work-08-hex-niche-grab-bar | `projects/work-08-hex-niche-grab-bar` | /mosaic installed work (real photo, old-site) | Hex mosaic niche with grab bar | Mosaic work photographed on an installed Smile Tile job |
+
+## Case-study illustrations
+
+Used on `/projects/{slug}` (`apps/website_marketing/content/projects/case-studies.ts`). These are generated
+illustrations of how a step is built, not photos of a Smile Tile job. Each step image is captioned on the page
+as "How this step is built (illustration)"; each palette board as "Material palette (illustration)". Job photos
+stay the only real-work images. Job file: `scripts/assets/jobs/case-studies.json` (first pass) and
+`scripts/assets/jobs/case-studies-retry1.json` (six regenerations). Model: Seedream v5 Lite, 1536 px wide.
+
+| Id | Out (under public/images) | Study | Shows |
+| --- | --- | --- | --- |
+| proj-oak-1-open-and-check | `projects/illustrations/oakridge-step-1-open-and-check` | Oakridge | Shower wall opened to the studs around a window rough opening |
+| proj-oak-2-pitch-the-floor | `projects/illustrations/oakridge-step-2-pitch-the-floor` | Oakridge | Mortar pre-slope sloping to a centre drain, studs visible |
+| proj-oak-3-waterproof-the-opening | `projects/illustrations/oakridge-step-3-waterproof-the-opening` | Oakridge | Orange and blue sheet membrane into a window opening with a sloped sill |
+| proj-oak-4-flood-test | `projects/illustrations/oakridge-step-4-flood-test` | Oakridge | Water standing in a membrane pan over a plugged drain |
+| proj-oak-5-set-the-large-format-r1 | `projects/illustrations/oakridge-step-5-set-the-large-format` | Oakridge | Cream onyx-look large panels on a flat wall, mortar bed and level |
+| proj-oak-6-floor-curb-and-grout-r1 | `projects/illustrations/oakridge-step-6-floor-curb-and-grout` | Oakridge | Taupe hex mosaic floor to a square chrome grate, tiled curb |
+| proj-bv-1-demolition-and-framing | `projects/illustrations/black-veined-step-1-demolition-and-framing` | Black-veined | Bathroom framed to studs and joists, straightedge on subfloor |
+| proj-bv-2-shower-pan-and-membrane | `projects/illustrations/black-veined-step-2-shower-pan-and-membrane` | Black-veined | Grey membrane on a pitched pan, turned up the walls |
+| proj-bv-3-lay-out-the-veining-r1 | `projects/illustrations/black-veined-step-3-lay-out-the-veining` | Black-veined | Charcoal-black porcelain with white veins dry-laid in rows |
+| proj-bv-4-floor-and-shower-walls-r1 | `projects/illustrations/black-veined-step-4-floor-and-shower-walls` | Black-veined | Black-veined porcelain set flush on floor and wall with leveling clips |
+| proj-bv-5-pebble-floor | `projects/illustrations/black-veined-step-5-pebble-floor` | Black-veined | Pebble mosaic in a pitched shower pan, drain at centre |
+| proj-bv-6-fixtures-and-glass | `projects/illustrations/black-veined-step-6-fixtures-and-glass` | Black-veined | Sliding glass door on a top track, black vanity with two glass vessel sinks, wood slat wainscot. The door shows aluminium edge trim, so the alt text says sliding, not frameless |
+| proj-palette-oakridge-r1 | `projects/illustrations/oakridge-material-palette` | Oakridge | Flat-lay: cream onyx-look tile, taupe hex mosaic, chrome grate, curb trim |
+| proj-palette-black-veined-r1 | `projects/illustrations/black-veined-material-palette` | Black-veined | Flat-lay: charcoal-black porcelain, pebble mosaic, glass, wood slat, black vanity front |
+
+Rejected first renders (kept in `scripts/assets/ledger.jsonl`, files overwritten by the `-r1` renders): the
+Oakridge large-format step and curb step (dark marble and pebbles instead of the spec materials), both
+black-veined steps 3 and 4 (white tile instead of black-veined), and both palette boards (dark marble on the
+Oakridge board, white marble on the black-veined board). Each was regenerated once with explicit material wording.

@@ -8,14 +8,19 @@ const BASE_URL = process.env.BASE_URL ?? 'http://localhost:3300'
 const ENDPOINT = `${BASE_URL}/api/quote`
 
 const validPayload = {
+  room: 'shower',
+  existing: 'tiled-shower',
+  details: ['curbless', 'bench'],
+  vision: 'Check run for the quote endpoint. Please ignore.',
+  condition: 'no',
+  start: 'planning',
+  investment: 'not-sure',
   name: 'Test Person',
   phone: '541-555-0100',
   email: 'test@example.com',
-  city: 'Creswell',
-  project: 'other',
-  timeline: 'just-planning',
-  message: 'Check run for the quote endpoint. Please ignore.',
-  photosByText: false,
+  town: 'creswell-or',
+  preference: 'call',
+  photos: false,
   website: '',
 }
 
@@ -38,6 +43,25 @@ const cases = [
     run: () => post(JSON.stringify(validPayload)),
     status: 503,
     check: (body) => body?.error === 'not_configured' && typeof body.message === 'string',
+  },
+  {
+    name: 'valid payload without optional answers -> 503',
+    run: () =>
+      post(
+        JSON.stringify({
+          room: 'other',
+          details: [],
+          start: 'next-month',
+          name: 'Test Person',
+          phone: '541-555-0100',
+          town: 'outside',
+          preference: 'email',
+          photos: true,
+          website: '',
+        })
+      ),
+    status: 503,
+    check: (body) => body?.error === 'not_configured',
   },
   {
     name: 'missing name -> 400 fields.name',
@@ -64,10 +88,41 @@ const cases = [
     check: (body) => typeof body?.fields?.email === 'string',
   },
   {
-    name: 'message 5001 chars -> 400 fields.message',
-    run: () => post(JSON.stringify({ ...validPayload, message: 'a'.repeat(5001) })),
+    name: 'missing start -> 400 fields.start',
+    run: () => post(JSON.stringify({ ...validPayload, start: '' })),
     status: 400,
-    check: (body) => typeof body?.fields?.message === 'string',
+    check: (body) => typeof body?.fields?.start === 'string',
+  },
+  {
+    name: 'unknown room -> 400 fields.room',
+    run: () => post(JSON.stringify({ ...validPayload, room: 'garage' })),
+    status: 400,
+    check: (body) => typeof body?.fields?.room === 'string',
+  },
+  {
+    name: 'unknown detail for room (grab-bars is not a mosaic detail) -> 400 fields.details',
+    run: () => post(JSON.stringify({ ...validPayload, room: 'mosaic', details: ['grab-bars'] })),
+    status: 400,
+    check: (body) => typeof body?.fields?.details === 'string',
+  },
+  {
+    name: 'unknown town -> 400 fields.town',
+    run: () => post(JSON.stringify({ ...validPayload, town: 'atlantis-or' })),
+    status: 400,
+    check: (body) => typeof body?.fields?.town === 'string',
+  },
+  {
+    name: 'existing given for a kitchen -> 400 fields.existing',
+    run: () =>
+      post(JSON.stringify({ ...validPayload, room: 'kitchen', details: [], existing: 'tiled-shower' })),
+    status: 400,
+    check: (body) => typeof body?.fields?.existing === 'string',
+  },
+  {
+    name: 'vision 2001 chars -> 400 fields.vision',
+    run: () => post(JSON.stringify({ ...validPayload, vision: 'a'.repeat(2001) })),
+    status: 400,
+    check: (body) => typeof body?.fields?.vision === 'string',
   },
   {
     name: 'honeypot filled -> 200 ok (valid payload)',
@@ -95,7 +150,7 @@ const cases = [
   },
   {
     name: 'oversize body (64 KB) -> 413',
-    run: () => post(JSON.stringify({ ...validPayload, message: 'x'.repeat(64 * 1024) })),
+    run: () => post(JSON.stringify({ ...validPayload, vision: 'x'.repeat(64 * 1024) })),
     status: 413,
     check: (body) => body?.error === 'too_large',
   },

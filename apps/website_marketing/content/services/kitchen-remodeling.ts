@@ -1,10 +1,11 @@
 import type { ServiceCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const service: ServiceCopy = {
   slug: 'kitchen-remodeling',
   metaTitle: 'Kitchen Remodeling in Lane County, Oregon',
   metaDescription:
-    'Kitchen remodeling in Lane County: tile floors, backsplashes, layout and general contracting from Smile Tile, licensed by Oregon CCB #250535.',
+    'Kitchen remodeling in Lane County: tile floors, backsplashes, layout and general contracting from Smile Tile, licensed by Oregon CCB #' + site.license.number + '.',
   headline: 'Kitchen remodeling',
   intro:
     'Smile Tile does kitchen remodeling as general contracting as well as tile. We take on backsplashes, tile floors, demolition of old finishes, and repair of water damage under sinks. A kitchen remodel that goes beyond tile can run under one contract.',

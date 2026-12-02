@@ -11,10 +11,11 @@ import { Stats } from '@/components/site/Stats'
 import { MissionText, SupplyChainText } from '@/components/site/TextModule'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
+import { site } from '@/lib/site'
 
-const homeTitle = 'Smile Tile | Tile and bathroom remodeling in Lane County, Oregon'
+const homeTitle = 'Smile Tile | Tile and bathroom remodels, Lane County'
 const homeDescription =
-  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #250535) in Creswell.'
+  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #' + site.license.number + ') in Creswell.'
 
 /* absolute: the home title already carries the brand, so the layout template must not add it again. */
 export const metadata: Metadata = {

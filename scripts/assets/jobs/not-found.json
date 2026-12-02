@@ -1,0 +1,38 @@
+[
+  {
+    "id": "not-found-404-a",
+    "model": "gpt",
+    "prompt": "Photoreal wide straight-on view of a finished shower wall covered in a regular grid of pale white-grey porcelain tiles with thin, even, light grey grout lines, the tile grid perfectly straight and square. Inlaid across the middle of the wall, darker aqua-teal and charcoal glass mosaic squares are set into the pattern to spell the number 404 in large, clear, blocky pixel digits: each digit is a 5 by 7 grid of squares, the three digits are evenly spaced and centred on the wall, sharp crisp edges. A recessed niche with a stone ledge sits low at left, a brushed chrome shower valve is visible at the right edge. Soft overcast Oregon daylight from a window at left, gentle even shadows, calm bathroom.",
+    "aspect": "16:9",
+    "width": 1600,
+    "quality": "medium",
+    "out": "not-found/candidates/a"
+  },
+  {
+    "id": "not-found-404-b",
+    "model": "gpt",
+    "prompt": "Photoreal wide straight-on view of a finished shower wall covered in a regular grid of pale white-grey porcelain tiles with thin, even, light grey grout lines, the tile grid perfectly straight and square. Inlaid across the middle of the wall, darker aqua-teal and charcoal glass mosaic squares are set into the pattern to spell the number 404 in large, clear, blocky pixel digits: each digit is a 5 by 7 grid of squares, the three digits are evenly spaced and centred on the wall, sharp crisp edges. A recessed niche with a stone ledge sits low at left, a brushed chrome shower valve is visible at the right edge. Soft overcast Oregon daylight from a window at left, gentle even shadows, calm bathroom.",
+    "aspect": "16:9",
+    "width": 1600,
+    "quality": "medium",
+    "out": "not-found/candidates/b"
+  },
+  {
+    "id": "not-found-404-c",
+    "model": "gpt",
+    "prompt": "Photoreal wide straight-on view of a finished shower wall covered in a regular grid of pale white-grey porcelain tiles with thin, even, light grey grout lines, the tile grid perfectly straight and square. Inlaid across the middle of the wall, darker aqua-teal and charcoal glass mosaic squares are set into the pattern to spell the number 404 in large, clear, blocky pixel digits: each digit is a 5 by 7 grid of squares, the three digits are evenly spaced and centred on the wall, sharp crisp edges. A recessed niche with a stone ledge sits low at left, a brushed chrome shower valve is visible at the right edge. Soft overcast Oregon daylight from a window at left, gentle even shadows, calm bathroom.",
+    "aspect": "16:9",
+    "width": 1600,
+    "quality": "medium",
+    "out": "not-found/candidates/c"
+  },
+  {
+    "id": "not-found-404-d",
+    "model": "gpt",
+    "prompt": "Photoreal wide straight-on view of a finished shower wall covered in a regular grid of pale white-grey porcelain tiles with thin, even, light grey grout lines, the tile grid perfectly straight and square. Inlaid across the middle of the wall, darker aqua-teal and charcoal glass mosaic squares are set into the pattern to spell the number 404 in large, clear, blocky pixel digits: each digit is a 5 by 7 grid of squares, the three digits are evenly spaced and centred on the wall, sharp crisp edges. A recessed niche with a stone ledge sits low at left, a brushed chrome shower valve is visible at the right edge. Soft overcast Oregon daylight from a window at left, gentle even shadows, calm bathroom.",
+    "aspect": "16:9",
+    "width": 1600,
+    "quality": "medium",
+    "out": "not-found/candidates/d"
+  }
+]

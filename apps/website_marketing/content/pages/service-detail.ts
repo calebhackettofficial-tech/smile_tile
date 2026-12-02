@@ -9,7 +9,7 @@ import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import type { NewsProps } from '@/components/site/News'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { ProductOverlayItem } from '@/components/site/ProductOverlay'
-import type { RichBlock, TextFormattedProps } from '@/components/site/TextFormatted'
+import type { RichBlock, RichInline, TextFormattedProps } from '@/components/site/TextFormatted'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import type { ServiceCopy } from '@/content/copy-types'
 import { quoteActions } from '@/content/pages/cta'
@@ -85,7 +85,28 @@ export function withImage<T>(image: T | undefined): { image?: T } {
   return image === undefined ? {} : { image }
 }
 
-const QUOTE_CTA = { label: 'Get a quote', href: routes.contact }
+const QUOTE_CTA = { label: 'Start your project', href: routes.contact }
+
+/**
+ * Service intros that carry one inline link. The phrase must appear once in the copy's intro text;
+ * the intro then renders as a formatted paragraph with that phrase linked (RichBlock spans).
+ */
+const INTRO_LINKS: Partial<Record<string, { phrase: string; href: string }>> = {
+  'mosaic-and-glass-tile-art': { phrase: 'mosaic pages', href: routes.mosaic },
+}
+
+/** Splits an intro into plain text and one linked phrase. Throws when the phrase is missing. */
+function linkedIntro(text: string, link: { phrase: string; href: string }): RichInline {
+  const at = text.indexOf(link.phrase)
+  if (at < 0 || text.indexOf(link.phrase, at + 1) >= 0) {
+    throw new Error(`Intro link phrase must appear exactly once: ${link.phrase}`)
+  }
+  return [
+    text.slice(0, at),
+    { text: link.phrase, href: link.href },
+    text.slice(at + link.phrase.length),
+  ]
+}
 
 export type ServiceDetailContent = {
   service: Service
@@ -94,6 +115,8 @@ export type ServiceDetailContent = {
   faqs: ServiceCopy['faqs']
   hero: HeroProps
   intro: TextModuleProps
+  /** Set when the intro carries an inline link (INTRO_LINKS); the page renders this instead of `intro`. */
+  introLinked?: TextFormattedProps
   featureGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
   overlays: ProductOverlayItem[]
   process: MaterialsAccordionProps
@@ -107,6 +130,7 @@ export type ServiceDetailContent = {
 export function buildServiceDetail(service: Service): ServiceDetailContent {
   const copy = serviceCopy(service)
   const images = serviceImages[service.slug]
+  const introLink = INTRO_LINKS[service.slug]
 
   const overlays: ProductOverlayItem[] = copy.features.map((feature, index) => ({
     slug: `${service.slug}-feature-${index + 1}`,
@@ -149,6 +173,13 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
       ...withImage(images?.['hero']),
     },
     intro: { text: copy.intro, cta: QUOTE_CTA },
+    ...(introLink && {
+      introLinked: {
+        align: 'left',
+        blocks: [{ type: 'paragraph', content: linkedIntro(copy.intro, introLink) }],
+        cta: QUOTE_CTA,
+      },
+    }),
     featureGroup: {
       layout: 'equal',
       cards: overlays.map((item) => ({
@@ -187,7 +218,7 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
     },
     news,
     prefooter: {
-      heading: 'Get a quote',
+      heading: 'Start your project',
       mediaLabel: `Finished ${service.short.toLowerCase()}, wide photo`,
       ...withImage(images?.['prefooter']),
       ...quoteActions,

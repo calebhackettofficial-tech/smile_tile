@@ -1,23 +1,45 @@
 /* Class names of QuoteForm.module.css (keep in sync with the stylesheet). */
 declare const styles: {
   readonly actions: string
+  readonly card: string
+  readonly cards: string
+  readonly chips: string
   readonly detailLabel: string
   readonly detailList: string
   readonly detailRow: string
   readonly detailValue: string
   readonly details: string
+  readonly errorSummary: string
   readonly field: string
+  readonly fieldTag: string
+  readonly fieldset: string
   readonly form: string
   readonly formWrap: string
   readonly grid: string
+  readonly hint: string
   readonly honeypot: string
+  readonly legend: string
+  readonly lead: string
   readonly module: string
-  readonly note: string
+  readonly nextHeading: string
+  readonly nextList: string
+  readonly optionalField: string
+  readonly optionalTag: string
   readonly photos: string
-  readonly span: string
+  readonly progress: string
+  readonly side: string
   readonly split: string
   readonly status: string
   readonly statusError: string
-  readonly statusOk: string
+  readonly stepBody: string
+  readonly stepHeading: string
+  readonly stepper: string
+  readonly summary: string
+  readonly summaryEmpty: string
+  readonly summaryHeading: string
+  readonly summaryLabel: string
+  readonly summaryList: string
+  readonly summaryRow: string
+  readonly summaryValue: string
 }
 export default styles

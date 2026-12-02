@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'eugene-or',
   name: 'Eugene',
   metaTitle: 'Bathroom Remodeling & Tile in Eugene, OR',
   metaDescription:
-    'Custom tile showers, glass mosaic and bathroom remodels in Eugene, Oregon. Smile Tile works from Creswell, 13 miles south. Oregon CCB #250535.',
+    'Custom tile showers, glass mosaic and bathroom remodels in Eugene, Oregon. Smile Tile works from Creswell, 13 miles south. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Eugene',
   intro:
     'Eugene is the largest city in our service area, with 176,654 residents in the 2020 census. Smile Tile is 13 miles south in Creswell, and we build tile showers, curbless entries, glass mosaic and kitchen remodels across the city.',

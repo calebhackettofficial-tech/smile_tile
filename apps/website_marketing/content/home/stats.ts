@@ -1,5 +1,6 @@
 import type { StatsProps } from '@/components/site/Stats'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 /** Homepage stats: verifiable facts only (licence, service area, the slope rule every floor gets). */
 export const statsContent = {
@@ -8,7 +9,7 @@ export const statsContent = {
   cta: { label: 'About us', href: routes.about },
   stats: [
     { number: '12', caption: 'Towns served across Lane County' },
-    { prefix: 'CCB ', number: '250535', caption: 'Oregon Construction Contractors Board' },
+    { prefix: 'CCB ', number: site.license.number, caption: 'Oregon Construction Contractors Board' },
     { number: '1/4', suffix: ' in', caption: 'Floor slope per foot, toward the drain' },
   ],
   mediaLabel: 'Tile setter tools on site 1:1',

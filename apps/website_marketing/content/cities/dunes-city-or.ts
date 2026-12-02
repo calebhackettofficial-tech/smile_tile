@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'dunes-city-or',
   name: 'Dunes City',
   metaTitle: 'Bathroom Remodeling & Tile in Dunes City, OR',
   metaDescription:
-    'Tile showers, grab bars and bathroom repairs in Dunes City, Oregon, finished for coastal salt air. Smile Tile works from Creswell. Oregon CCB #250535.',
+    'Tile showers, grab bars and bathroom repairs in Dunes City, Oregon, finished for coastal salt air. Smile Tile works from Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Dunes City',
   intro:
     'Westlake is the main settlement in Dunes City, close to Siltcoos and Woahink lakes on the Oregon coast. Smile Tile drives out from Creswell for showers, grab bars and bathroom repairs, and we pick hardware and fasteners for salt air before the job starts.',

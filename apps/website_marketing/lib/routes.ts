@@ -7,6 +7,7 @@
  */
 
 import { CASE_STUDY_SLUGS } from '@/content/projects/case-studies'
+import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
 
 import { CITIES, SERVICES } from './site'
 
@@ -45,6 +46,9 @@ export const routes = {
   about: '/about',
   projects: '/projects',
   project: (slug: string) => `/projects/${slug}`,
+  mosaic: '/mosaic',
+  mosaicProcess: '/mosaic/process',
+  mosaicDesign: (slug: string) => `/mosaic/${slug}`,
   contact: '/contact',
   sitemapPage: '/sitemap',
   blog: '/blog',
@@ -54,6 +58,9 @@ export const routes = {
   cookies: '/cookies',
   accessibility: '/accessibility',
 } as const
+
+/** The six mosaic design-study slugs, from content/mosaic/mosaic.ts. */
+const MOSAIC_DESIGN_SLUGS = mosaicDesignStudies.map((study) => study.slug)
 
 /** Every canonical page, for the sitemap and link checks. */
 export const allRoutes: string[] = [
@@ -65,6 +72,9 @@ export const allRoutes: string[] = [
   routes.about,
   routes.projects,
   ...CASE_STUDY_SLUGS.map(routes.project),
+  routes.mosaic,
+  routes.mosaicProcess,
+  ...MOSAIC_DESIGN_SLUGS.map(routes.mosaicDesign),
   routes.contact,
   routes.sitemapPage,
   routes.blog,

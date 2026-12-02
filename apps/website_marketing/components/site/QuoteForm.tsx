@@ -1,107 +1,300 @@
 'use client'
 
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
 
-import { Button, Checkbox, Input, Link, Select, Textarea } from '@otesse/design-system'
+import {
+  Accordion,
+  Button,
+  Card,
+  Checkbox,
+  ErrorSummary,
+  Input,
+  Link,
+  Motion,
+  RadioGroup,
+  Select,
+  StepIndicator,
+  Tag,
+  Textarea,
+  ValidationMessage,
+  type ErrorSummaryEntry,
+} from '@otesse/design-system'
 
+import {
+  brief,
+  CONDITION,
+  CONTACT_PREFERENCE,
+  EXISTING,
+  INVESTMENT,
+  ROOMS,
+  START,
+  type RoomValue,
+} from '@/content/pages/project-brief'
 import { contactDetails } from '@/content/pages/contact'
 import {
-  EMPTY_QUOTE,
-  OTHER,
-  OTHER_PROJECT,
-  TIMELINES,
+  choiceLabel,
+  detailsFor,
+  OUTSIDE_TOWN,
+  roomLabel,
+  STEP_FIELDS,
+  townLabel,
   validateQuote,
   type QuoteErrors,
   type QuoteField,
-  type QuoteValues,
 } from '@/lib/quote'
 import { routes } from '@/lib/routes'
-import { CITIES, mailHref, site, SERVICES, telHref } from '@/lib/site'
+import { CITIES, mailHref, site, telHref } from '@/lib/site'
 
 import styles from './QuoteForm.module.css'
 
-type Status = 'idle' | 'sending' | 'sent' | 'unavailable' | 'error'
+/** The brief as typed. Empty strings are "not chosen"; lib/quote.ts validates it. */
+type Form = {
+  room: string
+  existing: string
+  details: string[]
+  vision: string
+  condition: string
+  start: string
+  investment: string
+  name: string
+  phone: string
+  email: string
+  town: string
+  preference: string
+  photos: boolean
+  website: string
+}
 
-type Focusable = { focus: () => void }
+type Status = 'idle' | 'sending' | 'sent' | 'unavailable' | 'failed'
 
-/** Field order on screen; the first invalid one gets focus after a failed submit. */
-const FIELD_ORDER: readonly QuoteField[] = [
-  'name',
-  'phone',
-  'email',
-  'city',
-  'project',
-  'timeline',
-  'message',
+const EMPTY_FORM: Form = {
+  room: '',
+  existing: '',
+  details: [],
+  vision: '',
+  condition: '',
+  start: '',
+  investment: '',
+  name: '',
+  phone: '',
+  email: '',
+  town: '',
+  // The first option is the default: a phone call.
+  preference: CONTACT_PREFERENCE[0]?.value ?? '',
+  photos: false,
+  website: '',
+}
+
+const TOTAL_STEPS = brief.steps.length
+
+/** Rooms that ask what is there now. Matches lib/quote.ts. */
+const EXISTING_ROOMS: readonly string[] = ['shower', 'bathroom']
+
+const TOWN_OPTIONS = [
+  ...CITIES.map((city) => ({ value: city.slug, label: city.name })),
+  { value: OUTSIDE_TOWN, label: brief.town.outside },
 ]
 
-const CITY_OPTIONS = [
-  ...CITIES.map((city) => ({ value: city.name, label: city.name })),
-  { value: OTHER, label: 'Other' },
-]
+/** Which step a field lives on. */
+function stepOf(field: QuoteField): number {
+  return STEP_FIELDS.findIndex((fields) => fields.includes(field))
+}
 
-const PROJECT_OPTIONS = [
-  ...SERVICES.map((service) => ({ value: service.slug, label: service.name })),
-  { value: OTHER_PROJECT, label: 'Other or not sure' },
-]
+const FIRST_ROOM_ID = ROOMS[0]?.value ?? 'shower'
+
+const COMPACT_QUERY = '(max-width: 1023.98px)'
+
+function subscribeCompact(onChange: () => void): () => void {
+  const query = window.matchMedia(COMPACT_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+/** True below the desktop breakpoint. Server render assumes desktop; the client corrects on mount. */
+function useCompact(): boolean {
+  return useSyncExternalStore(
+    subscribeCompact,
+    () => window.matchMedia(COMPACT_QUERY).matches,
+    () => false
+  )
+}
+
+function PhoneLink() {
+  return (
+    <Link href={telHref} external={false} color="inherit" underline="always">
+      {site.phone.display}
+    </Link>
+  )
+}
+
+/** Live summary of the answers, shown beside the form (desktop) or in an accordion (mobile). */
+function SummaryList({ form }: { form: Form }) {
+  const room = form.room as RoomValue | ''
+  const rows: { key: keyof typeof brief.summary.labels; value: string }[] = []
+
+  if (room) rows.push({ key: 'room', value: roomLabel(room) })
+  if (room && EXISTING_ROOMS.includes(room) && form.existing) {
+    rows.push({ key: 'existing', value: choiceLabel(EXISTING, form.existing) })
+  }
+  if (room && form.details.length > 0) {
+    const names = form.details.map((value) => choiceLabel(detailsFor(room), value))
+    rows.push({ key: 'details', value: names.join(', ') })
+  }
+  if (form.condition) {
+    rows.push({ key: 'condition', value: choiceLabel(CONDITION, form.condition) })
+  }
+  if (form.start) rows.push({ key: 'start', value: choiceLabel(START, form.start) })
+  if (form.investment) {
+    rows.push({ key: 'investment', value: choiceLabel(INVESTMENT, form.investment) })
+  }
+  if (form.town) rows.push({ key: 'town', value: townLabel(form.town) })
+
+  if (rows.length === 0) {
+    return <p className={styles.summaryEmpty}>{brief.summary.empty}</p>
+  }
+
+  return (
+    <dl className={styles.summaryList}>
+      {rows.map((row) => (
+        <div key={row.key} className={styles.summaryRow}>
+          <dt className={styles.summaryLabel}>{brief.summary.labels[row.key]}</dt>
+          <dd className={styles.summaryValue}>{row.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
 
 /**
- * Quote request form. Built only from @otesse/design-system controls. Submit stays enabled so a
- * press always runs the shared rules in lib/quote.ts (the server runs the same rules): invalid
- * fields get an error tied to the field with aria-describedby, and focus moves to the first one.
- * Errors also show once a field has been left. A disabled submit gave no reason and no feedback.
+ * The brief: four steps with a live summary beside it. Built only from @otesse/design-system
+ * controls. Continue validates the current step; the error summary takes focus when it appears.
  */
-export function QuoteForm() {
-  const [values, setValues] = useState<QuoteValues>(EMPTY_QUOTE)
-  const [touched, setTouched] = useState<Partial<Record<QuoteField, boolean>>>({})
-  const [attempted, setAttempted] = useState(false)
-  const [status, setStatus] = useState<Status>('idle')
+export function QuoteModule() {
+  const [form, setForm] = useState<Form>(EMPTY_FORM)
+  const [step, setStep] = useState(0)
+  const [attempted, setAttempted] = useState<Partial<Record<number, boolean>>>({})
+  const [attemptKey, setAttemptKey] = useState(0)
   const [serverErrors, setServerErrors] = useState<QuoteErrors>({})
-  const fieldRefs = useRef<Partial<Record<QuoteField, Focusable | null>>>({})
+  const [status, setStatus] = useState<Status>('idle')
+  const compact = useCompact()
 
-  const result = validateQuote(values)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const doneRef = useRef<HTMLHeadingElement>(null)
+  const moveFocusToHeading = useRef(false)
+
+  const result = validateQuote({ ...form })
   const clientErrors: QuoteErrors = result.ok ? {} : result.errors
   const errors: QuoteErrors = { ...clientErrors, ...serverErrors }
-  const shownError = (field: QuoteField): string | undefined =>
-    (touched[field] || attempted) && errors[field] ? errors[field] : undefined
 
-  const setField = <K extends keyof QuoteValues>(field: K, value: QuoteValues[K]) => {
-    setValues((current) => ({ ...current, [field]: value }))
+  const room = form.room as RoomValue | ''
+  const showDetails = room !== '' && detailsFor(room).length > 0
+  const showExisting = room !== '' && EXISTING_ROOMS.includes(room)
+
+  /** Errors that belong to the current step, shown once Continue has been pressed on it. */
+  const stepErrors: QuoteErrors = {}
+  if (attempted[step]) {
+    for (const field of STEP_FIELDS[step] ?? []) {
+      const message = errors[field]
+      if (message) stepErrors[field] = message
+    }
+  }
+  const shownError = (field: QuoteField): { error?: string } => {
+    const message = stepErrors[field]
+    return message ? { error: message } : {}
+  }
+
+  useEffect(() => {
+    if (!moveFocusToHeading.current) return
+    moveFocusToHeading.current = false
+    headingRef.current?.focus()
+  }, [step])
+
+  useEffect(() => {
+    if (status === 'sent') doneRef.current?.focus()
+  }, [status])
+
+  const setField = <K extends keyof Form>(field: K, value: Form[K]) => {
+    setForm((current) => ({ ...current, [field]: value }))
     setServerErrors((current) => {
-      if (!(field in current)) return current
+      const key = field as QuoteField
+      if (!(key in current)) return current
       const next = { ...current }
-      delete next[field as QuoteField]
+      delete next[key]
       return next
     })
   }
 
-  /* exactOptionalPropertyTypes: pass the error only when there is one. */
-  const errorFor = (field: QuoteField): { error?: string } => {
-    const message = shownError(field)
-    return message ? { error: message } : {}
+  const chooseRoom = (value: RoomValue) => {
+    setForm((current) => ({
+      ...current,
+      room: value,
+      // Details and "what is there now" depend on the room, so they reset when it changes.
+      details: current.room === value ? current.details : [],
+      existing: current.room === value ? current.existing : '',
+    }))
   }
 
-  const touch = (field: QuoteField) => setTouched((current) => ({ ...current, [field]: true }))
+  const toggleDetail = (value: string) => {
+    setForm((current) => ({
+      ...current,
+      details: current.details.includes(value)
+        ? current.details.filter((item) => item !== value)
+        : [...current.details, value],
+    }))
+  }
 
-  const focusFirst = (fields: QuoteErrors) => {
-    const first = FIELD_ORDER.find((field) => fields[field])
-    if (first) fieldRefs.current[first]?.focus()
+  const goToStep = (next: number) => {
+    moveFocusToHeading.current = true
+    setStep(next)
+  }
+
+  /** Focuses the first failing step and marks it as attempted so its errors show. */
+  const jumpToErrors = (fields: QuoteErrors): boolean => {
+    const first = (Object.keys(fields) as QuoteField[])
+      .map(stepOf)
+      .filter((index) => index >= 0)
+      .sort((a, b) => a - b)[0]
+    if (first === undefined) return false
+    setAttempted((current) => ({ ...current, [first]: true }))
+    setAttemptKey((key) => key + 1)
+    if (first !== step) goToStep(first)
+    return true
   }
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    setAttempted(true)
-    if (!result.ok) {
-      focusFirst(clientErrors)
+    if (status === 'sending') return
+
+    if (!isLastStep(step)) {
+      // Continue: check this step only.
+      const stepFields = STEP_FIELDS[step] ?? []
+      const hasStepError = stepFields.some((field) => Boolean(clientErrors[field]))
+      if (hasStepError) {
+        setAttempted((current) => ({ ...current, [step]: true }))
+        setAttemptKey((key) => key + 1)
+        return
+      }
+      setAttempted((current) => ({ ...current, [step]: false }))
+      goToStep(step + 1)
       return
     }
+
+    // Submit: check the whole brief, so nothing before the last step can be missing.
+    const checked = validateQuote({ ...form })
+    if (!checked.ok) {
+      jumpToErrors(checked.errors)
+      return
+    }
+
+    setAttempted((current) => ({ ...current, [step]: true }))
+    setAttemptKey((key) => key + 1)
     setStatus('sending')
     setServerErrors({})
     try {
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values),
+        body: JSON.stringify(checked.data),
       })
       if (response.status === 503) {
         setStatus('unavailable')
@@ -110,223 +303,415 @@ export function QuoteForm() {
       if (response.status === 400) {
         const body = (await response.json().catch(() => ({}))) as { fields?: QuoteErrors }
         const fields = body.fields ?? {}
-        setServerErrors(fields)
         setStatus('idle')
-        focusFirst(fields)
+        if (!jumpToErrors(fields)) {
+          setStatus('failed')
+          return
+        }
+        setServerErrors(fields)
         return
       }
       if (!response.ok) {
-        setStatus('error')
+        setStatus('failed')
         return
       }
       setStatus('sent')
-      setValues(EMPTY_QUOTE)
-      setTouched({})
-      setAttempted(false)
     } catch {
-      setStatus('error')
+      setStatus('failed')
     }
   }
 
+  const goBack = () => {
+    setAttempted((current) => ({ ...current, [step]: false }))
+    goToStep(Math.max(0, step - 1))
+  }
+
   const sending = status === 'sending'
-  const locked = sending || status === 'sent'
+  const firstName = form.name.trim().split(/\s+/)[0] ?? ''
+
+  /* Error summary: the current step's errors, each linked to its control by id. */
+  const summaryEntries: ErrorSummaryEntry[] = []
+  const pushEntry = (field: QuoteField, targetId?: string) => {
+    const message = stepErrors[field]
+    if (!message) return
+    const id = targetId ?? `brief-${field}`
+    summaryEntries.push({ fieldId: id, message, targetId: id })
+  }
+  for (const field of STEP_FIELDS[step] ?? []) {
+    if (field === 'room') pushEntry(field, `brief-room-${form.room || FIRST_ROOM_ID}`)
+    else if (field === 'existing' || field === 'start' || field === 'preference') {
+      pushEntry(field, `brief-${field}-option-0`)
+    } else pushEntry(field)
+  }
+
+  const stepper = (
+    <StepIndicator
+      steps={brief.steps.map((item) => ({ label: item.short }))}
+      currentStep={step}
+      showLabels
+      showNumbers
+      className={styles.stepper}
+    />
+  )
+
+  const summaryBody = <SummaryList form={form} />
 
   return (
-    <div className={styles.formWrap}>
-      <form className={styles.form} onSubmit={onSubmit} noValidate aria-label="Quote request">
-        <div className={styles.grid}>
-          <Input
-            label="Name"
-            name="name"
-            autoComplete="name"
-            required
-            value={values.name}
-            ref={(el) => {
-              fieldRefs.current.name = el
-            }}
-            onChange={(event) => setField('name', event.target.value)}
-            onBlur={() => touch('name')}
-            {...errorFor('name')}
-            className={styles.field}
-          />
-          <Input
-            label="Phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            inputMode="tel"
-            required
-            value={values.phone}
-            ref={(el) => {
-              fieldRefs.current.phone = el
-            }}
-            onChange={(event) => setField('phone', event.target.value)}
-            onBlur={() => touch('phone')}
-            {...errorFor('phone')}
-            helperText="Area code first. We call or text this number about the job."
-            className={styles.field}
-          />
-          <Input
-            label="Email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={values.email}
-            ref={(el) => {
-              fieldRefs.current.email = el
-            }}
-            onChange={(event) => setField('email', event.target.value)}
-            onBlur={() => touch('email')}
-            {...errorFor('email')}
-            helperText="Optional. Add it if you want the quote in writing."
-            className={styles.field}
-          />
-          <Select
-            label="City"
-            name="city"
-            required
-            placeholder="Choose a city"
-            options={CITY_OPTIONS}
-            value={values.city}
-            ref={(el) => {
-              fieldRefs.current.city = el
-            }}
-            onChange={(event) => setField('city', event.target.value)}
-            onBlur={() => touch('city')}
-            {...errorFor('city')}
-            className={styles.field}
-          />
-          <Select
-            label="Kind of work"
-            name="project"
-            required
-            placeholder="Choose the work"
-            options={PROJECT_OPTIONS}
-            value={values.project}
-            ref={(el) => {
-              fieldRefs.current.project = el
-            }}
-            onChange={(event) => setField('project', event.target.value)}
-            onBlur={() => touch('project')}
-            {...errorFor('project')}
-            className={styles.field}
-          />
-          <Select
-            label="Timeline"
-            name="timeline"
-            required
-            placeholder="Choose a timeline"
-            options={TIMELINES.map((timeline) => ({
-              value: timeline.value,
-              label: timeline.label,
-            }))}
-            value={values.timeline}
-            ref={(el) => {
-              fieldRefs.current.timeline = el
-            }}
-            onChange={(event) => setField('timeline', event.target.value)}
-            onBlur={() => touch('timeline')}
-            {...errorFor('timeline')}
-            className={styles.field}
-          />
-          <Textarea
-            label="About the job"
-            name="message"
-            required
-            rows={5}
-            maxLength={2000}
-            showCharacterCount
-            value={values.message}
-            ref={(el) => {
-              fieldRefs.current.message = el
-            }}
-            onChange={(event) => setField('message', event.target.value)}
-            onBlur={() => touch('message')}
-            {...errorFor('message')}
-            helperText="The room, the tile or fixtures you have picked, and anything that is already damaged."
-            className={`${styles.field} ${styles.span}`}
-          />
-          <div className={`${styles.span} ${styles.photos}`}>
-            <Checkbox
-              name="photosByText"
-              checked={values.photosByText}
-              onChange={(event) => setField('photosByText', event.target.checked)}
-              label="I will send photos later by text"
-              helperText="Optional. Text photos to the number above, or add them after you send the form."
-            />
-          </div>
-          {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
-          <div className={styles.honeypot} aria-hidden="true">
-            <Input
-              label="Company website"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              value={values.website}
-              onChange={(event) => setField('website', event.target.value)}
-            />
-          </div>
-        </div>
-
-        <div className={styles.actions}>
-          <Button
-            type="submit"
-            variant="primary"
-            disabled={locked}
-            loading={sending}
-            loadingLabel="Sending"
-            aria-describedby="quote-form-note"
-          >
-            Send request
-          </Button>
-          <p id="quote-form-note" className={styles.note}>
-            {result.ok ? 'Ready to send.' : 'Fill in the fields marked as required to send.'}
-          </p>
-        </div>
-
-        <div className={styles.status} aria-live="polite" role="status">
+    <section className={styles.module}>
+      <div className={styles.split}>
+        <div className={styles.formWrap}>
           {status === 'sent' ? (
-            <p className={styles.statusOk}>
-              Thanks, your request is in. For anything urgent, call {site.phone.display}.
-            </p>
-          ) : null}
+            <Motion motion="fade-up" className={styles.stepBody}>
+              <h2 ref={doneRef} tabIndex={-1} className={styles.stepHeading}>
+                {brief.done.heading(firstName)}
+              </h2>
+              <p className={styles.lead}>{brief.done.text}</p>
+              <h3 className={styles.nextHeading}>{brief.done.nextHeading}</h3>
+              <ol className={styles.nextList}>
+                {brief.done.next.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ol>
+            </Motion>
+          ) : (
+            <form className={styles.form} onSubmit={onSubmit} noValidate aria-label="Project brief">
+              {stepper}
+              <p className={styles.progress}>{brief.progress(step + 1, TOTAL_STEPS)}</p>
+
+              <Motion key={step} motion="fade-up" className={styles.stepBody}>
+                <h2 ref={headingRef} tabIndex={-1} className={styles.stepHeading}>
+                  {brief.steps[step]?.title}
+                </h2>
+
+                {summaryEntries.length > 0 ? (
+                  <ErrorSummary
+                    title={brief.errors.summary}
+                    entries={summaryEntries}
+                    focusKey={attemptKey}
+                    focusBehavior="always"
+                    className={styles.errorSummary}
+                  />
+                ) : null}
+
+                {step === 0 ? (
+                  <>
+                    <fieldset className={styles.fieldset}>
+                      <legend id="brief-room-legend" className={styles.legend}>
+                        {brief.room.legend}
+                      </legend>
+                      <div
+                        role="radiogroup"
+                        aria-labelledby="brief-room-legend"
+                        aria-describedby={stepErrors['room'] ? 'brief-room-error' : undefined}
+                        className={styles.cards}
+                      >
+                        {ROOMS.map((item) => (
+                          <Card
+                            key={item.value}
+                            id={`brief-room-${item.value}`}
+                            selectionMode="single"
+                            selected={form.room === item.value}
+                            onSelect={() => chooseRoom(item.value)}
+                            selectionIndicator="check"
+                            variant="bordered"
+                            radius="md"
+                            padding="md"
+                            title={item.label}
+                            description={item.hint}
+                            className={styles.card}
+                          />
+                        ))}
+                      </div>
+                      {stepErrors['room'] ? (
+                        <ValidationMessage
+                          id="brief-room-error"
+                          variant="error"
+                          message={stepErrors['room']}
+                        />
+                      ) : null}
+                    </fieldset>
+
+                    {showExisting ? (
+                      <fieldset className={styles.fieldset}>
+                        <legend id="brief-existing-legend" className={styles.legend}>
+                          {brief.existing.legend}
+                        </legend>
+                        <RadioGroup
+                          id="brief-existing"
+                          name="existing"
+                          options={EXISTING.map((item) => ({ value: item.value, label: item.label }))}
+                          value={form.existing}
+                          onChange={(value) => setField('existing', value)}
+                          {...shownError('existing')}
+                        />
+                      </fieldset>
+                    ) : null}
+                  </>
+                ) : null}
+
+                {step === 1 ? (
+                  <>
+                    {showDetails ? (
+                      <fieldset className={styles.fieldset}>
+                        <legend className={styles.legend}>{brief.details.legend}</legend>
+                        <p id="brief-details-hint" className={styles.hint}>
+                          {brief.details.hint}
+                        </p>
+                        <div className={styles.chips}>
+                          {detailsFor(room as RoomValue).map((item) => {
+                            const on = form.details.includes(item.value)
+                            return (
+                              <Tag
+                                key={item.value}
+                                clickable
+                                selected={on}
+                                variant={on ? 'filled' : 'outlined'}
+                                color="primary"
+                                size="md"
+                                onClick={() => toggleDetail(item.value)}
+                              >
+                                {item.label}
+                              </Tag>
+                            )
+                          })}
+                        </div>
+                      </fieldset>
+                    ) : null}
+
+                    <Textarea
+                      id="brief-vision"
+                      name="vision"
+                      label={brief.vision.label}
+                      helperText={brief.vision.hint}
+                      placeholder={brief.vision.placeholder}
+                      rows={5}
+                      maxLength={2000}
+                      showCharacterCount
+                      value={form.vision}
+                      onChange={(event) => setField('vision', event.target.value)}
+                      className={styles.field}
+                    />
+
+                    <fieldset className={styles.fieldset}>
+                      <legend className={styles.legend}>{brief.condition.legend}</legend>
+                      <RadioGroup
+                        id="brief-condition"
+                        name="condition"
+                        options={CONDITION.map((item) => ({ value: item.value, label: item.label }))}
+                        value={form.condition}
+                        helperText={brief.condition.hint}
+                        onChange={(value) => setField('condition', value)}
+                        {...shownError('condition')}
+                      />
+                    </fieldset>
+                  </>
+                ) : null}
+
+                {step === 2 ? (
+                  <>
+                    <fieldset className={styles.fieldset}>
+                      <legend className={styles.legend}>{brief.start.legend}</legend>
+                      <RadioGroup
+                        id="brief-start"
+                        name="start"
+                        required
+                        options={START.map((item) => ({ value: item.value, label: item.label }))}
+                        value={form.start}
+                        onChange={(value) => setField('start', value)}
+                        {...shownError('start')}
+                      />
+                    </fieldset>
+
+                    <fieldset className={styles.fieldset}>
+                      <legend className={styles.legend}>
+                        {brief.investment.legend}
+                        <Tag variant="subtle" size="sm" className={styles.optionalTag}>
+                          {brief.investment.optional}
+                        </Tag>
+                      </legend>
+                      <RadioGroup
+                        id="brief-investment"
+                        name="investment"
+                        options={INVESTMENT.map((item) => ({ value: item.value, label: item.label }))}
+                        value={form.investment}
+                        helperText={brief.investment.hint}
+                        onChange={(value) => setField('investment', value)}
+                      />
+                    </fieldset>
+                  </>
+                ) : null}
+
+                {step === 3 ? (
+                  <>
+                    <div className={styles.grid}>
+                      <Input
+                        id="brief-name"
+                        name="name"
+                        label={brief.name.label}
+                        autoComplete="name"
+                        required
+                        value={form.name}
+                        onChange={(event) => setField('name', event.target.value)}
+                        {...shownError('name')}
+                        className={styles.field}
+                      />
+                      <Input
+                        id="brief-phone"
+                        name="phone"
+                        type="tel"
+                        label={brief.phone.label}
+                        autoComplete="tel"
+                        inputMode="tel"
+                        required
+                        value={form.phone}
+                        onChange={(event) => setField('phone', event.target.value)}
+                        helperText={brief.phone.hint}
+                        {...shownError('phone')}
+                        className={styles.field}
+                      />
+                      <div className={styles.optionalField}>
+                        <Input
+                          id="brief-email"
+                          name="email"
+                          type="email"
+                          label={brief.email.label}
+                          autoComplete="email"
+                          value={form.email}
+                          onChange={(event) => setField('email', event.target.value)}
+                          helperText={brief.email.hint}
+                          {...shownError('email')}
+                          className={styles.field}
+                        />
+                        <Tag variant="subtle" size="sm" className={styles.fieldTag}>
+                          {brief.email.optional}
+                        </Tag>
+                      </div>
+                      <Select
+                        id="brief-town"
+                        name="town"
+                        label={brief.town.label}
+                        required
+                        placeholder={brief.town.placeholder}
+                        options={TOWN_OPTIONS}
+                        value={form.town}
+                        onChange={(event) => setField('town', event.target.value)}
+                        {...shownError('town')}
+                        className={styles.field}
+                      />
+                    </div>
+
+                    <fieldset className={styles.fieldset}>
+                      <legend className={styles.legend}>{brief.preference.legend}</legend>
+                      <RadioGroup
+                        id="brief-preference"
+                        name="preference"
+                        required
+                        options={CONTACT_PREFERENCE.map((item) => ({
+                          value: item.value,
+                          label: item.label,
+                        }))}
+                        value={form.preference}
+                        onChange={(value) => setField('preference', value)}
+                        {...shownError('preference')}
+                      />
+                    </fieldset>
+
+                    <div className={styles.photos}>
+                      <Checkbox
+                        name="photos"
+                        checked={form.photos}
+                        onChange={(event) => setField('photos', event.target.checked)}
+                        label={brief.photos.label}
+                        helperText={brief.photos.hint}
+                      />
+                    </div>
+                  </>
+                ) : null}
+              </Motion>
+
+              {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
+              <div className={styles.honeypot} aria-hidden="true">
+                <Input
+                  label="Company website"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={(event) => setField('website', event.target.value)}
+                />
+              </div>
+
+              <div className={styles.actions}>
+                {step > 0 ? (
+                  <Button type="button" variant="secondary" onClick={goBack} disabled={sending}>
+                    {brief.actions.back}
+                  </Button>
+                ) : null}
+                <Button
+                  type="submit"
+                  variant="primary"
+                  loading={sending}
+                  loadingLabel={brief.actions.sending}
+                  disabled={sending}
+                >
+                  {isLastStep(step) ? brief.actions.submit : brief.actions.next}
+                </Button>
+              </div>
+
+              <div className={styles.status} role="alert">
+                {status === 'unavailable' ? (
+                  <p className={styles.statusError}>
+                    {brief.errors.unavailable} <PhoneLink />
+                  </p>
+                ) : null}
+                {status === 'failed' ? (
+                  <p className={styles.statusError}>
+                    {brief.errors.failed} <PhoneLink />
+                  </p>
+                ) : null}
+              </div>
+            </form>
+          )}
         </div>
-        <div className={styles.status} aria-live="assertive" role="alert">
-          {status === 'unavailable' ? (
-            <p className={styles.statusError}>
-              Online quotes are not available right now. Call or text{' '}
-              <Link href={telHref} external={false} color="inherit" underline="always">
-                {site.phone.display}
-              </Link>
-              .
-            </p>
-          ) : null}
-          {status === 'error' ? (
-            <p className={styles.statusError}>
-              The request did not send. Try again, or call or text{' '}
-              <Link href={telHref} external={false} color="inherit" underline="always">
-                {site.phone.display}
-              </Link>
-              .
-            </p>
-          ) : null}
+
+        <div className={styles.side}>
+          <aside className={styles.summary} aria-label={brief.summary.heading}>
+            {compact ? (
+              <div aria-live="polite">
+                <Accordion
+                  items={[{ id: 'project', title: brief.summary.heading, content: summaryBody }]}
+                  mode="single"
+                  defaultOpen={[]}
+                  ariaLabel={brief.summary.heading}
+                />
+              </div>
+            ) : (
+              <>
+                <h2 className={styles.summaryHeading}>{brief.summary.heading}</h2>
+                <div aria-live="polite">{summaryBody}</div>
+              </>
+            )}
+          </aside>
+          <ContactDetails />
         </div>
-      </form>
-    </div>
+      </div>
+    </section>
   )
+}
+
+function isLastStep(step: number): boolean {
+  return step === TOTAL_STEPS - 1
 }
 
 /** Direct-contact block: phone, email, address, licence, service area with a link to /locations. */
 export function ContactDetails() {
   return (
-    <aside className={styles.details} aria-label="Direct contact">
+    <div className={styles.details}>
       <dl className={styles.detailList}>
         <div className={styles.detailRow}>
           <dt className={styles.detailLabel}>{contactDetails.phoneLabel}</dt>
           <dd className={styles.detailValue}>
-            <Link href={telHref} external={false} color="inherit" underline="always">
-              {site.phone.display}
-            </Link>
+            <PhoneLink />
           </dd>
         </div>
         <div className={styles.detailRow}>
@@ -360,18 +745,7 @@ export function ContactDetails() {
           </dd>
         </div>
       </dl>
-    </aside>
+    </div>
   )
 }
 
-/** The contact module: quote form beside the direct-contact block. */
-export function QuoteModule() {
-  return (
-    <section className={styles.module}>
-      <div className={styles.split}>
-        <QuoteForm />
-        <ContactDetails />
-      </div>
-    </section>
-  )
-}

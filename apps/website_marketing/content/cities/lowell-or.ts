@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'lowell-or',
   name: 'Lowell',
   metaTitle: 'Bathroom Remodeling & Tile in Lowell, OR',
   metaDescription:
-    'Curbless showers, tile and bathroom remodels in Lowell, Oregon, from Smile Tile in Creswell, on Dexter Reservoir. CCB #250535.',
+    'Curbless showers, tile and bathroom remodels in Lowell, Oregon, from Smile Tile in Creswell, on Dexter Reservoir. CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Lowell',
   intro:
     'Lowell sits on the north shore of Dexter Reservoir, about 22 road miles from Eugene on OR 58. Smile Tile drives out from Creswell for curbless showers, tile work and bathroom remodels in town.',

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import '@otesse/design-system/styles'
 import './globals.css'
 import { JsonLd } from '@/components/site/JsonLd'
+import { SmoothScroll } from '@/components/site/scroll/SmoothScroll'
 import { SkipLink } from '@/components/site/SkipLink'
 import { absoluteUrl, DEFAULT_SHARE_IMAGE, SITE_INDEXABLE } from '@/lib/seo'
 import { businessSchema } from '@/lib/schema'
@@ -15,11 +16,11 @@ const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Smile Tile | Tile and bathroom remodeling in Lane County, Oregon',
+    default: 'Smile Tile | Tile and bathroom remodels, Lane County',
     template: '%s | Smile Tile',
   },
   description:
-    'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #250535) in Creswell.',
+    'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #' + site.license.number + ') in Creswell.',
   openGraph: {
     type: 'website',
     siteName: site.name,
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
+        <SmoothScroll />
         <SkipLink />
         <JsonLd data={businessSchema()} />
         {children}

@@ -26,7 +26,7 @@ the code and the design-system source, not by interacting with them.
 | MediaCard external CTA | `href` is optional. An external CTA with no target renders as a pill `span`, not a link. | `components/site/MediaCard.tsx` |
 | Accessible name (WCAG 2.5.3) | The DS Link replaced the visible text with `aria-label` for string children. External links now pass the label as a fragment (not a string) and add a visually hidden " (opens in new tab)" through `LinkLabel`. The visible text is the start of the accessible name. | `components/site/LinkLabel.tsx` (new), `components/site/TextFormatted.tsx`, `components/site/HeroShared.tsx`, `components/site/MediaCard.tsx` |
 | Mobile menu modal | While the menu is open, the other top-level body elements (the page) get `inert`. They are restored on close and on unmount. Focus returns to the Menu toggle after a close. | `components/site/HeaderMobile.tsx` |
-| Footer logo | The footer logo slot renders `public/brand/logo-light.svg` (light fill for the black panel) as an image with alt "Smile Tile", linked to home. The `AssetPlaceholder` is gone. | `components/site/Footer.tsx`, `components/site/Footer.module.css`, `components/site/Footer.module.css.d.ts` |
+| Footer logo | The footer logo slot renders `public/brand/smile-tile-logo-light.svg` (light fill for the black panel) as an image with alt "Smile Tile", linked to home. The `AssetPlaceholder` is gone. | `components/site/Footer.tsx`, `components/site/Footer.module.css`, `components/site/Footer.module.css.d.ts` |
 
 ## Verified, no change needed
 

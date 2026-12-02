@@ -22,7 +22,7 @@ export const locationsHeadline = {
 
 export const locationsIntro = {
   text: 'Smile Tile is based in Creswell, Lane County, and works from there across the county. We take tile shower, bathroom and kitchen work in these twelve towns, from Eugene and Springfield to Oakridge and Westfir on Highway 58.',
-  cta: { label: 'Get a quote', href: routes.contact },
+  cta: { label: 'Start your project', href: routes.contact },
   afterHeadline: true,
 } satisfies TextModuleProps
 
@@ -56,7 +56,7 @@ export const locationGroups: { title: string; cards: MediaCardProps[] }[] = GROU
 const locationsImage = cityImages['locations']?.['prefooter']
 
 export const locationsPrefooter = {
-  heading: 'Get a quote',
+  heading: 'Start your project',
   mediaLabel: 'Service area wide photo 2528:1228',
   ...(locationsImage ? { image: locationsImage } : {}),
   ...quoteActions,

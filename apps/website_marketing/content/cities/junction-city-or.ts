@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'junction-city-or',
   name: 'Junction City',
   metaTitle: 'Bathroom Remodeling & Tile in Junction City, OR',
   metaDescription:
-    'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
+    'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Junction City',
   intro:
     'Past Eugene on the way from our Creswell office, Junction City has 6,787 residents (2020 Census). Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom mosaic and glass work.',

@@ -8,8 +8,8 @@ import { site } from '@/lib/site'
 
 /** Contact page (/contact): metadata, first headline, intro text. Business facts come from lib/site.ts. */
 
-const contactTitle = 'Contact Smile Tile for a Tile or Bathroom Quote'
-const contactDescription = `Request a quote from Smile Tile in Creswell, Oregon, or call ${site.phone.display}. Tile and bathroom remodeling across Lane County. ${site.license.label} #${site.license.number}.`
+const contactTitle = 'Start a Tile or Bathroom Project with Smile Tile'
+const contactDescription = `Start your project with Smile Tile in Creswell, Oregon. Send the room, the idea and photos. Smile Tile follows up, or call ${site.phone.display}. Tile and bathroom remodeling across Lane County. ${site.license.label} #${site.license.number}.`
 
 export const contactMetadata: Metadata = {
   title: contactTitle,
@@ -19,7 +19,7 @@ export const contactMetadata: Metadata = {
 }
 
 export const contactHeadline = {
-  headline: ['Get a quote ', { strong: 'for tile work in Lane County' }],
+  headline: ['Start your project ', { strong: 'with Smile Tile' }],
   isFirst: true,
 } satisfies HeadlineProps
 

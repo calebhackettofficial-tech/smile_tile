@@ -1,11 +1,12 @@
 import type { CityCopy } from '@/content/copy-types'
+import { site } from '@/lib/site'
 
 export const city: CityCopy = {
   slug: 'cottage-grove-or',
   name: 'Cottage Grove',
   metaTitle: 'Bathroom Remodeling & Tile in Cottage Grove, OR',
   metaDescription:
-    'Custom tile showers, tub-to-shower conversions and bathroom remodels in Cottage Grove, Oregon. Built by Smile Tile from Creswell, CCB #250535.',
+    'Custom tile showers, tub-to-shower conversions and bathroom remodels in Cottage Grove, Oregon. Built by Smile Tile from Creswell, CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Cottage Grove',
   intro:
     'With 10,574 residents in the 2020 census, Cottage Grove is the third-largest town we serve, after Eugene and Springfield. Smile Tile works here from Creswell on tub-to-shower conversions, curbless entries and full bathroom remodels.',

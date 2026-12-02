@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import '@otesse/design-system/styles'
 import './globals.css'
 
 // Internal operator app: never indexed.

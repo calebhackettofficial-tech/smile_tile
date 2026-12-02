@@ -23,9 +23,9 @@ import { socialMetadata } from '@/lib/seo'
  * - Captions state materials and what is visible, nothing about clients.
  */
 
-const projectsTitle = 'Projects: Real Tile and Bathroom Work in Lane County'
+const projectsTitle = 'Projects: Tile and Bathroom Work in Lane County'
 const projectsDescription =
-  'Real tile jobs by Smile Tile in Oregon: showers, niches, mosaic floors and backsplashes, photographed on site.'
+  'Tile showers, niches, mosaic floors and backsplashes by Smile Tile in Lane County, Oregon, with the materials and steps behind each one.'
 
 export const projectsMetadata: Metadata = {
   title: projectsTitle,
@@ -84,7 +84,7 @@ export const oakridgeGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] 
 
 export const blackBathText = {
   heading: 'Black veined bath',
-  text: 'Black veined porcelain on the floor and the shower walls, two glass vessel sinks on a black vanity, and a wood slat wainscot.',
+  text: 'Black veined tile on the floor and the shower walls, two glass vessel sinks on a black vanity, and a wood slat wainscot.',
 } satisfies TextModuleProps
 
 /**

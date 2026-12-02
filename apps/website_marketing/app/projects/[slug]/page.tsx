@@ -31,7 +31,7 @@ type Params = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 
 /** Closing call to action: the shared projects prefooter (photo and quote links) with this page's question. */
-const PREFOOTER_HEADING = "Planning something like this? Send a few photos and we'll take it from there."
+const PREFOOTER_HEADING = 'Planning something like this? Tell us about the room.'
 
 export function generateStaticParams() {
   return CASE_STUDY_SLUGS.map((slug) => ({ slug }))

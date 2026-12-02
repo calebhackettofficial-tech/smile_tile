@@ -50,7 +50,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'A walk-in shower around a window in Oakridge',
     metaTitle: 'Walk-In Tile Shower with a Window, Oakridge',
     metaDescription:
-      'Case study: an onyx-look porcelain walk-in shower with a window in the wet wall, a hex mosaic floor and a tiled curb, built by Smile Tile in Oakridge, Oregon.',
+      'Case study: an onyx-look walk-in shower with a window in the wet wall, a hex mosaic floor and a tiled curb, by Smile Tile in Oakridge, Oregon.',
     citySlug: 'oakridge-or',
     place: 'Oakridge, Oregon',
     summary:
@@ -77,7 +77,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Open and check',
           image: {
             src: '/images/projects/illustrations/oakridge-step-1-open-and-check.webp',
-            alt: 'Illustration: a shower wall opened to the studs, with the old valve and pipes exposed, a window rough opening and one new stud',
+            alt: 'Illustration: a shower wall opened to the studs, with copper supply pipes and a valve, a window set in the framing and a drain in the subfloor',
           },
           text: 'The old surround comes out to the studs. Framing around the window and below the sill is checked for soft wood, and anything damaged is cut out and replaced.',
         },
@@ -93,9 +93,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Waterproof the opening',
           image: {
             src: '/images/projects/illustrations/oakridge-step-3-waterproof-the-opening.webp',
-            alt: 'Illustration: orange and blue sheet membrane covering the shower walls and pan and folding into a window opening with a pitched sill',
+            alt: 'Illustration: orange and blue tape-sealed sheet membrane covering the shower walls and pan and folding into a window opening',
           },
-          text: 'Membrane covers the walls and pan and wraps into the window opening. The sill is pitched toward the shower so water runs off it.',
+          text: 'Membrane covers the walls and pan and wraps into the window opening. The method pitches the sill toward the shower so water runs off it.',
         },
         {
           title: 'Flood test',
@@ -103,7 +103,7 @@ export const CASE_STUDIES: CaseStudy[] = [
             src: '/images/projects/illustrations/oakridge-step-4-flood-test.webp',
             alt: 'Illustration: water standing in a membrane-lined shower pan over a plugged drain',
           },
-          text: 'The pan holds water with the drain plugged before any tile is set. A leak shows here, not in the ceiling below a year later.',
+          text: 'The pan is flood tested with the drain plugged before any tile is set. A leak shows here, not in the ceiling below a year later.',
         },
         {
           title: 'Set the large format',
@@ -127,7 +127,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       heading: 'The outcome',
       paragraphs: [
         'A walk-in shower with onyx-look walls from the curb to the window head, a taupe hex floor that drains to a square chrome grate, and a tiled curb trimmed in the wall tile.',
-        'The large panels keep grout lines to a minimum on the walls. The small hex on the floor gives grip underfoot and follows the slope without lippage.',
+        'The large panels keep grout lines to a minimum on the walls. The small hex on the floor gives grip underfoot and follows the slope.',
       ],
       gallery: [
         {
@@ -165,15 +165,15 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: 'black-veined-bathroom',
     title: 'A black-veined bathroom with a pebble shower floor',
-    metaTitle: 'Black-Veined Porcelain Bathroom Remodel',
+    metaTitle: 'Black-Veined Tile Bathroom, Lane County',
     metaDescription:
-      'A full bathroom in black-veined porcelain with a pebble mosaic shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile.',
+      'A bathroom in black-veined tile with a pebble mosaic shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile.',
     place: 'Lane County, Oregon',
     summary:
-      'One dark porcelain carried across the floor and the shower walls, with a pebble mosaic shower floor and twin glass vessel sinks.',
+      'One dark tile carried across the floor and the shower walls, with a pebble mosaic shower floor and twin glass vessel sinks.',
     hero: {
       src: `${P}/black-marble-bath-2.webp`,
-      alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined porcelain floor',
+      alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
       priority: true,
       orientation: 'portrait',
     },
@@ -181,12 +181,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       heading: 'The issue',
       paragraphs: [
         'Dark, heavily veined tile shows every flaw in the install. A lipped edge catches light, a crooked joint breaks the vein pattern, and a wrong cut at a doorway reads from across the room.',
-        'The room called for one material running from the bathroom floor into the shower, a shower floor with more grip than a large tile can give, and a vanity wall that sets the dark stone off.',
+        'The room called for one material running from the bathroom floor into the shower, a shower floor with more grip than a large tile can give, and a vanity wall that sets the dark tile off.',
       ],
     },
     process: {
       heading: 'The process',
-      intro: 'A full bathroom remodel, run as one job from demolition to the last fixture.',
+      intro: 'Smile Tile runs a bathroom job as one job, from demolition to the last fixture.',
       steps: [
         {
           title: 'Demolition and framing',
@@ -194,7 +194,7 @@ export const CASE_STUDIES: CaseStudy[] = [
             src: '/images/projects/illustrations/black-veined-step-1-demolition-and-framing.webp',
             alt: 'Illustration: a bathroom framed back to bare studs and joists, the shower valve and drains in place, a straightedge across the subfloor',
           },
-          text: 'The room is taken back to the subfloor and studs. Framing is squared and the floor is checked for flat, because large dark tile magnifies any dip.',
+          text: 'A room like this is taken back to the subfloor and studs. Framing is squared and the floor is checked for flat, because large dark tile magnifies any dip.',
         },
         {
           title: 'Shower pan and membrane',
@@ -208,17 +208,17 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Lay out the veining',
           image: {
             src: '/images/projects/illustrations/black-veined-step-3-lay-out-the-veining.webp',
-            alt: 'Illustration: black-veined porcelain tiles dry-laid on a plaster surface, with the veins continuing across the joints',
+            alt: 'Illustration: black-veined tiles in vertical strips laid out in rows on a plaster surface',
           },
-          text: 'Veined porcelain is dry-laid and the pieces are ordered so the pattern runs across the floor instead of repeating side by side.',
+          text: 'Veined tile is dry-laid and the pieces are ordered so the pattern runs across the floor instead of repeating side by side.',
         },
         {
           title: 'Floor and shower walls',
           image: {
             src: '/images/projects/illustrations/black-veined-step-4-floor-and-shower-walls.webp',
-            alt: 'Illustration: black-veined porcelain set flush on a bathroom floor and shower wall, with thin pale grout joints and leveling clips',
+            alt: 'Illustration: black-veined tile set flush on a bathroom floor and shower wall, with thin pale grout joints and leveling clips',
           },
-          text: 'The same porcelain is set on the floor and the shower walls, with a leveling system to keep edges flush.',
+          text: 'The same tile is set on the floor and the shower walls. A leveling system keeps the edges flush across the set.',
         },
         {
           title: 'Pebble floor',
@@ -234,43 +234,43 @@ export const CASE_STUDIES: CaseStudy[] = [
             src: '/images/projects/illustrations/black-veined-step-6-fixtures-and-glass.webp',
             alt: 'Illustration: a sliding glass shower door on a top track above a pebble floor, and a black vanity with two glass vessel sinks against a wood slat wainscot',
           },
-          text: 'The sliding glass door, vanity, vessel sinks and fixtures go in last, after grout has cured.',
+          text: 'Sliding glass doors, vanities, vessel sinks and fixtures go in last, after grout has cured.',
         },
       ],
     },
     outcome: {
       heading: 'The outcome',
       paragraphs: [
-        'A bathroom in one dark, veined porcelain from the doorway to the shower, a pebble shower floor behind a frameless sliding door, and a black vanity with two glass vessel sinks set against a wood slat wainscot.',
-        'The warm wood and clear glass keep the dark stone from closing the room in.',
+        'A bathroom in one dark, veined tile from the doorway to the shower, a pebble shower floor behind a glass sliding door, and a black vanity with two glass vessel sinks set against a wood slat wainscot.',
+        'The warm wood and clear glass keep the dark tile from closing the room in.',
       ],
       gallery: [
         {
           src: `${P}/black-marble-bath-3.webp`,
-          alt: 'Shower with a frameless glass sliding door, black veined wall tile and a pebble mosaic floor',
+          alt: 'Shower with a glass sliding door, black veined wall tile and a pebble mosaic floor',
         },
         {
           src: `${P}/black-marble-bath-1.webp`,
-          alt: 'Bathroom with black veined porcelain floor, glass vessel sinks on a black vanity and a wood slat wainscot',
+          alt: 'Bathroom with black veined tile floor, glass vessel sinks on a black vanity and a wood slat wainscot',
         },
         {
           src: `${P}/black-marble-bath-2.webp`,
-          alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined porcelain floor',
+          alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
         },
       ],
     },
     look: {
       heading: 'The look',
-      text: 'Black-veined porcelain covers the floor and the shower walls, with a pebble mosaic in the shower floor. The wood slat wainscot, the black vanity with twin glass vessel sinks and the frameless sliding glass door finish the room.',
+      text: 'Black-veined tile covers the floor and the shower walls, with a pebble mosaic in the shower floor. The wood slat wainscot, the black vanity with twin glass vessel sinks and the sliding glass door finish the room.',
       palette: {
         src: '/images/projects/illustrations/black-veined-material-palette.webp',
-        alt: 'Illustration: flat-lay of black-veined porcelain, a pebble mosaic sheet, a glass panel edge, a wood slat and a black vanity front on plaster',
+        alt: 'Illustration: flat-lay of black-veined tile, a pebble mosaic sheet, a glass panel edge, a wood slat and a black vanity front on plaster',
       },
     },
     spec: [
-      { label: 'Floor and shower walls', value: 'Black-veined porcelain' },
+      { label: 'Floor and shower walls', value: 'Black-veined tile' },
       { label: 'Shower floor', value: 'Pebble mosaic' },
-      { label: 'Shower door', value: 'Frameless sliding glass' },
+      { label: 'Shower door', value: 'Sliding glass' },
       { label: 'Vanity', value: 'Black, twin glass vessel sinks' },
       { label: 'Wall finish', value: 'Wood slat wainscot' },
     ],

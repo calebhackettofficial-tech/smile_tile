@@ -11,7 +11,7 @@ export const materialsContent = {
       mediaLabel: 'Framed shower walls with blocking 1:1',
       image: {
         src: '/images/site/process/framing-1200.webp',
-        alt: 'Bathroom wall framing with fir studs and blocking for a grab bar, bare and square',
+        alt: 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb',
       },
     },
     {
@@ -21,7 +21,7 @@ export const materialsContent = {
       mediaLabel: 'Subfloor rot repair 1:1',
       image: {
         src: '/images/site/process/rot-repair-1200.webp',
-        alt: 'Cut-out section of subfloor beside a new fir joist, with a moisture meter on the floor',
+        alt: 'Bathroom subfloor opened where an old shower came out, a new fir joist beside the drain, a moisture meter on the floor',
       },
     },
     {
@@ -61,7 +61,7 @@ export const materialsContent = {
       mediaLabel: 'Thinset trowel lines 1:1',
       image: {
         src: '/images/site/process/trowel-lines-1200.webp',
-        alt: 'Thinset combed in even ridges on a cement board wall, with a notched trowel resting on it',
+        alt: 'Thinset combed in even ridges on the cement board of a shower wall, a notched trowel resting below the valve',
       },
     },
     {
@@ -81,7 +81,7 @@ export const materialsContent = {
       mediaLabel: 'Grout joints close-up 1:1',
       image: {
         src: '/images/site/process/grout-joint-1200.webp',
-        alt: 'Close view of freshly grouted porcelain edges with even pale joints',
+        alt: 'Freshly grouted porcelain on a shower wall beside the valve trim, a rubber float resting on the tile',
       },
     },
   ],

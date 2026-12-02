@@ -67,7 +67,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: '2026-09-22',
     authorName: 'Smile Tile',
     tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
-    mediaLabel: 'Bathroom mid-remodel with exposed studs and new tile boxes stacked',
+    mediaLabel: 'Bathroom under renovation: open studs with a shower valve rough-in, a wrapped freestanding tub, tile boxes by the window',
   },
   summary: {
     heading:

@@ -281,7 +281,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
     hero: designHero('forest-canopy-niche', 'Design study: a lit glass mosaic niche in an Oregon bathroom'),
     details: [
       designDetail('forest-canopy-niche', 1, 'Design study: green and amber mosaic at a niche edge with a light channel'),
-      designDetail('forest-canopy-niche', 2, 'Design study: a niche interior with leaf-pattern glass and a matching shelf edge'),
+      designDetail('forest-canopy-niche', 2, 'Design study: a lit shower niche with leaf-pattern glass and a matching shelf edge'),
     ],
   },
   {
@@ -320,7 +320,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
       { label: 'Setting', value: 'White thinset on a flat, level subfloor; medallion set flush with the porcelain' },
     ],
     whereItWorks: ['Bathroom floor, centred', 'Entry floor to a shower'],
-    hero: designHero('river-stone-medallion', 'Design study: a floor medallion in tumbled stone and glass'),
+    hero: designHero('river-stone-medallion', 'Design study: a bathroom floor medallion in tumbled stone and glass beside a freestanding tub'),
     details: [
       designDetail('river-stone-medallion', 1, 'Design study: the edge of a river stone and grey glass medallion'),
       designDetail('river-stone-medallion', 2, 'Design study: a round medallion centred in a bathroom floor'),

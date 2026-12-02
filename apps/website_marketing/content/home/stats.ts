@@ -15,6 +15,6 @@ export const statsContent = {
   mediaLabel: 'Tile setter tools on site 1:1',
   image: {
     src: '/images/site/home/stats-tools-1200.webp',
-    alt: 'Tile setter tools on a plywood bench: a notched trowel, a level, spacers, a float and a bag of grout',
+    alt: 'Tile setter tools on a bathroom floor mid-job: a notched trowel, a level, spacers, a float and a bag of grout',
   },
 } satisfies StatsProps

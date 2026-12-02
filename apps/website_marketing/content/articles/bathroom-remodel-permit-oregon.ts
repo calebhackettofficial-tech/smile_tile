@@ -222,7 +222,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: 'Smile Tile',
     tags: TAGS,
-    mediaLabel: 'Permit card and tape measure resting on a tiled bathroom floor',
+    mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
   },
   summary: {
     heading:

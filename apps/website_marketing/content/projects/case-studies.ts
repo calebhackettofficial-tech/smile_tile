@@ -77,7 +77,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Open and check',
           image: {
             src: '/images/projects/illustrations/oakridge-step-1-open-and-check.webp',
-            alt: 'Illustration: a shower wall opened to the studs, with a window rough opening, exposed sill framing and one new stud',
+            alt: 'Illustration: a shower wall opened to the studs, with the old valve and pipes exposed, a window rough opening and one new stud',
           },
           text: 'The old surround comes out to the studs. Framing around the window and below the sill is checked for soft wood, and anything damaged is cut out and replaced.',
         },
@@ -192,7 +192,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Demolition and framing',
           image: {
             src: '/images/projects/illustrations/black-veined-step-1-demolition-and-framing.webp',
-            alt: 'Illustration: a bathroom framed back to bare studs and joists, with a straightedge laid across the subfloor',
+            alt: 'Illustration: a bathroom framed back to bare studs and joists, the shower valve and drains in place, a straightedge across the subfloor',
           },
           text: 'The room is taken back to the subfloor and studs. Framing is squared and the floor is checked for flat, because large dark tile magnifies any dip.',
         },

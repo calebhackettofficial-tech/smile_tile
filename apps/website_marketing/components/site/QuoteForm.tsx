@@ -601,6 +601,7 @@ export function QuoteModule() {
                         id="brief-town"
                         name="town"
                         label={brief.town.label}
+                        autoComplete="address-level2"
                         required
                         placeholder={brief.town.placeholder}
                         options={TOWN_OPTIONS}
@@ -640,8 +641,8 @@ export function QuoteModule() {
                 ) : null}
               </Motion>
 
-              {/* Honeypot: hidden from people and screen readers; bots tend to fill it. */}
-              <div className={styles.honeypot} aria-hidden="true">
+              {/* Honeypot: inert keeps it out of tab order and the accessibility tree; bots tend to fill it. */}
+              <div className={styles.honeypot} inert>
                 <Input
                   label="Company website"
                   name="website"

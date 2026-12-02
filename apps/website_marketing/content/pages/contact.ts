@@ -8,7 +8,7 @@ import { site } from '@/lib/site'
 
 /** Contact page (/contact): metadata, first headline, intro text. Business facts come from lib/site.ts. */
 
-const contactTitle = 'Start a Tile or Bathroom Project with Smile Tile'
+const contactTitle = 'Start a Tile or Bathroom Project'
 const contactDescription = `Start a tile or bathroom project with Smile Tile in Creswell, Oregon. Tell us about the room and the work, or call ${site.phone.display}.`
 
 export const contactMetadata: Metadata = {

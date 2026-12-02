@@ -18,7 +18,7 @@ import { CITIES, site } from '@/lib/site'
  * once the owner gives real names, roles and consent.
  */
 
-const aboutTitle = 'About Smile Tile, Tile Contractor in Creswell, OR'
+const aboutTitle = 'About Smile Tile, Tile Contractor in Creswell'
 const aboutDescription = `Smile Tile Inc. is a tile and bathroom remodeling contractor in Creswell, Oregon. ${site.license.label} #${site.license.number}, serving Lane County.`
 
 export const aboutMetadata: Metadata = {
@@ -32,7 +32,7 @@ export const aboutHero = {
   mediaLabel: 'About hero image',
   image: {
     src: '/images/projects/work-09-brass-fixtures-bench-1200.webp',
-    alt: 'Shower with brass fixtures, a linear mosaic accent band and a wall niche',
+    alt: 'Shower with marble-look wall tile, nickel fixtures and a tiled bench',
     position: '50% 45%',
     priority: true,
   },

@@ -19,7 +19,8 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   bathroom remodeling, mosaic and glass tile art; Lane County). Layout, rhythm and motion keep the t1energy.com
   system in `components/site/`; content, nav and assets are Smile Tile's. Business facts live only in
   `lib/site.ts` (source: `brand/company_info.txt`). Voice and research: `docs/brand/`, `docs/seo/`.
-- Images: real job photos (graded) are proof; everything else is generated with fal (stills only, no video)
+- Images: real job photos (graded) are proof; everything else is generated with fal (stills; the one exception is the home hero video, owner 2026-12-02: Seedance 2 via
+  `scripts/assets/video.mjs`, reference stills and a timecoded shot plan made first, draft before final)
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
   Generated images never pose as a specific real job. Every generated scene must read as a bathroom at a glance (owner 2026-12-02):
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,

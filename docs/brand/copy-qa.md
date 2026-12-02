@@ -124,3 +124,12 @@ Copy: apps/website_marketing/content/pages/project-brief.ts. Confirm with the cl
    Is that their real process?
 2. Investment ranges (under $15k, $15–30k, $30–60k, over $60k): do these bands suit their work?
 3. "Email first" as a contact option: do they want to offer it?
+
+## Triple check, 2026-12-02 (fixed and open)
+
+Fixed: /mosaic/process now states visibly that its images illustrate each step; the lit-panel FAQ says a
+licensed electrician makes any connection to household wiring; "small crew, one job at a time" and
+"Licensed and bonded" removed (not in client facts); a generated cover no longer says "in a Lane County home";
+privacy page lists the new project-brief fields; contact and case-study descriptions shortened.
+Open for the client: confirm the case-study step narratives (docs/projects/case-study-questions.md), whether
+Smile Tile is bonded (wording can return once confirmed), and crew size if they want it stated.

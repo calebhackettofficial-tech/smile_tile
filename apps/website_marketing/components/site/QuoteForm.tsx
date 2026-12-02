@@ -224,7 +224,17 @@ export function QuoteModule() {
     })
   }
 
+  const clearServerErrors = (...keys: QuoteField[]) => {
+    setServerErrors((current) => {
+      if (!keys.some((key) => key in current)) return current
+      const next = { ...current }
+      for (const key of keys) delete next[key]
+      return next
+    })
+  }
+
   const chooseRoom = (value: RoomValue) => {
+    clearServerErrors('room', 'existing', 'details')
     setForm((current) => ({
       ...current,
       room: value,
@@ -235,6 +245,7 @@ export function QuoteModule() {
   }
 
   const toggleDetail = (value: string) => {
+    clearServerErrors('details')
     setForm((current) => ({
       ...current,
       details: current.details.includes(value)

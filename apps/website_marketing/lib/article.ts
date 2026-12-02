@@ -13,7 +13,12 @@ export const ARTICLE_COLUMN_ID = 'article-text'
 export const READING_WPM = 225
 
 /** Ids the article page already uses, so a body heading never collides with them. */
-const RESERVED_IDS: readonly string[] = ['key-takeaways', 'questions']
+const RESERVED_IDS: readonly string[] = [
+  'main-content',
+  ARTICLE_COLUMN_ID,
+  'key-takeaways',
+  'questions',
+]
 
 /** URL-safe slug from heading text: "Glass & Mosaic Tile" -> "glass-mosaic-tile". */
 export function headingSlug(text: string): string {
@@ -31,13 +36,14 @@ export function headingSlug(text: string): string {
  * (headingIds) and by articleHeadings, so the rendered ids and the list always agree.
  */
 export function withHeadingIds(blocks: readonly RichBlock[]): RichBlock[] {
-  const seen = new Map<string, number>(RESERVED_IDS.map((id) => [id, 1]))
+  const taken = new Set<string>(RESERVED_IDS)
   return blocks.map((block) => {
     if (block.type !== 'heading' || block.level !== 2) return block
     const base = headingSlug(block.text)
-    const count = (seen.get(base) ?? 0) + 1
-    seen.set(base, count)
-    return { ...block, id: count === 1 ? base : `${base}-${count}` }
+    let id = base
+    for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`
+    taken.add(id)
+    return { ...block, id }
   })
 }
 

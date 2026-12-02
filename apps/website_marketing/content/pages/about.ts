@@ -127,7 +127,7 @@ export const aboutCredentials = {
       content: [
         `${site.legalName}, ${site.license.label} license `,
         { text: `#${site.license.number}`, bold: true },
-        '. Licensed and bonded. Check the license on the ',
+        '. Check the license on the ',
         {
           text: 'Oregon CCB license search',
           href: 'https://search.ccb.state.or.us/search/',

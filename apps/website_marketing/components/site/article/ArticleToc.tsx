@@ -82,33 +82,36 @@ export function ArticleToc({
     })
     if (targets.length === 0) return
 
-    const visible = new Set<string>()
-    let primed = false
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // The first callback reports every target once: on load, the last section already past the top line is current.
-        if (!primed) {
-          primed = true
-          let initial: string | null = null
-          for (const target of targets) {
-            const entry = entries.find((e) => e.target === target)
-            if (entry && entry.boundingClientRect.top <= TOP_LINE_PX) initial = target.id
-          }
-          if (initial) setActiveId(initial)
-        }
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target.id)
-          else visible.delete(entry.target.id)
-        }
-        // Nothing in the band keeps the last section read, so the highlight never blinks off.
-        const first = targets.find((target) => visible.has(target.id))
-        if (first) setActiveId(first.id)
-      },
-      { rootMargin: `-${TOP_LINE_PX}px 0px -66% 0px` }
-    )
-    targets.forEach((target) => observer.observe(target))
+    // Active = the last section whose top has passed the top line; before the first one, the first.
+    const first = targets[0]
+    if (!first) return
+    const pick = () => {
+      let active = first
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= TOP_LINE_PX) active = target
+      }
+      setActiveId(active.id)
+    }
 
-    return () => observer.disconnect()
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        pick()
+      })
+    }
+
+    const observer = new IntersectionObserver(pick, { rootMargin: `-${TOP_LINE_PX}px 0px -66% 0px` })
+    targets.forEach((target) => observer.observe(target))
+    window.addEventListener('scroll', onScroll, { passive: true })
+    pick()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [items])
 
   // Reading progress of the column: starts when its top passes mid-screen, full when its bottom reaches the bottom.

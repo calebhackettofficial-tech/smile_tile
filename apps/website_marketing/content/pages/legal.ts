@@ -35,8 +35,9 @@ export const privacyContent = {
       'Your name and phone number',
       'Your email address (optional, but we need it to reply by email)',
       'Your city',
-      'The kind of project you want, and your timeline',
-      'A message describing the work, and whether you can send photos by text later'
+      'The space, what is there now, the details you choose, and any water damage you know of',
+      'When you would like to start, and an investment range if you choose to give one',
+      'A message describing the work, how you would like us to reach you first, and whether you have photos'
     ),
     P('We also use a hidden field that real visitors never fill in. It stops automated form spam.'),
     H3('2. Visiting the site'),

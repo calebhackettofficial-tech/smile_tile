@@ -115,7 +115,7 @@ export const mosaicHub = {
     },
     {
       q: 'Does a lit glass panel need an electrician?',
-      a: 'Lit panels run on low-voltage LED. Wiring is done to code, and a permit is pulled where the work needs one. Power is planned during framing, so it is in place before the wall closes.',
+      a: 'Lit panels run on low-voltage LED. Any connection to household wiring is made by a licensed electrician, with a permit where the work needs one. Power is planned during framing, so it is in place before the wall closes.',
     },
     {
       q: 'Does glass mosaic work on a shower floor?',
@@ -148,7 +148,7 @@ export const mosaicProcess: {
   headline: 'How a Smile Tile mosaic is made',
   heroImage: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
   intro:
-    'A mosaic is drawn, cut and laid out before any glass is set. Each step is checked before the next one starts. The steps below are the same for a shower wall, a niche or a floor.',
+    'A mosaic is drawn, cut and laid out before any glass is set. Each step is checked before the next one starts. The steps below are the same for a shower wall, a niche or a floor. The images on this page illustrate each step; they are not photos of a Smile Tile job.',
   steps: [
     {
       title: 'The idea',

@@ -64,7 +64,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Tiled shower in a Lane County home, wet tile and glass door',
+    mediaLabel: 'Tiled shower with wet tile and a glass door',
   },
   summary: {
     heading:

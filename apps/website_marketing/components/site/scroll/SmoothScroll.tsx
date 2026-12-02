@@ -1,6 +1,7 @@
 'use client'
 
 import Lenis from 'lenis'
+import { usePathname } from 'next/navigation'
 import { useEffect, useSyncExternalStore } from 'react'
 import { ScrollTrigger, gsap } from '@/lib/gsap'
 import { SCROLL_TUNING, expoOut, quartOut } from './scrollConfig'
@@ -38,6 +39,14 @@ export function SmoothScroll() {
     serverReducedMotion
   )
 
+  // Client-side navigation swaps the page's sections; mark the new ones once they have rendered.
+  const pathname = usePathname()
+  useEffect(() => {
+    if (reducedMotion) return
+    const frame = window.requestAnimationFrame(markSnapTargets)
+    return () => window.cancelAnimationFrame(frame)
+  }, [pathname, reducedMotion])
+
   useEffect(() => {
     if (reducedMotion) return
 
@@ -56,6 +65,7 @@ export function SmoothScroll() {
     const onTick = (time: number) => lenis.raf(time * 1000)
     lenis.on('scroll', onLenisScroll)
     gsap.ticker.add(onTick)
+    gsap.ticker.lagSmoothing(0)
 
     // Pause smoothing and snapping while the page is locked; resume when the lock lifts.
     const syncLock = () => {
@@ -86,6 +96,8 @@ export function SmoothScroll() {
       }
       armed = false
 
+      // Image loads shift heights; re-mark so late sections count (one query per wheel idle).
+      markSnapTargets()
       const vh = window.innerHeight
       let best: { top: number; distance: number } | null = null
       for (const section of getSnapTargets()) {
@@ -138,6 +150,7 @@ export function SmoothScroll() {
       window.clearTimeout(resizeTimer)
       lockObserver.disconnect()
       gsap.ticker.remove(onTick)
+      gsap.ticker.lagSmoothing(500, 33)
       setActiveLenis(null)
       lenis.destroy()
       clearSnapTargets()

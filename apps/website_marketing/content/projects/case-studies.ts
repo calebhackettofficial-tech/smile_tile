@@ -167,7 +167,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'A black-veined bathroom with a pebble shower floor',
     metaTitle: 'Black-Veined Porcelain Bathroom Remodel',
     metaDescription:
-      'Case study: a full bathroom in black-veined porcelain with a pebble mosaic shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile in Oregon.',
+      'A full bathroom in black-veined porcelain with a pebble mosaic shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile.',
     place: 'Lane County, Oregon',
     summary:
       'One dark porcelain carried across the floor and the shower walls, with a pebble mosaic shower floor and twin glass vessel sinks.',

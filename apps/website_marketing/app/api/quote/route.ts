@@ -34,7 +34,8 @@ import {
  *
  * Rate limit: in-memory, per client IP, counts send attempts only (not validation or honeypot
  * replies). Best effort: each server instance has its own map, and the client IP comes from
- * x-forwarded-for, which a client can set itself when the host does not overwrite it.
+ * x-real-ip, then x-vercel-forwarded-for, then x-forwarded-for, which a client can set itself when
+ * the host does not overwrite it.
  */
 
 const RESEND_URL = 'https://api.resend.com/emails'
@@ -83,8 +84,11 @@ async function readCappedBody(request: Request): Promise<Uint8Array | null> {
 }
 
 function clientKey(request: Request): string {
+  // Platform-set headers first; the first x-forwarded-for entry is client-controlled when the host does not overwrite it.
+  const platform =
+    request.headers.get('x-real-ip')?.trim() || request.headers.get('x-vercel-forwarded-for')?.trim()
   const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  return forwarded || request.headers.get('x-real-ip')?.trim() || 'unknown'
+  return platform || forwarded || 'unknown'
 }
 
 /** Records a send attempt. Returns null when allowed, or the seconds to wait when limited. */

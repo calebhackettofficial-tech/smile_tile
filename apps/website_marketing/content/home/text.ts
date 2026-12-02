@@ -5,7 +5,7 @@ import { routes } from '@/lib/routes'
 export const missionTextContent = {
   heading: 'Smile Tile',
   text:
-    'We are a small tile crew in Creswell, building showers, bathrooms and backsplashes across Lane County.\n\n' +
+    'We are a tile and bathroom contractor in Creswell, building showers, bathrooms and backsplashes across Lane County.\n\n' +
     'We give the parts you never see the same care as the parts you do: framing, rot repair, waterproofing and slope. Then the tile.',
   cta: { label: 'About us', href: routes.about },
 } satisfies TextModuleProps

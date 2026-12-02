@@ -152,3 +152,10 @@ html[data-scrollbar-hidden]::-webkit-scrollbar {
     scrollbar-width: none;
   }
 }
+
+/* Stopgap until the ds-v0.1.7 pin (otesse_ds 0c32141e6 moves Link to focus-visible): a mouse click on a
+   link never draws the focus ring; keyboard focus still does. Remove with the pin bump. */
+a:focus:not(:focus-visible) {
+  box-shadow: none;
+  outline: none;
+}

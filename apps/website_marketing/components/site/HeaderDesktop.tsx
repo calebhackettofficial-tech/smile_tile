@@ -25,8 +25,13 @@ type SubmenuStyle = CSSProperties & {
   '--submenu-content-max-height': string
 }
 
-/** Logo click on the home page scrolls to the top instead of navigating (HeaderMain.onClickLogo). */
+/**
+ * Logo click: on the home page it scrolls back to the top (HeaderMain.onClickLogo); on every other page
+ * it is a normal link home. Modified clicks (new tab, new window) are left to the browser.
+ */
 export function scrollToTop(event: ReactMouseEvent<HTMLAnchorElement>, duration: number) {
+  if (window.location.pathname !== '/') return
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
   event.preventDefault()
   if (prefersReducedMotion()) {
     window.scrollTo(0, 0)

@@ -14,7 +14,7 @@ export const city: CityCopy = {
     heading: 'Houses from the 1970s',
     paragraphs: [
       "In Springfield the median home was built in 1976, and 55 percent of its units are owner-occupied (2023 ACS). A house from the 1970s can need its wall framing checked and repaired before any new tile goes on, so the first visit looks at what is behind the old finish.",
-      'The Booth-Kelly Lumber Company bought and dismantled the Springfield sawmill in 1901, and by 1910 the mill employed about 1,000 workers. Dorris Ranch, a 268-acre living history farm, sits where the Coast and Middle Forks of the Willamette meet. The valley\'s NWS normals show a December average of 7.21 inches of rain, so a bathroom fan that vents outside matters here.',
+      'The Booth-Kelly Lumber Company bought and dismantled the Springfield sawmill in 1901, and by 1910 the mill employed about 1,000 workers. Dorris Ranch, a 268-acre city park, is a living history farm. The valley\'s NWS normals show a December average of 7.21 inches of rain, so a bathroom fan that vents outside matters here.',
     ],
     sources: [
       {

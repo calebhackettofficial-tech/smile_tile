@@ -9,26 +9,18 @@ export const city: CityCopy = {
     'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Junction City',
   intro:
-    'Past Eugene on the way from our Creswell office, Junction City has 6,787 residents (2020 Census). Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom mosaic and glass work.',
+    'Junction City lies north of Eugene, on the route from our Creswell office. Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom mosaic and glass work.',
   localContext: {
     heading: 'Homes from 1980 in the valley',
     paragraphs: [
-      'The median Junction City home was built in 1980, and about two in three of its 2,987 units are single-family houses. Bathrooms of that age can hide water damage to wood behind the tile, and that wood gets repaired before any new tile goes up.',
+      'The median Junction City home was built in 1980. Bathrooms of that age can hide water damage to wood behind the tile, and that wood gets repaired before any new tile goes up.',
       'Eugene, the valley reference station, has a 1991 to 2020 normal of 40.83 inches of rain a year. December is the wettest month at 7.21 inches and July the driest at 0.32. The normal relative humidity at 4 a.m. is 91 percent, so a closed bathroom stays damp long after the shower is off.',
       'Junction City holds the Scandinavian Festival, a four-day event started in 1961 that received the Oregon Heritage Tradition designation in 2014.',
     ],
     sources: [
       {
-        label: 'Population, 2020 Census (QuickFacts)',
-        href: 'https://census.gov/quickfacts/fact/table/junctioncitycityoregon/HCN010222',
-      },
-      {
         label: 'Median year built, 2023 ACS (City-Stats)',
         href: 'https://city-stats.com/oregon/junction-city/housing',
-      },
-      {
-        label: 'Housing units, NeighborhoodScout',
-        href: 'https://www.neighborhoodscout.com/or/junction-city/rates/',
       },
       {
         label: 'Eugene normals, NWS 1991-2020',
@@ -37,10 +29,6 @@ export const city: CityCopy = {
       {
         label: 'Eugene humidity, NWS Climate Book',
         href: 'https://www.weather.gov/pqr/ClimateBookEugene',
-      },
-      {
-        label: 'Eugene to Junction City distance',
-        href: 'https://www.mapsof.net/distance/eugene-to-junction-city-or',
       },
       {
         label: 'Scandinavian Festival',
@@ -86,7 +74,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Is Junction City inside the Smile Tile service area?',
-      a: 'Yes. Junction City is one of the twelve Lane County towns we serve, with the office in Creswell. The drive is about 13.5 road miles from Creswell to Eugene, then about 15 road miles on from Eugene to Junction City.',
+      a: 'Yes. Junction City is one of the twelve Lane County towns we serve, with the office in Creswell.',
     },
   ],
   nearby: ['coburg-or', 'eugene-or', 'springfield-or'],

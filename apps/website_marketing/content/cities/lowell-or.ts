@@ -9,12 +9,12 @@ export const city: CityCopy = {
     'Curbless showers, tile and bathroom remodels in Lowell, Oregon, from Smile Tile in Creswell, on Dexter Reservoir. CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Lowell',
   intro:
-    'Lowell sits on the north shore of Dexter Reservoir, about 22 road miles from Eugene on OR 58. Smile Tile drives out from Creswell for curbless showers, tile work and bathroom remodels in town.',
+    'Lowell sits on Dexter Reservoir, on OR 58 east of Eugene. Smile Tile drives out from Creswell for curbless showers, tile work and bathroom remodels in town.',
   localContext: {
     heading: 'A 1990s housing stock by the reservoir',
     paragraphs: [
       "The median Lowell home dates to 1992 in the 2023 American Community Survey, and the town counts 521 housing units. Bathrooms in houses of that age often hide wood damage behind the tile, so the first question is what the wall is built to carry.",
-      'Lowell incorporated in 1954, and its center sits within sight of the reservoir. The Lowell State Recreation Site, a day-use park on the north shore, is a common stop for rowing and boating. Ventilation is planned into every remodel.',
+      'Lowell incorporated in 1954, and its center sits within sight of the reservoir. Ventilation is planned into every remodel.',
     ],
     sources: [
       {
@@ -28,10 +28,6 @@ export const city: CityCopy = {
       {
         label: 'City of Lowell',
         href: 'https://www.lowelloregon.gov/',
-      },
-      {
-        label: 'Lowell State Recreation Site',
-        href: 'https://www.eugenecascadescoast.org/lowell/',
       },
     ],
   },
@@ -60,8 +56,8 @@ export const city: CityCopy = {
   },
   faqs: [
     {
-      q: 'Do you work in Lowell, and how far is it from Creswell?',
-      a: 'Lowell is one of the twelve Lane County towns in our service area. Our office is in Creswell. Lowell is about 22 road miles from Eugene on OR 58, and it sits on the north shore of Dexter Reservoir, where the state recreation site is a common stop for boaters.',
+      q: 'Do you work in Lowell?',
+      a: 'Lowell is one of the twelve Lane County towns in our service area. Our office is in Creswell, and Lowell sits on OR 58 east of Eugene, on Dexter Reservoir.',
     },
     {
       q: 'Do you need a permit for a shower remodel in Lowell?',

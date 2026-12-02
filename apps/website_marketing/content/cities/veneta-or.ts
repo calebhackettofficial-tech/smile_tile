@@ -9,13 +9,12 @@ export const city: CityCopy = {
     'Tile showers, glass shower doors and bathroom remodels in Veneta, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Veneta',
   intro:
-    'Incorporated in 1962, Veneta had 5,214 residents in the 2020 census. It is about 14.7 road miles from Eugene, roughly 27 minutes. Smile Tile takes bathroom remodels and tile showers here, including glass shower doors, pony walls and niches.',
+    'Incorporated in 1962, Veneta had 5,214 residents in the 2020 census. It lies west of Eugene. Smile Tile takes bathroom remodels and tile showers here, including glass shower doors, pony walls and niches.',
   localContext: {
     heading: 'A 1990s town on blended water',
     paragraphs: [
       "The median Veneta home was built in 1996 (2023 ACS), and about 41 percent of its homes date from 2000 or later. A newer shower still needs proper waterproofing behind the tile.",
       "The city's Consumer Confidence Report says Veneta blends Eugene Water and Electric Board supply with its own. Its 2020 distribution-system hardness was 60 milligrams per liter, which the city calls moderately hard. Hard water leaves mineral film on glass doors and fixtures, so cleaning and finish choices belong in the plan.",
-      'Fern Ridge Reservoir lies next to town. Construction on Fern Ridge Dam began in 1939, and the dam was dedicated in 1941.',
     ],
     sources: [
       { label: 'Population (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Veneta,_Oregon' },
@@ -30,14 +29,6 @@ export const city: CityCopy = {
       {
         label: 'Veneta Consumer Confidence Report',
         href: 'https://venetaoregon.gov/255/Consumer-Confidence-Report',
-      },
-      {
-        label: 'Eugene to Veneta distance',
-        href: 'https://www.mapsof.net/distance/eugene-to-veneta',
-      },
-      {
-        label: 'Veneta history and Fern Ridge Dam',
-        href: 'https://venetaoregon.gov/212/History-of-Veneta',
       },
     ],
   },
@@ -67,7 +58,7 @@ export const city: CityCopy = {
   faqs: [
     {
       q: 'Do you serve Veneta?',
-      a: 'Yes. Veneta is one of the twelve Lane County towns in our service area. Eugene is about 14.7 road miles from Veneta, and our office in Creswell is in the same county. Bathroom remodels, tile showers, glass doors and mosaic work are all part of what we build here.',
+      a: 'Yes. Veneta is one of the twelve Lane County towns in our service area, and our office in Creswell is in the same county. Bathroom remodels, tile showers, glass doors and mosaic work are all part of what we build here.',
     },
     {
       q: "What is Veneta's water hardness?",

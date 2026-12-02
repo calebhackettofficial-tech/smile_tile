@@ -9,18 +9,14 @@ export const city: CityCopy = {
     'Tile showers and bathroom remodels for Florence, Oregon homes, detailed for coastal salt air and heavy rain. Smile Tile, Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Florence',
   intro:
-    'Highway 126 runs about 61 miles from Eugene to Florence, a coastal city of 9,396 people. Smile Tile serves Florence from Creswell, and our tile showers and bathroom remodels here are planned for coastal humidity and salt air.',
+    'Florence is a coastal city in Lane County. Smile Tile serves Florence from Creswell, and our tile showers and bathroom remodels here are planned for coastal humidity and salt air.',
   localContext: {
     heading: 'Salt air, heavy rain and manufactured homes',
     paragraphs: [
-      "Florence homes are mostly single-family, at 66.1 percent of units, and the median was built in 1989, by Point2Homes' count. Single-family homes make up 66.1 percent of units, and mobile homes about 19.8 percent. In a manufactured home the tub and floor sit on a framed deck that has to be checked before tile goes down, and a shower pan set to the old floor can soak the structure beneath it.",
+      "Some Florence homes are manufactured homes. In a manufactured home the tub and floor sit on a framed deck that has to be checked before tile goes down, and a shower pan set to the old floor can soak the structure beneath it.",
       'The coast is wet. Station normals near Florence run 61.7 to 63.5 inches of rain a year. December is the wettest month at about 9.6 inches, and August the driest at about 0.3. The coastal salt zone that a corrosion study places several miles inland reaches Florence, so shower doors, grab bars and valve trim see salt spray and fog.',
     ],
     sources: [
-      {
-        label: 'Point2Homes, Florence demographics',
-        href: 'https://www.point2homes.com/US/Neighborhood/OR/Florence-Demographics.html',
-      },
       {
         label: 'CoCoRaHS Florence station climatology',
         href: 'https://dex.cocorahs.org/stations/OR-LA-76/climatology',

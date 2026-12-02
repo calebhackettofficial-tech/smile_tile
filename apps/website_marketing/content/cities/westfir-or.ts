@@ -14,7 +14,7 @@ export const city: CityCopy = {
     heading: 'A small mountain town',
     paragraphs: [
       'The 2023 American Community Survey counts 183 housing units in Westfir, and 91.1 percent are owner-occupied. The sample is small, so the figures are estimates with wide margins, and each house is assessed on its own framing and wall condition.',
-      'The Office Bridge, a covered bridge about 180 feet long, was built in 1944 to serve the Westfir Lumber Company mill. Westfir shares the Oakridge mountain bike trail network.',
+      'The Office Bridge, a covered bridge, was built in 1944 to serve the Westfir Lumber Company mill.',
     ],
     sources: [
       { label: 'Population and location (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Westfir,_Oregon' },
@@ -62,7 +62,7 @@ export const city: CityCopy = {
     },
     {
       q: 'How far is Westfir from Eugene?',
-      a: 'Westfir is about 40 miles from Eugene on Highway 58, about 4 miles west of Oakridge. Creswell is about 13.5 road miles from Eugene, so the drive from our office follows the Eugene route and then continues on Highway 58 into the mountains.',
+      a: 'Westfir is about 40 miles from Eugene on Highway 58, about 4 miles west of Oakridge. The drive from our Creswell office runs through Eugene and then along Highway 58 into the mountains.',
     },
     {
       q: 'Who issues permits in Westfir?',

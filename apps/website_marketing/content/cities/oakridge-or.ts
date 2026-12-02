@@ -15,7 +15,7 @@ export const city: CityCopy = {
     heading: 'Mountain houses from the 1950s',
     paragraphs: [
       "The median Oakridge home was built in 1959, and 57.8 percent of its units are owner-occupied (2023 ACS). Work on a house of that age often means repairing water damage to wood behind the old tile before anything new goes up.",
-      'Snow is part of winter here. The record for a single year is 69.8 inches, set in 1964. Winter moisture is the main concern for a wet room on an outside wall, so insulation and ventilation are discussed before tile is chosen.',
+      'Winter moisture is the main concern for a wet room on an outside wall, so insulation and ventilation are discussed before tile is chosen.',
       'The city calls itself the Mountain Biking Capital of the Northwest, and its trail network draws riders through the year.',
     ],
     sources: [
@@ -30,10 +30,6 @@ export const city: CityCopy = {
       {
         label: 'Distance to Eugene (US Trip Planner)',
         href: 'https://www.ustripplanner.com/trip/oakridge-or-to-eugene-or',
-      },
-      {
-        label: 'Record annual snowfall (Extreme Weather Watch)',
-        href: 'https://www.extremeweatherwatch.com/cities/oakridge-or/most-yearly-snow',
       },
       {
         label: 'Oakridge, Oregon (Wikipedia)',

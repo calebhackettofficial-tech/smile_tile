@@ -13,8 +13,8 @@ export const city: CityCopy = {
   localContext: {
     heading: 'Salt air and a small water supply',
     paragraphs: [
-      'Dunes City is a small coastal town of about 1,400 people. A corrosion study of the Oregon coast places a corrosive zone several miles inland, shaped by salt spray and fog. Metal in a bathroom there, from grab bars to door hinges, corrodes faster than it would further east, and the damage usually starts at fasteners and joints.',
-      'Dunes City has no city-wide water system. South Coast Water Co. serves about 200 people from Siltcoos Lake, so the supply and its hardness depend on the property. A water test is the reliable way to learn what a glass door or grout will face, because hard water leaves a film in grout lines and on glass.',
+      'Dunes City is a small coastal town. A corrosion study of the Oregon coast places a corrosive zone several miles inland, shaped by salt spray and fog. Metal in a bathroom there, from grab bars to door hinges, corrodes faster than it would further east, and the damage usually starts at fasteners and joints.',
+      'Dunes City has no city-wide water system, so the supply and its hardness depend on the property. A water test is the reliable way to learn what a glass door or grout will face, because hard water leaves a film in grout lines and on glass.',
     ],
     sources: [
       {
@@ -65,7 +65,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Does Dunes City have hard water?',
-      a: 'Dunes City has no city-wide water system. South Coast Water Co. serves about 200 people from Siltcoos Lake. A water test gives the number for your own property. Ask for one before you choose grout, because hard water leaves a white film in grout lines.',
+      a: 'Dunes City has no city-wide water system. A water test gives the number for your own property. Ask for one before you choose grout, because hard water leaves a white film in grout lines.',
     },
   ],
   nearby: ['florence-or', 'veneta-or'],

@@ -14,7 +14,7 @@ export const city: CityCopy = {
     heading: "Creswell's surface water and older wood",
     paragraphs: [
       "The 2020 census counted 5,641 people in Creswell, and a post office has operated here since 1872. Water that has reached the framing behind a tub or shower stays hidden until the wall is opened, so a Creswell bathroom job starts with the wall, not the finish tile.",
-      "Creswell's drinking water is surface water, treated at the city's own plant (system 4100246, WTP-B) rather than drawn from wells. The plant's hardness figure is in the city's water reports, so ask for the current number before you pick a grout or glass finish. The nearest official climate normal is Eugene's, 13 miles north, at about 41 inches of rain a year.",
+      "Creswell's drinking water is surface water, treated at the city's own plant (system 4100246, WTP-B) rather than drawn from wells. The plant's hardness figure is in the city's water reports, so ask for the current number before you pick a grout or glass finish. The nearest official climate normal is Eugene's, at about 41 inches of rain a year.",
     ],
     sources: [
       {

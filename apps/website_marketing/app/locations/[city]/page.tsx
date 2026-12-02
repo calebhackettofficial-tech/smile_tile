@@ -13,11 +13,26 @@ import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
 import { getLocationContent } from '@/content/pages/location-detail'
-import { CITY_SLUGS } from '@/lib/routes'
+import { CITIES } from '@/lib/site'
+import { CITY_SLUGS, routes } from '@/lib/routes'
 import { faqPageSchema } from '@/lib/schema'
-import { socialMetadata } from '@/lib/seo'
+import { ORIGIN, socialMetadata } from '@/lib/seo'
 
 type Params = { city: string }
+
+/** Service node for one town: the business provides tile showers and bathroom remodels here. */
+function cityServiceSchema(slug: string) {
+  const name = CITIES.find((c) => c.slug === slug)?.name
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: `Tile showers and bathroom remodeling in ${name}`,
+    serviceType: 'Tile shower and bathroom remodeling',
+    url: `${ORIGIN}${routes.location(slug)}`,
+    provider: { '@id': `${ORIGIN}/#business` },
+    areaServed: { '@type': 'City', name: `${name}, Oregon` },
+  }
+}
 
 export const dynamicParams = false
 
@@ -65,6 +80,7 @@ export default async function LocationPage({ params }: { params: Promise<Params>
         <TextFormatted {...content.permits} />
         <TextFormatted {...content.faq.text} />
         <JsonLd data={faqPageSchema(content.faq.schema)} />
+        <JsonLd data={cityServiceSchema((await params).city)} />
         <TextFormatted {...content.nearby} />
         <TextFormatted {...content.services} />
         <Prefooter {...content.prefooter} />

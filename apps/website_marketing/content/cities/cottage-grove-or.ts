@@ -14,7 +14,7 @@ export const city: CityCopy = {
     heading: 'Houses from 1977 in a river town',
     paragraphs: [
       'Cottage Grove had 4,408 housing units in the 2023 American Community Survey estimates, and the median home was built in 1977. Bathrooms of that era predate current waterproofing details. Water that reaches the framing behind a tub surround is a common reason a wall has to be opened.',
-      "The city runs its own water system, and hardness varies from year to year. The city's annual Consumer Confidence Report gives the current figure, so ask for it before you choose a glass door or grout color. Spotting on glass usually comes from soap and water left to dry, and a squeegee after each shower does the most to prevent it.",
+      "The city runs its own water system. The city's annual Consumer Confidence Report gives the current figure, so ask for it before you choose a glass door or grout color. Spotting on glass usually comes from soap and water left to dry, and a squeegee after each shower does the most to prevent it.",
     ],
     sources: [
       {

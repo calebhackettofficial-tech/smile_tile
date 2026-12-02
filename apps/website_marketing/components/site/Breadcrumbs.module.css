@@ -1,6 +1,30 @@
-/* Breadcrumb trail. Small mono caption, the site's secondary face, in the same register as the footer. */
+/* Breadcrumb trail. Small mono caption, the site's secondary face, in the same register as the footer.
+   It lives in the header: a dark pill top left, beside the compact nav, hidden while the hero is on
+   screen and shown once the page is past it (<html data-past-hero>, set by scroll/ScrollbarHover;
+   owner 2026-12-02). */
 
 .nav {
+  position: fixed;
+  top: 12px;
+  left: var(--pwx);
+  z-index: 99;
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 2 * var(--pwx) - 260px);
+  min-height: 48px;
+  padding: 0 1.4em;
+  border-radius: var(--radius-button);
+  background-color: hsla(0, 0%, 9%, 0.85);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  color: var(--color-white);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -8px, 0);
+  transition:
+    opacity var(--duration-long) ease,
+    transform var(--duration-long) ease,
+    visibility 0s linear var(--duration-long);
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
   font-weight: 400;
@@ -27,19 +51,56 @@
 
 .item + .item::before {
   content: '/';
-  color: var(--color-grey2);
+  color: rgb(255 255 255 / 0.4);
 }
 
 .link {
-  color: var(--color-grey2);
+  color: rgb(255 255 255 / 0.65);
   text-decoration: none;
   transition: color var(--duration-default);
 }
 
 .link:hover {
-  color: var(--color-black);
+  color: var(--color-white);
 }
 
 .current {
-  color: var(--color-grey1);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-white);
+}
+
+:global(html[data-past-hero]) .nav {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity var(--duration-long) ease,
+    transform var(--duration-long) ease,
+    visibility 0s linear 0s;
+}
+
+.list {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.item:last-child {
+  min-width: 0;
+}
+
+/* Small screens: under the mobile bar's buttons there is no room beside them; the trail drops below the bar. */
+@media (max-width: 1179.98px) {
+  .nav {
+    top: calc(var(--pwy) + 56px);
+    max-width: calc(100vw - 2 * var(--pwx));
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav {
+    transform: none;
+  }
 }

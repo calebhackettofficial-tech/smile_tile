@@ -13,6 +13,8 @@ import { handoffScrollY } from '@/components/site/headerHandoff'
  *
  * On a page that opens on a photo hero, the scrollbar is hidden (<html data-scrollbar-hidden>) until
  * the header hands off (components/site/headerHandoff), so the photo runs to the window edge.
+ * Past that same point every page gets <html data-past-hero>; the header breadcrumb shows only then
+ * (owner 2026-12-02: no breadcrumb while the hero is on screen; Breadcrumbs.module.css).
  */
 const LOGO_BOTTOM = 80
 
@@ -25,8 +27,10 @@ export function ScrollbarHover() {
     let frame = 0
     const update = () => {
       frame = 0
-      const hide = hasPhotoHero() && window.scrollY <= handoffScrollY(LOGO_BOTTOM)
-      if (hide) root.setAttribute('data-scrollbar-hidden', '')
+      const past = window.scrollY > handoffScrollY(LOGO_BOTTOM)
+      if (past) root.setAttribute('data-past-hero', '')
+      else root.removeAttribute('data-past-hero')
+      if (hasPhotoHero() && !past) root.setAttribute('data-scrollbar-hidden', '')
       else root.removeAttribute('data-scrollbar-hidden')
     }
     const onScroll = () => {
@@ -40,6 +44,7 @@ export function ScrollbarHover() {
       window.removeEventListener('resize', onScroll)
       if (frame) window.cancelAnimationFrame(frame)
       root.removeAttribute('data-scrollbar-hidden')
+      root.removeAttribute('data-past-hero')
     }
   }, [pathname])
 

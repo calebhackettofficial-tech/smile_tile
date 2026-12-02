@@ -101,3 +101,43 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
 }
+
+/* Page scrollbar (owner 2026-12-02): transparent track; a 4px thumb that widens to 8px while the
+   pointer is over the scrollbar column (components/site/scroll/ScrollbarHover sets the attribute).
+   The width is drawn with a transparent border so the column itself never changes size.
+   Firefox has no pseudo-elements: it gets the standard thin scrollbar with a transparent track.
+   scrollbar-color is fenced, because setting it in Chromium disables every rule below. */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(0 0 0 / 0.35) transparent;
+  }
+}
+
+html::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+  background: transparent;
+}
+
+html::-webkit-scrollbar-track,
+html::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-button {
+  display: none;
+}
+
+html::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background-color: rgb(0 0 0 / 0.35);
+  background-clip: padding-box;
+}
+
+html[data-scrollbar-hover]::-webkit-scrollbar-thumb,
+html::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-color: rgb(0 0 0 / 0.55);
+}

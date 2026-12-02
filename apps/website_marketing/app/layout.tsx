@@ -5,6 +5,7 @@ import '@otesse/design-system/styles'
 import './globals.css'
 import { JsonLd } from '@/components/site/JsonLd'
 import { SmoothScroll } from '@/components/site/scroll/SmoothScroll'
+import { ScrollbarHover } from '@/components/site/scroll/ScrollbarHover'
 import { SkipLink } from '@/components/site/SkipLink'
 import { absoluteUrl, DEFAULT_SHARE_IMAGE, SITE_INDEXABLE } from '@/lib/seo'
 import { businessSchema } from '@/lib/schema'
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${sans.variable} ${mono.variable}`}>
       <body>
         <SmoothScroll />
+        <ScrollbarHover />
         <SkipLink />
         <JsonLd data={businessSchema()} />
         {children}

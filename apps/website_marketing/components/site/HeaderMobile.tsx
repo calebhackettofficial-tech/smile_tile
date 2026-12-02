@@ -207,6 +207,7 @@ export function HeaderMobile() {
           onClick={onLogoClick}
         >
           <Logo className={styles.mobileLogoAsset} />
+          <span className={styles.logoName}>Smile Tile</span>
         </Link>
         <div className={styles.mobileActions}>
           <Link

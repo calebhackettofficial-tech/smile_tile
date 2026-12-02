@@ -824,3 +824,33 @@
 .nav[data-scrolled='true'] .cta.cta {
   padding: 0.7em 1.1em;
 }
+
+/* The client's logo mark with the name set beside it (owner 2026-12-02). The name takes the
+   logo's colour: white over a photo hero and in the dark pill, dark on off-white pages. */
+.mainLogo.mainLogo,
+.mobileLogo.mobileLogo,
+.nav[data-scrolled='true'] .navLogo {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: auto;
+  text-decoration: none;
+}
+
+.logoName {
+  font-family: var(--site-font-primary);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.navLogo .logoName {
+  font-size: 1em;
+}
+
+.mobileLogo .logoName {
+  font-size: 18px;
+}

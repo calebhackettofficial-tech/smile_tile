@@ -1,3 +1,1 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* App-only overrides. Tailwind layers and the design-system tokens come from @otesse/design-system/styles (imported in layout.tsx). */

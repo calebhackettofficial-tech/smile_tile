@@ -18,7 +18,7 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
       asset: 'Mosaic and glass tile art 1:1',
       image: {
         src: '/images/site/services/hero-mosaic-glass-art-1200.webp',
-        alt: 'Shower wall of blue and green glass mosaic with a stained glass panel in the niche',
+        alt: 'Stained glass panel of amber and green leaves, lit from behind, set in a tiled shower wall',
       },
       cta: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
     },

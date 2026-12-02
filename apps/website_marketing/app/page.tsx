@@ -15,7 +15,7 @@ import { site } from '@/lib/site'
 
 const homeTitle = 'Smile Tile | Tile and bathroom remodels, Lane County'
 const homeDescription =
-  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #' + site.license.number + ') in Creswell.'
+  'Custom tile showers, bathroom and kitchen remodels, and mosaic and glass tile art from Smile Tile. Licensed Oregon contractor, CCB #' + site.license.number + ', in Creswell.'
 
 /* absolute: the home title already carries the brand, so the layout template must not add it again. */
 export const metadata: Metadata = {

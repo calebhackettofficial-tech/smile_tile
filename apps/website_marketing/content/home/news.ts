@@ -14,7 +14,7 @@ export const newsContent = {
       link: { href: routes.article('bathroom-remodel-cost-lane-county') },
       image: {
         src: '/images/site/articles/bathroom-remodel-cost-lane-county-1200.webp',
-        alt: 'Bathroom with a tiled shower under soft north light',
+        alt: 'Empty bathroom with a tiled bench under a window, the tile floor running to the walls',
       },
     },
     {
@@ -34,7 +34,7 @@ export const newsContent = {
       link: { href: routes.article('shower-waterproofing-explained') },
       image: {
         src: '/images/site/articles/shower-waterproofing-explained-1200.webp',
-        alt: 'Sheet waterproofing membrane seamed at a shower corner',
+        alt: 'Grey liquid waterproofing rolled onto the walls and floor at an inside corner of a shower',
       },
     },
     {

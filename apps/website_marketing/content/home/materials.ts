@@ -51,7 +51,7 @@ export const materialsContent = {
       mediaLabel: 'Shower pan flood test 1:1',
       image: {
         src: '/images/site/process/flood-test-1200.webp',
-        alt: 'Shallow water standing on a shower pan over a drain plug, with a water line marked on the wall',
+        alt: 'White shower pan around a drain grate, with a blue tape line marked on the wall above it',
       },
     },
     {
@@ -71,7 +71,7 @@ export const materialsContent = {
       mediaLabel: 'Tile layout on shower wall 1:1',
       image: {
         src: '/images/site/process/tile-layout-1200.webp',
-        alt: 'Dry-laid porcelain tiles held with spacers under a chalk line on a wall',
+        alt: 'Large porcelain tiles set on a wall with plastic spacers between them and a level along the bottom',
       },
     },
     {

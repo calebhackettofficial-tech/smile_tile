@@ -62,7 +62,7 @@ export const privacyContent = {
     ),
     H2('Cookies'),
     P(
-      'We do not set tracking or analytics cookies. See the Cookies Policy for the small amount of browser storage the site uses.'
+      'We do not set tracking, analytics or advertising cookies. See the Cookies Policy for details.'
     ),
     H2('Oregon Privacy Rights'),
     P(
@@ -154,11 +154,11 @@ export const cookiesContent = {
     ),
     H3('2. Browser storage'),
     P(
-      'The blog index remembers how you chose to sort and view the articles (for example, grid or list). This is stored in sessionStorage in your browser for the length of your visit. It is not sent to us, and it is cleared when you close the tab.'
+      'The site does not save anything in your browser’s local or session storage. Your browser may keep its own cache of the pages and images you view, as browsers do for every site. That cache is not sent to us.'
     ),
     H2('Managing It'),
     P(
-      'You can clear the session storage by closing the tab. You can also block or delete cookies in your browser settings. Blocking them will not affect the project form or the pages on this site.'
+      'You can block or delete cookies and clear your browser cache in your browser settings. Blocking cookies will not affect the project form or the pages on this site.'
     ),
     H2('Contact Us'),
     P(`Questions about this policy: ${site.email}, or ${site.phone.display}.`),

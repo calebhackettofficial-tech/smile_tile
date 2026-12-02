@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import '@otesse/design-system/styles'
 import './globals.css'
 import { JsonLd } from '@/components/site/JsonLd'
+import { PageTransition } from '@/components/site/PageTransition'
 import { SmoothScroll } from '@/components/site/scroll/SmoothScroll'
 import { ScrollbarHover } from '@/components/site/scroll/ScrollbarHover'
 import { SkipLink } from '@/components/site/SkipLink'
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SmoothScroll />
         <ScrollbarHover />
+        <PageTransition />
         <SkipLink />
         <JsonLd data={businessSchema()} />
         {children}

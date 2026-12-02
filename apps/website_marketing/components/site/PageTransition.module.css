@@ -1,0 +1,30 @@
+/* Page-change cover (PageTransition.tsx): a full-screen grid of dark tiles with thin grout lines. */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.root[data-active='true'] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.grid {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  gap: 1px;
+  background-color: transparent;
+}
+
+.tile {
+  display: block;
+  background-color: var(--color-black);
+  /* Grout line: a hairline of the warm grey on each tile edge. */
+  box-shadow: inset 0 0 0 1px rgb(191 184 181 / 0.08);
+  transform: scale(0);
+  will-change: transform;
+}

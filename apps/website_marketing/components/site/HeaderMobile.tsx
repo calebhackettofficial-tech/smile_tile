@@ -10,13 +10,14 @@ import { Logo } from '@/components/site/Logo'
 /** Bottom of the mobile logo: header padding + 30px logo. */
 const LOGO_BOTTOM_MOBILE = 66
 import NextLink from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 import { site, telHref } from '@/lib/site'
 
 import styles from './Header.module.css'
 import { scrollToTop } from './HeaderDesktop'
-import { COPYRIGHT_LINES, COPYRIGHT_YEAR, NAV_FOOTER, NAV_ITEMS, NAV_QUOTE } from './HeaderNavData'
+import { COPYRIGHT_LINES, COPYRIGHT_YEAR, NAV_FOOTER, NAV_QUOTE, navItemsFor } from './HeaderNavData'
 
 /**
  * While the menu is open, every other top-level body element (the page) is inert, so focus and the
@@ -47,6 +48,7 @@ function inertPageExcept(keep: HTMLElement): () => void {
  * The top-drop menu panel and its item stagger stay hand-built until the library MobileMenu has them.
  */
 export function HeaderMobile() {
+  const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const wasOpen = useRef(false)
@@ -286,7 +288,7 @@ export function HeaderMobile() {
       <nav ref={navRef} className={styles.mNav} aria-label="Mobile">
         <div ref={innerRef} className={styles.mNavInner}>
           <ul ref={listRef} className={styles.mNavList}>
-            {NAV_ITEMS.map((item, index) => {
+            {navItemsFor(pathname).map((item, index) => {
               const hasSubmenu = Boolean(item.submenu?.length)
               const open = openSubmenu === index
               return (

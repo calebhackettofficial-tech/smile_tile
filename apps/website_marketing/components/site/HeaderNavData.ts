@@ -31,6 +31,14 @@ const MOSAIC_LINKS: NavLink[] = [
   { label: 'Mosaic tile installation', href: routes.service('mosaic-and-glass-tile-art') },
 ]
 
+/** First item on every page except home (owner 2026-12-02); the logo stays leftmost. */
+export const NAV_HOME: NavItem = { label: 'Home', href: routes.home }
+
+/** The header items for a path: Home leads everywhere but on the home page. */
+export function navItemsFor(pathname: string): NavItem[] {
+  return pathname === routes.home ? NAV_ITEMS : [NAV_HOME, ...NAV_ITEMS]
+}
+
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: routes.services, submenu: SERVICE_LINKS },
   { label: 'Projects', href: routes.projects },

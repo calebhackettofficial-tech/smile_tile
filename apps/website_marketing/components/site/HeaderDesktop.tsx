@@ -12,11 +12,12 @@ import { Logo } from '@/components/site/Logo'
 /** Bottom of the top-left logo: 36px header padding + 44px logo. */
 const LOGO_BOTTOM_DESKTOP = 80
 import NextLink from 'next/link'
+import { usePathname } from 'next/navigation'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
 import styles from './Header.module.css'
-import { NAV_ITEMS, NAV_PHONE, NAV_QUOTE } from './HeaderNavData'
+import { NAV_PHONE, NAV_QUOTE, navItemsFor } from './HeaderNavData'
 
 gsap.registerPlugin(Flip, ScrollToPlugin)
 
@@ -65,9 +66,10 @@ export function HeaderDesktop() {
   const [submenuMaxHeight, setSubmenuMaxHeight] = useState(0)
   const [submenuContentMaxHeight, setSubmenuContentMaxHeight] = useState(0)
   const openIndexRef = useRef<number | null>(null)
+  const navItems = navItemsFor(usePathname())
 
   // Keyboard users open the submenus by focusing into the nav, the same as hovering it.
-  const activeHasMenu = activeIndex !== null && Boolean(NAV_ITEMS[activeIndex]?.submenu?.length)
+  const activeHasMenu = activeIndex !== null && Boolean(navItems[activeIndex]?.submenu?.length)
   const isSubmenuVisible = (isNavHover || isSubmenuHover || isNavFocus) && activeHasMenu
 
   // checkSubmenuHeight: the panel runs from its own top to the bottom of the tallest list, with the
@@ -239,7 +241,7 @@ export function HeaderDesktop() {
             >
               <Logo className={styles.navLogoAsset} />
             </Link>
-            {NAV_ITEMS.map((item, index) => (
+            {navItems.map((item, index) => (
               <div
                 key={item.label}
                 className={styles.navItem}

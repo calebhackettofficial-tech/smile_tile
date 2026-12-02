@@ -46,9 +46,10 @@ const PROJECT_OPTIONS = [
 ]
 
 /**
- * Quote request form. Built only from @otesse/design-system controls. Submit stays disabled until
- * every required field passes the shared rules in lib/quote.ts; the server runs the same rules.
- * Errors show once a field has been left or a submit was tried.
+ * Quote request form. Built only from @otesse/design-system controls. Submit stays enabled so a
+ * press always runs the shared rules in lib/quote.ts (the server runs the same rules): invalid
+ * fields get an error tied to the field with aria-describedby, and focus moves to the first one.
+ * Errors also show once a field has been left. A disabled submit gave no reason and no feedback.
  */
 export function QuoteForm() {
   const [values, setValues] = useState<QuoteValues>(EMPTY_QUOTE)
@@ -271,13 +272,14 @@ export function QuoteForm() {
           <Button
             type="submit"
             variant="primary"
-            disabled={!result.ok || locked}
+            disabled={locked}
             loading={sending}
             loadingLabel="Sending"
+            aria-describedby="quote-form-note"
           >
             Send request
           </Button>
-          <p className={styles.note}>
+          <p id="quote-form-note" className={styles.note}>
             {result.ok ? 'Ready to send.' : 'Fill in the fields marked as required to send.'}
           </p>
         </div>
@@ -293,7 +295,7 @@ export function QuoteForm() {
           {status === 'unavailable' ? (
             <p className={styles.statusError}>
               Online quotes are not available right now. Call or text{' '}
-              <Link href={telHref} color="inherit" underline="always">
+              <Link href={telHref} external={false} color="inherit" underline="always">
                 {site.phone.display}
               </Link>
               .
@@ -302,7 +304,7 @@ export function QuoteForm() {
           {status === 'error' ? (
             <p className={styles.statusError}>
               The request did not send. Try again, or call or text{' '}
-              <Link href={telHref} color="inherit" underline="always">
+              <Link href={telHref} external={false} color="inherit" underline="always">
                 {site.phone.display}
               </Link>
               .
@@ -322,7 +324,7 @@ export function ContactDetails() {
         <div className={styles.detailRow}>
           <dt className={styles.detailLabel}>{contactDetails.phoneLabel}</dt>
           <dd className={styles.detailValue}>
-            <Link href={telHref} color="inherit" underline="always">
+            <Link href={telHref} external={false} color="inherit" underline="always">
               {site.phone.display}
             </Link>
           </dd>
@@ -330,7 +332,7 @@ export function ContactDetails() {
         <div className={styles.detailRow}>
           <dt className={styles.detailLabel}>{contactDetails.emailLabel}</dt>
           <dd className={styles.detailValue}>
-            <Link href={mailHref} color="inherit" underline="always">
+            <Link href={mailHref} external={false} color="inherit" underline="always">
               {site.email}
             </Link>
           </dd>

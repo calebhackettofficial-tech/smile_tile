@@ -13,6 +13,7 @@ import { type ArticleContent, articleContentBySlug } from '@/content/pages/blog'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { ARTICLE_SLUGS, routes } from '@/lib/routes'
 import { articleSchema } from '@/lib/schema'
+import { socialMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -37,10 +38,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const content = articleContentBySlug.get(slug)
   if (!content) return {}
+  const title = content.header.title
+  const description = articleDescription(content)
   return {
-    title: content.header.title,
-    description: articleDescription(content),
+    title,
+    description,
     alternates: { canonical: routes.article(slug) },
+    ...socialMetadata(title, description, routes.article(slug)),
   }
 }
 

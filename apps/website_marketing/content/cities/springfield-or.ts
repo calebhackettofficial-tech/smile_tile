@@ -5,16 +5,15 @@ export const city: CityCopy = {
   name: 'Springfield',
   metaTitle: 'Bathroom Remodeling & Tile in Springfield, OR',
   metaDescription:
-    'Bathroom remodels, tile showers and mosaic glass work in Springfield, Oregon, from Smile Tile in Creswell. Licensed and bonded, Oregon CCB #250535.',
+    'Bathroom remodels, tile showers and mosaic glass work in Springfield, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
   headline: 'Bathroom remodels and tile showers in Springfield',
   intro:
-    'Springfield, the ninth largest city in Oregon with 61,851 residents (2020 Census), sits directly east of Eugene. Smile Tile serves Springfield homes for full bathroom remodels, tile showers, curbless floors and custom mosaic and glass tile.',
+    'Springfield is the ninth-largest city in Oregon, with 61,851 residents in the 2020 census, and it sits directly east of Eugene. Smile Tile takes full bathroom remodels, tile showers, curbless floors and custom mosaic and glass tile here.',
   localContext: {
     heading: 'Houses from the 1970s',
     paragraphs: [
-      "Springfield's median home was built in 1976, and 55 percent of its units are owner-occupied (2023 ACS). A house from the 1970s can need its wall framing checked and repaired before any new tile goes on, so the first visit looks at what is behind the old finish.",
-      'The NWS Eugene normals, which describe the valley, show a wet December at 7.21 inches and a 4 a.m. relative humidity of 91 percent across the year. Ventilation and waterproofing carry more weight in a room that stays damp, and that is planned into the remodel from the start.',
-      'The Booth-Kelly Lumber Company bought and dismantled the Springfield sawmill in 1901, and by 1910 the mill employed about 1,000 workers. Dorris Ranch, a 268-acre living history farm, sits where the Coast and Middle Forks of the Willamette meet.',
+      "In Springfield the median home was built in 1976, and 55 percent of its units are owner-occupied (2023 ACS). A house from the 1970s can need its wall framing checked and repaired before any new tile goes on, so the first visit looks at what is behind the old finish.",
+      'The Booth-Kelly Lumber Company bought and dismantled the Springfield sawmill in 1901, and by 1910 the mill employed about 1,000 workers. Dorris Ranch, a 268-acre living history farm, sits where the Coast and Middle Forks of the Willamette meet. The valley\'s NWS normals show a December average of 7.21 inches of rain, so a bathroom fan that vents outside matters here.',
     ],
     sources: [
       {
@@ -24,10 +23,6 @@ export const city: CityCopy = {
       {
         label: 'Median year built, 2023 ACS (City-Stats)',
         href: 'https://city-stats.com/oregon/springfield/housing',
-      },
-      {
-        label: 'Median year built, 2020-2024 ACS (Neilsberg)',
-        href: 'https://www.neilsberg.com/insights/topic/springfield-or/',
       },
       {
         label: 'Eugene normals, NWS 1991-2020',
@@ -46,7 +41,7 @@ export const city: CityCopy = {
   commonWork: [
     {
       title: 'Full bathroom remodels',
-      text: 'Demolition through the finished shower, with the bathroom planned as one job from the start.',
+      text: 'Demolition through the finished shower.',
     },
     {
       title: 'Framing and water damage',
@@ -62,22 +57,22 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'City of Springfield, Development and Public Works',
-    text: 'Lane County lists Springfield as its own permit authority, including the urban growth boundary area. The office at 225 Fifth Street issues plumbing permits. State rules require a plumbing permit to relocate plumbing or change concealed piping, and none for regrouting or resurfacing a shower wall.',
+    office: 'City of Springfield, Development Center',
+    text: "Springfield's Development Center at 225 Fifth Street issues the city's permits, and the city's permit page lists a plumbing permit with its forms. Counter hours are Tuesday to Friday, 8 to 12 and 1 to 4. Call 541-726-3753. Lane County's list shows Springfield as its own authority, including the urban growth boundary area.",
     href: 'https://springfield-or.gov/city/development-public-works/applications-licenses-and-permits/building-permits-and-applications/',
   },
   faqs: [
     {
       q: 'Where is the Springfield permit office?',
-      a: "The City of Springfield's Development and Public Works office is at 225 Fifth Street, 541-726-3753. It issues the plumbing permit, so a shower that moves a drain goes through it. Lane County's list shows the city as its own authority for permits, including the urban growth boundary area.",
+      a: "The City of Springfield's Development Center is at 225 Fifth Street, 541-726-3753. It issues the plumbing permit, so a shower that moves a drain goes through it. Lane County's list shows the city as its own authority for permits, including the urban growth boundary area.",
     },
     {
       q: 'Do you work on Springfield homes built in the 1970s?',
-      a: 'Yes. The median Springfield home dates to 1976. Older bathrooms often need framing and water-damage repair before tile, so we check the wall first and then build the shower and finish on sound structure.',
+      a: 'Yes. The median Springfield home dates to 1976. Older bathrooms often need framing and water-damage repair before tile, so we check the wall first and then build the shower and finish on sound structure. The permit office is at 225 Fifth Street.',
     },
     {
       q: 'Is Springfield in the Smile Tile service area?',
-      a: 'Yes. Springfield is one of the twelve Lane County towns we serve, and it sits directly east of Eugene. Springfield had 61,851 residents at the 2020 Census, and our office in Creswell covers jobs across these towns.',
+      a: 'Yes. Springfield is one of the twelve Lane County towns we serve. It sits directly east of Eugene and had 61,851 residents at the 2020 Census, making it the ninth largest city in Oregon. Our office is in Creswell, about 13.5 road miles from Eugene.',
     },
     {
       q: 'Can you build a mosaic shower in a Springfield bathroom?',

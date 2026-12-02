@@ -17,12 +17,17 @@ import {
 } from '@/content/pages/services'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
+
+const servicesTitle = 'Tile Showers, Bathrooms and Kitchens'
+const servicesDescription =
+  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile in Lane County, Oregon. Oregon CCB #250535.'
 
 export const metadata: Metadata = {
-  title: 'Tile Showers, Bathrooms and Kitchens',
-  description:
-    'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile in Lane County, Oregon. Oregon CCB #250535.',
+  title: servicesTitle,
+  description: servicesDescription,
   alternates: { canonical: routes.services },
+  ...socialMetadata(servicesTitle, servicesDescription, routes.services),
 }
 
 export default function ServicesPage() {

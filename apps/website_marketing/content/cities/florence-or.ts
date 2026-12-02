@@ -8,12 +8,12 @@ export const city: CityCopy = {
     'Tile showers and bathroom remodels for Florence, Oregon homes, detailed for coastal salt air and heavy rain. Smile Tile, Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Florence',
   intro:
-    'Florence is a coastal city of 9,396 people, about 61 miles from Eugene by road, mostly on Highway 126. Smile Tile serves the Florence area as part of its Lane County service area. Our tile showers and bathroom remodels here are planned for coastal humidity and salt air.',
+    'Highway 126 runs about 61 miles from Eugene to Florence, a coastal city of 9,396 people. Smile Tile serves Florence from Creswell, and our tile showers and bathroom remodels here are planned for coastal humidity and salt air.',
   localContext: {
     heading: 'Salt air, heavy rain and manufactured homes',
     paragraphs: [
-      "Florence's median home was built in 1989, by Point2Homes' count. Single-family homes make up 66.1 percent of units, and mobile homes about 19.8 percent. In a manufactured home the tub and floor sit on a framed deck that has to be checked before tile goes down, and a shower pan set to the old floor can soak the structure beneath it.",
-      'The coast is wet. Station normals near Florence run 61.7 to 63.5 inches of rain a year. December is the wettest month at about 9.6 inches, and August the driest at about 0.3. The salt zone that reaches several miles inland along the Oregon coast covers Florence too, so shower doors, grab bars and valve trim see salt spray and fog.',
+      "Florence homes are mostly single-family, at 66.1 percent of units, and the median was built in 1989, by Point2Homes' count. Single-family homes make up 66.1 percent of units, and mobile homes about 19.8 percent. In a manufactured home the tub and floor sit on a framed deck that has to be checked before tile goes down, and a shower pan set to the old floor can soak the structure beneath it.",
+      'The coast is wet. Station normals near Florence run 61.7 to 63.5 inches of rain a year. December is the wettest month at about 9.6 inches, and August the driest at about 0.3. The coastal salt zone that a corrosion study places several miles inland reaches Florence, so shower doors, grab bars and valve trim see salt spray and fog.',
     ],
     sources: [
       {
@@ -53,14 +53,14 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'Lane County Building Safety, Florence office',
-    text: 'Lane County Building Safety is the building authority inside Florence city limits. The county keeps a satellite office in Florence City Hall at 250 Highway 101, open every other Thursday from 9:30 to 12, by appointment. Planner on Duty takes questions at 541-682-3577.',
-    href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/florence_office',
+    office: 'City of Florence, building permits',
+    text: "Lane County's jurisdiction list names the City of Florence as the building authority for addresses inside city limits. Lane County keeps a satellite office in Florence City Hall at 250 Highway 101, open every other Thursday from 9:30 to 12 by appointment. Planner on Duty takes questions at 541-682-3577.",
+    href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/common_building_topics/list_of_jurisdictional_boundaries',
   },
   faqs: [
     {
       q: 'Who issues a building permit in Florence?',
-      a: 'Lane County Building Safety is the building authority inside Florence city limits. Its satellite office is in Florence City Hall at 250 Highway 101, open every other Thursday from 9:30 to 12, by appointment. Planner on Duty takes questions at 541-682-3577.',
+      a: "For addresses inside Florence city limits, the City of Florence is the building authority, according to Lane County's jurisdiction list. The county's satellite office in Florence City Hall, at 250 Highway 101, is open every other Thursday from 9:30 to 12 by appointment. Planner on Duty takes questions at 541-682-3577.",
     },
     {
       q: 'How does salt air affect a shower in Florence?',
@@ -68,7 +68,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Is the water in Florence hard?',
-      a: "Florence's city system draws from groundwater. The reliable answer is a water test of your own supply. Hard water leaves a white film on glass and dries in grout, so ask for the number before you choose a glass finish or a light grout.",
+      a: "Published hardness figures for Florence's water disagree widely. The reliable answer is a water test of your own supply. Hard water leaves a white film on glass and dries in grout, so ask for the number before you choose a glass finish or a light grout.",
     },
   ],
   nearby: ['dunes-city-or', 'veneta-or'],

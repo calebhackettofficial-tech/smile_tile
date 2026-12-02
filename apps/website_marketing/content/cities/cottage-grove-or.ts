@@ -8,12 +8,12 @@ export const city: CityCopy = {
     'Custom tile showers, tub-to-shower conversions and bathroom remodels in Cottage Grove, Oregon. Built by Smile Tile from Creswell, CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Cottage Grove',
   intro:
-    'Cottage Grove is a Lane County town of about 10,574 people. Smile Tile serves it from Creswell with custom tile showers, curbless entries and bathroom remodels. The median home here was built in 1977, so many bathrooms still have their original tub and tile.',
+    'With 10,574 residents in the 2020 census, Cottage Grove is the third-largest town we serve, after Eugene and Springfield. Smile Tile works here from Creswell on tub-to-shower conversions, curbless entries and full bathroom remodels.',
   localContext: {
-    heading: 'Houses from 1977 and Row River water',
+    heading: 'Houses from 1977 in a river town',
     paragraphs: [
-      "Cottage Grove had 4,408 housing units in the ACS 2023 estimates, with a median build year of 1977. Bathrooms of that era predate today's waterproofing details, and water that reaches the framing behind a tub surround is the usual reason a wall has to be opened.",
-      'The town has no city wells. Its water is surface water treated at the Row River plant, averaging 9 mg/L hardness in the 2022 report, with a range of 4 to 20. At that level, most spotting on glass comes from soap and water left to dry.',
+      'Cottage Grove had 4,408 housing units in the 2023 American Community Survey estimates, and the median home was built in 1977. Bathrooms of that era predate current waterproofing details. Water that reaches the framing behind a tub surround is a common reason a wall has to be opened.',
+      "The city runs its own water system, and hardness varies from year to year. The city's annual Consumer Confidence Report gives the current figure, so ask for it before you choose a glass door or grout color. Spotting on glass usually comes from soap and water left to dry, and a squeegee after each shower does the most to prevent it.",
     ],
     sources: [
       {
@@ -21,8 +21,8 @@ export const city: CityCopy = {
         href: 'https://city-stats.com/oregon/cottage-grove/housing',
       },
       {
-        label: 'Cottage Grove 2022 Consumer Confidence Report',
-        href: 'https://www.cottagegroveor.gov/sites/default/files/fileattachments/public_works/page/276/cottage_grove_2022_ccr_05-25-2023.pdf',
+        label: 'City of Cottage Grove',
+        href: 'https://www.cottagegroveor.gov/',
       },
     ],
   },
@@ -45,14 +45,14 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'City of Cottage Grove, Building Department',
-    text: 'The Building Department is reached at 541-942-3340. Community Development is at 400 E. Main St., 541-942-5501, and applications go through ePermitting. Since January 2025 the office has closed on Thursday afternoons.',
-    href: 'https://www.cottagegroveor.gov/cd/page/building-department',
+    office: 'City of Cottage Grove, Community Development',
+    text: 'Building permits for Cottage Grove go through the Community Development office at 400 E. Main St., and applications are filed through ePermitting. For building permit questions, call 541-942-5501 before you start a plumbing or wall change.',
+    href: 'https://www.cottagegroveor.gov/',
   },
   faqs: [
     {
       q: 'Who handles a building permit in Cottage Grove?',
-      a: 'The City of Cottage Grove Building Department handles permits through ePermitting. Call 541-942-3340, or visit Community Development at 400 East Main Street. The office closes on Thursday afternoons, so confirm the permit type by phone first. Have the address and a short description of the work ready when you call.',
+      a: 'The City of Cottage Grove handles building permits through ePermitting, with Community Development at 400 East Main Street. Call 541-942-5501 for permit questions. Have the address and a short description of the work ready when you call.',
     },
     {
       q: 'How do I know if the wall behind my tub has water damage?',
@@ -60,7 +60,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Is Cottage Grove water hard enough to spot glass?',
-      a: 'The 2022 report averages 9 mg/L hardness, with a range of 4 to 20, which is on the soft side. Spotting here usually comes from soap and water left to dry, and a squeegee after each use does the most to keep glass clear.',
+      a: "The city's annual Consumer Confidence Report gives the hardness for the water it delivers, and that figure is the one to plan around. Spotting usually comes from soap and water left to dry, and a squeegee after each use does the most to keep glass clear.",
     },
   ],
   nearby: ['creswell-or', 'lowell-or'],

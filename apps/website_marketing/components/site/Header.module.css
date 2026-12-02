@@ -6,6 +6,12 @@
 
 /* ---------- shared resets ---------- */
 
+/* Header surface. Opaque enough (85%) that white and grey text pass WCAG AA over light page content; */
+/* the old 50% blur tint gave white on white-off about 3.8:1. */
+.root {
+  --header-surface: hsla(0, 0%, 9%, 0.85);
+}
+
 .root a,
 .root button {
   color: inherit;
@@ -94,7 +100,7 @@
   gap: var(--gutter-half);
   padding: var(--gutter-half);
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
+  background-color: var(--header-surface);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   color: var(--color-white);
@@ -122,7 +128,7 @@
   min-height: 44px;
   padding: var(--gutter-half) var(--margin-xl);
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
+  background-color: var(--header-surface);
   color: var(--color-white);
   pointer-events: auto;
 }
@@ -258,7 +264,7 @@
   max-height: 0;
   overflow: hidden;
   border-radius: var(--radius-button);
-  background: var(--color-bg-blur-dark);
+  background: var(--header-surface);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   opacity: 0;
@@ -400,7 +406,7 @@
   border: none;
   border-radius: var(--radius-button);
   outline: none;
-  background-color: var(--color-bg-blur-dark);
+  background-color: var(--header-surface);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   color: var(--color-white);
@@ -644,7 +650,7 @@
   width: 44px;
   height: 44px;
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
+  background-color: var(--header-surface);
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   color: var(--color-white);
@@ -684,7 +690,8 @@
 }
 
 .mFooterTitle {
-  margin-bottom: calc(var(--gutter) * 1.5) !important;
+  margin: 0 0 calc(var(--gutter) * 1.5);
+  font: inherit;
   color: var(--color-grey3);
 }
 
@@ -769,7 +776,7 @@
   padding: 0.8571em;
   border: none;
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
+  background-color: var(--header-surface);
   font-family: var(--site-font-primary);
   font-size: var(--size-body);
   font-weight: 400;

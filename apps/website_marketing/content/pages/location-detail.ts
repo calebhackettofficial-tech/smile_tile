@@ -1,3 +1,4 @@
+import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { HeadlineProps } from '@/components/site/Headline'
 import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { PrefooterProps } from '@/components/site/Prefooter'
@@ -47,6 +48,8 @@ export type LocationDetailContent = {
   description: string
   canonical: string
   crumbs: Crumb[]
+  /** City hero photo, the page's first module. Absent until the city's hero is stored. */
+  hero?: SiteImage
   headline: HeadlineProps
   intro: TextModuleProps
   localContext: TextFormattedProps
@@ -85,12 +88,14 @@ function buildContent(city: City, copy: CityCopy): LocationDetailContent {
   })
 
   const prefooterImage = images?.['prefooter']
+  const heroImage = images?.['hero']
 
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
     canonical: routes.location(city.slug),
     crumbs: breadcrumbs.location(city),
+    ...(heroImage ? { hero: heroImage } : {}),
     headline: { headline: copy.headline, isFirst: true },
     intro: {
       text: `${copy.intro} Call ${site.phone.display}.`,

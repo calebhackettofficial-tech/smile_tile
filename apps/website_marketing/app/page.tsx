@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 import { Carousel } from '@/components/site/Carousel'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
@@ -7,6 +9,20 @@ import { MediaCards } from '@/components/site/MediaCards'
 import { News } from '@/components/site/News'
 import { Stats } from '@/components/site/Stats'
 import { MissionText, SupplyChainText } from '@/components/site/TextModule'
+import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
+
+const homeTitle = 'Smile Tile | Tile and bathroom remodeling in Lane County, Oregon'
+const homeDescription =
+  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #250535) in Creswell.'
+
+/* absolute: the home title already carries the brand, so the layout template must not add it again. */
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  alternates: { canonical: routes.home },
+  ...socialMetadata(homeTitle, homeDescription, routes.home),
+}
 
 export default function Home() {
   return (

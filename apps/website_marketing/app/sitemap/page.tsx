@@ -7,14 +7,20 @@ import { SiteLink } from '@/components/site/SiteLink'
 import { blogIndexContent } from '@/content/pages/blog'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 import { CITIES, SERVICES } from '@/lib/site'
 
 import styles from './sitemap.module.css'
 
+const sitemapTitle = 'Sitemap of Every Smile Tile Page and Service Area'
+const sitemapDescription =
+  'Every page on the Smile Tile website, grouped by services, service areas, guides, company and legal pages.'
+
 export const metadata: Metadata = {
-  title: 'Sitemap',
-  description:
-    'Every page on the Smile Tile website, grouped by services, service areas, guides, company and legal pages.',
+  title: sitemapTitle,
+  description: sitemapDescription,
+  alternates: { canonical: routes.sitemapPage },
+  ...socialMetadata(sitemapTitle, sitemapDescription, routes.sitemapPage),
 }
 
 type SitemapLink = { label: string; href: string }
@@ -52,6 +58,7 @@ const GROUPS: SitemapGroup[] = [
       { label: 'About', href: routes.about },
       { label: 'Projects', href: routes.projects },
       { label: 'Contact', href: routes.contact },
+      { label: 'Sitemap', href: routes.sitemapPage },
     ],
   },
   {

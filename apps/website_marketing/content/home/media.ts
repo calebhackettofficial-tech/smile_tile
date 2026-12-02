@@ -2,17 +2,25 @@ import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import { routes } from '@/lib/routes'
 
-/** Homepage module-group: two mediaCards linking to the two location pages. */
+/** Homepage module-group: two mediaCards linking to the two signature service pages. */
 export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
   layout: 'equal',
   cards: [
     {
-      asset: 'Factory photo 1:1',
-      cta: { label: 'Site_01', href: routes.location('coburg-or') },
+      asset: 'Custom tile shower 1:1',
+      image: {
+        src: '/images/site/services/hero-custom-tile-showers-1200.webp',
+        alt: 'Walk-in tile shower with large porcelain walls and a recessed niche',
+      },
+      cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
     },
     {
-      asset: 'Factory photo 1:1',
-      cta: { label: 'Site_02', href: routes.location('cottage-grove-or') },
+      asset: 'Mosaic and glass tile art 1:1',
+      image: {
+        src: '/images/site/services/hero-mosaic-glass-art-1200.webp',
+        alt: 'Shower wall of blue and green glass mosaic with a stained glass panel in the niche',
+      },
+      cta: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
     },
   ],
 }

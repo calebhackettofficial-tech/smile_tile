@@ -20,6 +20,7 @@ import { getServiceDetail } from '@/content/pages/service-detail'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { faqPageSchema, serviceSchema } from '@/lib/schema'
 import { SERVICE_SLUGS, routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 
 type Params = { params: Promise<{ service: string }> }
 
@@ -32,10 +33,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const content = getServiceDetail((await params).service)
   if (!content) return {}
+  const path = routes.service(content.service.slug)
   return {
     title: content.meta.title,
     description: content.meta.description,
-    alternates: { canonical: routes.service(content.service.slug) },
+    alternates: { canonical: path },
+    ...socialMetadata(content.meta.title, content.meta.description, path),
   }
 }
 

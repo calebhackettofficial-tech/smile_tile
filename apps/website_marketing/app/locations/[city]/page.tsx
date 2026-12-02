@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { Headline } from '@/components/site/Headline'
+import { HeroModule } from '@/components/site/Hero'
 import { JsonLd } from '@/components/site/JsonLd'
 import { MediaCard } from '@/components/site/MediaCard'
 import { MediaGroup } from '@/components/site/MediaGroup'
@@ -14,6 +15,7 @@ import { TextModule } from '@/components/site/TextModule'
 import { getLocationContent } from '@/content/pages/location-detail'
 import { CITY_SLUGS } from '@/lib/routes'
 import { faqPageSchema } from '@/lib/schema'
+import { socialMetadata } from '@/lib/seo'
 
 type Params = { city: string }
 
@@ -30,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: content.title,
     description: content.description,
     alternates: { canonical: content.canonical },
+    ...socialMetadata(content.title, content.description, content.canonical),
   }
 }
 
@@ -42,7 +45,15 @@ export default async function LocationPage({ params }: { params: Promise<Params>
       <Header />
       <main>
         <Breadcrumbs crumbs={content.crumbs} />
-        <Headline {...content.headline} />
+        {content.hero ? (
+          <HeroModule
+            mediaLabel={content.hero.alt}
+            image={content.hero}
+            headline={content.headline.headline}
+          />
+        ) : (
+          <Headline {...content.headline} />
+        )}
         <TextModule {...content.intro} />
         <TextFormatted {...content.localContext} />
         <TextFormatted {...content.work.text} />

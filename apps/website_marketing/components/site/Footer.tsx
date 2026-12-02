@@ -108,12 +108,24 @@ export function Footer() {
             <h2 className={styles.title}>Contact</h2>
             <ul className={styles.list}>
               <li>
-                <Link href={telHref} color="inherit" underline="never" className={styles.link}>
+                <Link
+                  href={telHref}
+                  external={false}
+                  color="inherit"
+                  underline="never"
+                  className={styles.link}
+                >
                   {site.phone.display}
                 </Link>
               </li>
               <li>
-                <Link href={mailHref} color="inherit" underline="never" className={styles.link}>
+                <Link
+                  href={mailHref}
+                  external={false}
+                  color="inherit"
+                  underline="never"
+                  className={styles.link}
+                >
                   {site.email}
                 </Link>
               </li>

@@ -18,11 +18,13 @@ import {
   locationsPrefooter,
 } from '@/content/pages/locations'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { socialMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = {
   title: locationsMeta.title,
   description: locationsMeta.description,
   alternates: { canonical: locationsMeta.canonical },
+  ...socialMetadata(locationsMeta.title, locationsMeta.description, locationsMeta.canonical),
 }
 
 export default function LocationsPage() {

@@ -82,6 +82,8 @@ export function HeaderMobile() {
       // v-scroll-lock on the inner panel.
       document.body.style.overflow = 'hidden'
       nav.style.display = 'block'
+      // Move focus into the menu so keyboard users start inside the open overlay.
+      list.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
       gsap.fromTo(
         nav,
         { maxHeight: 0 },
@@ -136,6 +138,16 @@ export function HeaderMobile() {
     []
   )
 
+  // Escape closes the open menu.
+  useEffect(() => {
+    if (!isOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [isOpen])
+
   const toggleSubmenu = (index: number) => {
     if (openSubmenu === index) {
       updateSubmenuHeights()
@@ -176,6 +188,7 @@ export function HeaderMobile() {
             aria-label={`Call ${site.phone.display}`}
             color="inherit"
             underline="never"
+            external={false}
             className={styles.callIcon}
           >
             <svg
@@ -303,7 +316,7 @@ export function HeaderMobile() {
               <div className={styles.mFooterContent}>
                 {NAV_FOOTER.map((section) => (
                   <div key={section.title} className={styles.mFooterSection}>
-                    <h4 className={styles.mFooterTitle}>{section.title}</h4>
+                    <p className={styles.mFooterTitle}>{section.title}</p>
                     <ul className={styles.mFooterLinks}>
                       {section.links.map((link) => (
                         <li key={link.label}>

@@ -61,8 +61,26 @@ const PREFOOTER: SiteImage = {
   alt: 'Wide view of a shower with a back-lit stained glass panel in the niche',
 }
 
+/** Hero image per city: one generated 16:9 photo each, rendered as the page's first module. */
+const CITY_HEROES: Partial<Record<(typeof CITY_SLUGS)[number], SiteImage>> = {
+  'coburg-or': { src: '/images/site/cities/hero-coburg-or.webp', alt: 'Tiled walk-in shower with white hex tile, a black and white border and a glass mosaic niche beside a tall painted window', priority: true },
+  'cottage-grove-or': { src: '/images/site/cities/hero-cottage-grove-or.webp', alt: 'Tiled tub-shower with a glass door beside a window over green pasture and conifers', priority: true },
+  'creswell-or': { src: '/images/site/cities/hero-creswell-or.webp', alt: 'Curbless porcelain-tile shower with a linear drain in a bright bathroom with a window', priority: true },
+  'dunes-city-or': { src: '/images/site/cities/hero-dunes-city-or.webp', alt: 'Walk-in shower with sea-glass green tile and a glass screen, with a window onto shore pine and grey sea light', priority: true },
+  'eugene-or': { src: '/images/site/cities/hero-eugene-or.webp', alt: 'Bathroom with sage and white checkered tile, a glass mosaic niche and a window over wooded hills', priority: true },
+  'florence-or': { src: '/images/site/cities/hero-florence-or.webp', alt: 'Curbless grey porcelain shower with a wood bench and a window over shore pine and the ocean', priority: true },
+  'junction-city-or': { src: '/images/site/cities/hero-junction-city-or.webp', alt: 'Walk-in shower with a tiled pony wall and glass screen, beside a window onto valley farmland and an oak tree', priority: true },
+  'lowell-or': { src: '/images/site/cities/hero-lowell-or.webp', alt: 'Tub-shower with a mosaic accent strip beside a window over a still lake and conifers', priority: true },
+  'oakridge-or': { src: '/images/site/cities/hero-oakridge-or.webp', alt: 'Corner shower with a green glass mosaic band and a wood ceiling, with a window onto Douglas fir forest', priority: true },
+  'springfield-or': { src: '/images/site/cities/hero-springfield-or.webp', alt: 'Tiled shower with a low curb and a back-lit amber glass niche beside a window with a tree outside', priority: true },
+  'veneta-or': { src: '/images/site/cities/hero-veneta-or.webp', alt: 'Walk-in tiled shower with a linear drain and a window over valley farmland and distant hills', priority: true },
+  'westfir-or': { src: '/images/site/cities/hero-westfir-or.webp', alt: 'Tiled shower with a wood-look porcelain wall and a window over a misty forested ridge', priority: true },
+}
+
 const cityEntries = CITY_SLUGS.map((slug, cityIndex): [string, Partial<Record<string, SiteImage>>] => {
   const slots: Partial<Record<string, SiteImage>> = { prefooter: PREFOOTER }
+  const hero = CITY_HEROES[slug]
+  if (hero) slots['hero'] = hero
   for (let n = 1; n <= 4; n += 1) {
     const pick = WORK_POOL[(cityIndex * 4 + (n - 1)) % WORK_POOL.length]
     if (pick) slots[`work-${n}`] = pick

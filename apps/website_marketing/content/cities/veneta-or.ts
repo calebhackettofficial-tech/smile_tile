@@ -5,16 +5,16 @@ export const city: CityCopy = {
   name: 'Veneta',
   metaTitle: 'Bathroom Remodeling & Tile in Veneta, OR',
   metaDescription:
-    'Tile showers, glass shower doors and bathroom remodels in Veneta, Oregon, from Smile Tile in Creswell. Licensed and bonded, Oregon CCB #250535.',
+    'Tile showers, glass shower doors and bathroom remodels in Veneta, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Veneta',
   intro:
-    'Veneta has 5,214 residents (2020 Census) and was incorporated in 1962. Eugene is about 14.7 road miles away, roughly 27 minutes. Smile Tile takes bathroom remodels and tile showers in Veneta, including glass shower doors, pony walls and niches.',
+    'Incorporated in 1962, Veneta had 5,214 residents in the 2020 census. It is about 14.7 road miles from Eugene, roughly 27 minutes. Smile Tile takes bathroom remodels and tile showers here, including glass shower doors, pony walls and niches.',
   localContext: {
     heading: 'A 1990s town on blended water',
     paragraphs: [
-      "Veneta's median home was built in 1996 (2023 ACS), and about 41 percent of its homes date from 2000 or later. A newer shower still needs proper waterproofing behind the tile.",
+      "The median Veneta home was built in 1996 (2023 ACS), and about 41 percent of its homes date from 2000 or later. A newer shower still needs proper waterproofing behind the tile.",
       "The city's Consumer Confidence Report says Veneta blends Eugene Water and Electric Board supply with its own. Its 2020 distribution-system hardness was 60 milligrams per liter, which the city calls moderately hard. Hard water leaves mineral film on glass doors and fixtures, so cleaning and finish choices belong in the plan.",
-      'Fern Ridge Reservoir lies next to town. Construction on Fern Ridge Dam began in 1939, and the dam was dedicated in 1941. The NWS normal at 4 a.m. for Eugene, the valley reference station, is 91 percent.',
+      'Fern Ridge Reservoir lies next to town. Construction on Fern Ridge Dam began in 1939, and the dam was dedicated in 1941.',
     ],
     sources: [
       { label: 'Population (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Veneta,_Oregon' },
@@ -38,10 +38,6 @@ export const city: CityCopy = {
         label: 'Veneta history and Fern Ridge Dam',
         href: 'https://venetaoregon.gov/212/History-of-Veneta',
       },
-      {
-        label: 'Eugene humidity, NWS Climate Book',
-        href: 'https://www.weather.gov/pqr/ClimateBookEugene',
-      },
     ],
   },
   commonWork: [
@@ -64,7 +60,7 @@ export const city: CityCopy = {
   ],
   permits: {
     office: 'City of Veneta, Building Department',
-    text: "Lane County's list shows Veneta as the building authority for addresses inside city limits. The department sits at 88184 8th Street, 541-935-2191. Under state rules, a plumbing permit covers relocated plumbing and a replaced water heater, while regrouting and resurfacing a shower wall do not require one.",
+    text: "Lane County's jurisdiction list shows Veneta as the building authority for addresses inside city limits. The department sits at 88184 8th Street, 541-935-2191. Under state rules, a plumbing permit covers relocated plumbing and a replaced water heater, while regrouting and resurfacing a shower wall do not require one.",
     href: 'https://venetaoregon.gov/176/Building',
   },
   faqs: [

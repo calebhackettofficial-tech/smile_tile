@@ -8,17 +8,21 @@ export const city: CityCopy = {
     'Custom tile showers, glass mosaic and bathroom remodels in Eugene, Oregon. Smile Tile works from Creswell, 13 miles south. Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Eugene',
   intro:
-    'Eugene is the largest city in our service area, with 176,654 residents in the 2020 census. Smile Tile serves Eugene from Creswell, 13 miles south, and builds custom tile showers, curbless entries, glass mosaic and bathroom and kitchen remodels across the city.',
+    'Eugene is the largest city in our service area, with 176,654 residents in the 2020 census. Smile Tile is 13 miles south in Creswell, and we build tile showers, curbless entries, glass mosaic and kitchen remodels across the city.',
   localContext: {
     heading: 'Older Eugene houses and McKenzie River water',
     paragraphs: [
-      "Eugene's median home was built in 1980, by Census-based estimates. About one home in twenty dates from before 1940, and roughly a quarter from 1940 to 1969. Older neighborhoods such as Whiteaker, with the Blair Boulevard Commercial Historic District, contain bathrooms with a tub, a single vent fan and walls framed for an earlier layout. The first step in those rooms is checking what the wall behind the bath is holding.",
+      "Eugene's median home was built in 1980, by Census-based estimates. About one home in twenty dates from before 1940, and roughly a quarter from 1940 to 1969. Bathrooms in houses from those decades can sit in walls framed for an earlier layout, so the first step is checking what the wall behind the bath is holding.",
       "Eugene's drinking water comes from the McKenzie River through EWEB, its sole source. The 2024 testing summary gives a hardness of 16 mg/L as calcium carbonate, with a range of 13 to 19. At that level, most visible spotting on glass comes from soap residue and water left to dry, rather than from heavy mineral film.",
     ],
     sources: [
       {
         label: 'Point2Homes, Eugene demographics',
         href: 'https://www.point2homes.com/US/Neighborhood/OR/Eugene-Demographics.html',
+      },
+      {
+        label: 'NeighborhoodScout, Eugene housing age',
+        href: 'https://www.neighborhoodscout.com/or/eugene/rates/',
       },
       {
         label: 'EWEB 2024 testing summary',
@@ -33,7 +37,7 @@ export const city: CityCopy = {
     },
     {
       title: 'Glass mosaic walls and floors',
-      text: "Glass and mosaic tile go on the walls and floor over a waterproof membrane. Mosaic is the signature finish of Smile Tile's showers.",
+      text: 'Glass and mosaic tile go on the walls and floor over a waterproof membrane. Mosaic is the signature finish of Smile Tile showers.',
     },
     {
       title: 'Kitchen remodels and backsplashes',

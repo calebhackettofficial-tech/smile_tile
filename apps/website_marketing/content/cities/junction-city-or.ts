@@ -5,16 +5,16 @@ export const city: CityCopy = {
   name: 'Junction City',
   metaTitle: 'Bathroom Remodeling & Tile in Junction City, OR',
   metaDescription:
-    'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Licensed and bonded, Oregon CCB #250535.',
+    'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Junction City',
   intro:
-    'Junction City has 6,787 residents (2020 Census). Smile Tile is based in Creswell, and the route runs through Eugene. We build tile showers, curbless floors and bathroom remodels here, plus custom mosaic and glass work.',
+    'Past Eugene on the way from our Creswell office, Junction City has 6,787 residents (2020 Census). Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom mosaic and glass work.',
   localContext: {
-    heading: 'Homes from 1980 in a damp valley',
+    heading: 'Homes from 1980 in the valley',
     paragraphs: [
-      'The median home in Junction City was built in 1980, and about two in three of its 2,987 units are single-family houses. Bathrooms of that age can hide water damage to wood behind the tile, and that wood gets repaired before any new tile goes up.',
-      'Eugene, the valley reference station, has a 1991 to 2020 normal of 40.83 inches of rain a year. December is the wettest month at 7.21 inches and July the driest at 0.32. At 4 a.m. the normal relative humidity is 91 percent, so a closed bathroom stays damp long after the shower is off.',
-      'The town holds the Scandinavian Festival, a four-day event started in 1961 that received the Oregon Heritage Tradition designation in 2014.',
+      'The median Junction City home was built in 1980, and about two in three of its 2,987 units are single-family houses. Bathrooms of that age can hide water damage to wood behind the tile, and that wood gets repaired before any new tile goes up.',
+      'Eugene, the valley reference station, has a 1991 to 2020 normal of 40.83 inches of rain a year. December is the wettest month at 7.21 inches and July the driest at 0.32. The normal relative humidity at 4 a.m. is 91 percent, so a closed bathroom stays damp long after the shower is off.',
+      'Junction City holds the Scandinavian Festival, a four-day event started in 1961 that received the Oregon Heritage Tradition designation in 2014.',
     ],
     sources: [
       {
@@ -66,13 +66,14 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'City of Junction City',
-    text: "Lane County's jurisdiction list shows the city issuing permits for addresses inside city limits. Under Oregon state rules, relocating plumbing, altering concealed piping or replacing a water heater needs a plumbing permit. Regrouting a shower and resurfacing its walls do not. Moving a wall needs a building permit.",
+    office: 'City of Junction City, Planning & Building Office',
+    text: "The Planning & Building Office is at 1171 Elm Street. Lane County's jurisdiction list names the city as the permit authority for addresses inside city limits. Under state rules, relocating plumbing, altering concealed piping or replacing a water heater needs a plumbing permit. Regrouting a shower and resurfacing its walls do not. Moving a wall needs a building permit.",
+    href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/common_building_topics/list_of_jurisdictional_boundaries',
   },
   faqs: [
     {
       q: 'Who issues a permit for a bathroom remodel in Junction City?',
-      a: "For addresses inside city limits, the City of Junction City issues the permit, according to Lane County's jurisdiction list. Moving or adding plumbing needs a plumbing permit, and moving a wall needs a building permit. Send us the address and the planned changes, and we will tell you which permit your job falls under.",
+      a: "For addresses inside city limits, the City of Junction City issues the permit, according to Lane County's jurisdiction list. The Planning & Building Office is at 1171 Elm Street. Moving or adding plumbing needs a plumbing permit, and moving a wall needs a building permit. Send us the address and the planned changes, and we will tell you which permit your job falls under.",
     },
     {
       q: 'Do you work on older homes in Junction City?',

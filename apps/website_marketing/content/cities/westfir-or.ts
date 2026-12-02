@@ -8,35 +8,26 @@ export const city: CityCopy = {
     'Tile showers, curbs and bathroom remodels in Westfir, Oregon, from Smile Tile in Creswell. Mosaic and glass tile work. Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Westfir',
   intro:
-    'Westfir has 259 residents (2020 Census) and sits just north of Oakridge on Highway 58, about 40 miles from Eugene. Smile Tile takes tile shower and bathroom remodel work in Westfir, from tub-to-shower conversions to custom mosaic and glass tile.',
+    'Westfir is a town of 259 people (2020 Census), about 4 miles west of Oakridge on Highway 58. Smile Tile takes tile shower and bathroom remodel work here, from tub-to-shower conversions to custom mosaic and glass tile.',
   localContext: {
-    heading: 'A small town in the mountains',
+    heading: 'A small mountain town',
     paragraphs: [
       'The 2023 American Community Survey counts 183 housing units in Westfir, and 91.1 percent are owner-occupied. The sample is small, so the figures are estimates with wide margins, and each house is assessed on its own framing and wall condition.',
-      'Westfir has no long weather record of its own in these sources. Oakridge, the neighboring town, recorded 69.8 inches of snow in a single year, in 1964, so winter moisture and snow load are the conditions that matter for a shower on an outside wall.',
-      'The Office Bridge, a covered bridge about 180 feet long, was built in 1944 to carry logging trucks to the lumber mill. Westfir shares the Oakridge mountain bike trail network.',
+      'The Office Bridge, a covered bridge about 180 feet long, was built in 1944 to serve the Westfir Lumber Company mill. Westfir shares the Oakridge mountain bike trail network.',
     ],
     sources: [
-      { label: 'Population (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Westfir,_Oregon' },
+      { label: 'Population and location (Wikipedia)', href: 'https://en.wikipedia.org/wiki/Westfir,_Oregon' },
       {
         label: 'Housing units, 2023 ACS (City-Stats)',
         href: 'https://city-stats.com/oregon/westfir/housing',
       },
       {
-        label: 'Distance to Eugene (TripCheck)',
-        href: 'https://tripcheck.com/Pages/SBwestCascade.asp',
-      },
-      {
-        label: 'Record annual snowfall, Oakridge (Extreme Weather Watch)',
-        href: 'https://www.extremeweatherwatch.com/cities/oakridge-or/most-yearly-snow',
-      },
-      {
-        label: 'Office Bridge (Eugene Cascades & Coast)',
-        href: 'https://www.eugenecascadescoast.org/explore/history-culture-museums/covered-bridges/office-covered-bridge/',
-      },
-      {
         label: 'Office Bridge, National Register (NPS)',
         href: 'https://npgallery.nps.gov/AssetDetail/NRHP/79003768',
+      },
+      {
+        label: 'Distance to Eugene (TripCheck)',
+        href: 'https://tripcheck.com/Pages/SBwestCascade.asp',
       },
     ],
   },
@@ -70,7 +61,7 @@ export const city: CityCopy = {
     },
     {
       q: 'How far is Westfir from Eugene?',
-      a: 'Westfir is about 40 miles from Eugene on Highway 58, just north of Oakridge. Creswell is about 13.5 road miles from Eugene, so the drive from our office follows the Eugene route and then continues on Highway 58 into the mountains.',
+      a: 'Westfir is about 40 miles from Eugene on Highway 58, about 4 miles west of Oakridge. Creswell is about 13.5 road miles from Eugene, so the drive from our office follows the Eugene route and then continues on Highway 58 into the mountains.',
     },
     {
       q: 'Who issues permits in Westfir?',

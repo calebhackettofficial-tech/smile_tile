@@ -7,6 +7,7 @@ import type { RichBlock, TextFormattedProps } from '@/components/site/TextFormat
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
 import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 import { CITIES, site } from '@/lib/site'
 
 /**
@@ -17,9 +18,14 @@ import { CITIES, site } from '@/lib/site'
  * once the owner gives real names, roles and consent.
  */
 
+const aboutTitle = 'About Smile Tile, Tile Contractor in Creswell, OR'
+const aboutDescription = `Smile Tile Inc. is a tile and bathroom remodeling contractor in Creswell, Oregon. ${site.license.label} #${site.license.number}, serving Lane County.`
+
 export const aboutMetadata: Metadata = {
-  title: 'About',
-  description: `Smile Tile Inc. is a tile and bathroom remodeling contractor in Creswell, Oregon. ${site.license.label} #${site.license.number}, serving Lane County.`,
+  title: aboutTitle,
+  description: aboutDescription,
+  alternates: { canonical: routes.about },
+  ...socialMetadata(aboutTitle, aboutDescription, routes.about),
 }
 
 export const aboutHero = {

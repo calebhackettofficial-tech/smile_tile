@@ -6,11 +6,18 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { blogIndexContent } from '@/content/pages/blog'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
+
+const blogTitle = 'Tile and bathroom guides'
+const blogDescription =
+  'Guides to tile showers, niches, waterproofing, grout, and bathroom remodel costs and permits in Lane County, Oregon.'
 
 export const metadata: Metadata = {
-  title: 'Tile and bathroom guides',
-  description:
-    'Guides to tile showers, niches, waterproofing, grout, and bathroom remodel costs and permits in Lane County, Oregon.',
+  title: blogTitle,
+  description: blogDescription,
+  alternates: { canonical: routes.blog },
+  ...socialMetadata(blogTitle, blogDescription, routes.blog),
 }
 
 /* BlogIndex always renders its title as the page h1; it has no isFirst prop. */

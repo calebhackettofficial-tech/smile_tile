@@ -50,10 +50,12 @@ export function HeaderDesktop() {
   const [scrolled, setScrolled] = useState(false)
   const [isNavHover, setNavHover] = useState(false)
   const [isSubmenuHover, setSubmenuHover] = useState(false)
+  const [isNavFocus, setNavFocus] = useState(false)
   const [submenuMaxHeight, setSubmenuMaxHeight] = useState(0)
   const [submenuContentMaxHeight, setSubmenuContentMaxHeight] = useState(0)
 
-  const isSubmenuVisible = isNavHover || isSubmenuHover
+  // Keyboard users open the submenus by focusing into the nav, the same as hovering it.
+  const isSubmenuVisible = isNavHover || isSubmenuHover || isNavFocus
 
   // checkSubmenuHeight: tallest section + 36px (the panel's own padding).
   const checkSubmenuHeight = useCallback(() => {
@@ -181,6 +183,10 @@ export function HeaderDesktop() {
             style={innerStyle}
             onMouseEnter={() => setNavHover(true)}
             onMouseLeave={() => setNavHover(false)}
+            onFocus={() => setNavFocus(true)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setNavFocus(false)
+            }}
           >
             <Link
               href="/"
@@ -231,7 +237,13 @@ export function HeaderDesktop() {
             />
           </div>
           <div className={styles.contactPill}>
-            <Link href={NAV_PHONE.href} color="inherit" underline="never" className={styles.phone}>
+            <Link
+              href={NAV_PHONE.href}
+              external={false}
+              color="inherit"
+              underline="never"
+              className={styles.phone}
+            >
               {NAV_PHONE.label}
             </Link>
             <Link

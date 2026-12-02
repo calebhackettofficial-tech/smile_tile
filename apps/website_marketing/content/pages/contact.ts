@@ -2,13 +2,20 @@ import type { Metadata } from 'next'
 
 import type { HeadlineProps } from '@/components/site/Headline'
 import type { TextModuleProps } from '@/components/site/TextModule'
+import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
 /** Contact page (/contact): metadata, first headline, intro text. Business facts come from lib/site.ts. */
 
+const contactTitle = 'Contact Smile Tile for a Tile or Bathroom Quote'
+const contactDescription = `Request a quote from Smile Tile in Creswell, Oregon, or call ${site.phone.display}. Tile and bathroom remodeling across Lane County. ${site.license.label} #${site.license.number}.`
+
 export const contactMetadata: Metadata = {
-  title: 'Contact',
-  description: `Request a quote from Smile Tile in Creswell, Oregon, or call ${site.phone.display}. Tile and bathroom remodeling across Lane County. ${site.license.label} #${site.license.number}.`,
+  title: contactTitle,
+  description: contactDescription,
+  alternates: { canonical: routes.contact },
+  ...socialMetadata(contactTitle, contactDescription, routes.contact),
 }
 
 export const contactHeadline = {

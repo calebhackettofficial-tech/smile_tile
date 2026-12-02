@@ -6,6 +6,8 @@ import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
+import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 
 /**
  * Projects page (/projects): real Smile Tile jobs only, from docs/assets/projects.md.
@@ -20,10 +22,15 @@ import { quoteActions } from '@/content/pages/cta'
  * - Captions state materials and what is visible, nothing about clients.
  */
 
+const projectsTitle = 'Projects: Real Tile and Bathroom Work in Lane County'
+const projectsDescription =
+  'Real tile jobs by Smile Tile in Oregon: showers, niches, mosaic floors and backsplashes, photographed on site.'
+
 export const projectsMetadata: Metadata = {
-  title: 'Projects',
-  description:
-    'Real tile jobs by Smile Tile in Oregon: showers, niches, mosaic floors and backsplashes, photographed on site.',
+  title: projectsTitle,
+  description: projectsDescription,
+  alternates: { canonical: routes.projects },
+  ...socialMetadata(projectsTitle, projectsDescription, routes.projects),
 }
 
 const IMG = '/images/projects'

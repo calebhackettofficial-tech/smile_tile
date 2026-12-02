@@ -12,24 +12,40 @@ export const newsContent = {
       title: 'What a bathroom remodel costs in Lane County',
       mediaLabel: 'Bathroom remodel in progress 1:1',
       link: { href: routes.article('bathroom-remodel-cost-lane-county') },
+      image: {
+        src: '/images/site/articles/bathroom-remodel-cost-lane-county-1200.webp',
+        alt: 'Bathroom with a tiled shower under soft north light',
+      },
     },
     {
       date: 'Design',
       title: 'Curbless showers: what it takes to go zero-entry',
       mediaLabel: 'Curbless shower 1:1',
       link: { href: routes.article('curbless-shower-guide') },
+      image: {
+        src: '/images/site/articles/curbless-shower-guide-1200.webp',
+        alt: 'Curbless shower entry with a porcelain floor and a linear drain',
+      },
     },
     {
       date: 'Build',
       title: 'Shower waterproofing, explained layer by layer',
       mediaLabel: 'Shower membrane 1:1',
       link: { href: routes.article('shower-waterproofing-explained') },
+      image: {
+        src: '/images/site/articles/shower-waterproofing-explained-1200.webp',
+        alt: 'Sheet waterproofing membrane seamed at a shower corner',
+      },
     },
     {
       date: 'Design',
       title: 'Glass mosaic tile showers',
       mediaLabel: 'Glass mosaic shower wall 1:1',
       link: { href: routes.article('glass-mosaic-tile-showers') },
+      image: {
+        src: '/images/site/articles/glass-mosaic-tile-showers-1200.webp',
+        alt: 'Shower wall of glass mosaic tile with pale grout',
+      },
     },
   ],
 } satisfies NewsProps

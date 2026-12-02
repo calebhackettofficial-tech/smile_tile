@@ -8,18 +8,14 @@ export const city: CityCopy = {
     'Smile Tile is based in Creswell at 945 Evergreen Dr. Custom tile showers, curbless floors and bathroom remodels for Creswell homes. CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Creswell',
   intro:
-    "Creswell is Smile Tile's home base. Our office is at 945 Evergreen Dr., Creswell, OR 97426. We build custom tile showers, curbless floors and bathroom and kitchen remodels here, and across the other Lane County towns we serve.",
+    "Our office is at 945 Evergreen Dr. in Creswell, so this is the shortest drive we make. We build custom tile showers, curbless floors and bathroom and kitchen remodels for Creswell homes, and the same crew works across the other Lane County towns.",
   localContext: {
-    heading: 'Downtown houses and surface water in Creswell',
+    heading: "Creswell's surface water and older wood",
     paragraphs: [
-      "Creswell had 5,641 residents in the 2020 census, and its early growth followed the railroad and an 1873 post office. A historic buildings survey covers the downtown core, and the Civic Improvement Club building is on the National Register as the town's oldest. Water that reaches the wood changes a shower job, and it shows only once the wall is open.",
-      "Creswell's supply is surface water, treated at the city's plant rather than drawn from wells. Ask the city for the current hardness before you choose a grout or glass finish. The nearest climate normal is Eugene's, 13 miles north, at about 41 inches of rain a year.",
+      "The 2020 census counted 5,641 people in Creswell, and a post office has operated here since 1872. Water that has reached the framing behind a tub or shower stays hidden until the wall is opened, so a Creswell bathroom job starts with the wall, not the finish tile.",
+      "Creswell's drinking water is surface water, treated at the city's own plant (system 4100246, WTP-B) rather than drawn from wells. The plant's hardness figure is in the city's water reports, so ask for the current number before you pick a grout or glass finish. The nearest official climate normal is Eugene's, 13 miles north, at about 41 inches of rain a year.",
     ],
     sources: [
-      {
-        label: 'UO ScholarsBank, Creswell historic survey',
-        href: 'https://scholarsbank.uoregon.edu/xmlui/handle/1794/5442',
-      },
       {
         label: 'Creswell, Oregon (Wikipedia)',
         href: 'https://en.wikipedia.org/wiki/Creswell,_Oregon',
@@ -29,8 +25,8 @@ export const city: CityCopy = {
         href: 'https://yourwater.oregon.gov/docs/op-swtr/00246-B-202504.pdf',
       },
       {
-        label: 'NWS Portland, Eugene climate book',
-        href: 'https://www.weather.gov/media/pqr/climate/ClimateBookEugene/pg61.pdf',
+        label: 'NWS Eugene 1991-2020 normals',
+        href: 'https://www.weather.gov/media/pqr/climate/2020Normals/Eugene.pdf',
       },
     ],
   },
@@ -60,7 +56,7 @@ export const city: CityCopy = {
   faqs: [
     {
       q: 'Do I need a permit for a bathroom remodel in Creswell?',
-      a: 'It depends on the work. Relocating plumbing or altering piping hidden in a wall needs a plumbing permit, and adding walls or changing openings needs a building permit. Replacing fixtures, resurfacing shower walls and regrouting do not. The city building department can confirm the rest.',
+      a: 'It depends on the work. Relocating plumbing or altering piping hidden in a wall needs a plumbing permit, and adding walls or changing openings needs a building permit. Replacing fixtures, resurfacing shower walls and regrouting usually do not. The city building department can confirm the rest.',
     },
     {
       q: 'Is Creswell water hard on glass showers?',

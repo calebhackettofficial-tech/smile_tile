@@ -4,12 +4,18 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { routes } from '@/lib/routes'
+import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
+const accessibilityTitle = 'Accessibility Statement and Contact for Smile Tile'
+const accessibilityDescription =
+  'How the Smile Tile website is built for access, what has not been checked yet, and how to tell us about a problem.'
+
 export const metadata: Metadata = {
-  title: 'Accessibility',
-  description:
-    'How the Smile Tile website is built for access, what has not been checked yet, and how to tell us about a problem.',
+  title: accessibilityTitle,
+  description: accessibilityDescription,
+  alternates: { canonical: routes.accessibility },
+  ...socialMetadata(accessibilityTitle, accessibilityDescription, routes.accessibility),
 }
 
 /** Accessibility statement. Makes no conformance claim the site has not been audited for. */

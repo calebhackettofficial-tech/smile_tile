@@ -11,7 +11,7 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Headline {...contactHeadline} />
         <TextModule {...contactIntro} />
         <QuoteModule />

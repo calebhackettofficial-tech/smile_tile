@@ -5,16 +5,15 @@ export const city: CityCopy = {
   name: 'Lowell',
   metaTitle: 'Bathroom Remodeling & Tile in Lowell, OR',
   metaDescription:
-    'Curbless showers, tile and bathroom remodels in Lowell, Oregon, from Smile Tile in Creswell. Licensed and bonded, Oregon CCB #250535.',
+    'Curbless showers, tile and bathroom remodels in Lowell, Oregon, from Smile Tile in Creswell, on Dexter Reservoir. CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Lowell',
   intro:
-    'Lowell is a town of 1,196 people (2020 Census) on the north shore of Dexter Reservoir, about 22 road miles from Eugene on OR 58. Smile Tile works from Creswell and takes tile shower and bathroom remodel work here.',
+    'Lowell sits on the north shore of Dexter Reservoir, about 22 road miles from Eugene on OR 58. Smile Tile drives out from Creswell for curbless showers, tile work and bathroom remodels in town.',
   localContext: {
-    heading: 'A 1990s housing stock on lake water',
+    heading: 'A 1990s housing stock by the reservoir',
     paragraphs: [
-      "Lowell's median home dates to 1992, according to the 2023 American Community Survey, and the town counts 521 housing units. Roughly 13 percent of units were built before 1970.",
-      'The city draws its water from Dexter Lake and treats it at a plant rated for 223,000 gallons per day. The NWS normals for Eugene, the valley reference station, show 40.83 inches of annual precipitation and a 91 percent humidity normal at 4 a.m.',
-      'Lowell State Recreation Site, a day-use park on the north shore of the reservoir, is a common stop for rowing and boating.',
+      "The median Lowell home dates to 1992 in the 2023 American Community Survey, and the town counts 521 housing units. Bathrooms in houses of that age often hide wood damage behind the tile, so the first question is what the wall is built to carry.",
+      'Lowell incorporated in 1954, and its center sits within sight of the reservoir. The Lowell State Recreation Site, a day-use park on the north shore, is a common stop for rowing and boating. Ventilation is planned into every remodel.',
     ],
     sources: [
       {
@@ -26,16 +25,8 @@ export const city: CityCopy = {
         href: 'https://city-stats.com/oregon/lowell/housing',
       },
       {
-        label: 'Built before 1970 (Censusdepth)',
-        href: 'https://censusdepth.com/cities/lowell-or',
-      },
-      {
-        label: 'City of Lowell water',
-        href: 'https://www.lowelloregon.gov/publicworks/page/water',
-      },
-      {
-        label: 'Eugene normals, NWS 1991-2020',
-        href: 'https://www.weather.gov/media/pqr/climate/2020Normals/Eugene.pdf',
+        label: 'City of Lowell',
+        href: 'https://www.lowelloregon.gov/',
       },
       {
         label: 'Lowell State Recreation Site',
@@ -62,8 +53,9 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'City of Lowell',
-    text: 'Lane County lists the City of Lowell as the building authority for addresses inside city limits. State rules call for a plumbing permit when plumbing is relocated, concealed pipe is altered, or a water heater is replaced. Shower regrouting and wall resurfacing need none. Moving a wall needs a building permit.',
+    office: 'City of Lowell, City Hall',
+    text: 'Lane County lists the City of Lowell as the building authority for addresses inside city limits. Permit applications are taken at City Hall, 107 E. Third St., phone 541-937-2157. Relocating plumbing, altering concealed piping or replacing a water heater needs a plumbing permit under state rules. Moving a wall needs a building permit.',
+    href: 'https://www.lowelloregon.gov/',
   },
   faqs: [
     {
@@ -80,7 +72,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Where do I start with a permit in Lowell?',
-      a: 'Start with the City of Lowell, which Lane County lists as the building authority for addresses inside city limits. Tell us the scope of work, such as a moved drain or a changed wall, and we will explain which permit it falls under so the schedule matches the inspections.',
+      a: 'Start at Lowell City Hall, 107 E. Third St., which Lane County lists as the building authority for addresses inside city limits. Tell us the scope of work, such as a moved drain or a changed wall, and we will explain which permit it falls under so the schedule matches the inspections.',
     },
   ],
   nearby: ['creswell-or', 'eugene-or', 'oakridge-or'],

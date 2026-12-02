@@ -1,0 +1,7 @@
+[
+  {"id":"city-hero-02","model":"seedream","aspect":"16:9","width":2048,"out":"site/cities/hero-02","prompt":"Walk-in tiled shower in a 1950s Oregon ranch bathroom, large-format porcelain walls, a glass screen, a window with fir outside. Eye-level 35mm, overcast light. No people, no text."},
+  {"id":"city-hero-03","model":"seedream","aspect":"16:9","width":2048,"out":"site/cities/hero-03","prompt":"Craftsman bathroom with painted wood trim, a tiled tub surround and a hex mosaic floor, soft north light. Eye-level 35mm. No people, no text."},
+  {"id":"city-hero-04","model":"seedream","aspect":"16:9","width":2048,"out":"site/cities/hero-04","prompt":"Mid-century bathroom with a tiled vanity wall and a curbless shower, moss green outside the window. Eye-level 35mm, calm. No people, no text."},
+  {"id":"city-hero-05","model":"seedream","aspect":"16:9","width":2048,"out":"site/cities/hero-05","prompt":"Bathroom with zellige on the walls and a glass mosaic niche, overcast Willamette Valley light. Eye-level 35mm. No people, no text."},
+  {"id":"city-hero-06","model":"seedream","aspect":"16:9","width":2048,"out":"site/cities/hero-06","prompt":"Shower with a short pony wall and a glass screen, large-format tile, a Douglas fir window. Eye-level 35mm. No people, no text."}
+]

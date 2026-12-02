@@ -9,13 +9,13 @@ export const city: CityCopy = {
     'Tile showers and bathroom remodels in Oakridge, Oregon, from Smile Tile in Creswell. A completed onyx-look porcelain shower in town. Oregon CCB #250535.',
   headline: 'Tile showers and bathroom remodels in Oakridge',
   intro:
-    'Oakridge has 3,208 residents (2020 Census) and sits 41.9 road miles from Eugene on Highway 58. Smile Tile has completed an onyx-look porcelain shower in Oakridge, with a window, a hex mosaic floor and a tiled curb, and we take tile shower and bathroom remodel work in town.',
+    'We have completed an onyx-look porcelain shower in Oakridge, with a window, a hex mosaic floor and a tiled curb. Smile Tile takes tile shower and bathroom remodel work in the town, which sits 41.9 road miles from Eugene on Highway 58.',
   localContext: {
     heading: 'Mountain houses from the 1950s',
     paragraphs: [
-      "Oakridge's median home was built in 1959, and 57.8 percent of its units are owner-occupied (2023 ACS). Work on a house of that age often means repairing water damage to wood behind the old tile before anything new goes up.",
+      "The median Oakridge home was built in 1959, and 57.8 percent of its units are owner-occupied (2023 ACS). Work on a house of that age often means repairing water damage to wood behind the old tile before anything new goes up.",
       'Snow is part of winter here. The record for a single year is 69.8 inches, set in 1964. Winter moisture is the main concern for a wet room on an outside wall, so insulation and ventilation are discussed before tile is chosen.',
-      'The city calls itself the Mountain Biking Capital of the Northwest, and its trail network draws riders through the year. Oakridge is served by a city groundwater system that supplies about 3,310 people through roughly 1,549 connections.',
+      'The city calls itself the Mountain Biking Capital of the Northwest, and its trail network draws riders through the year.',
     ],
     sources: [
       {
@@ -35,12 +35,8 @@ export const city: CityCopy = {
         href: 'https://www.extremeweatherwatch.com/cities/oakridge-or/most-yearly-snow',
       },
       {
-        label: 'Water system (RecallCheck)',
-        href: 'https://recallcheck.net/water-safety/system/316098',
-      },
-      {
-        label: 'Mountain biking in Oakridge',
-        href: 'https://www.eugenecascadescoast.org/blog/post/mountain-biking-oakridge/',
+        label: 'Oakridge, Oregon (Wikipedia)',
+        href: 'https://en.wikipedia.org/wiki/Oakridge,_Oregon',
       },
       { label: 'Smile Tile completed work and real job photos', href: routes.projects },
     ],
@@ -48,7 +44,7 @@ export const city: CityCopy = {
   commonWork: [
     {
       title: 'Walk-in tile showers',
-      text: 'Tear-out of the old tub or shower, then a walk-in tile shower with a built-in niche.',
+      text: 'Tear-out of the old tub or shower, then a walk-in tile shower built on sound framing.',
     },
     {
       title: 'Curbs and curbless floors',
@@ -64,8 +60,9 @@ export const city: CityCopy = {
     },
   ],
   permits: {
-    office: 'City of Oakridge',
-    text: "Lane County's list names the City of Oakridge as the building authority inside city limits. Relocating plumbing, altering concealed piping and replacing a water heater need a plumbing permit. Resurfacing shower walls and regrouting do not. Moving or removing a wall needs a building permit under state rules.",
+    office: 'City of Oakridge, city hall',
+    text: "Lane County's jurisdiction list names the City of Oakridge as the building authority inside city limits. Relocating plumbing, altering concealed piping and replacing a water heater need a plumbing permit under state rules. Resurfacing shower walls and regrouting do not. Moving or removing a wall needs a building permit.",
+    href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/common_building_topics/list_of_jurisdictional_boundaries',
   },
   faqs: [
     {
@@ -78,7 +75,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Do you work on houses from the 1950s?',
-      a: 'Yes. Most houses in Oakridge date from around 1959, and the bathroom is often where age shows first. We open the wall, repair wood that has taken water, and rebuild the shower on sound framing before the finish tile goes in.',
+      a: 'Yes. The median house in Oakridge dates from about 1959, and the bathroom is often where age shows first. We open the wall, repair wood that has taken water, and rebuild the shower on sound framing before the finish tile goes in.',
     },
     {
       q: 'Is a permit needed for a shower in Oakridge?',

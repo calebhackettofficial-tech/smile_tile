@@ -46,6 +46,10 @@ export default async function MosaicDesignPage({ params }: Params) {
   if (!study) notFound()
 
   const path = routes.mosaicDesign(study.slug)
+  const index = mosaicDesignStudies.findIndex((item) => item.slug === study.slug)
+  const total = mosaicDesignStudies.length
+  const prevStudy = mosaicDesignStudies[(index - 1 + total) % total]!
+  const nextStudy = mosaicDesignStudies[(index + 1) % total]!
 
   /* A design study is a CreativeWork about glass mosaic. It names no client, place or installation. */
   const creativeWork: JsonLdNode = {
@@ -106,6 +110,18 @@ export default async function MosaicDesignPage({ params }: Params) {
             },
           ]}
           cta={{ label: 'How a mosaic is made', href: routes.mosaicProcess }}
+        />
+        <TextFormatted
+          blocks={[
+            { type: 'heading', level: 2, text: 'More design studies' },
+            {
+              type: 'list',
+              items: [
+                [{ text: 'Previous: ', bold: true }, { text: prevStudy.title, href: routes.mosaicDesign(prevStudy.slug) }],
+                [{ text: 'Next: ', bold: true }, { text: nextStudy.title, href: routes.mosaicDesign(nextStudy.slug) }],
+              ],
+            },
+          ]}
         />
 
         <Prefooter

@@ -14,7 +14,7 @@ import type { RichBlock } from '@/components/site/TextFormatted'
 export const DESIGN_STUDY_LABEL = 'Design study'
 
 /** Caption for the real old-site mosaic photos. Neutral: no claim about light or the client. */
-const INSTALLED_CAPTION = 'Mosaic work photographed on an installed Smile Tile job'
+const INSTALLED_CAPTION = 'Mosaic and stone tile in a shower, from the project photos'
 
 const processImg = (name: string, alt: string): SiteImage => ({
   src: `/images/mosaic/process/${name}-1200.webp`,
@@ -68,7 +68,7 @@ export const mosaicHub = {
       {
         title: 'Light-up stained-glass panels',
         description:
-          'Leaded or fused glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes.',
+          'Leaded or fused glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes. A licensed electrician makes any connection to household wiring.',
       },
       {
         title: 'Glow-in-the-dark grout',
@@ -96,7 +96,7 @@ export const mosaicHub = {
   },
   installedHeading: 'Installed work',
   installedText:
-    'These are photographs of mosaic work from earlier Smile Tile jobs. More installed work is on the projects page.',
+    'These are photos of mosaic and stone tile in showers. More photos are on the projects page.',
   installedPhotos: [
     realPhoto('work-02-mosaic-band-pebble-floor', INSTALLED_CAPTION),
     realPhoto('work-04-stone-mosaic-niche', INSTALLED_CAPTION),
@@ -178,7 +178,7 @@ export const mosaicProcess: {
     {
       title: 'Setting',
       text: 'White thinset is combed onto the backer. Mesh sheets are pressed into it, and each sheet is checked for level and gap before the thinset cures.',
-      image: processImg('step-6-setting', 'Process illustration: white thinset combed on a backer with mosaic sheets set'),
+      image: processImg('step-6-setting', 'Process illustration: thinset combed on a backer with glass mosaic sheets set'),
     },
     {
       title: 'Grout',
@@ -187,7 +187,7 @@ export const mosaicProcess: {
     },
     {
       title: 'Light',
-      text: 'A lit panel is checked in the dark, with its LED driver and wiring tested. The panel is shown lit and unlit at the walkthrough.',
+      text: 'A lit panel is checked in the dark. A licensed electrician makes any connection to household wiring, and the LED driver is tested. The panel is shown lit and unlit at the walkthrough.',
       image: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
     },
   ],
@@ -207,15 +207,15 @@ export const mosaicProcess: {
   faqs: [
     {
       q: 'How do you cut glass for a mosaic?',
-      a: 'Glass is scored and broken or cut with wheeled nippers into small tesserae. Pieces are cut to one size within a design so the joints stay even.',
+      a: 'Glass is scored and broken or cut with wheeled nippers into small tesserae. Pieces are cut to one size within a design so the joints stay even. Cut pieces are sorted by size and colour before layout starts, so each sheet is built from the same stock.',
     },
     {
       q: 'Why is the backer waterproofed before the mosaic goes on?',
-      a: 'Water passes through grout and thinset over time. A waterproof membrane on the cement board keeps moisture out of the wall behind the glass.',
+      a: 'Water passes through grout and thinset over time. A waterproof membrane on the cement board keeps moisture out of the wall behind the glass. Seams and corners are sealed, so water that gets past the grout is stopped by the membrane rather than reaching the wall.',
     },
     {
       q: 'Can a light-up panel be added to an existing wall?',
-      a: 'Sometimes. It depends on the wall, the framing and whether a new circuit is needed. The wall is opened and inspected first, and any permit is confirmed at the design stage.',
+      a: 'Sometimes. It depends on the wall, the framing and whether a new circuit is needed. The wall is opened and inspected first, and any permit is confirmed at the design stage. A licensed electrician makes any connection to household wiring.',
     },
   ],
   prefooterHeading: 'Send a sketch or a photo of the wall.',
@@ -275,10 +275,10 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
       { label: 'Glass type', value: 'Green and amber glass tesserae, with a frosted diffuser behind the niche back' },
       { label: 'Grout', value: 'Sanded grout in a warm grey' },
       { label: 'Size', value: '1/2 in. (13 mm) tesserae on 12 in. (305 mm) mesh sheets' },
-      { label: 'Setting', value: 'White thinset; recessed LED channel and low-voltage driver' },
+      { label: 'Setting', value: 'White thinset; recessed LED channel and low-voltage driver. A licensed electrician makes any connection to household wiring' },
     ],
     whereItWorks: ['Shower niche, back wall', 'Wall beside a shower bench'],
-    hero: designHero('forest-canopy-niche', 'Design study: a lit glass mosaic niche in an Oregon bathroom'),
+    hero: designHero('forest-canopy-niche', 'Design study: a lit glass mosaic niche in a bathroom'),
     details: [
       designDetail('forest-canopy-niche', 1, 'Design study: green and amber mosaic at a niche edge with a light channel'),
       designDetail('forest-canopy-niche', 2, 'Design study: a lit shower niche with leaf-pattern glass and a matching shelf edge'),
@@ -331,7 +331,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
     title: 'Sunrise: a fan of glass over a kitchen range',
     metaTitle: 'Sunrise glass backsplash, design study',
     metaDescription:
-      'A design study for a kitchen backsplash of orange, yellow and cream glass mosaic in a fan over the range. Shows glass art in a kitchen.',
+      'A design study for a kitchen backsplash of orange, yellow and cream glass mosaic over the range. Shows glass art in a kitchen.',
     shortName: 'Sunrise',
     idea: 'A fan of warm glass rises from the cooktop and fades to cream at the edges. The colours grade across the wall, so the fan reads as light coming up over the range.',
     materials: [
@@ -341,16 +341,16 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
       { label: 'Setting', value: 'White thinset on a cement backer behind the range' },
     ],
     whereItWorks: ['Kitchen backsplash behind a range', 'Wall beside a sink'],
-    hero: designHero('sunrise-backsplash', 'Design study: a fan of glass over a kitchen range'),
+    hero: designHero('sunrise-backsplash', 'Design study: a warm glass mosaic gradient over a kitchen range'),
     details: [
-      designDetail('sunrise-backsplash', 1, 'Design study: a glass mosaic fan with graded orange to cream tesserae'),
-      designDetail('sunrise-backsplash', 2, 'Design study: a kitchen backsplash edge beside a window'),
+      designDetail('sunrise-backsplash', 1, 'Design study: a glass mosaic with graded orange to cream tesserae'),
+      designDetail('sunrise-backsplash', 2, 'Design study: a grey-blue glass fan on a kitchen backsplash beside a window'),
     ],
   },
   {
     slug: 'leaded-light-panel',
     title: 'Leaded light: a backlit stained-glass shower window',
-    metaTitle: 'Leaded light backlit shower window, design study',
+    metaTitle: 'Leaded light shower window, design study',
     metaDescription:
       'A design study for a backlit leaded stained-glass panel set in a tiled shower wall, lit by low-voltage LED. Shows a light-up panel in a bathroom.',
     shortName: 'Leaded light',
@@ -359,7 +359,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
       { label: 'Glass type', value: 'Amber, blue and clear leaded stained glass in a frame' },
       { label: 'Grout', value: 'Sanded grout in a warm grey around the frame' },
       { label: 'Size', value: 'Panel 24 in. by 36 in. (610 mm by 914 mm)' },
-      { label: 'Setting', value: 'Recessed in a framed opening; low-voltage LED, driver and wiring to code' },
+      { label: 'Setting', value: 'Recessed in a framed opening; low-voltage LED. A licensed electrician makes any connection to household wiring' },
     ],
     whereItWorks: ['Shower wall, above the bench', 'Wall beside a window in a bathroom'],
     hero: designHero('leaded-light-panel', 'Design study: a backlit stained-glass shower window'),

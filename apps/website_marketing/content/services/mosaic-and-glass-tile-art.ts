@@ -31,7 +31,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Glass options',
-      text: 'Clear, opalescent, textured and bevelled glass are all available. The choice depends on how much light the panel should pass.',
+      text: 'Clear, opalescent, textured and beveled glass are all available. The choice depends on how much light the panel should pass.',
     },
   ],
   process: [
@@ -67,7 +67,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Stained glass',
-      text: 'Coloured glass cut to pattern and assembled into a panel. Glass type and frame are chosen for the light and the wall.',
+      text: 'Colored glass cut to pattern and assembled into a panel. Glass type and frame are chosen for the light and the wall.',
     },
     {
       title: 'Glow-in-the-dark grout',
@@ -81,7 +81,7 @@ export const service: ServiceCopy = {
   faqs: [
     {
       q: 'Can you design art specific to my shower?',
-      a: 'Yes. Each piece is designed for one wall or floor, using the room’s dimensions and the light that reaches it. Designs are shared for approval before glass is cut. The owner chooses subjects and colours, and we say which designs work in mosaic and which work better as a panel.',
+      a: 'Yes. Each piece is designed for one wall or floor, using the room’s dimensions and the light that reaches it. Designs are shared for approval before glass is cut. The owner chooses subjects and colors, and we say which designs work in mosaic and which work better as a panel.',
     },
     {
       q: 'Does glass mosaic work on a shower floor?',

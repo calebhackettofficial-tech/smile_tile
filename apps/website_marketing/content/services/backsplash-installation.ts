@@ -20,7 +20,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Layout and pattern',
-      text: 'The layout is set from the centre of the wall and the counter edge, so cut tiles fall at the ends rather than behind the range. Stacked, running bond and herringbone patterns are laid out dry first.',
+      text: 'The layout is set from the center of the wall and the counter edge, so cut tiles fall at the ends rather than behind the range. Stacked, running bond and herringbone patterns are laid out dry first.',
     },
     {
       title: 'Backsplash art',
@@ -42,7 +42,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Design and tile selection',
-      text: 'We agree on the pattern, the tile and the grout colour. Samples are held against the counter and checked under the kitchen’s light.',
+      text: 'We agree on the pattern, the tile and the grout color. Samples are held against the counter and checked under the kitchen’s light.',
     },
     {
       title: 'Demo and repair',

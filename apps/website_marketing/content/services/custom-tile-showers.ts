@@ -3,7 +3,7 @@ import { site } from '@/lib/site'
 
 export const service: ServiceCopy = {
   slug: 'custom-tile-showers',
-  metaTitle: 'Custom Tile Showers in Eugene and Lane County',
+  metaTitle: 'Custom Tile Showers in Lane County, Oregon',
   metaDescription:
     'Custom tile showers built in Lane County by Smile Tile: curbless entries, niches, benches, grab bars and full waterproofing. Oregon CCB #' + site.license.number + '.',
   headline: 'Custom tile showers',

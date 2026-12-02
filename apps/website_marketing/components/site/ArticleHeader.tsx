@@ -13,6 +13,7 @@
 
 import { Link } from '@otesse/design-system'
 import NextLink from 'next/link'
+import type { ReactNode } from 'react'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
@@ -38,6 +39,8 @@ export type ArticleHeaderProps = {
   backHref?: string
   /** Default "Posted by". */
   postedByLabel?: string
+  /** Line under the title (updated date, reading time, author). */
+  details?: ReactNode
 }
 
 export function ArticleHeader({
@@ -50,6 +53,7 @@ export function ArticleHeader({
   backLabel = '← Back to Articles',
   backHref = routes.blog,
   postedByLabel = 'Posted by',
+  details,
 }: ArticleHeaderProps) {
   const hasImage = mediaLabel !== undefined || image !== undefined
   return (
@@ -67,6 +71,7 @@ export function ArticleHeader({
       <div className={c('inner')}>
         <div className={c('left')}>
           <h1 className={c('title')}>{title}</h1>
+          {details ? <div className={c('details')}>{details}</div> : null}
           <Link
             href={backHref}
             color="inherit"
@@ -78,9 +83,11 @@ export function ArticleHeader({
           </Link>
         </div>
         <div className={c('right')}>
-          <p className={c('meta')}>
-            {formatShortDate(date)} · {postedByLabel} {authorName}
-          </p>
+          {details ? null : (
+            <p className={c('meta')}>
+              {formatShortDate(date)} · {postedByLabel} {authorName}
+            </p>
+          )}
           <BlogTags tags={tags} />
         </div>
       </div>

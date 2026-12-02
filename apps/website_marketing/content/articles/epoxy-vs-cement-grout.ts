@@ -1,17 +1,62 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'epoxy-vs-cement-grout',
   title: 'Epoxy vs Cement Grout for Showers: Which to Choose',
   date: '2026-09-16',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Grout' }],
+  tags: [{ label: 'Materials' }, { label: 'Showers' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'epoxy grout vs cementitious grout',
+  updated: '2026-12-02',
+  takeaways: [
+    'Cement grout suits most showers, and epoxy grout suits wet floors that must resist water and stains for years.',
+    'Epoxy is essentially impervious to water and needs no sealing, but it works fast and is harder to clean off the tile.',
+    'Either grout works when a waterproof membrane sits under the tile, because grout cracks and the membrane is what stops water.',
+  ],
+  faq: [
+    {
+      question: 'Is epoxy grout better than cement grout in a shower?',
+      answer:
+        'Epoxy grout resists water and stains better and does not need sealing, so it suits a shower floor or a wall that gets daily spray. Sealed high-performance cement grout works in the same places if the owner will reseal it. Epoxy is the lower-maintenance route, and cement is the lower-cost route.',
+    },
+    {
+      question: 'What is the difference between epoxy and cement grout?',
+      answer:
+        'Cement grout is sand, cement, and water, with polymers in better products. It is porous, so it must be sealed. Epoxy grout is a two-part resin that is essentially impervious to water and resists stains far better. It is harder to mix, works fast, and is harder to clean off the tile.',
+    },
+    {
+      question: 'Does epoxy grout need to be sealed?',
+      answer:
+        'No. Epoxy does not absorb water, so it skips the sealing step. Cement grout should be sealed after it cures and resealed on the schedule the product data sheet lists. Clean both with a pH-neutral cleaner, and avoid acid cleaners, which etch cement grout and can dull epoxy.',
+    },
+    {
+      question: 'Should I use sanded or unsanded grout?',
+      answer:
+        'Use sanded grout for floor tile and for joints wider than about 1/8 inch, and unsanded grout for narrower joints. Unsanded grout is the usual choice for wall tile and for glass or polished stone, where sand would scratch the face. It shrinks more, so it cracks in a wide joint.',
+    },
+    {
+      question: 'Why is epoxy grout harder to install?',
+      answer:
+        'Epoxy has a short working time and sticks to the tile face, so the installer must move quickly and wipe it clean before it sets. Residue dries hard. A test area on a sample board or a hidden section of wall shows whether the crew can keep up with the mix.',
+    },
+    {
+      question: 'Does glow-in-the-dark grout work?',
+      answer:
+        'Yes, as an accent. It is ordinary grout with a photoluminescent additive that stores light and releases it slowly in the dark, so it is a night marker and not a light source. The additive works only with grouts the maker approves, and a sealer that blocks ultraviolet light can stop it from charging.',
+    },
+    {
+      question: 'What grout is best for a damp Willamette Valley shower?',
+      answer:
+        'Epoxy is the strongest choice for a shower floor and for a wall sprayed every morning, and a sealed high-performance cement grout works if the owner will reseal it. Either way, the membrane under the tile does the real waterproofing, and the floor needs about 1/4 inch per foot of slope to the drain.',
+    },
+  ],
   header: {
     title: post.title,
     date: post.date,
@@ -199,8 +244,9 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'The additive works only with the grouts the maker approves, and Litokol recommends Night Vision for specific Starlike EVO colors only. A sealer that blocks ultraviolet light can also stop the additive from charging, so check the sealer data sheet. Plan on a soft glow that lasts a few hours after dark, and treat it as an accent for a night walk to the shower.',
+        content: [
+          'The additive works only with the grouts the maker approves, and Litokol recommends Night Vision for specific Starlike EVO colors only. A sealer that blocks ultraviolet light can also stop the additive from charging, so check the sealer data sheet. Plan on a soft glow that lasts a few hours after dark, and treat it as an accent for a night walk to the shower. See ', { text: 'glass mosaic tile showers', href: routes.article('glass-mosaic-tile-showers') }, ' for glow grout in a mosaic.',
+        ],
       },
       {
         type: 'heading',
@@ -210,13 +256,13 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Choose the grout after the membrane, slope and drain are right, because the grout cannot fix a leak. Then match the grout to the joint width, the tile face and how much cleaning the household will do. A sealed high-performance cement grout is the lower-cost route, and epoxy is the lower-maintenance route. For a shower in the Willamette Valley, a bathroom remodel guide covers the wider scope, and the ',
+          'Choose the grout after the ', { text: 'membrane', href: routes.article('shower-waterproofing-explained') }, ', slope and drain are right, because the grout cannot fix a leak. Then match the grout to the joint width, the tile face and how much cleaning the household will do. A sealed high-performance cement grout is the lower-cost route, and epoxy is the lower-maintenance route. For a shower in the Willamette Valley, the ', { text: 'bathroom remodel cost guide', href: routes.article('bathroom-remodel-cost-lane-county') }, ' covers the wider scope, and the ',
           { text: 'custom tile showers service', href: routes.service('custom-tile-showers') },
           ' page shows how Smile Tile handles the grout and the membrane together.',
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -225,7 +271,7 @@ export const content: Omit<ArticleContent, 'related'> = {
         content: [
           'In Creswell and the other Lane County cities, a shower with a new drain, valve or membrane may need a building permit. The ',
           { text: 'Oregon bathroom permit guide', href: routes.article('bathroom-remodel-permit-oregon') },
-          ' lists the office for each city. Smile Tile is a licensed Oregon contractor, CCB #250535. Call 541-914-1249 to talk through grout choice and the shower build.',
+          ' lists the office for each city. Smile Tile is a licensed Oregon contractor, CCB #' + site.license.number + '. Call ' + site.phone.display + ' to talk through grout choice and the shower build.',
         ],
       },
     ],

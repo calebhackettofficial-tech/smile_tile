@@ -1,22 +1,67 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'shower-waterproofing-explained',
   title: 'Shower Waterproofing: Membranes and Flood Tests',
   date: '2026-07-14',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Showers' }, { label: 'Guides' }],
+  tags: [{ label: 'Showers' }, { label: 'Materials' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'shower waterproofing',
+  updated: '2026-12-02',
+  takeaways: [
+    'Shower waterproofing is the layer behind the tile that stops water from reaching the wall and floor framing, because tile and grout are not waterproof.',
+    'Three methods do the job: a mortar bed with a sheet liner, a sheet membrane, or a liquid-applied membrane.',
+    'Every method needs a flood test of at least 24 hours before tile goes on.',
+  ],
+  faq: [
+    {
+      question: 'What is shower waterproofing?',
+      answer:
+        'Shower waterproofing is the layer under the tile that keeps water out of the wall cavity and subfloor, drains the water that does get through back to the drain, and stays intact through years of heat, cold, and movement. Tile and grout do not do this job, because grout is porous.',
+    },
+    {
+      question: 'What are the types of shower waterproofing?',
+      answer:
+        'There are three: a mortar bed with a sheet liner, a sheet membrane bonded with thinset, and a liquid-applied membrane that is painted, rolled, or troweled on. Liquid systems suit odd shapes like curved walls and benches. Mortar beds are the traditional method and take the most time.',
+    },
+    {
+      question: 'What is a shower flood test?',
+      answer:
+        'A flood test fills the shower pan with water, marks the level, and leaves it for at least 24 hours before checking the level and the ceiling below. A drop in level, a damp spot, or a stain means the membrane needs repair before tile goes on.',
+    },
+    {
+      question: 'What is ANSI A118.10?',
+      answer:
+        'ANSI A118.10 sets the performance requirements for bonded waterproof membranes under thin-set tile. Look for that rating on the product data sheet, and check that the installation follows the manufacturer and the Tile Council of North America Handbook detail.',
+    },
+    {
+      question: 'Where do shower waterproofing failures happen?',
+      answer:
+        'Most failures happen at the drain, at the corner where the wall meets the curb, and at niches and valves, not in the middle of a flat wall. Seams, corners, and penetrations decide how well the layer works. Niches, benches, and curbless floors need special care.',
+    },
+    {
+      question: 'What are the signs of failed shower waterproofing?',
+      answer:
+        'Signs include cracked or darkened grout at the floor-to-wall joint, hollow-sounding or shifted tile, a soft floor near the shower, a sagging ceiling below, stains or a musty smell in nearby rooms, and rust or dark wood at the base. The signs show up slowly.',
+    },
+    {
+      question: 'How long does a liquid membrane take to cure?',
+      answer:
+        'Check the product data sheet, because cure time depends on the product, temperature, and humidity. Many products need a day or more, and longer in cold or damp rooms. Tiling early traps moisture under the tile, so wait for the cure before the flood test.',
+    },
+  ],
   header: {
     title: 'Shower Waterproofing: Membranes and Flood Tests',
     date: '2026-07-14',
     authorName: 'Smile Tile',
-    tags: [{ label: 'Showers' }, { label: 'Guides' }],
+    tags: [{ label: 'Showers' }, { label: 'Materials' }],
     mediaLabel: 'Tile shower floor with membrane being brushed on, morning light',
   },
   summary: {
@@ -147,13 +192,15 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'A niche is a hole in the wall, and every hole is a place where water can get behind the tile. The membrane has to cover the back and sides of the niche and meet the wall membrane at each joint. The niche sill is a horizontal ledge, so it needs a slope toward the shower, or it will hold water and wick it into the grout.',
+        content: [
+          'A niche is a hole in the wall, and every hole is a place where water can get behind the tile. The membrane has to cover the back and sides of the niche and meet the wall membrane at each joint. The niche sill is a horizontal ledge, so it needs a slope toward the shower, or it will hold water and wick it into the grout. See the ', { text: 'shower niche guide', href: routes.article('shower-niche-guide') }, '.',
+        ],
       },
       {
         type: 'paragraph',
-        content:
-          'A bench is a horizontal surface inside the wall. Its top and its joint with the wall need the same care as the floor. A curbless, or zero-entry, floor has no curb to hold water in, so the slope has to be built into the subfloor and the drain has to sit at the lowest point. Rebuilding a curbless floor after a leak is harder than building it right the first time.',
+        content: [
+          'A bench is a horizontal surface inside the wall. Its top and its joint with the wall need the same care as the floor. A curbless, or zero-entry, floor has no curb to hold water in, so the slope has to be built into the subfloor and the drain has to sit at the lowest point. Rebuilding a curbless floor after a leak is harder than building it right the first time. See ', { text: 'shower bench ideas', href: routes.article('shower-bench-ideas') }, ' and the ', { text: 'curbless shower guide', href: routes.article('curbless-shower-guide') }, '.',
+        ],
       },
       {
         type: 'heading',
@@ -212,11 +259,12 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'The membrane is a small part of the cost. The bigger drivers are how much of the shower has to come out, how much framing needs repair, and how many niches, benches and curbless transitions the design includes. A simple tile-over-membrane shower with no rot costs far less to waterproof than a shower with a bench, two niches and a repaired floor. Ask for the scope in writing, with the flood test listed as a line item.',
+        content: [
+          'The membrane is a small part of the cost. The bigger drivers are how much of the shower has to come out, how much framing needs repair, and how many niches, benches and curbless transitions the design includes. A simple tile-over-membrane shower with no rot costs far less to waterproof than a shower with a bench, two niches and a repaired floor. Ask for the scope in writing, with the flood test listed as a line item. For whole-bathroom numbers, see the ', { text: 'bathroom remodel cost guide', href: routes.article('bathroom-remodel-cost-lane-county') }, '.',
+        ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -235,8 +283,8 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.oregon.gov/bcd',
             external: true,
           },
-          '. For a shower in your city, check the permit page before the demolition starts. Smile Tile works across Lane County. Call 541-914-1249 to talk through a shower, or ',
-          { text: 'request a quote', href: routes.contact },
+          '. For a shower in your city, check the permit page before the demolition starts. Smile Tile works across Lane County. Call ' + site.phone.display + ' to talk through a shower, or ',
+          { text: 'send your project details', href: routes.contact },
           '.',
         ],
       },

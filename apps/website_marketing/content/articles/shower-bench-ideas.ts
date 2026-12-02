@@ -2,6 +2,7 @@ import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost, BlogTag } from '@/components/site/BlogIndexShared'
 import type { RichBlock, RichInline } from '@/components/site/TextFormatted'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 const SLUG = 'shower-bench-ideas'
 const TITLE = 'Shower Bench Ideas: Built-In, Floating and Corner'
@@ -97,9 +98,9 @@ const blocks: RichBlock[] = [
     'A common build is a 16 inch deep seat set at 18 inches. Check the height from the finished floor, not the subfloor. Tile and the mortar bed add height, so a seat framed to 17 inches on the rough floor can finish too low.'
   ),
   H2('Materials'),
-  P(
-    'A bench is only as good as the layers under the tile. Choose the waterproof system first, then the seat finish.'
-  ),
+  P([
+    'A bench is only as good as the layers under the tile. Choose the waterproof system first, then the seat finish. For the methods, read ', { text: 'shower waterproofing explained', href: routes.article('shower-waterproofing-explained') }, '.',
+  ]),
   UL(
     [
       { text: 'Membrane:', bold: true },
@@ -118,8 +119,8 @@ const blocks: RichBlock[] = [
       ' tile, stone, or a solid-surface slab. A solid cap needs its own waterproofed edge where it meets the wall.',
     ]
   ),
-  P(
-    'Mosaic and glass tile suit a bench well. Small pieces follow curves and make the seat edge look deliberate. A large-format tile needs a flatter base and a tighter layout to avoid lippage at the edge. Smile Tile works in custom mosaic and glass tile, so a bench can carry the wall pattern across the seat.'
+  P([
+    'Mosaic and glass tile suit a bench well. Small pieces follow curves and make the seat edge look deliberate. A large-format tile needs a flatter base and a tighter layout to avoid lippage at the edge. Smile Tile works in custom mosaic and glass tile, so a bench can carry the wall pattern across the seat. See the ', { text: 'mosaic and glass tile art service', href: routes.service('mosaic-and-glass-tile-art') }, '.']
   ),
   P(
     'Cost follows the work. A built-in bench adds the most framing and waterproofing. A floating bench adds blocking. Plumbing or wiring moves add more. A site visit gives the real number for a shower.'
@@ -145,7 +146,7 @@ const blocks: RichBlock[] = [
     ]
   ),
   P([
-    'Plan the bench, the niche, and the grab bar on one framing drawing. Adding a bar after the tile is set means cutting into finished work. To plan a bench for your shower, ',
+    'Plan the bench, the niche, and the grab bar on one framing drawing. Adding a bar after the tile is set means cutting into finished work. For a level entry that pairs with a bench, see the ', { text: 'curbless shower guide', href: routes.article('curbless-shower-guide') }, '. To plan a bench for your shower, ',
     { text: 'contact Smile Tile', href: routes.contact },
     '.',
   ]),
@@ -161,6 +162,50 @@ export const post: BlogPost = {
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'shower bench ideas',
+  updated: '2026-12-02',
+  takeaways: [
+    'A built-in bench is the sturdiest shower seat: framed, sloped, waterproofed, and set 17 to 19 inches above the finished floor.',
+    'The seat top needs a 1/4 inch per foot fall toward the shower, with membrane over every surface.',
+    'Most benches are 15 to 16 inches deep, and the seat reaches to within 3 inches of the compartment entry.',
+  ],
+  faq: [
+    {
+      question: 'How high should a shower bench be?',
+      answer:
+        'A shower bench seat is 17 to 19 inches above the finished floor, per the US Access Board guide. A common build is a 16 inch deep seat set at 18 inches. Measure from the finished floor, not the subfloor, because tile and the mortar bed add height.',
+    },
+    {
+      question: 'How deep should a shower bench be?',
+      answer:
+        'The front edge of a rectangular seat sits 15 to 16 inches from the wall, and the rear edge sits no more than 2 1/2 inches from the wall. The seat reaches to within 3 inches of the compartment entry. Tile and membrane add thickness, so frame to the finished dimensions.',
+    },
+    {
+      question: 'Does a shower bench need a slope?',
+      answer:
+        'Yes. Water must reach the drain, so the bench top falls 1/4 inch per foot toward the shower interior. ANSI A108.01 says all horizontal ledges on tubs and showers, including seats, shall be sloped. A flat seat top holds water against the grout joints.',
+    },
+    {
+      question: 'What is the difference between a built-in, floating, and corner shower bench?',
+      answer:
+        'A built-in bench is a framed or mortar seat that is part of the wall and the strongest option. A floating bench is supported only from the wall on solid blocking and keeps the floor clear. A corner bench is a triangular or quarter-round seat that fills an otherwise unused corner.',
+    },
+    {
+      question: 'How much weight can a shower bench hold?',
+      answer:
+        'An accessible seat and its mounting must withstand a 250 pound force at any point, per the US Access Board guide. A built-in bench holds full body weight on its own structure. A floating bench depends on solid blocking between the studs, fastened with corrosion-resistant hardware.',
+    },
+    {
+      question: 'What is a shower bench made from?',
+      answer:
+        'A bench uses a sheet or liquid-applied membrane tied into the pan membrane, cement backer board over the framing, polymer-modified thinset, and a seat cap of tile, stone, or solid-surface slab. Standard drywall and exposed plywood do not belong in a wet compartment.',
+    },
+    {
+      question: 'Where should grab bars go near a shower bench?',
+      answer:
+        'Mount grab bars 33 to 36 inches above the floor, measured to the top of the gripping surface, into blocking and not into backer board alone. Keep them clear of the seat front. Plan the bench, the niche, and the bar on one framing drawing before the walls close.',
+    },
+  ],
   header: {
     title: TITLE,
     date: DATE,
@@ -187,7 +232,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   body: {
     blocks,
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -198,7 +243,7 @@ export const content: Omit<ArticleContent, 'related'> = {
           href: 'https://www.weather.gov/media/pqr/climate/2020Normals/Eugene.pdf',
           external: true,
         },
-        '). A bench in a damp room needs its membrane tied in before the first tile goes up. Call Smile Tile at 541-914-1249 to plan a bench in Creswell, Eugene, or anywhere in the county.',
+        '). A bench in a damp room needs its membrane tied in before the first tile goes up. Call Smile Tile at ' + site.phone.display + ' to plan a bench in Creswell, Eugene, or anywhere in the county.',
       ]),
     ],
   },

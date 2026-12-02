@@ -1,17 +1,62 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'curbless-shower-guide',
   title: 'Curbless Shower Guide: Drains, Slope and Floors',
   date: '2026-08-18',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Showers' }, { label: 'Accessibility' }],
+  tags: [{ label: 'Showers' }, { label: 'Planning' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'curbless shower',
+  updated: '2026-12-02',
+  takeaways: [
+    'A curbless shower sits level with the bathroom floor, so the sloped floor, the drain, and the membrane do the work a curb would do.',
+    'Builders get the level floor by recessing the subfloor, or by building a thin sloped tray on the existing subfloor, 7/8 inch at its thinnest.',
+    'Tile needs a slope of 1/4 inch per foot toward the drain, and the membrane should be flood tested before tile goes down.',
+  ],
+  faq: [
+    {
+      question: 'What is a curbless shower?',
+      answer:
+        'A curbless shower has no raised lip at the entry, so you walk straight in from the bathroom floor. Contractors also call it a zero entry shower. The floor must slope to a drain, the water must stay in the room, and the subfloor must carry the change in height.',
+    },
+    {
+      question: 'How is a curbless shower built?',
+      answer:
+        'Builders use one of two methods. A recessed floor lowers the shower area so the sloped assembly sits below the finished bathroom floor. A built-up floor leaves the subfloor alone and adds a thin sloped tray on top. The joists, the drain, and the finished floor height decide which one works.',
+    },
+    {
+      question: 'How much slope does a curbless shower need?',
+      answer:
+        'Tile needs a slope of 1/4 inch per foot toward the drain. Fine Homebuilding uses that single slope for its tray, which allows large-format tile. The sloped fill sits below the waterproofing membrane, and the slope should be checked with a level and a straightedge before tile.',
+    },
+    {
+      question: 'Is a linear drain or a center drain better for a curbless shower?',
+      answer:
+        'A linear drain is the best fit for a curbless entry because it allows a single-plane slope and large tiles. It costs more, and its channel needs regular cleaning. A center drain costs less and suits small mosaic tile, but water control at a curbless entry is harder.',
+    },
+    {
+      question: 'How does a curbless shower keep water in the bathroom?',
+      answer:
+        'The waterproofing layer does the job a curb used to do. Sheet or liquid-applied membranes lap onto the wall membrane and the drain flange, and a flood test confirms the pan holds water. A glass door with a sweep, or a wall return at the entry, keeps water on the tile.',
+    },
+    {
+      question: 'Is a curbless shower good for accessibility?',
+      answer:
+        'Yes. A zero threshold removes the step, so a wheelchair can roll in and a walker or cane can move in without lifting a foot. Clearance matters too, since a wheelchair user needs a 60 inch circle of clear floor to turn. Add grab bar blocking in the framing before the wall board.',
+    },
+    {
+      question: 'Does a curbless shower need a permit in Lane County?',
+      answer:
+        'Usually, because a curbless shower changes the drain, the floor, and often the framing. Plumbing work needs a permit and inspection in most Lane County cities, and the office depends on the address. Eugene runs plumbing trade permits through eBuild. The Oregon permit guide lists each city.',
+    },
+  ],
   header: {
     title: post.title,
     date: post.date,
@@ -170,8 +215,9 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'Grab bars belong in the framing. Blocking added before the wall board costs little. Adding it later means opening finished tile. Benches, folding seats and handheld shower heads help, and none of them needs to look like a clinic.',
+        content: [
+          'Grab bars belong in the framing. Blocking added before the wall board costs little. Adding it later means opening finished tile. Benches, folding seats and handheld shower heads help, and none of them needs to look like a clinic. See ', { text: 'shower bench ideas', href: routes.article('shower-bench-ideas') }, ' for heights and framing.',
+        ],
       },
       {
         type: 'paragraph',
@@ -266,14 +312,14 @@ export const content: Omit<ArticleContent, 'related'> = {
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
       {
         type: 'paragraph',
         content: [
-          'Lane County bathrooms often sit in houses from the 1950s to the 1980s. Older floors were framed before curbless entries were common, and the wet valley winter puts water into every seam that is not sealed. Smile Tile works from Creswell and across Lane County. Call 541-914-1249 to ask about a curbless floor in your house.',
+          'Lane County bathrooms often sit in houses from the 1950s to the 1980s. Older floors were framed before curbless entries were common, and the wet valley winter puts water into every seam that is not sealed. Smile Tile works from Creswell and across Lane County. Call ' + site.phone.display + ' to ask about a curbless floor in your house. For a tub being replaced, see ', { text: 'tub to shower conversion cost', href: routes.article('tub-to-shower-conversion-cost') }, '.',
         ],
       },
     ],

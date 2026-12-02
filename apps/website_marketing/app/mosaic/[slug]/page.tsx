@@ -109,7 +109,7 @@ export default async function MosaicDesignPage({ params }: Params) {
         />
 
         <Prefooter
-          heading="Send a photo of the wall you have in mind."
+          heading="Tell us about the wall you have in mind."
           mediaLabel={study.hero.alt}
           image={study.hero}
           {...quoteActions}

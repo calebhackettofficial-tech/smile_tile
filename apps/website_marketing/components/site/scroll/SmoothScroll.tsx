@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import { useEffect, useSyncExternalStore } from 'react'
 import { ScrollTrigger, gsap } from '@/lib/gsap'
 import { SCROLL_TUNING, expoOut, quartOut } from './scrollConfig'
+import { setActiveLenis } from './anchorScroll'
 import { clearSnapTargets, getSnapTargets, markSnapTargets } from './snapTargets'
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
@@ -50,6 +51,7 @@ export function SmoothScroll() {
       allowNestedScroll: true,
     })
 
+    setActiveLenis(lenis)
     const onLenisScroll = () => ScrollTrigger.update()
     const onTick = (time: number) => lenis.raf(time * 1000)
     lenis.on('scroll', onLenisScroll)
@@ -136,6 +138,7 @@ export function SmoothScroll() {
       window.clearTimeout(resizeTimer)
       lockObserver.disconnect()
       gsap.ticker.remove(onTick)
+      setActiveLenis(null)
       lenis.destroy()
       clearSnapTargets()
     }

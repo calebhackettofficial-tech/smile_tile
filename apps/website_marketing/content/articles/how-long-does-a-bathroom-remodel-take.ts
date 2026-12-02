@@ -1,22 +1,72 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'how-long-does-a-bathroom-remodel-take',
   title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
   date: '2026-09-22',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Remodeling' }, { label: 'Guides' }],
+  tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'how long does a bathroom remodel take',
+  updated: '2026-12-02',
+  takeaways: [
+    'A typical bathroom remodel takes six to 12 weeks from design meeting to walkthrough, with three to six weeks of active construction.',
+    'Tile and waterproofing take the most calendar time, because each cure period has to pass before the next step.',
+    'Order long-lead items early, and never close a wall before its rough-in inspection passes.',
+  ],
+  faq: [
+    {
+      question: 'How long does a bathroom remodel take?',
+      answer:
+        'Most full remodels take six to 12 weeks from the first design meeting to the final walkthrough, with roughly three to six weeks of active construction, per Modernize. The total depends on scope. A custom shower, rot repair, or a relocated drain adds time and inspections.',
+    },
+    {
+      question: 'What are the phases of a bathroom remodel?',
+      answer:
+        'The build runs in a fixed order: demolition, framing and rot repair, rough-in plumbing and electrical, substrate and waterproofing, a flood test of at least 24 hours, tile setting, grout and sealing, then final trim, fixtures, glass, and the final inspection. Each phase passes before the next starts.',
+    },
+    {
+      question: 'What slows down a bathroom remodel?',
+      answer:
+        'Most delays come from a short list: rot found after demolition, a failed or rescheduled inspection, late owner decisions, backordered tile or glass, wet weather that stretches cure periods, and layout changes after the walls close. Settling the design, ordering early, and booking inspections ahead controls most of them.',
+    },
+    {
+      question: 'Why is a flood test part of the schedule?',
+      answer:
+        'A flood test of at least 24 hours confirms the waterproofing holds before tile goes on. The pan is filled and held, and the level and the ceiling below are checked. The membrane needs its own cure period before the test, so the test sits inside the schedule, not after it.',
+    },
+    {
+      question: 'Do cure times change how long a remodel takes?',
+      answer:
+        'Yes. Waterproofing and grout set by chemistry, not by the crew, and each product lists a cure time on its data sheet. Cure time runs longer in cold or damp rooms. Tile and waterproofing take the most calendar time because each cure period has to pass before the next step.',
+    },
+    {
+      question: 'How long do materials take to arrive?',
+      answer:
+        'Standard fixtures and common tile often ship in days, but made-to-order tile, specialty mosaic, custom vanities, and cabinetry can each take weeks. Order them as soon as the design is approved. Shower glass is usually measured after the tile is set, so plan its delivery for the week after final tile and grout.',
+    },
+    {
+      question: 'Can you use the bathroom during a remodel?',
+      answer:
+        'Plan for the room to be out of use for the whole job. Water is shut off for stretches of each day, and the toilet and sink may be unavailable for several days during rough-in and the first tile week. Dust barriers add a little time at the start and end of each day.',
+    },
+    {
+      question: 'Does a permit affect the bathroom remodel timeline?',
+      answer:
+        'Yes. Most remodels that move plumbing, add wiring, or change framing need a permit. A plumbing or electrical permit usually adds a rough-in inspection before the walls close and a final inspection at the end. Permit timing depends on the city, so check the office before setting the schedule.',
+    },
+  ],
   header: {
     title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
     date: '2026-09-22',
     authorName: 'Smile Tile',
-    tags: [{ label: 'Remodeling' }, { label: 'Guides' }],
+    tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
     mediaLabel: 'Bathroom mid-remodel with exposed studs and new tile boxes stacked',
   },
   summary: {
@@ -129,8 +179,9 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'Waterproofing and grout set by chemistry, not by the crew. Each membrane and grout has a cure time on its data sheet, and that time is longer in cold or damp rooms. Cementitious grout has to stay damp while it cures and needs time before it takes water. Epoxy grout has its own rules. Follow the data sheet for each product, and do not seal grout or run water over it early.',
+        content: [
+          'Waterproofing and grout set by chemistry, not by the crew. Each membrane and grout has a cure time on its data sheet, and that time is longer in cold or damp rooms. Cementitious grout has to stay damp while it cures and needs time before it takes water. Epoxy grout has its own rules. Follow the data sheet for each product, and do not seal grout or run water over it early. For how membranes and flood tests work, read ', { text: 'shower waterproofing explained', href: routes.article('shower-waterproofing-explained') }, '.',
+        ],
       },
       {
         type: 'heading',
@@ -201,11 +252,11 @@ export const content: Omit<ArticleContent, 'related'> = {
             text: 'bathroom remodel permits in Oregon',
             href: routes.article('bathroom-remodel-permit-oregon'),
           },
-          '.',
+          '. For what the scope costs, see the ', { text: 'bathroom remodel cost guide', href: routes.article('bathroom-remodel-cost-lane-county') }, '.',
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -218,8 +269,8 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://pdd.eugene-or.gov/EBuild/Help/FAQ',
             external: true,
           },
-          '. Smile Tile works across Lane County and can lay out a schedule for your city. Call 541-914-1249 or ',
-          { text: 'request a quote', href: routes.contact },
+          '. Smile Tile works across Lane County and can lay out a schedule for your city through its ', { text: 'bathroom remodeling service', href: routes.service('bathroom-remodeling') }, '. Call ' + site.phone.display + ' or ',
+          { text: 'send your project details', href: routes.contact },
           '.',
         ],
       },

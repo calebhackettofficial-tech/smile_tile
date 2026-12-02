@@ -1,0 +1,67 @@
+/* Guide body layout. Reference spacing from app/globals.css tokens. */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--margin-3xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--margin-4xl) var(--margin-3xl) var(--margin-6xl);
+  box-sizing: border-box;
+}
+
+.aside {
+  position: relative;
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-4xl);
+  width: 100%;
+  max-width: 68ch;
+  min-width: 0;
+}
+
+/* Every anchor target (h2s, takeaways, questions) lands below the floating header. */
+.column [id] {
+  scroll-margin-top: 112px;
+}
+
+@media (min-width: 1180px) {
+  .layout.withToc {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 68ch);
+    column-gap: var(--margin-5xl);
+    align-items: start;
+    justify-content: center;
+    padding: var(--margin-5xl) var(--margin-4xl) var(--margin-6xl);
+  }
+
+  .withToc .aside {
+    position: sticky;
+    top: var(--margin-5xl);
+    align-self: start;
+    width: auto;
+  }
+
+  .withToc .column {
+    max-width: none;
+  }
+}
+
+@media (max-width: 1179.98px) {
+  .layout {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .layout {
+    padding: var(--margin-3xl) var(--pwx) var(--margin-6xl);
+  }
+}

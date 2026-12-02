@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { articleContentBySlug } from '@/content/pages/blog'
 import { routes, allRoutes } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/seo'
 
@@ -16,6 +17,18 @@ const LEGAL_ROUTES: readonly string[] = [
   routes.accessibility,
   routes.sitemapPage,
 ]
+
+/**
+ * A guide's lastmod is its last meaningful edit (updated), else its publish date. Other routes keep
+ * LAST_REVIEWED.
+ */
+function lastModifiedFor(route: string): Date {
+  const prefix = `${routes.blog}/`
+  const slug = route.startsWith(prefix) ? route.slice(prefix.length) : undefined
+  const content = slug ? articleContentBySlug.get(slug) : undefined
+  if (!content) return LAST_REVIEWED
+  return new Date(`${(content.updated ?? content.header.date).slice(0, 10)}T00:00:00Z`)
+}
 
 type Freshness = Pick<MetadataRoute.Sitemap[number], 'changeFrequency' | 'priority'>
 
@@ -36,7 +49,7 @@ function freshnessFor(route: string): Freshness {
 export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes.map((route) => ({
     url: absoluteUrl(route),
-    lastModified: LAST_REVIEWED,
+    lastModified: lastModifiedFor(route),
     ...freshnessFor(route),
   }))
 }

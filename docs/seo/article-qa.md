@@ -94,3 +94,40 @@ was read with WebFetch or confirmed in a search snippet from that page.
 - Creswell and Cottage Grove permit offices: the Lane County list and the city pages disagree. The
   permit article says so and tells the reader to call first. The owner should confirm with the cities.
 - Two 403 sources (JLC, Mapei) were checked by WebFetch and search snippets rather than full curl.
+
+## AEO pass, 2026-12-02 (takeaways, FAQ, links, tags)
+
+Standard: seo_strategy/seo_content/article-format.md and authoring-rules.md. Each article now carries
+`takeaways` (3 answer-first sentences, each 30 words or fewer), `faq` (7 Q&As, one plain ASCII paragraph of 30-60
+words each, questions end in "?"; word counts checked by script), `updated: '2026-12-02'` and `primaryKeyword`.
+All answer facts come from the article text or its already-cited sources; no numbers, prices or codes were added.
+
+PAA source: DataForSEO Google organic live advanced, location 2840, en, PAA click depth 1. Only "shower niche"
+returned People Also Ask (6 questions: how to put a niche in a shower, disadvantages, recommended size, do niches
+leak, are niches outdated, common mistakes). The SERP payloads were very large, so the other nine articles derive
+questions from their own H2s and the buyer questions in keyword-research.md. "Curbless shower" returned related
+searches only (ideas, installation, best, cost). Spend: 3 SERP calls, about $0.01 to $0.02 (under the cap). The
+"are niches outdated" and "disadvantages" PAA were not answered: the article has no sourced content for them.
+
+| Slug | Primary keyword | PAA source | FAQ | Internal links in body (distinct) | Tags | Left out (unsourced) |
+|---|---|---|---|---|---|---|
+| bathroom-remodel-cost-lane-county | bathroom remodel cost | H2s | 7 | permit, epoxy, waterproofing, custom-tile-showers, bathroom-remodeling, contact (added: waterproofing, bathroom-remodeling) | Costs and permits | A Lane County cost figure (none sourced) |
+| bathroom-remodel-permit-oregon | do you need a permit to remodel a bathroom | H2s | 7 | bathroom-remodeling, eugene-or, how-long, cost, contact (added: how-long, cost, contact) | Costs and permits | Permit fees (not in sources) |
+| curbless-shower-guide | curbless shower | H2s + related searches | 7 | custom-tile-showers, waterproofing, permit, bench, tub-to-shower, contact (added: bench, tub-to-shower) | Showers, Planning | Curbless cost (related search "cost"; no sourced figure in article) |
+| epoxy-vs-cement-grout | epoxy grout vs cementitious grout | H2s | 7 | custom-tile-showers, permit, cost, glass-mosaic, waterproofing (added: cost, glass-mosaic, waterproofing) | Materials, Showers | Epoxy price per pound (none sourced) |
+| glass-mosaic-tile-showers | glass mosaic tile shower | H2s | 7 | permit, mosaic-and-glass-tile-art, /mosaic, epoxy, shower-niche (added: mosaic service, /mosaic, epoxy, niche) | Mosaic and glass, Materials | Glass tile price (none sourced) |
+| how-long-does-a-bathroom-remodel-take | how long does a bathroom remodel take | H2s | 8 | permit, cost, waterproofing, bathroom-remodeling, contact (added: cost, waterproofing, bathroom-remodeling) | Planning, Costs and permits | Specific lead times in weeks (article gives "weeks" only) |
+| shower-bench-ideas | shower bench ideas | H2s | 7 | custom-tile-showers, niche, curbless, mosaic service, waterproofing, contact (added: curbless, mosaic service, waterproofing) | Showers, Planning | Bench cost (article gives none) |
+| shower-niche-guide | shower niche | DataForSEO PAA (6 questions, 5 used) | 7 | mosaic service, custom-tile-showers, cost, waterproofing, bench (added: waterproofing, bench) | Showers | Niche disadvantages, "outdated" (no sourced content) |
+| shower-waterproofing-explained | shower waterproofing | H2s | 7 | niche, bench, curbless, cost, contact (added: niche, bench, curbless, cost) | Showers, Materials | ASTM D5957 hold times (already removed in the earlier QA) |
+| tub-to-shower-conversion-cost | tub to shower conversion cost | H2s | 7 | custom-tile-showers, curbless, waterproofing, permit, contact (no link change) | Costs and permits, Showers | Tub removal price (article gives none) |
+
+H2 rewritten as a question (the paragraph after it already answers in 30-60 words): "What does a bathroom remodel
+cost in the Pacific region?", "When does a bathroom remodel need a permit?", "What size should a shower niche be?",
+"How do you frame a shower niche?". Other H2s left as topics because their first paragraph exceeds 60 words or is a
+lead-in. No body copy was rewritten.
+
+Tag mapping (lead ruling: only Showers, Costs and permits, Materials, Mosaic and glass, Planning; first tag is the
+primary topic): replaced Costs, Permits, Oregon, Remodeling, Guides, Design, Accessibility, Grout, Mosaic tile.
+
+Gates: `npx tsc --noEmit -p .` and `npx eslint content` both exit 0 from apps/website_marketing.

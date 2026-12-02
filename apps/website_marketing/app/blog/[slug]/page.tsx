@@ -2,17 +2,31 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { ArticleHeader } from '@/components/site/ArticleHeader'
+import { ArticleLayout } from '@/components/site/article/ArticleLayout'
+import {
+  ArticleDetails,
+  ArticleFaq,
+  ArticlePullQuote,
+  ArticleTakeaways,
+} from '@/components/site/article/ArticleBlocks'
 import { BlogRelatedPosts } from '@/components/site/BlogIndexShared'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { JsonLd } from '@/components/site/JsonLd'
+import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
-import { TextModule } from '@/components/site/TextModule'
-import { type ArticleContent, articleContentBySlug } from '@/content/pages/blog'
+import { articleContentBySlug, type ArticleContent } from '@/content/pages/blog'
+import { quoteActions } from '@/content/pages/cta'
+import {
+  articleHeadings,
+  articleWordCount,
+  formatArticleDate,
+  readingMinutes,
+} from '@/lib/article'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { ARTICLE_SLUGS, routes } from '@/lib/routes'
-import { articleSchema } from '@/lib/schema'
+import { articleSchema, faqPageSchema } from '@/lib/schema'
 import { socialMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -49,14 +63,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /*
- * Reference pages/articles_{slug}.html: case-study hero, textFormatted (large heading), module-text quote,
- * textFormatted with CTA, textFormatted note, related posts. ArticleHeader renders the page h1 and has no
- * isFirst prop, so no later module gets isFirst. The breadcrumb trail sits above the hero.
+ * Reference pages/articles_{slug}.html: case-study hero, then the guide column: key takeaways, summary, pull
+ * quote, body, note, questions; "On this page" sits beside it from 1180 px. Related guides and the prefooter
+ * follow. ArticleHeader renders the page h1; no later module is the page heading.
  */
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params
   const content = articleContentBySlug.get(slug)
   if (!content) notFound()
+
+  const takeaways = content.takeaways ?? []
+  const faq = content.faq ?? []
+  const updated = content.updated ?? content.header.date
+  const minutes = readingMinutes(articleWordCount(content))
+  const speakable = [
+    ...(takeaways.length > 0 ? ['#key-takeaways'] : []),
+    ...(faq.length > 0 ? ['.faq-answer'] : []),
+  ]
+  const toc = [
+    ...(takeaways.length > 0 ? [{ id: 'key-takeaways', text: 'Key takeaways' }] : []),
+    ...articleHeadings(content.body.blocks),
+    ...(faq.length > 0 ? [{ id: 'questions', text: 'Questions' }] : []),
+  ]
 
   return (
     <>
@@ -69,15 +97,37 @@ export default async function ArticlePage({ params }: Props) {
             description: articleDescription(content),
             path: routes.article(slug),
             datePublished: content.header.date,
+            dateModified: updated,
             imagePath: content.header.image?.src,
+            keywords: content.primaryKeyword,
+            speakable,
           })}
         />
-        <ArticleHeader {...content.header} />
-        <TextFormatted {...content.summary} firstSpacing />
-        <TextModule {...content.quote} />
-        <TextFormatted {...content.body} />
-        <TextFormatted {...content.note} />
+        {faq.length > 0 ? <JsonLd data={faqPageSchema(faq)} /> : null}
+        <ArticleHeader
+          {...content.header}
+          details={
+            <ArticleDetails
+              updated={formatArticleDate(updated)}
+              minutes={minutes}
+              author={content.header.authorName}
+            />
+          }
+        />
+        <ArticleLayout toc={toc}>
+          {takeaways.length > 0 ? <ArticleTakeaways items={takeaways} /> : null}
+          <TextFormatted {...content.summary} align="left" inColumn />
+          <ArticlePullQuote text={content.quote.text ?? ''} footer={content.quote.footer} />
+          <TextFormatted {...content.body} align="left" inColumn headingIds />
+          <TextFormatted {...content.note} align="left" inColumn />
+          {faq.length > 0 ? <ArticleFaq items={faq} /> : null}
+        </ArticleLayout>
         <BlogRelatedPosts {...content.related} />
+        <Prefooter
+          heading="Tell us about the room you want to change."
+          mediaLabel="Tile shower wall"
+          {...quoteActions}
+        />
       </main>
       <Footer />
     </>

@@ -92,16 +92,21 @@ export type ArticleInput = {
   /** Route path, e.g. /blog/{slug}. */
   path: string
   datePublished: string
+  /** Last meaningful edit (updated ?? date). Defaults to datePublished. */
   dateModified?: string | undefined
   /** Route path of the article's lead image, if it has one. */
   imagePath?: string | undefined
+  /** Primary keyword the guide targets. */
+  keywords?: string | undefined
+  /** CSS selectors of the parts an assistant should read aloud (key takeaways, FAQ answers). */
+  speakable?: readonly string[] | undefined
 }
 
-/** Article for a guide. The publisher is the company; no individual author is named. */
+/** Article for a guide. Author and publisher are the company; no individual is named. */
 export function articleSchema(input: ArticleInput): JsonLdNode {
-  const organization: JsonLdNode = {
+  const company: JsonLdNode = {
     '@type': 'Organization',
-    name: site.legalName,
+    name: site.name,
     url: ORIGIN,
   }
   return {
@@ -113,8 +118,23 @@ export function articleSchema(input: ArticleInput): JsonLdNode {
     datePublished: input.datePublished,
     dateModified: input.dateModified ?? input.datePublished,
     ...(input.imagePath ? { image: absoluteUrl(input.imagePath) } : {}),
-    author: organization,
-    publisher: { ...organization, '@id': BUSINESS_ID },
+    ...(input.keywords ? { keywords: input.keywords } : {}),
+    author: company,
+    publisher: {
+      '@type': 'Organization',
+      '@id': BUSINESS_ID,
+      name: site.name,
+      url: ORIGIN,
+      logo: { '@type': 'ImageObject', url: absoluteUrl('/brand/smile-tile-logo.svg') },
+    },
+    ...(input.speakable && input.speakable.length > 0
+      ? {
+          speakable: {
+            '@type': 'SpeakableSpecification',
+            cssSelector: [...input.speakable],
+          },
+        }
+      : {}),
   }
 }
 

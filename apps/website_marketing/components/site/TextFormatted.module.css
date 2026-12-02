@@ -2,6 +2,20 @@
 
 /* ---------- module ---------- */
 
+/* Inside the guide reading column (inColumn): the column supplies the width and the gaps. */
+.section.inColumn {
+  padding: 0;
+}
+
+.section.inColumn .eyebrow,
+.section.inColumn .content {
+  width: 100%;
+}
+
+.section.inColumn .eyebrow {
+  padding-right: 0;
+}
+
 .section {
   position: relative;
   width: 100%;

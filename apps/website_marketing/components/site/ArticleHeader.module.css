@@ -50,6 +50,15 @@
   width: 66.6667%;
 }
 
+.details {
+  margin-top: var(--margin-lg);
+  color: var(--color-grey2);
+}
+
+.hasImage .details {
+  color: var(--color-white);
+}
+
 .left .back {
   position: absolute;
   bottom: calc(100% + 30px);

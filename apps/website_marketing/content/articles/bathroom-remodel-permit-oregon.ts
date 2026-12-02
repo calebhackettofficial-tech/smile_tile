@@ -2,11 +2,12 @@ import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost, BlogTag } from '@/components/site/BlogIndexShared'
 import type { RichBlock, RichInline, RichSpan } from '@/components/site/TextFormatted'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 const SLUG = 'bathroom-remodel-permit-oregon'
 const TITLE = 'Bathroom Remodel Permits in Oregon: When Needed'
 const DATE = '2026-10-06'
-const TAGS: BlogTag[] = [{ label: 'Permits' }, { label: 'Oregon' }]
+const TAGS: BlogTag[] = [{ label: 'Costs and permits' }]
 
 const P = (content: RichInline): RichBlock => ({ type: 'paragraph', content })
 const H2 = (text: string): RichBlock => ({ type: 'heading', level: 2, text })
@@ -25,7 +26,7 @@ const blocks: RichBlock[] = [
   P(
     'Yes, in many cases. Oregon requires a local permit when a bathroom remodel moves or adds plumbing, adds or changes wiring, changes framing, or adds a bath fan. Replacing tile, a vanity, or a fixture in the same place usually needs no permit. This guide separates the two, explains who may do the work, and names the office that issues the permit in each Lane County city.'
   ),
-  H2('When a bathroom remodel needs a permit'),
+  H2('When does a bathroom remodel need a permit?'),
   P([
     'The Oregon Building Codes Division (BCD) explains which work needs a local permit on homes. Moved plumbing, new or altered wiring, and changes to structure all need one. The BCD guide is the state baseline (',
     EXT('Oregon BCD permit guide', BCD_URL),
@@ -63,7 +64,7 @@ const blocks: RichBlock[] = [
   P([
     'A contractor who does residential remodel work needs a CCB license. The CCB requires the license number on everything from business cards to written bids and contracts. A written contract is required once a residential job exceeds $2,000 (',
     EXT('Oregon CCB', CCB_URL),
-    '). Smile Tile’s CCB number is 250535. Check any contractor’s license on the CCB site before you sign.',
+    '). Smile Tile’s CCB number is ' + site.license.number + '. Check any contractor’s license on the CCB site before you sign.',
   ]),
   H3('Homeowner exemptions'),
   P([
@@ -147,7 +148,7 @@ const blocks: RichBlock[] = [
     'Who schedules the inspections, and what must be open for each one, such as the rough-in before the walls close.'
   ),
   P(
-    'The answers shape the schedule. A trade permit with no plan review can move faster than a building permit that needs drawings, so ask early and build the inspection dates into the plan.'
+    ['The answers shape the schedule. A trade permit with no plan review can move faster than a building permit that needs drawings, so ask early and build the inspection dates into the plan. The ', { text: 'bathroom remodel timeline', href: routes.article('how-long-does-a-bathroom-remodel-take') }, ' shows where inspections fall.']
   ),
   H2('Timing, inspections, and unpermitted work'),
   P([
@@ -155,9 +156,11 @@ const blocks: RichBlock[] = [
     EXT('Oregon BCD', BCD_URL),
     ').',
   ]),
-  P(
-    'Work done without a required permit can be fined, and the building official can require the work to be opened for inspection or removed. Pulling the permit before demolition avoids that risk and the cost of reopening finished walls.'
-  ),
+  P([
+    'Work done without a required permit can be fined, and the building official can require the work to be opened for inspection or removed. Pulling the permit before demolition avoids that risk and the cost of reopening finished walls. For what a remodel costs, see the ',
+    { text: 'bathroom remodel cost guide', href: routes.article('bathroom-remodel-cost-lane-county') },
+    '.',
+  ]),
 ]
 
 export const post: BlogPost = {
@@ -170,6 +173,50 @@ export const post: BlogPost = {
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'do you need a permit to remodel a bathroom',
+  updated: '2026-12-02',
+  takeaways: [
+    'Yes, Oregon requires a local permit when a bathroom remodel moves plumbing, adds wiring, changes framing, or adds a bath fan.',
+    'New tile, a vanity, or fixtures in the same place usually need no permit.',
+    'Contractors need a CCB license. Homeowners doing their own work are exempt from the license, but not from the permit or the inspection.',
+  ],
+  faq: [
+    {
+      question: 'Do you need a permit to remodel a bathroom in Oregon?',
+      answer:
+        'Yes, in many cases. Oregon requires a local permit when a remodel moves or adds plumbing, adds or changes wiring, changes framing, or adds a bath fan. Replacing tile, a vanity, or a fixture in the same place usually needs no permit.',
+    },
+    {
+      question: 'What bathroom work does not need a permit?',
+      answer:
+        'Most finish work is exempt. Applying paint, paper, or tile to walls, floors, and ceilings is exempt, as is replacing a sink, toilet, faucet, or shower head that is not concealed in a wall. Like-for-like outlets, switches, and light fixtures are exempt too. Exempt work must meet every condition of its exemption.',
+    },
+    {
+      question: 'Can a homeowner do their own bathroom remodel in Oregon?',
+      answer:
+        'A homeowner can be exempt from the contractor license, but not from the permit, the inspection, or the code. ORS 701.010 covers a person doing work on property they own. Electrical and plumbing work carries its own rules on who may perform it, so call the issuing office first.',
+    },
+    {
+      question: 'Does a contractor need a license for a bathroom remodel in Oregon?',
+      answer:
+        'Yes. A contractor doing residential remodel work needs a Construction Contractors Board license, and the number must appear on bids, contracts, and business cards. A written contract is required once a residential job exceeds $2,000. Check any contractor license on the CCB site before you sign.',
+    },
+    {
+      question: 'Which office issues bathroom permits in Lane County?',
+      answer:
+        'It depends on the city. Lane County Building Safety issues permits for most of the county, while Eugene and Springfield issue their own. Veneta contracts permit services to Cottage Grove, and Dunes City files through Oregon ePermitting. Call the office first, because hours and online systems change.',
+    },
+    {
+      question: 'How long does a bathroom permit last in Oregon?',
+      answer:
+        'A permit expires if work does not start within 180 days of issue. Once work starts, it expires if work is suspended or abandoned for 180 days or more. Keep the permit and approved plans on site for the inspector.',
+    },
+    {
+      question: 'What happens if you skip a required bathroom permit?',
+      answer:
+        'Work done without a required permit can be fined, and the building official can require the work to be opened for inspection or removed. Pulling the permit before demolition avoids that risk and the cost of reopening finished walls.',
+    },
+  ],
   header: {
     title: TITLE,
     date: DATE,
@@ -196,14 +243,14 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   body: {
     blocks,
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
       P([
         'Lane County cities differ on which office issues a permit. The ',
         EXT('county jurisdiction list', LANE_LIST_URL),
-        ' is the starting point, and the city’s own office confirms the details. Call Smile Tile at 541-914-1249 and we will tell you which office handles your address before any drawings are made.',
+        ' is the starting point, and the city’s own office confirms the details. Call Smile Tile at ' + site.phone.display + ' and we will tell you which office handles your address before any drawings are made. You can also ', { text: 'send your project details', href: routes.contact }, '.',
       ]),
     ],
   },

@@ -1,8 +1,8 @@
 'use client'
 
 /**
- * Building blocks shared by the blog hub (BlogIndex), the article header (ArticleHeader) and the article's
- * related posts: tag pills, the grid card, the list-view row and the card grid.
+ * Building blocks shared by the guides overview (BlogIndex), the article header (ArticleHeader) and the article's
+ * related posts: tag pills, the grid card and the card grid.
  *
  * Reference: case-study-tags (js/7fd69c0.js), case-study-card + case-studies-grid (js/45598a1.js),
  * case-study-card-list + case-studies-list (js/5f93598.js). Card hover: the square media rounds to
@@ -66,13 +66,6 @@ export function formatShortDate(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso)
   if (!m) return '--.--.--'
   return `${m[2]}.${m[3]}.${(m[1] ?? '').slice(-2)}`
-}
-
-/** "2026-10-30" -> "2026.10.30" (list row). */
-export function formatLongDate(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso)
-  if (!m) return '--.--.--'
-  return `${m[1]}.${m[2]}.${m[3]}`
 }
 
 export type BlogTagsProps = { tags: BlogTag[]; className?: string }
@@ -193,41 +186,6 @@ export function BlogCard({ post, headingLevel = 3 }: { post: BlogPost; headingLe
   )
 }
 
-export function BlogListRow({ post, headingLevel = 3 }: { post: BlogPost; headingLevel?: HeadingLevel }) {
-  const href = routes.article(post.slug)
-  const HeadingTag = headingLevel === 2 ? 'h2' : 'h3'
-  return (
-    <Card
-      variant="ghost"
-      padding="none"
-      radius="none"
-      density="compact"
-      classNames={{ root: c('listCard'), content: c('listContent'), body: c('listRow') }}
-    >
-      <div className={c('listTitleWrap')}>
-        <PlainLink href={href}>
-          <HeadingTag className={c('listTitle')}>{post.title}</HeadingTag>
-        </PlainLink>
-      </div>
-      <div className={c('listMediaWrap')}>
-        {hasPostMedia(post) ? (
-          <PlainLink href={href} className={c('listMedia')} hidden>
-            <AssetPlaceholder label="" image={post.image} sizes="48px" className={c('listAsset')} />
-          </PlainLink>
-        ) : (
-          <div className={`${c('listMedia')} ${c('listMediaEmpty')}`} />
-        )}
-      </div>
-      <p className={c('listMeta')}>
-        {formatLongDate(post.date)}
-        <br />
-        Posted by <AuthorName author={post.author} />
-      </p>
-      <BlogTags tags={post.tags} className={c('listTags')} />
-    </Card>
-  )
-}
-
 export type BlogGridProps = { posts: BlogPost[]; columns?: 3 | 4 | 5; headingLevel?: HeadingLevel }
 
 export function BlogGrid({ posts, columns = 3, headingLevel = 3 }: BlogGridProps) {
@@ -235,16 +193,6 @@ export function BlogGrid({ posts, columns = 3, headingLevel = 3 }: BlogGridProps
     <div className={`${c('grid')} ${c(`cols${columns}`)}`}>
       {posts.map((post, i) => (
         <BlogCard key={`${post.slug}-${i}`} post={post} headingLevel={headingLevel} />
-      ))}
-    </div>
-  )
-}
-
-export function BlogList({ posts, headingLevel = 3 }: { posts: BlogPost[]; headingLevel?: HeadingLevel }) {
-  return (
-    <div className={c('list')}>
-      {posts.map((post, i) => (
-        <BlogListRow key={`${post.slug}-${i}`} post={post} headingLevel={headingLevel} />
       ))}
     </div>
   )

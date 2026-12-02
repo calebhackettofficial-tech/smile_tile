@@ -1,6 +1,7 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 const slug = 'bathroom-remodel-cost-lane-county'
 
@@ -9,11 +10,55 @@ export const post: BlogPost = {
   title: 'Bathroom Remodel Cost in Lane County, Oregon',
   date: '2026-10-14',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Costs' }, { label: 'Showers' }],
+  tags: [{ label: 'Costs and permits' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'bathroom remodel cost',
+  updated: '2026-12-02',
+  takeaways: [
+    'A midrange bathroom remodel in the Pacific region cost about $27,710 in 2025, and a custom tile shower or moved drain raises it.',
+    'A walk-in tile shower alone runs $4,000 to $20,000 installed, with an average near $12,000, according to This Old House.',
+    'Ask for a written scope that lists waterproofing, framing, and the permit as separate lines.',
+  ],
+  faq: [
+    {
+      question: 'How much does a bathroom remodel cost in Lane County?',
+      answer:
+        'The Pacific region midrange bathroom remodel cost $27,710 in the 2025 Cost vs. Value report, with $25,217 recouped at resale. That is an average for a standard project. A Lane County quote will differ, and a custom tile shower, curbless entry, or moved drain pushes a job above it.',
+    },
+    {
+      question: 'How much does a walk-in shower cost?',
+      answer:
+        'A walk-in shower runs $4,000 to $20,000 installed, with an average near $12,000, per This Old House. Prefabricated units run $4,000 to $7,000, midrange tiled showers $8,000 to $13,000, and high-end custom showers $20,000 or more. These are national figures, so use them to check a bid.',
+    },
+    {
+      question: 'What should a bathroom remodel quote include?',
+      answer:
+        'A quote should price demolition and disposal, framing and rot repair, the shower pan and drain, the waterproofing membrane, backer board, tile and grout, and the door, valve, and fixtures. Pricing the same lines from each bidder lets you compare totals. Waterproofing should be its own line.',
+    },
+    {
+      question: 'Does a bathroom remodel need a permit in Lane County?',
+      answer:
+        'It can. Lane County Building Safety covers most small towns, while Eugene and Springfield issue their own permits. In Eugene, a plumbing permit is a trade permit through eBuild with no plan review. Check the current fee schedule with the issuing office, because fees differ between offices.',
+    },
+    {
+      question: 'What makes a remodel cost more in an older Lane County house?',
+      answer:
+        'Age and moisture raise the risk. The median home in Eugene was built in 1980 and in Oakridge in 1959, so opened walls often reveal framing work the first estimate missed. Wet winters keep subfloors damp, and moving a drain or valve adds plumbing work, a permit line, and schedule time.',
+    },
+    {
+      question: 'Is epoxy grout worth the extra cost in a shower?',
+      answer:
+        'Epoxy grout costs more than cement grout and resists staining and moisture better in a shower used every day. Ask the bidder which grout is in the price, and whether the same grout is used on the floor and the walls, so quotes can be compared fairly.',
+    },
+    {
+      question: 'How do I compare bathroom remodel quotes?',
+      answer:
+        'Check four things: that each bidder prices the same scope, who pulls the permit and schedules inspections, which membrane and backer board the bid uses by product name, and what is excluded, such as water damage found after demolition. Verify the Oregon CCB license before signing.',
+    },
+  ],
   header: {
     title: post.title,
     date: post.date,
@@ -47,7 +92,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'heading',
         level: 2,
-        text: 'What a bathroom remodel costs in the Pacific region',
+        text: 'What does a bathroom remodel cost in the Pacific region?',
       },
       {
         type: 'paragraph',
@@ -120,8 +165,14 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'Waterproofing is the line most often cut from a low bid, and it is the one that costs the most later. Tile is not a waterproof surface, and neither is the mortar bed under it. The membrane does the waterproofing, so it belongs on the bid as its own line.',
+        content: [
+          'Waterproofing is the line most often cut from a low bid, and it is the one that costs the most later. Tile is not a waterproof surface, and neither is the mortar bed under it. The membrane does the waterproofing, so it belongs on the bid as its own line. See ',
+          {
+            text: 'how shower waterproofing works',
+            href: routes.article('shower-waterproofing-explained'),
+          },
+          ' for the methods and the flood test.',
+        ],
       },
       {
         type: 'heading',
@@ -278,13 +329,15 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Verify the contractor’s Oregon CCB license on the state’s public search before signing. Smile Tile holds Oregon CCB license 250535 and works from Creswell. Send the bathroom’s size and current layout to get a written scope through the ',
+          'Verify the contractor’s Oregon CCB license on the state’s public search before signing. Smile Tile holds Oregon CCB license ' + site.license.number + ' and works from Creswell. See the ',
+          { text: 'bathroom remodeling service', href: routes.service('bathroom-remodeling') },
+          ' for how a full remodel is scoped. Send the bathroom’s size and current layout to get a written scope through the ',
           { text: 'contact page', href: routes.contact },
           '.',
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -297,7 +350,7 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/common_building_topics/list_of_jurisdictional_boundaries',
             external: true,
           },
-          '. For a bathroom in any Lane County town, call Smile Tile at 541-914-1249 before the first bid.',
+          '. For a bathroom in any Lane County town, call Smile Tile at ' + site.phone.display + ' before the first bid.',
         ],
       },
     ],

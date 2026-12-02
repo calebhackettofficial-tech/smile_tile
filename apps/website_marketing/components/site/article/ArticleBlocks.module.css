@@ -1,0 +1,128 @@
+/* Guide blocks: takeaways panel, pull quote, FAQ, header details. Tokens from app/globals.css. */
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-grey2);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+}
+
+/* Key takeaways: bordered panel at the top of the column. */
+.takeaways {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-lg);
+  padding: var(--margin-2xl) var(--margin-3xl);
+  border: 1px solid var(--color-grey3);
+  border-radius: var(--radius-button);
+}
+
+.takeawayText {
+  margin: 0;
+  color: var(--color-grey1);
+  font-size: var(--size-body-md);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+}
+
+/* Pull quote: large light text between two rules. */
+.quote {
+  margin: 0;
+  padding: var(--margin-3xl) 0;
+  border-top: 1px solid var(--color-grey3);
+  border-bottom: 1px solid var(--color-grey3);
+}
+
+.quoteText {
+  margin: 0;
+}
+
+.quoteText p {
+  margin: 0;
+  color: var(--color-grey1);
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.quoteFooter {
+  margin-top: var(--margin-lg);
+  color: var(--color-grey2);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* FAQ */
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-3xl);
+}
+
+.faqHeading {
+  margin: 0;
+  color: var(--color-grey1);
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-3xl);
+}
+
+.faqItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-sm);
+}
+
+.faqQuestion {
+  margin: 0;
+  color: var(--color-grey1);
+  font-size: var(--size-heading-xs);
+  font-weight: 400;
+  line-height: var(--line-height);
+  text-wrap: pretty;
+}
+
+.faqAnswer {
+  margin: 0;
+  color: var(--color-grey1);
+  font-size: var(--size-body-md);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+}
+
+/* Header details line */
+.details {
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .takeaways {
+    padding: var(--margin-xl);
+  }
+
+  .quoteText p {
+    font-size: var(--size-heading-xs);
+  }
+}

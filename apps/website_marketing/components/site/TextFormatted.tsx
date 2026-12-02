@@ -24,6 +24,8 @@ import NextLink from 'next/link'
 import { LinkLabel } from './LinkLabel'
 import { Fragment, type ReactNode } from 'react'
 
+import { withHeadingIds } from '@/lib/article'
+
 import { REVEAL } from './TextFormattedAnimate'
 import styles from './TextFormatted.module.css'
 
@@ -46,7 +48,8 @@ export type RichInline = string | RichSpan[]
 
 export type RichBlock =
   | { type: 'paragraph'; content: RichInline }
-  | { type: 'heading'; level: 2 | 3; text: string }
+  /** `id` is set on h2 blocks by withHeadingIds (TextFormatted headingIds). */
+  | { type: 'heading'; level: 2 | 3; text: string; id?: string }
   | { type: 'list'; ordered?: boolean; items: RichInline[] }
 
 export type RichTextProps = {
@@ -89,7 +92,13 @@ function renderBlock(block: RichBlock, key: number): ReactNode {
     case 'paragraph':
       return <p key={key}>{renderInline(block.content)}</p>
     case 'heading':
-      return block.level === 2 ? <h2 key={key}>{block.text}</h2> : <h3 key={key}>{block.text}</h3>
+      return block.level === 2 ? (
+        <h2 key={key} id={block.id}>
+          {block.text}
+        </h2>
+      ) : (
+        <h3 key={key}>{block.text}</h3>
+      )
     case 'list': {
       const items = block.items.map((item, i) => <li key={i}>{renderInline(item)}</li>)
       return block.ordered ? <ol key={key}>{items}</ol> : <ul key={key}>{items}</ul>
@@ -119,6 +128,10 @@ export type TextFormattedProps = {
   /** Mono uppercase line under the body. */
   footer?: string
   cta?: { label: string; href: string; external?: boolean }
+  /** Give every h2 an id (headingSlug of its text) for the "On this page" links. Guide bodies only. */
+  headingIds?: boolean
+  /** Inside the guide reading column: no section padding, full-width content. */
+  inColumn?: boolean
   /** First module on the page: 240 px top padding (130 px on mobile), and the heading renders as the page h1. */
   isFirst?: boolean
   /**
@@ -140,12 +153,18 @@ export function TextFormatted({
   cta,
   isFirst = false,
   firstSpacing = false,
+  headingIds = false,
+  inColumn = false,
   id,
 }: TextFormattedProps) {
   const Heading = isFirst ? 'h1' : 'h2'
+  const rendered = headingIds ? withHeadingIds(blocks) : blocks
 
   return (
-    <section id={id} className={`${c('section')} ${isFirst || firstSpacing ? c('isFirst') : ''}`}>
+    <section
+      id={id}
+      className={`${c('section')} ${isFirst || firstSpacing ? c('isFirst') : ''} ${inColumn ? c('inColumn') : ''}`}
+    >
       <div className={`${c('inner')} ${c(ALIGN_CLASS[align])}`}>
         <Motion
           preset="in-view-up"
@@ -157,7 +176,7 @@ export function TextFormatted({
         <Motion preset="in-view-up" {...REVEAL} motionDelay={200} className={c('content')}>
           {blocks.length > 0 && (
             <div className={c('text')}>
-              <RichText blocks={blocks} />
+              <RichText blocks={rendered} />
             </div>
           )}
           {footer ? (

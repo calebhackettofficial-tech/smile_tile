@@ -1,6 +1,6 @@
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { ArticleHeaderProps } from '@/components/site/ArticleHeader'
-import type { BlogIndexProps } from '@/components/site/BlogIndex'
+import type { BlogIndexProps, GuideEntry } from '@/components/site/BlogIndex'
 import type { BlogPost, BlogRelatedPostsProps } from '@/components/site/BlogIndexShared'
 import type { TextFormattedProps } from '@/components/site/TextFormatted'
 import type { TextModuleProps } from '@/components/site/TextModule'
@@ -27,6 +27,18 @@ export type ArticleContent = {
   /** Forward-looking note: textFormatted with no heading. */
   note: TextFormattedProps
   related: BlogRelatedPostsProps
+  /**
+   * AEO fields (seo_strategy/seo_content/article-format.md). Optional until every article carries them;
+   * the article page renders each block only when present.
+   */
+  /** Key takeaways: 2-3 answer-first sentences, primary fact first. Speakable target. */
+  takeaways?: readonly string[]
+  /** 5-8 questions; each answer one plain paragraph of 30-60 words. Emitted as FAQPage. */
+  faq?: readonly { question: string; answer: string }[]
+  /** Last meaningful edit, YYYY-MM-DD: schema dateModified and sitemap lastmod. */
+  updated?: string
+  /** Primary keyword the article targets (one per article). Not rendered. */
+  primaryKeyword?: string
 }
 
 /** Shape every article file in content/articles/ exports. */
@@ -69,12 +81,6 @@ const sortedArticles = [...articles].sort((a, b) => b.post.date.localeCompare(a.
 /** Hub list: every post, newest first. */
 const posts: BlogPost[] = sortedArticles.map((article) => article.post)
 
-/** Blog hub (reference pages/articles.html): title, search, popular tags, all posts. */
-export const blogIndexContent = {
-  title: 'Guides',
-  posts,
-} satisfies BlogIndexProps
-
 /** The four posts after this one in the hub list, wrapping round. */
 function relatedPosts(slug: string): BlogPost[] {
   const index = posts.findIndex((p) => p.slug === slug)
@@ -99,3 +105,44 @@ export const articleContentBySlug: ReadonlyMap<string, ArticleContent> = new Map
     },
   ])
 )
+
+const WORDS_PER_MINUTE = 200
+/** Keys whose string values are visible text in a content tree. Link targets and image sources are skipped. */
+const TEXT_KEYS: ReadonlySet<string> = new Set(['heading', 'text', 'content', 'items', 'blocks'])
+
+/** Words of visible text in a content tree (headings, paragraphs, list items). */
+function countWords(node: unknown): number {
+  if (typeof node === 'string') return node.split(/\s+/).filter(Boolean).length
+  if (Array.isArray(node)) return node.reduce<number>((sum, item) => sum + countWords(item), 0)
+  if (node !== null && typeof node === 'object') {
+    return Object.entries(node).reduce(
+      (sum, [key, value]) => (TEXT_KEYS.has(key) ? sum + countWords(value) : sum),
+      0
+    )
+  }
+  return 0
+}
+
+/** Whole minutes at 200 words a minute, never less than one. */
+function readMinutes(content: Omit<ArticleContent, 'related'>): number {
+  const words = countWords([content.summary, content.quote, content.body, content.note])
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE))
+}
+
+/** Hub entries: every post with its summary dek, its updated date (falls back to the publish date) and read time. */
+const guides: GuideEntry[] = sortedArticles.map(({ post, content }) => ({
+  ...post,
+  dek: content.summary.heading ?? content.header.title,
+  updated: content.updated ?? post.date,
+  readMinutes: readMinutes(content),
+}))
+
+/** Guides overview (/blog). The featured guide is the newest post unless a slug is set here. */
+export const blogIndexContent: BlogIndexProps & { posts: BlogPost[] } = {
+  title: 'Tile and bathroom guides',
+  intro:
+    'Plain answers on showers, waterproofing, grout and remodel costs in Lane County, written by the people who set the tile.',
+  featuredSlug: sortedArticles[0]?.post.slug ?? '',
+  guides,
+  posts,
+}

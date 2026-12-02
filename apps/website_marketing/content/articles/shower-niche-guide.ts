@@ -1,6 +1,7 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 const slug = 'shower-niche-guide'
 
@@ -9,11 +10,55 @@ export const post: BlogPost = {
   title: 'Shower Niche Guide: Sizes and Placement',
   date: '2026-08-19',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Showers' }, { label: 'Design' }],
+  tags: [{ label: 'Showers' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'shower niche',
+  updated: '2026-12-02',
+  takeaways: [
+    'A common shower niche is 12 inches by 12 inches, framed between the studs, with a sloped sill and a continuous waterproof membrane behind the tile.',
+    'The sill is the weak point, so pitch the niche floor so water runs out, and waterproof the niche as part of the shower.',
+    'Place the niche on the wall that gets the least direct spray, clear of the shower valve and the drain.',
+  ],
+  faq: [
+    {
+      question: 'What is the recommended size for a shower niche?',
+      answer:
+        'A common starting size is 12 inches by 12 inches, and a niche about 14 inches tall holds oversize shampoo bottles a little better, per Fine Homebuilding. Width is set by the stud bays. On 16-inch centers, a 12-inch niche fits between 2x4 studs with room for blocking.',
+    },
+    {
+      question: 'How do you put a niche in a shower?',
+      answer:
+        'Frame the opening with horizontal 2x blocking between the studs, at least 3/4 inch to 1 inch larger than the final niche. Waterproof it with a membrane that laps into the shower membrane, pitch the sill toward the shower, then set the bottom tiles, the back course, and the sides last.',
+    },
+    {
+      question: 'Do niches in showers leak?',
+      answer:
+        'A niche leaks when it is treated as a separate box. Cement board is not waterproof, so the niche needs a membrane or liquid waterproofing layer that laps into the shower membrane, giving water one path out. A flat sill that lets water pool adds to the problem.',
+    },
+    {
+      question: 'Where should a shower niche go?',
+      answer:
+        'Put it on a wall that gets the least direct spray, such as a shower wall that is not the plumbing wall. Stay out of the valve and drain wall so no pipe is notched or moved. Set the height on a story pole, with the sill near a comfortable reach height.',
+    },
+    {
+      question: 'What are common shower niche mistakes?',
+      answer:
+        'Four mistakes cause most failures: sizing the niche to the tile instead of the framing, leaving the sill flat, ending the membrane at the niche edge, and skipping the stud-depth check. All four are cheap to fix before the wall closes and expensive to fix after.',
+    },
+    {
+      question: 'How much slope does a niche sill need?',
+      answer:
+        'Fine Homebuilding gives the pitch as 1/8 inch over 3 inches, about 1/2 inch per foot, toward the shower and not toward the wall. The bottom is trowelled as a sloped mortar layer so soap and shampoo drain out. A level sill holds water.',
+    },
+    {
+      question: 'Can a shower niche hold art or a light?',
+      answer:
+        'Yes. Smile Tile builds niche art as part of its shower work, next to custom mosaic tile and light-up stained glass art. Plan it before framing, because the size, the sill, the wiring path for any light, and the mosaic or glass module all decide where the blocking goes.',
+    },
+  ],
   header: {
     title: post.title,
     date: post.date,
@@ -47,7 +92,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'heading',
         level: 2,
-        text: 'Shower niche sizes',
+        text: 'What size should a shower niche be?',
       },
       {
         type: 'paragraph',
@@ -97,7 +142,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'heading',
         level: 2,
-        text: 'Framing a niche between studs',
+        text: 'How do you frame a shower niche?',
       },
       {
         type: 'paragraph',
@@ -125,8 +170,9 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content:
-          'A niche is a box cut into the shower wall, so it needs the same waterproofing as the wall. Cement board is not waterproof. It needs a membrane or a liquid waterproofing layer over it, and the membrane has to lap into the shower membrane so water has one path out.',
+        content: [
+          'A niche is a box cut into the shower wall, so it needs the same waterproofing as the wall. Cement board is not waterproof. It needs a membrane or a liquid waterproofing layer over it, and the membrane has to lap into the shower membrane so water has one path out. The ', { text: 'shower waterproofing guide', href: routes.article('shower-waterproofing-explained') }, ' covers membranes and flood tests.',
+        ],
       },
       {
         type: 'list',
@@ -249,11 +295,11 @@ export const content: Omit<ArticleContent, 'related'> = {
             text: 'bathroom remodel cost guide',
             href: routes.article('bathroom-remodel-cost-lane-county'),
           },
-          ' for how framing and waterproofing lines show up on a bid.',
+          ' for how framing and waterproofing lines show up on a bid. To pair a niche with a seat, see ', { text: 'shower bench ideas', href: routes.article('shower-bench-ideas') }, '.',
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -266,7 +312,7 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.point2homes.com/US/Neighborhood/OR/Eugene-Demographics.html',
             external: true,
           },
-          '. Measure the stud depth before the niche is sized. For a niche in a home in any Lane County town, call Smile Tile at 541-914-1249.',
+          '. Measure the stud depth before the niche is sized. For a niche in a home in any Lane County town, call Smile Tile at ' + site.phone.display + '.',
         ],
       },
     ],

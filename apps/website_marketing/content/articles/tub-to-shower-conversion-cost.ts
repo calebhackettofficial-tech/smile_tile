@@ -1,17 +1,62 @@
 import type { ArticleContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import { routes } from '@/lib/routes'
+import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'tub-to-shower-conversion-cost',
   title: 'Tub to Shower Conversion Cost: Ranges and Drivers',
   date: '2026-10-06',
   author: { name: 'Smile Tile' },
-  tags: [{ label: 'Showers' }, { label: 'Costs' }],
+  tags: [{ label: 'Costs and permits' }, { label: 'Showers' }],
   mediaLabel: 'Article cover 16:9',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
+  primaryKeyword: 'tub to shower conversion cost',
+  updated: '2026-12-02',
+  takeaways: [
+    'A tub to shower conversion averages about $4,000, with most projects between $1,200 and $10,000, according to Fixr.',
+    'Moving the drain is the biggest swing in cost, because it opens the floor and adds a permit.',
+    'A prefab unit in the same footprint costs the least. A custom tiled shower with a glass enclosure costs the most.',
+  ],
+  faq: [
+    {
+      question: 'How much does a tub to shower conversion cost?',
+      answer:
+        'One published guide puts the average at $4,000, with most projects between $1,200 and $10,000, per Fixr. The spread comes from whether the drain and water lines move, whether the shower is prefab or tiled, and whether the walls and floor are opened to bare framing. These are estimates, not quotes.',
+    },
+    {
+      question: 'What drives the cost of a tub to shower conversion?',
+      answer:
+        'The drain drives most of it. If the new drain sits where the old one is, the job stays simple. If the waste line must move, the floor is opened and the line rerouted, which adds a separate bid line and a permit. Tile, the enclosure, and wood repair add more.',
+    },
+    {
+      question: 'Is a prefab or tiled shower cheaper for a tub conversion?',
+      answer:
+        'A prefab acrylic or fiberglass unit in the same footprint is the lowest-cost route. For walk-in showers, This Old House gives prefabricated units at $4,000 to $7,000, midrange tiled showers at $8,000 to $13,000, and high-end custom showers at $20,000 or more. Those are national averages.',
+    },
+    {
+      question: 'Does a tub to shower conversion need a permit?',
+      answer:
+        'Moving a drain, a supply line, or a vent usually needs a plumbing permit and inspection. Permit offices differ by city in Lane County, and Eugene runs plumbing trade permits through eBuild. The Oregon permit guide lists the office for each Lane County city.',
+    },
+    {
+      question: 'Is a curb or a curbless shower cheaper for a tub conversion?',
+      answer:
+        'A curb is the cheaper and more familiar choice, and it fits the existing tub opening. A curbless shower sits level with the floor but needs a sloped floor, a drain set at the right height, and a waterproof floor below the tile, which adds framing and labor.',
+    },
+    {
+      question: 'How long does a tub to shower conversion take?',
+      answer:
+        'A simple prefab swap in the same footprint takes days of crew time. Plumbing moves take longer, and a tiled or custom shower takes longer again, because the tile and the membrane each need a cure period. Ask the contractor for the schedule and inspection dates before the job starts.',
+    },
+    {
+      question: 'Why do published tub to shower costs differ?',
+      answer:
+        'The sources do not measure the same job. Some price a basic prefab swap, some a tiled walk-in, and some a full bathroom remodel. A figure near $4,000 averages across those scopes, and one near $10,000 usually means tile, a new valve, a glass enclosure, and some framing work.',
+    },
+  ],
   header: {
     title: post.title,
     date: post.date,
@@ -223,13 +268,13 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Get a site visit, then a written scope. The scope sets the price, so start with a ',
-          { text: 'quote', href: routes.contact },
-          '.',
+          'Start with a site visit, then a written scope. The scope sets the price, so ',
+          { text: 'send your project details', href: routes.contact },
+          ' and ask for the scope in writing.',
         ],
       },
     ],
-    cta: { label: 'Get a quote', href: routes.contact },
+    cta: { label: 'Start your project', href: routes.contact },
   },
   note: {
     blocks: [
@@ -248,7 +293,7 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://city-stats.com/oregon/oakridge/housing',
             external: true,
           },
-          '. An older tub bed often hides rot, so a conversion here starts with an open-up check. Call Smile Tile at 541-914-1249.',
+          '. An older tub bed often hides rot, so a conversion here starts with an open-up check. Call Smile Tile at ' + site.phone.display + '.',
         ],
       },
     ],

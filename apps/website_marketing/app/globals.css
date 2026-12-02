@@ -141,3 +141,14 @@ html::-webkit-scrollbar-thumb:active {
   border-width: 2px;
   background-color: rgb(0 0 0 / 0.55);
 }
+
+/* Hidden while a photo hero fills the top of the page (owner 2026-12-02); ScrollbarHover sets it. */
+html[data-scrollbar-hidden]::-webkit-scrollbar {
+  width: 0;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html[data-scrollbar-hidden] {
+    scrollbar-width: none;
+  }
+}

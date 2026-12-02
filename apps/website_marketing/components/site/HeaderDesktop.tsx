@@ -47,6 +47,7 @@ export function scrollToTop(event: ReactMouseEvent<HTMLAnchorElement>, duration:
 export function HeaderDesktop() {
   const navRef = useRef<HTMLElement>(null)
   const sectionRefs = useRef<(HTMLUListElement | null)[]>([])
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const flipRef = useRef<ReturnType<typeof Flip.from> | null>(null)
   const scrolledRef = useRef(false)
   const firstVisibleRun = useRef(true)
@@ -61,13 +62,28 @@ export function HeaderDesktop() {
   // Keyboard users open the submenus by focusing into the nav, the same as hovering it.
   const isSubmenuVisible = isNavHover || isSubmenuHover || isNavFocus
 
-  // checkSubmenuHeight: tallest section + 36px (the panel's own padding).
+  // checkSubmenuHeight: the panel runs from its own top to the bottom of the tallest list, with the
+  // same space below the last link as above the first. Layout offsets (not getBoundingClientRect) so
+  // the lists' reveal transform never skews the measurement. Re-run after fonts load, on resize and
+  // every time a menu opens, so the panel always fits its contents (owner 2026-12-02).
   const checkSubmenuHeight = useCallback(() => {
+    const wrapper = wrapperRef.current
     const sections = sectionRefs.current.filter((el): el is HTMLUListElement => el !== null)
-    if (!sections.length) return
-    const contentMax = sections.reduce((max, el) => Math.max(max, el.offsetHeight), 0)
+    if (!wrapper || !sections.length) return
+    let top = Infinity
+    let bottom = 0
+    let contentMax = 0
+    for (const section of sections) {
+      const item = section.parentElement
+      if (!item) continue
+      const sectionTop = item.offsetTop + section.offsetTop - wrapper.offsetTop
+      top = Math.min(top, sectionTop)
+      bottom = Math.max(bottom, sectionTop + section.offsetHeight)
+      contentMax = Math.max(contentMax, section.offsetHeight)
+    }
+    if (!Number.isFinite(top)) return
     setSubmenuContentMaxHeight(contentMax)
-    setSubmenuMaxHeight(contentMax + 36)
+    setSubmenuMaxHeight(Math.ceil(bottom + top))
   }, [])
 
   // doFlip: Flip the pill, its logo and its items while toggling the scrolled state.
@@ -118,6 +134,7 @@ export function HeaderDesktop() {
     const onResize = () => checkSubmenuHeight()
     onScroll()
     checkSubmenuHeight()
+    void document.fonts.ready.then(checkSubmenuHeight)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
     return () => {
@@ -140,6 +157,7 @@ export function HeaderDesktop() {
     gsap.killTweensOf(targets)
     const reduced = prefersReducedMotion()
     if (isSubmenuVisible) {
+      checkSubmenuHeight()
       gsap.to(targets, {
         autoAlpha: 1,
         y: 0,
@@ -151,7 +169,7 @@ export function HeaderDesktop() {
     } else {
       gsap.to(targets, { autoAlpha: 0, duration: reduced ? 0 : 0.33, clearProps: 'all' })
     }
-  }, [isSubmenuVisible])
+  }, [isSubmenuVisible, checkSubmenuHeight])
 
   const innerStyle: SubmenuStyle = {
     '--submenu-max-height': `${submenuMaxHeight}px`,
@@ -222,6 +240,7 @@ export function HeaderDesktop() {
               </div>
             ))}
             <div
+              ref={wrapperRef}
               className={styles.submenuWrapper}
               data-visible={isSubmenuVisible}
               onMouseEnter={() => setSubmenuHover(true)}

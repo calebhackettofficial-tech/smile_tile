@@ -1,0 +1,10 @@
+[
+  {
+    "id": "contact-hero",
+    "model": "seedream",
+    "aspect": "16:9",
+    "width": 2048,
+    "out": "site/contact/hero",
+    "prompt": "Wide view of a calm finished bathroom ready for planning: a pale oak vanity with a white stone top on the right, a tile sample board leaning on it with porcelain, zellige and glass mosaic samples and grout swatches; on the left a walk-in tiled shower behind clear glass with a brushed nickel shower valve and rain shower head; a window with soft overcast north light; space and depth, foreground counter edge soft. 35mm, eye level. No people, no hands, no text, no labels, no logos."
+  }
+]

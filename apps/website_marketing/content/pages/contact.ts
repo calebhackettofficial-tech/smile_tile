@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import type { HeadlineProps } from '@/components/site/Headline'
+import type { HeroProps } from '@/components/site/Hero'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
@@ -18,10 +18,19 @@ export const contactMetadata: Metadata = {
   ...socialMetadata(contactTitle, contactDescription, routes.contact),
 }
 
-export const contactHeadline = {
+/** Contact hero (owner 2026-12-02: every page opens on a hero). Generated scene, a bathroom being planned. */
+export const contactHero = {
+  mediaLabel: 'Contact hero image',
+  image: {
+    src: '/images/site/contact/hero.webp',
+    alt: 'Bathroom with a walk-in glass shower and a tile sample board on an oak vanity',
+    position: '50% 50%',
+    priority: true,
+  },
+  mediaAspect: 16 / 9,
   headline: ['Start your project ', { strong: 'with Smile Tile' }],
   isFirst: true,
-} satisfies HeadlineProps
+} satisfies HeroProps
 
 export const contactIntro = {
   text: `Tell us the room and the work you have in mind. Send the form, or call ${site.phone.display}.`,

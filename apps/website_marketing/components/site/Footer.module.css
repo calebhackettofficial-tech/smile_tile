@@ -85,12 +85,13 @@
   outline: none;
   white-space: normal;
   background-color: transparent;
-  color: inherit;
   font: inherit;
   line-height: inherit;
   text-decoration: none;
   text-transform: inherit;
-  letter-spacing: inherit;
+  /* Owner 2026-12-02: wider tracking reads easier in this face; links at 80% white. */
+  letter-spacing: 0.05em;
+  color: rgb(255 255 255 / 0.8);
   cursor: pointer;
   -webkit-appearance: none;
   appearance: none;
@@ -101,7 +102,7 @@
 .legalList .link:hover {
   border: none;
   background-color: transparent;
-  color: inherit;
+  color: rgb(255 255 255 / 0.8);
 }
 
 @media (hover: hover) {

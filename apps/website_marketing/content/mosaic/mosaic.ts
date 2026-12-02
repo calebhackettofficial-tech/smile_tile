@@ -323,7 +323,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
     hero: designHero('river-stone-medallion', 'Design study: a bathroom floor medallion in tumbled stone and glass beside a freestanding tub'),
     details: [
       designDetail('river-stone-medallion', 1, 'Design study: the edge of a river stone and grey glass medallion'),
-      designDetail('river-stone-medallion', 2, 'Design study: a round medallion centred in a bathroom floor'),
+      designDetail('river-stone-medallion', 2, 'Design study: a round stone and glass medallion in a bathroom floor, a shower drain at the edge'),
     ],
   },
   {
@@ -341,7 +341,7 @@ export const mosaicDesignStudies: readonly MosaicDesignStudy[] = [
       { label: 'Setting', value: 'White thinset on a cement backer behind the range' },
     ],
     whereItWorks: ['Kitchen backsplash behind a range', 'Wall beside a sink'],
-    hero: designHero('sunrise-backsplash', 'Design study: a warm glass mosaic gradient over a kitchen range'),
+    hero: designHero('sunrise-backsplash', 'Design study: a fan of radiating orange to cream glass mosaic rays over a kitchen range'),
     details: [
       designDetail('sunrise-backsplash', 1, 'Design study: a glass mosaic with graded orange to cream tesserae'),
       designDetail('sunrise-backsplash', 2, 'Design study: a grey-blue glass fan on a kitchen backsplash beside a window'),

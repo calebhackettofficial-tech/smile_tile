@@ -93,7 +93,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Waterproof the opening',
           image: {
             src: '/images/projects/illustrations/oakridge-step-3-waterproof-the-opening.webp',
-            alt: 'Illustration: orange and blue tape-sealed sheet membrane covering the shower walls and pan and folding into a window opening',
+            alt: 'Illustration: orange and blue sheet membrane wrapping into a shower window opening, with a shower valve on the wall beside it',
           },
           text: 'Membrane covers the walls and pan and wraps into the window opening. The method pitches the sill toward the shower so water runs off it.',
         },
@@ -109,7 +109,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Set the large format',
           image: {
             src: '/images/projects/illustrations/oakridge-step-5-set-the-large-format.webp',
-            alt: 'Illustration: large onyx-look porcelain panels on a flat shower wall with thin grout joints, a trowel-combed mortar bed and a level, beside a window',
+            alt: 'Illustration: large onyx-look porcelain panels on a flat shower wall with thin grout joints, a chrome shower valve, a trowel-combed mortar bed and a level, beside a window',
           },
           text: 'Large porcelain panels need a flat wall and full mortar coverage. The layout is planned so cuts land at the corners and the window, not in the middle of a wall.',
         },
@@ -208,7 +208,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Lay out the veining',
           image: {
             src: '/images/projects/illustrations/black-veined-step-3-lay-out-the-veining.webp',
-            alt: 'Illustration: black-veined tiles in vertical strips laid out in rows on a plaster surface',
+            alt: 'Illustration: black-veined tiles dry-laid in rows on a bathroom floor, with a floor drain and a toilet flange at the edge of the layout',
           },
           text: 'Veined tile is dry-laid and the pieces are ordered so the pattern runs across the floor instead of repeating side by side.',
         },
@@ -216,7 +216,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Floor and shower walls',
           image: {
             src: '/images/projects/illustrations/black-veined-step-4-floor-and-shower-walls.webp',
-            alt: 'Illustration: black-veined tile set flush on a bathroom floor and shower wall, with thin pale grout joints and leveling clips',
+            alt: 'Illustration: black-veined tile set flush on a bathroom floor and shower wall, with thin pale grout joints, leveling clips and a shower drain at the wall base',
           },
           text: 'The same tile is set on the floor and the shower walls. A leveling system keeps the edges flush across the set.',
         },

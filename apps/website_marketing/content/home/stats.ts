@@ -1,16 +1,19 @@
 import type { StatsProps } from '@/components/site/Stats'
 import { routes } from '@/lib/routes'
-import { site } from '@/lib/site'
 
-/** Homepage stats: verifiable facts only (licence, service area, the slope rule every floor gets). */
+/**
+ * Homepage "stats" (owner 2026-12-02): not credentials or numbers but what the finished room feels like
+ * to the person who lives with it. Every line rests on brand/company_info.txt (tear-out, framing and
+ * water-damage repair through tile; benches, niches, curbless entries; custom mosaic and glass art).
+ */
 export const statsContent = {
   heading: 'Smile Tile',
-  text: 'A licensed Oregon contractor, based in Creswell.\nTile showers, bathrooms and mosaic across Lane County.',
+  text: 'Showers, bathrooms and mosaic built around how you live.\nFrom tear-out to the last grout line, across Lane County.',
   cta: { label: 'About us', href: routes.about },
   stats: [
-    { number: '12', caption: 'Towns served across Lane County' },
-    { prefix: 'CCB ', number: site.license.number, caption: 'Oregon Construction Contractors Board' },
-    { number: '1/4', suffix: ' in', caption: 'Floor slope per foot, toward the drain' },
+    { number: 'Calm', caption: 'A shower you look forward to, morning and night' },
+    { number: 'Yours', caption: 'Mosaic and glass made for your wall, never from a catalog' },
+    { number: 'Easy', caption: 'One team from tear-out to the last grout line' },
   ],
   mediaLabel: 'Tile setter tools on site 1:1',
   image: {

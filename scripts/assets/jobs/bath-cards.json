@@ -1,0 +1,5 @@
+[
+  {"id":"bath-shower-skylight","model":"gpt","aspect":"1:1","width":1024,"quality":"medium","out":"site/services/shower-skylight","prompt":"A walk-in tile shower lit from above by a square skylight set into a tiled ceiling, daylight washing down the porcelain walls onto a linear drain, a chrome shower head on the wall. 35mm. No people, no text."},
+  {"id":"bath-shower-glass-door","model":"gpt","aspect":"1:1","width":1024,"quality":"medium","out":"site/services/shower-glass-door","prompt":"A frameless glass shower door and fixed glass panel on a tiled shower, brushed hinges clamped to a tiled curb, porcelain walls and a shower valve visible through the glass. 50mm, overcast light. No people, no text."},
+  {"id":"bath-measure","model":"gpt","aspect":"1:1","width":1024,"quality":"medium","out":"site/services/bathroom-measure","prompt":"First visit to an old bathroom: a tape measure stretched across a dated tiled shower wall beside the old valve, a level and a notepad resting on the tub edge, a vanity and mirror at the edge of frame. 35mm, overcast light. No people, no hands, no readable text."}
+]

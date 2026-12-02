@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { HeroModule } from '@/components/site/Hero'
 import { TextFormatted } from '@/components/site/TextFormatted'
-import { cookiesContent } from '@/content/pages/legal'
+import { cookiesContent, cookiesHero } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
@@ -23,6 +24,7 @@ export default function CookiesPage() {
     <>
       <Header />
       <main id="main-content">
+        <HeroModule {...cookiesHero} />
         <TextFormatted {...cookiesContent} />
       </main>
       <Footer />

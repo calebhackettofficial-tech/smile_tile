@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { HeroModule } from '@/components/site/Hero'
 import { TextFormatted } from '@/components/site/TextFormatted'
+import { accessibilityHero } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
@@ -24,9 +26,8 @@ export default function AccessibilityPage() {
     <>
       <Header />
       <main id="main-content">
+        <HeroModule {...accessibilityHero} />
         <TextFormatted
-          isFirst
-          heading="Accessibility"
           align="left"
           blocks={[
             {

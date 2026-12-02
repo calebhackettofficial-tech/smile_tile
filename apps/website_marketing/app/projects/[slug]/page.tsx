@@ -91,30 +91,10 @@ export default async function ProjectPage({ params }: Params) {
       <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.project(study.title, study.slug)} />
 
-        {study.hero.orientation === 'portrait' ? (
-          <section className={c('split')} data-hero="true">
-            <div className={c('splitMedia')}>
-              <AssetPlaceholder
-                label={study.hero.alt}
-                image={{ ...study.hero, priority: true }}
-                sizes="(min-width: 1081px) 40vw, 100vw"
-                className={c('splitAsset')}
-                style={{ aspectRatio: '4 / 5' }}
-              />
-            </div>
-            <div className={c('splitText')}>
-              <h1 className={c('title')}>{study.title}</h1>
-              <p className={c('summary')}>{study.summary}</p>
-            </div>
-          </section>
-        ) : (
-          <>
-            <HeroModule mediaLabel={study.hero.alt} image={study.hero} headline={study.title} />
-            <div className={c('summaryStandalone')}>
-              <p className={c('summary')}>{study.summary}</p>
-            </div>
-          </>
-        )}
+        <HeroModule mediaLabel={study.hero.alt} image={study.hero} headline={study.title} />
+        <div className={c('summaryStandalone')}>
+          <p className={c('summary')}>{study.summary}</p>
+        </div>
 
         <section className={c('facts')} aria-label="Job details">
           <dl className={c('factList')}>

@@ -1,42 +1,7 @@
 /*
- * Case study layout only. Portrait heroes split the photo and the title; the facts list sits under
- * the hero; the back link closes the page. Every colour, size and gap is a token from app/globals.css.
+ * Case study layout only. The hero is the shared HeroModule; the facts list sits under it; the back
+ * link closes the page. Every colour, size and gap is a token from app/globals.css.
  */
-
-.split {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  align-items: end;
-  gap: var(--margin-5xl);
-  width: 100%;
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  padding: var(--margin-6xl) var(--margin-2xl) 0;
-  box-sizing: border-box;
-}
-
-.splitMedia {
-  position: relative;
-  width: 100%;
-  max-width: 520px;
-}
-
-.splitAsset {
-  width: 100%;
-  border-radius: var(--radius-large);
-}
-
-.splitText {
-  padding-bottom: var(--margin-3xl);
-}
-
-.title {
-  margin: 0 0 var(--margin-xl);
-  font-size: var(--size-heading-lg);
-  font-weight: 400;
-  line-height: 1.05;
-  color: var(--color-black);
-}
 
 .summary {
   max-width: 36em;
@@ -113,22 +78,6 @@
   text-transform: uppercase;
 }
 
-@media (max-width: 1080px) {
-  .split {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--margin-3xl);
-    padding-top: var(--margin-3xl);
-  }
-
-  .splitMedia {
-    max-width: none;
-  }
-
-  .title {
-    font-size: var(--size-heading-md);
-  }
-}
-
 /* Process: each step's text beside its illustration. Even steps swap the sides. */
 .steps {
   width: 100%;
@@ -202,5 +151,31 @@
 
   .step:nth-child(even) > .stepFigure {
     order: 0;
+  }
+}
+
+/* Phones: the page gutter is the site's 12px, not the 36px desktop inset. Long words wrap. */
+@media (max-width: 767px) {
+  .split,
+  .summaryStandalone,
+  .facts,
+  .steps,
+  .lookFigure,
+  .back {
+    padding-left: var(--pwx);
+    padding-right: var(--pwx);
+  }
+
+  .title,
+  .summary,
+  .stepText,
+  .factValue {
+    overflow-wrap: anywhere;
+  }
+
+  .factLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

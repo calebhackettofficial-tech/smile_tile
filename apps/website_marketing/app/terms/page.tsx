@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { HeroModule } from '@/components/site/Hero'
 import { TextFormatted } from '@/components/site/TextFormatted'
-import { termsContent } from '@/content/pages/legal'
+import { termsContent, termsHero } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
@@ -23,6 +24,7 @@ export default function TermsPage() {
     <>
       <Header />
       <main id="main-content">
+        <HeroModule {...termsHero} />
         <TextFormatted {...termsContent} />
       </main>
       <Footer />

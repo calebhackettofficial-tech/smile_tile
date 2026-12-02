@@ -1,27 +1,27 @@
 /* HTML sitemap page. Plain layout on the site tokens; links are the DS Link. */
 
 .main {
-  padding: 240px var(--pwx) 120px;
+  padding: 0 0 120px;
 }
 
 @media (max-width: 767px) {
-  .main {
-    padding-top: 130px;
+  /* Link columns stack on phones; each link gets a 44px tap height. */
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 }
 
 .inner {
   max-width: 1080px;
   margin: 0 auto;
-}
-
-.heading {
-  margin: var(--margin-xl) 0 var(--margin-5xl);
-  font-family: var(--site-font-primary);
-  font-size: var(--size-heading-md);
-  font-weight: 300;
-  line-height: var(--line-height);
-  color: var(--color-black);
+  padding: var(--margin-4xl) var(--pwx) 0;
+  box-sizing: border-box;
 }
 
 .group {
@@ -57,6 +57,12 @@
   text-decoration: none;
 }
 
-.link:hover {
-  color: var(--color-black);
+.link {
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-black);
+  }
 }

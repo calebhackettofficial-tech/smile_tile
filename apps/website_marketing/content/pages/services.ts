@@ -1,4 +1,4 @@
-import type { HeadlineProps } from '@/components/site/Headline'
+import type { HeroProps } from '@/components/site/Hero'
 import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
@@ -13,10 +13,13 @@ import { CITIES, SERVICES, site } from '@/lib/site'
  * a quote prefooter. Images come from serviceImages.services (keys: `hero`, `card-{slug}`, `prefooter`).
  */
 
-export const servicesHeadline = {
+/** Services hub hero (owner 2026-12-02: every page opens on a hero). */
+export const servicesHero = {
+  mediaLabel: 'Services hero image',
+  ...withImage(serviceImages['services']?.['hero']),
   headline: 'Tile showers, bathrooms and kitchens',
   isFirst: true,
-} satisfies HeadlineProps
+} satisfies HeroProps
 
 export const servicesIntro = {
   text: 'Smile Tile is a tile contractor in Creswell, Oregon. We build custom tile showers, remodel bathrooms and kitchens, and make mosaic and glass tile art. Every job is planned before demolition and checked at the final walkthrough.',

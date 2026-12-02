@@ -115,6 +115,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/kitchen', 'Wide view of a kitchen with a handmade tile backsplash behind the range and a window to the trees'),
   },
   services: {
+    hero: full('services/hero', 'Bathroom with pale large-format wall tile, a glass mosaic band across the shower wall and a wide window onto fir trees'),
     'card-custom-tile-showers': card('services/hero-custom-tile-showers', 'Walk-in tile shower with large porcelain walls and a recessed niche'),
     'card-bathroom-remodeling': card('services/hero-bathroom-remodeling', 'Bathroom with a wood vanity and sink under an arched window, large-format tile floor'),
     'card-mosaic-and-glass-tile-art': card('services/hero-mosaic-glass-art', 'Glass mosaic art niche in a tiled shower with a chrome shower valve and shower head'),

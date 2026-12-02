@@ -1,10 +1,32 @@
+import type { SiteImage } from '@/components/site/AssetPlaceholder'
+import type { HeroProps } from '@/components/site/Hero'
 import type { RichBlock, TextFormattedProps } from '@/components/site/TextFormatted'
 import { site } from '@/lib/site'
 
 /*
- * Legal pages (reference pages/legal_*.html): one centred textFormatted each, page title as the eyebrow,
- * first module on the page. Facts come from lib/site.ts. Plain copy, not legal advice.
+ * Legal pages: a hero with the page title, then one centred textFormatted with the body. Facts come
+ * from lib/site.ts. Plain copy, not legal advice.
  */
+
+/** One calm bathroom detail shared by every legal page and the sitemap (owner 2026-12-02). */
+export const legalHeroImage: SiteImage = {
+  src: '/images/site/legal/hero.webp',
+  alt: 'Tiled shower wall with a honed stone ledge, a folded white towel and a brushed nickel shower valve in soft window light',
+  position: '50% 50%',
+  priority: true,
+}
+
+const legalHero = (name: string, headline: string): HeroProps => ({
+  mediaLabel: `${name} hero image`,
+  image: legalHeroImage,
+  headline,
+  isFirst: true,
+})
+
+export const privacyHero = legalHero('Privacy policy', 'Privacy Policy')
+export const termsHero = legalHero('Terms of use', 'Terms of Use')
+export const cookiesHero = legalHero('Cookies policy', 'Cookies Policy')
+export const accessibilityHero = legalHero('Accessibility', 'Accessibility')
 
 const EFFECTIVE = 'Effective Date: December 2, 2026'
 const OREGON_DOJ_PRIVACY = 'https://www.doj.state.or.us/consumer-protection/id-theft-data-breaches/privacy/'
@@ -20,9 +42,7 @@ const CONTACT_LINE: RichBlock = P(
 )
 
 export const privacyContent = {
-  heading: 'Privacy Policy',
   align: 'center',
-  isFirst: true,
   blocks: [
     P(EFFECTIVE),
     P(
@@ -79,9 +99,7 @@ export const privacyContent = {
 } satisfies TextFormattedProps
 
 export const termsContent = {
-  heading: 'Terms of Use',
   align: 'center',
-  isFirst: true,
   blocks: [
     P(EFFECTIVE),
     P(
@@ -139,9 +157,7 @@ export const termsContent = {
 } satisfies TextFormattedProps
 
 export const cookiesContent = {
-  heading: 'Cookies Policy',
   align: 'center',
-  isFirst: true,
   blocks: [
     P(EFFECTIVE),
     P(

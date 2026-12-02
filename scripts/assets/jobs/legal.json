@@ -1,0 +1,10 @@
+[
+  {
+    "id": "legal-hero",
+    "model": "seedream",
+    "aspect": "16:9",
+    "width": 2048,
+    "out": "site/legal/hero",
+    "prompt": "Quiet close view of a calm finished bathroom: a honed pale limestone ledge along a tiled shower wall, a folded white towel resting on the ledge, a brushed nickel shower valve with its trim in frame on the wall behind, large matte porcelain tiles with thin grout lines. Soft north window light falls across the stone from the left, gentle shadows, a clean and uncluttered surface. 35mm, eye level, shallow depth of field. No people, no hands, no text, no labels, no logos."
+  }
+]

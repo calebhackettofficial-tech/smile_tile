@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
-import { Headline } from '@/components/site/Headline'
+import { HeroModule } from '@/components/site/Hero'
 import { MediaCard } from '@/components/site/MediaCard'
 import { MediaGroup } from '@/components/site/MediaGroup'
 import { Prefooter } from '@/components/site/Prefooter'
@@ -11,7 +11,7 @@ import { TextModule } from '@/components/site/TextModule'
 import {
   servicesArea,
   servicesCards,
-  servicesHeadline,
+  servicesHero,
   servicesIntro,
   servicesPrefooter,
 } from '@/content/pages/services'
@@ -37,7 +37,7 @@ export default function ServicesPage() {
       <Header />
       <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.services()} />
-        <Headline {...servicesHeadline} />
+        <HeroModule {...servicesHero} />
         <TextModule {...servicesIntro} />
         <MediaGroup layout="equal">
           {servicesCards.map((card) => (

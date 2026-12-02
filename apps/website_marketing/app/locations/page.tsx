@@ -4,7 +4,7 @@ import { Fragment } from 'react'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
-import { Headline } from '@/components/site/Headline'
+import { HeroModule } from '@/components/site/Hero'
 import { MediaCard } from '@/components/site/MediaCard'
 import { MediaGroup } from '@/components/site/MediaGroup'
 import { Prefooter } from '@/components/site/Prefooter'
@@ -12,7 +12,7 @@ import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
 import {
   locationGroups,
-  locationsHeadline,
+  locationsHero,
   locationsIntro,
   locationsMeta,
   locationsPrefooter,
@@ -33,7 +33,7 @@ export default function LocationsPage() {
       <Header />
       <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.locations()} />
-        <Headline {...locationsHeadline} />
+        <HeroModule {...locationsHero} />
         <TextModule {...locationsIntro} />
         {locationGroups.map((group) => (
           <Fragment key={group.title}>

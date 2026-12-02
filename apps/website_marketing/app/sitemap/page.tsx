@@ -3,9 +3,11 @@ import type { Metadata } from 'next'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { HeroModule } from '@/components/site/Hero'
 import { SiteLink } from '@/components/site/SiteLink'
 import { blogIndexContent } from '@/content/pages/blog'
 import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
+import { legalHeroImage } from '@/content/pages/legal'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
@@ -98,11 +100,9 @@ export default function SitemapPage() {
     <>
       <Header />
       <main id="main-content" className={styles.main}>
+        <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
+        <HeroModule mediaLabel="Sitemap hero image" image={legalHeroImage} headline="Sitemap" />
         <div className={styles.inner}>
-          <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
-          <h1 className={styles.heading} data-hero="true">
-            Sitemap
-          </h1>
           {GROUPS.map((group) => (
             <section
               key={group.title}

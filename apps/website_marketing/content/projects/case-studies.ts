@@ -24,8 +24,8 @@ export type CaseStudy = {
   place: string
   /** One sentence under the H1. */
   summary: string
-  /** First-viewport image. Portrait photos render as a split hero. */
-  hero: SiteImage & { orientation: 'landscape' | 'portrait' }
+  /** First-viewport image: a full-bleed 16:9 hero, cropped with `position`. */
+  hero: SiteImage
   /** The issue: what the room needed and why it is hard. */
   brief: { heading: string; paragraphs: string[] }
   /** The process, in build order. */
@@ -60,7 +60,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       alt: 'Shower floor of taupe hex mosaic tile with a tiled curb and onyx-look wall tile above it',
       position: '50% 60%',
       priority: true,
-      orientation: 'landscape',
     },
     brief: {
       heading: 'The issue',
@@ -174,8 +173,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     hero: {
       src: `${P}/black-marble-bath-2.webp`,
       alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
+      position: '50% 72%',
       priority: true,
-      orientation: 'portrait',
     },
     brief: {
       heading: 'The issue',
@@ -252,10 +251,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         {
           src: `${P}/black-marble-bath-1.webp`,
           alt: 'Bathroom with black veined tile floor, glass vessel sinks on a black vanity and a wood slat wainscot',
-        },
-        {
-          src: `${P}/black-marble-bath-2.webp`,
-          alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
         },
       ],
     },

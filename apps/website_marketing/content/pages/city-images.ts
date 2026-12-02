@@ -104,6 +104,7 @@ const cityEntries = CITY_SLUGS.map((slug, cityIndex): [string, Partial<Record<st
 
 /** Hub cards: each town's own hero photo, so no two cards show the same bathroom. */
 const hubSlots: Partial<Record<string, SiteImage>> = {
+  hero: { src: '/images/site/cities/hero-02.webp', alt: 'Bathroom with a tiled built-in tub and a white pebble mosaic floor beside a tall window' },
   prefooter: { src: '/images/site/prefooter/w1.webp', alt: 'Wide view of a tiled shower with a glass mosaic wall under overcast light' },
 }
 CITY_SLUGS.forEach((slug) => {

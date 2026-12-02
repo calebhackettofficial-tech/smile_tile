@@ -1,4 +1,4 @@
-import type { HeadlineProps } from '@/components/site/Headline'
+import type { HeroProps } from '@/components/site/Hero'
 import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
@@ -15,10 +15,15 @@ export const locationsMeta = {
   canonical: routes.locations,
 }
 
-export const locationsHeadline = {
+const locationsHeroImage = cityImages['locations']?.['hero']
+
+/** Service areas hero (owner 2026-12-02: every page opens on a hero). */
+export const locationsHero = {
+  mediaLabel: 'Service areas hero image',
+  ...(locationsHeroImage ? { image: locationsHeroImage } : {}),
   headline: 'Service areas',
   isFirst: true,
-} satisfies HeadlineProps
+} satisfies HeroProps
 
 export const locationsIntro = {
   text: 'Smile Tile is based in Creswell, Lane County, and works from there across the county. We take tile shower, bathroom and kitchen work in these twelve towns, from Eugene and Springfield to Oakridge and Westfir on Highway 58.',

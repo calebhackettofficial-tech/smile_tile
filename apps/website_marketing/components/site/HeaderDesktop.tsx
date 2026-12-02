@@ -55,19 +55,23 @@ export function HeaderDesktop() {
   const [isNavHover, setNavHover] = useState(false)
   const [isSubmenuHover, setSubmenuHover] = useState(false)
   const [isNavFocus, setNavFocus] = useState(false)
+  // The item whose menu the panel shows (owner 2026-12-02: the mega menu follows the hovered item).
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [submenuMaxHeight, setSubmenuMaxHeight] = useState(0)
   const [submenuContentMaxHeight, setSubmenuContentMaxHeight] = useState(0)
 
   // Keyboard users open the submenus by focusing into the nav, the same as hovering it.
-  const isSubmenuVisible = isNavHover || isSubmenuHover || isNavFocus
+  const activeHasMenu = activeIndex !== null && Boolean(NAV_ITEMS[activeIndex]?.submenu?.length)
+  const isSubmenuVisible = (isNavHover || isSubmenuHover || isNavFocus) && activeHasMenu
 
   // checkSubmenuHeight: the panel runs from its own top to the bottom of the tallest list, with the
   // same space below the last link as above the first. Layout offsets (not getBoundingClientRect) so
   // the lists' reveal transform never skews the measurement. Re-run after fonts load, on resize and
   // every time a menu opens, so the panel always fits its contents (owner 2026-12-02).
-  const checkSubmenuHeight = useCallback(() => {
+  const checkSubmenuHeight = useCallback((index: number | null) => {
     const wrapper = wrapperRef.current
-    const sections = sectionRefs.current.filter((el): el is HTMLUListElement => el !== null)
+    const active = index === null ? null : (sectionRefs.current[index] ?? null)
+    const sections = active ? [active] : []
     if (!wrapper || !sections.length) return
     let top = Infinity
     let bottom = 0
@@ -131,24 +135,24 @@ export function HeaderDesktop() {
       applyScrolled(next, !first)
       first = false
     }
-    const onResize = () => checkSubmenuHeight()
     onScroll()
-    checkSubmenuHeight()
-    void document.fonts.ready.then(checkSubmenuHeight)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onResize)
     return () => {
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onResize)
       flipRef.current?.kill()
     }
-  }, [applyScrolled, checkSubmenuHeight])
+  }, [applyScrolled])
 
   // The panel and the lists open and close together from one flag (data-submenu-visible on navInner,
   // CSS in Header.module.css), so the links can never outlive the panel. Re-measure on every open.
   useEffect(() => {
-    if (isSubmenuVisible) checkSubmenuHeight()
-  }, [isSubmenuVisible, checkSubmenuHeight])
+    if (!isSubmenuVisible) return
+    const measure = () => checkSubmenuHeight(activeIndex)
+    measure()
+    void document.fonts.ready.then(measure)
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [isSubmenuVisible, activeIndex, checkSubmenuHeight])
 
   const innerStyle: SubmenuStyle = {
     '--submenu-max-height': `${submenuMaxHeight}px`,
@@ -177,7 +181,8 @@ export function HeaderDesktop() {
           <div
             className={styles.navInner}
             style={innerStyle}
-            onMouseEnter={() => setNavHover(true)}
+            // mouseover (not mouseenter) so a pointer already over the nav at load still opens it.
+            onMouseOver={() => setNavHover(true)}
             onMouseLeave={() => setNavHover(false)}
             data-submenu-visible={isSubmenuVisible}
             onFocus={(event) => {
@@ -200,7 +205,12 @@ export function HeaderDesktop() {
               <Logo className={styles.navLogoAsset} />
             </Link>
             {NAV_ITEMS.map((item, index) => (
-              <div key={item.label} className={styles.navItem}>
+              <div
+                key={item.label}
+                className={styles.navItem}
+                onMouseOver={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+              >
                 <NextLink href={item.href} className={styles.navItemLink}>
                   <div className={styles.textWrapper}>
                     {item.label}
@@ -213,6 +223,7 @@ export function HeaderDesktop() {
                       sectionRefs.current[index] = el
                     }}
                     className={styles.submenuSection}
+                    data-active={activeIndex === index}
                   >
                     {item.submenu.map((sub) => (
                       <li key={sub.label} className={styles.submenuItem}>

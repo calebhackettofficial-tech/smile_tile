@@ -822,7 +822,7 @@
   font-size: 18px;
 }
 
-/* Submenu lists follow the same flag as the panel (data-submenu-visible on navInner), so the links
+/* Only the hovered item's list shows (data-active); it follows the same flag as the panel (data-submenu-visible on navInner), so the links
    and the panel always open and close together. Open: the panel grows, then the lists rise in.
    Close: lists and panel fade together. */
 .submenuSection {
@@ -832,7 +832,7 @@
     visibility 0s linear var(--duration-long);
 }
 
-.navInner[data-submenu-visible='true'] .submenuSection {
+.navInner[data-submenu-visible='true'] .submenuSection[data-active='true'] {
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);

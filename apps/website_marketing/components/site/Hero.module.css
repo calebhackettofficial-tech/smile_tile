@@ -353,3 +353,20 @@
     justify-content: space-between;
   }
 }
+
+/* A soft shade from the top-left corner behind the white logo, so it reads on any photo (owner 2026-12-02).
+   Only on the first hero, the one the header sits over. */
+.section[data-header-on-image='true'] .bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    110% 85% at 0% 0%,
+    rgb(0 0 0 / 0.55) 0%,
+    rgb(0 0 0 / 0.32) 16%,
+    rgb(0 0 0 / 0.12) 30%,
+    transparent 46%
+  );
+  pointer-events: none;
+}

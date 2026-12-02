@@ -38,6 +38,24 @@
   aspect-ratio: 16 / 9;
 }
 
+/* Background video: fills the same box as the still (.bg is its containing block). Starts hidden and
+   fades in over the still once it can play through (400 ms). Inside .bg, so the scroll-out scale and
+   corner rounding clip it too. */
+.bgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.bgVideoReady {
+  opacity: 1;
+}
+
 /* First module ([data-module-index="0"]): at least the viewport height at every width. */
 .bgMediaFirst {
   min-height: 100vh;

@@ -1,0 +1,10 @@
+{
+  "id": "hero-video-draft",
+  "endpoint": "bytedance/seedance-2.0/fast/text-to-video",
+  "prompt": "Slow dolly-in on a finished walk-in tile shower in a Lane County bathroom, morning light through a frosted window. Hand-cut glass mosaic wall, a brass shower valve in frame, water beading on the tile. Calm, no people, no text on screen.",
+  "duration": 5,
+  "resolution": "720p",
+  "aspect_ratio": "16:9",
+  "seed": 12345,
+  "out": "hero-video-draft"
+}

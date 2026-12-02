@@ -16,7 +16,7 @@
  * Every hero gets the desktop scroll-out (shrink 8 px per side, round to 80 px).
  */
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Button, Card } from '@otesse/design-system'
@@ -54,6 +54,19 @@ export type HeroCorner = {
   image?: SiteImage
 }
 
+/**
+ * Optional background video, played over the still. Decorative: muted, looping, autoplaying,
+ * inline. Only plays on wide screens without reduced motion or Save-Data; everywhere else the
+ * still (the LCP image) is the whole background.
+ */
+export type HeroVideo = {
+  src: string
+  /** Shown while the video loads; the still should be the same frame. */
+  poster: string
+  /** MIME type of `src`. Defaults to video/mp4. */
+  type?: string
+}
+
 export type HeroProps = {
   /** Label for the background asset placeholder. */
   mediaLabel: string
@@ -62,6 +75,8 @@ export type HeroProps = {
    * when unset it defaults to true on the first module.
    */
   image?: SiteImage
+  /** Optional background video over the still (see HeroVideo). */
+  video?: HeroVideo
   /** Background asset width / height. The reference assets are 16:9, 1.44, 1.6 and 1.745. */
   mediaAspect?: number
   /** Headline; `\n` breaks the line and `{ strong }` renders grey. Omit for a media-only hero. */
@@ -78,9 +93,29 @@ export type HeroProps = {
   id?: string
 }
 
+type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean } }
+
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
+const SMALL_SCREEN_QUERY = '(max-width: 767px)'
+
+/** Video only on wide screens, without reduced motion or Save-Data. */
+function videoMediaAllowed(): boolean {
+  const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches
+  const small = window.matchMedia(SMALL_SCREEN_QUERY).matches
+  const saveData = (navigator as NavigatorWithConnection).connection?.saveData === true
+  return !reduced && !small && !saveData
+}
+
+function subscribeVideoMedia(onChange: () => void): () => void {
+  const queries = [REDUCED_MOTION_QUERY, SMALL_SCREEN_QUERY].map((q) => window.matchMedia(q))
+  queries.forEach((mq) => mq.addEventListener('change', onChange))
+  return () => queries.forEach((mq) => mq.removeEventListener('change', onChange))
+}
+
 export function HeroModule({
   mediaLabel,
   image,
+  video,
   mediaAspect = 16 / 9,
   headline,
   cta,
@@ -90,6 +125,16 @@ export function HeroModule({
 }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const bgRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  // Server render and first client render show the still only; the video mounts only when the media
+  // checks pass, so reduced-motion, Save-Data and small-screen visitors never download it.
+  const videoAllowed = useSyncExternalStore(subscribeVideoMedia, videoMediaAllowed, () => false)
+  const [videoReady, setVideoReady] = useState(false)
+
+  // React does not reflect `muted` to the DOM attribute; set the property so autoplay is allowed.
+  useEffect(() => {
+    if (videoAllowed && videoRef.current) videoRef.current.muted = true
+  }, [videoAllowed])
 
   // Entrance (js/53e9f45.js): revealDelay is 0.5 on module 0, else 0. Headline +0, CTA +0.1,
   // corner card +0.2 with y 20 and 0.66 s.
@@ -154,6 +199,24 @@ export function HeroModule({
           className={`${c('bgMedia')} ${isFirst ? c('bgMediaFirst') : ''}`}
           style={{ aspectRatio: String(mediaAspect) }}
         />
+        {video && videoAllowed && (
+          // Sits over the still and under the ::after gradient and the ::before logo shade (both
+          // later in the stacking order). Decorative, so hidden from assistive tech.
+          <video
+            ref={videoRef}
+            aria-hidden="true"
+            className={`${c('bgVideo')} ${videoReady ? c('bgVideoReady') : ''}`}
+            poster={video.poster}
+            muted
+            loop
+            autoPlay
+            playsInline
+            preload="metadata"
+            onCanPlayThrough={() => setVideoReady(true)}
+          >
+            <source src={video.src} type={video.type ?? 'video/mp4'} />
+          </video>
+        )}
       </div>
       {hasOverlay && (
         <div className={c('inner')}>

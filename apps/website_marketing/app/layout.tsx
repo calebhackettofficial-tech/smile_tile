@@ -5,7 +5,7 @@ import '@otesse/design-system/styles'
 import './globals.css'
 import { JsonLd } from '@/components/site/JsonLd'
 import { SkipLink } from '@/components/site/SkipLink'
-import { SITE_INDEXABLE } from '@/lib/seo'
+import { absoluteUrl, DEFAULT_SHARE_IMAGE, SITE_INDEXABLE } from '@/lib/seo'
 import { businessSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 
@@ -20,7 +20,12 @@ export const metadata: Metadata = {
   },
   description:
     'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #250535) in Creswell.',
-  openGraph: { type: 'website', siteName: site.name, locale: 'en_US' },
+  openGraph: {
+    type: 'website',
+    siteName: site.name,
+    locale: 'en_US',
+    images: [{ url: absoluteUrl(DEFAULT_SHARE_IMAGE), width: 1200, height: 630 }],
+  },
   robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
 }
 

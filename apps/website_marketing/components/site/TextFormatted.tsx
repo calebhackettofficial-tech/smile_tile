@@ -21,6 +21,7 @@
 
 import { Link, Motion, TextBlock } from '@otesse/design-system'
 import NextLink from 'next/link'
+import { LinkLabel } from './LinkLabel'
 import { Fragment, type ReactNode } from 'react'
 
 import { REVEAL } from './TextFormattedAnimate'
@@ -71,7 +72,7 @@ function renderSpan(span: RichSpan, key: number): ReactNode {
         linkComponent={span.external ? 'a' : NextLink}
         classNames={{ root: `${c('link')} ${span.external ? c('external') : ''}` }}
       >
-        {node}
+        <LinkLabel external={span.external ?? false}>{node}</LinkLabel>
       </Link>
     )
   }
@@ -174,7 +175,7 @@ export function TextFormatted({
               linkComponent={cta.external ? 'a' : NextLink}
               classNames={{ root: c('cta') }}
             >
-              {cta.label}
+              <LinkLabel external={cta.external ?? false}>{cta.label}</LinkLabel>
             </Link>
           ) : null}
         </Motion>

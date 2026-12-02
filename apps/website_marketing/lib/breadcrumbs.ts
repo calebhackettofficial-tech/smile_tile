@@ -13,6 +13,7 @@ const HOME: Crumb = { name: 'Home', path: routes.home }
 const SERVICES_CRUMB: Crumb = { name: 'Services', path: routes.services }
 const AREAS_CRUMB: Crumb = { name: 'Service areas', path: routes.locations }
 const GUIDES_CRUMB: Crumb = { name: 'Guides', path: routes.blog }
+const PROJECTS_CRUMB: Crumb = { name: 'Projects', path: routes.projects }
 
 function trail(...crumbs: Crumb[]): Crumb[] {
   return [HOME, ...crumbs]
@@ -34,6 +35,9 @@ export const breadcrumbs = {
   /** `/blog/{slug}` */
   article: (title: string, slug: string): Crumb[] =>
     trail(GUIDES_CRUMB, { name: title, path: routes.article(slug) }),
+  /** `/projects/{slug}`: Home, Projects, then the case study title. */
+  project: (title: string, slug: string): Crumb[] =>
+    trail(PROJECTS_CRUMB, { name: title, path: routes.project(slug) }),
   /** A top-level page, e.g. `/about`, `/privacy`. */
   page: (name: string, path: string): Crumb[] => trail({ name, path }),
 }

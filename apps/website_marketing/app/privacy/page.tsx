@@ -22,7 +22,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <TextFormatted {...privacyContent} />
       </main>
       <Footer />

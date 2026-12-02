@@ -24,7 +24,7 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.page('About', routes.about)} />
         <HeroModule {...aboutHero} />
         <TextModule {...aboutMission} />

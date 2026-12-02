@@ -24,6 +24,7 @@ import type { MouseEvent } from 'react'
 import { Button, Card, Link } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
+import { LinkLabel } from '@/components/site/LinkLabel'
 
 import styles from './MediaCard.module.css'
 
@@ -43,8 +44,11 @@ export type OverlayOpenDetail = { slug: string }
 
 export type MediaCardLinkCta = {
   label: string
-  /** Internal links use routes.*; external links stay '#' for now. */
-  href: string
+  /**
+   * Internal links use routes.*. Without an href the CTA renders as a plain pill, not a link, so no
+   * placeholder '#' target ever reaches the page.
+   */
+  href?: string
   /** Opens in a new tab with rel="noopener" (reference "external" CTA type). */
   external?: boolean
 }
@@ -66,6 +70,8 @@ export type MediaCardProps = {
   cta?: MediaCardCta
   /** Optional mono caption under the image. */
   caption?: string
+  /** Tile shape. 'portrait' (2:3) shows upright photos without a square crop. Default 'square'. */
+  shape?: 'square' | 'portrait'
   id?: string
 }
 
@@ -82,7 +88,7 @@ function ArrowRight() {
   )
 }
 
-export function MediaCard({ asset, image, cta, caption, id }: MediaCardProps) {
+export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: MediaCardProps) {
   const ctaRef = useRef<HTMLElement | null>(null)
 
   // Reference onClickMedia: a click anywhere on the media clicks the CTA.
@@ -120,6 +126,22 @@ export function MediaCard({ asset, image, cta, caption, id }: MediaCardProps) {
         </Button>
       )
     }
+    if (!value.href) {
+      return (
+        <span
+          ref={(el) => {
+            ctaRef.current = el
+          }}
+          className={c('ctaIcon')}
+          style={PILL_BLUR}
+        >
+          {value.label}
+          <span className={c('iconWrapper')}>
+            <ArrowRight />
+          </span>
+        </span>
+      )
+    }
     return (
       <Link
         ref={(el) => {
@@ -137,7 +159,7 @@ export function MediaCard({ asset, image, cta, caption, id }: MediaCardProps) {
         classNames={{ icon: c('iconWrapper') }}
         styles={{ root: PILL_BLUR }}
       >
-        {value.label}
+        <LinkLabel external={value.external ?? false}>{value.label}</LinkLabel>
       </Link>
     )
   }
@@ -149,7 +171,7 @@ export function MediaCard({ asset, image, cta, caption, id }: MediaCardProps) {
         label={asset}
         image={image}
         sizes="(min-width: 768px) 50vw, 100vw"
-        className={c('asset')}
+        className={cx('asset', shape === 'portrait' && 'assetPortrait')}
       />
       {cta && <div className={c('cta')}>{renderCta(cta)}</div>}
     </div>

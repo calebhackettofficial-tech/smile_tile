@@ -15,6 +15,25 @@ import { scrollToTop } from './HeaderDesktop'
 import { COPYRIGHT_LINES, COPYRIGHT_YEAR, NAV_FOOTER, NAV_ITEMS, NAV_QUOTE } from './HeaderNavData'
 
 /**
+ * While the menu is open, every other top-level body element (the page) is inert, so focus and the
+ * screen reader stay in the menu. Returns the function that undoes it.
+ */
+function inertPageExcept(keep: HTMLElement): () => void {
+  const touched: HTMLElement[] = []
+  Array.from(document.body.children).forEach((el) => {
+    if (el instanceof HTMLElement && !el.contains(keep) && !el.inert) {
+      el.inert = true
+      touched.push(el)
+    }
+  })
+  return () => {
+    touched.forEach((el) => {
+      el.inert = false
+    })
+  }
+}
+
+/**
  * Mobile and tablet header (reference component HeaderMobile, js/d66f3a0.js module 502):
  * logo, then on the right a call icon, the "Get a quote" pill and a "Menu" toggle that stay visible
  * in the bar. The toggle drops a full-screen black menu (max-height 0 -> viewport, items fade down in
@@ -24,6 +43,10 @@ import { COPYRIGHT_LINES, COPYRIGHT_YEAR, NAV_FOOTER, NAV_ITEMS, NAV_QUOTE } fro
  * The top-drop menu panel and its item stagger stay hand-built until the library MobileMenu has them.
  */
 export function HeaderMobile() {
+  const headerRef = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
+  const restoreInert = useRef<(() => void) | null>(null)
   const navRef = useRef<HTMLElement>(null)
   const innerRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLUListElement>(null)
@@ -79,8 +102,10 @@ export function HeaderMobile() {
     gsap.killTweensOf(items)
 
     if (isOpen) {
+      wasOpen.current = true
       // v-scroll-lock on the inner panel.
       document.body.style.overflow = 'hidden'
+      if (headerRef.current) restoreInert.current = inertPageExcept(headerRef.current)
       nav.style.display = 'block'
       // Move focus into the menu so keyboard users start inside the open overlay.
       list.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true })
@@ -113,6 +138,13 @@ export function HeaderMobile() {
       }
     } else {
       document.body.style.overflow = ''
+      restoreInert.current?.()
+      restoreInert.current = null
+      // Focus returns to the Menu toggle after a close (not on the first mount).
+      if (wasOpen.current) {
+        wasOpen.current = false
+        toggleRef.current?.focus({ preventScroll: true })
+      }
       gsap.fromTo(
         nav,
         { maxHeight: window.innerHeight },
@@ -134,6 +166,7 @@ export function HeaderMobile() {
   useEffect(
     () => () => {
       document.body.style.overflow = ''
+      restoreInert.current?.()
     },
     []
   )
@@ -160,7 +193,7 @@ export function HeaderMobile() {
   const onLogoClick = (event: ReactMouseEvent<HTMLAnchorElement>) => scrollToTop(event, 1)
 
   return (
-    <header className={`${styles.root} ${styles.mobile}`}>
+    <header ref={headerRef} className={`${styles.root} ${styles.mobile}`}>
       <div className={styles.mobileInner}>
         <Link
           href="/"
@@ -215,6 +248,7 @@ export function HeaderMobile() {
             <span className={styles.ctaText}>{NAV_QUOTE.label}</span>
           </Link>
           <Button
+            ref={toggleRef}
             variant="ghost"
             focusRing="soft"
             className={styles.toggle}

@@ -3,7 +3,8 @@
 import { Link, Motion } from '@otesse/design-system'
 import NextLink from 'next/link'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import Image from 'next/image'
+
 import { routes } from '@/lib/routes'
 import { CITIES, mailHref, SERVICES, site, telHref } from '@/lib/site'
 
@@ -143,7 +144,23 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <div className={styles.logo}>
-            <AssetPlaceholder label="Smile Tile logo" className={styles.logoAsset} />
+            {/* Light logo: the footer panel is black. */}
+            <Link
+              href={routes.home}
+              color="inherit"
+              underline="never"
+              linkComponent={NextLink}
+              className={styles.logoLink}
+            >
+              <Image
+                src="/brand/logo-light.svg"
+                alt="Smile Tile"
+                width={552}
+                height={92}
+                unoptimized
+                className={styles.logoAsset}
+              />
+            </Link>
           </div>
           <div className={styles.copyright}>
             <Motion

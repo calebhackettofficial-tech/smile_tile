@@ -431,9 +431,9 @@ export function BlogIndex({
             className={c('view')}
           >
             {shownView === 'list' ? (
-              <BlogList posts={sorted} />
+              <BlogList posts={sorted} headingLevel={2} />
             ) : (
-              <BlogGrid posts={sorted} columns={shownView === 'grid-5' ? 5 : 3} />
+              <BlogGrid posts={sorted} columns={shownView === 'grid-5' ? 5 : 3} headingLevel={2} />
             )}
           </Motion>
         )}

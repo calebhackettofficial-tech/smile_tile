@@ -118,6 +118,37 @@ export function articleSchema(input: ArticleInput): JsonLdNode {
   }
 }
 
+export type CaseStudyInput = {
+  name: string
+  description: string
+  /** Route path, e.g. /projects/{slug}. */
+  path: string
+  /** Route path of the case study's hero photo. */
+  imagePath: string
+  /** Town and state as written on the page, e.g. "Oakridge, Oregon". */
+  place: string
+}
+
+/**
+ * CreativeWork for a project case study. The company is the provider (by @id), and the place is
+ * the content location. Photos are real Smile Tile jobs; nothing here names a client.
+ */
+export function caseStudySchema(input: CaseStudyInput): JsonLdNode {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    mainEntityOfPage: absoluteUrl(input.path),
+    image: absoluteUrl(input.imagePath),
+    about: { '@type': 'Thing', name: 'Tile and bathroom remodeling' },
+    creator: { '@id': BUSINESS_ID },
+    provider: { '@id': BUSINESS_ID },
+    contentLocation: { '@type': 'Place', name: input.place },
+  }
+}
+
 export type FaqItem = { question: string; answer: string }
 
 /** FAQPage. Pass only questions whose answers are also visible on the page. */

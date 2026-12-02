@@ -22,7 +22,7 @@ export default function TermsPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <TextFormatted {...termsContent} />
       </main>
       <Footer />

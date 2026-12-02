@@ -20,6 +20,13 @@ the code and the design-system source, not by interacting with them.
 | Header contrast | Header surfaces were `hsla(0,0%,9%,0.5)`. White text on that over the light page was 3.80:1, and grey3 submenu text about 1.7:1. Raised to 0.85 via `--header-surface`: white is 11.84:1 and grey3 6.05:1 over the off-white page. | `components/site/Header.module.css` |
 | Quote form submit | The submit button was `disabled` while the form was invalid. That gave no reason and blocked the submit-time error path (focus to the first invalid field). The button is now enabled except while sending or sent, and the helper note is linked with `aria-describedby`. | `components/site/QuoteForm.tsx` |
 | Contact landmark | `<main>` has `id="main-content"` so the skip link lands on it. | `app/contact/page.tsx` |
+| Skip link target | `<main id="main-content">` on every page that renders the site header (14 pages). `app/projects/*` is excluded (another agent's files). | `app/page.tsx`, `app/about/page.tsx`, `app/accessibility/page.tsx`, `app/blog/page.tsx`, `app/blog/[slug]/page.tsx`, `app/cookies/page.tsx`, `app/locations/page.tsx`, `app/locations/[city]/page.tsx`, `app/not-found.tsx`, `app/privacy/page.tsx`, `app/services/page.tsx`, `app/services/[service]/page.tsx`, `app/sitemap/page.tsx`, `app/terms/page.tsx` |
+| Blog heading order | `BlogIndexShared` takes a `headingLevel` (default 3, unchanged elsewhere). The blog hub passes 2, so its card titles are `h2` under the page `h1`. Related posts keep `h3` under their `h2`. | `components/site/BlogIndexShared.tsx`, `components/site/BlogIndex.tsx` |
+| Placeholder tag links | Tags with no route render as plain `Tag` text, not `href="#"`. Blog cards already link to `routes.article(slug)`. | `components/site/BlogIndexShared.tsx` |
+| MediaCard external CTA | `href` is optional. An external CTA with no target renders as a pill `span`, not a link. | `components/site/MediaCard.tsx` |
+| Accessible name (WCAG 2.5.3) | The DS Link replaced the visible text with `aria-label` for string children. External links now pass the label as a fragment (not a string) and add a visually hidden " (opens in new tab)" through `LinkLabel`. The visible text is the start of the accessible name. | `components/site/LinkLabel.tsx` (new), `components/site/TextFormatted.tsx`, `components/site/HeroShared.tsx`, `components/site/MediaCard.tsx` |
+| Mobile menu modal | While the menu is open, the other top-level body elements (the page) get `inert`. They are restored on close and on unmount. Focus returns to the Menu toggle after a close. | `components/site/HeaderMobile.tsx` |
+| Footer logo | The footer logo slot renders `public/brand/logo-light.svg` (light fill for the black panel) as an image with alt "Smile Tile", linked to home. The `AssetPlaceholder` is gone. | `components/site/Footer.tsx`, `components/site/Footer.module.css`, `components/site/Footer.module.css.d.ts` |
 
 ## Verified, no change needed
 
@@ -48,18 +55,16 @@ the code and the design-system source, not by interacting with them.
 Not determinable from the repo: the DS `text-error` and `text-muted-foreground` helper and error colours
 (defined in the design-system package, not in this app). Check them in the DS before sign-off.
 
-## Open (other agents' files, not edited)
+## Open
 
-1. **Skip link target missing on most pages.** The link is present, but these `<main>` elements have no `id="main-content"`, so it does nothing: `app/page.tsx:15`, `app/about/page.tsx:27`, `app/accessibility/page.tsx:20`, `app/blog/page.tsx:21`, `app/blog/[slug]/page.tsx:60`, `app/cookies/page.tsx:17`, `app/locations/page.tsx:32`, `app/locations/[city]/page.tsx:43`, `app/not-found.tsx:18`, `app/privacy/page.tsx:17`, `app/projects/page.tsx:30`, `app/services/page.tsx:32`, `app/services/[service]/page.tsx:53`, `app/sitemap/page.tsx:74`, `app/terms/page.tsx:17`. Fix: add `id="main-content"` to each.
-2. **Heading skip on /blog.** Card titles are `h3` directly under the page `h1`, with no `h2` between. `components/site/BlogIndexShared.tsx:167` (grid card) and `:195` (list). Fix: take a heading-level prop and use `h2` on the index. Keep `h3` on the related-articles list under the `h2` at `:253`.
-3. **Placeholder links.** `components/site/BlogIndexShared.tsx:81` renders tag links with `href="#"` (22 on /blog). The tag "Accessibility" goes to `#`, while the footer "Accessibility" goes to `/accessibility`. `components/site/MediaCard.tsx:46` says external links stay `'#'`. Fix: real routes, or plain text when there is no target.
-4. **Accessible name differs from visible text (WCAG 2.5.3).** External article and location links use an `aria-label` that drops or rewrites the visible text, for example "Read the niche article (opens in new tab)" on /blog/shower-niche-guide. Source not traced. Fix at the content or link-rendering layer: keep the visible text at the start of the name.
-5. **Mobile menu is not modal.** When open, the page underneath still takes focus (no `inert` or focus trap). Fix in a later pass: set `inert` on the page wrapper while the menu is open.
-6. **TypeScript gate (resolved during the audit).** Earlier runs failed on unused imports in `content/pages/about.ts:10` and `content/pages/projects.ts:9-10`, and an index-signature access in `content/pages/city-images.ts:83`. The latest run is clean. Re-check after the next content change.
-7. **Snapshot-only finding, now gone.** An earlier snapshot of `/` had two "Learn More" links with different destinations (`/locations` and `/services/custom-tile-showers#design`). The current render has no "Learn More". Re-check after the next home-page change.
+1. **TypeScript gate and content items (kept from the earlier pass).** The audit's earlier type errors in `content/pages/about.ts`, `content/pages/projects.ts` and `content/pages/city-images.ts` are not re-checked here. The latest `tsc` run is clean. Re-check after the next content change.
+2. **Snapshot-only finding, now gone.** An earlier snapshot of `/` had two "Learn More" links with different destinations (`/locations` and `/services/custom-tile-showers#design`). The current render has no "Learn More". Re-check after the next home-page change.
+3. **Projects pages not covered.** `app/projects/**` (another agent's files) still has its own `<main>` without `id="main-content"`, so the skip link does nothing there. Add the id when that work lands.
+4. **Not verified in a browser.** The mobile menu `inert` behaviour, focus return and the new-tab suffix were checked in the rendered HTML and by reading the code, not by running a screen reader or axe.
 
 ## Checks run
 
-- `npx eslint components app`: clean (exit 0).
-- `npx tsc --noEmit -p .`: clean (exit 0) on the final run.
-- Curl re-fetch after edits: skip link present; no `target="_blank"` on tel links on `/` and `/services/custom-tile-showers`; one `<main>` per page; heading skips only on `/blog` (item 2).
+- `npx tsc --noEmit -p .`: clean (exit 0).
+- `npx eslint app components content lib`: clean (exit 0).
+- Curl (dev server, 2026-12-02) on `/`, `/blog`, `/blog/shower-niche-guide`, `/services`, `/locations/eugene-or`: all 200; each has `id="main-content"` on its `<main>`; no `href="#"`; no `data-asset-placeholder="Smile Tile logo"`; no `aria-label` containing "new tab"; external article links carry the visually hidden "(opens in new tab)".
+- `/blog` has one `h1` and ten `h2` card titles, no `h3` in the hub.

@@ -2,9 +2,11 @@
  * Canonical URL tree for smiletile541.com, per seo_strategy/frameworks/url-architecture.md:
  * lowercase, hyphenated, no trailing slash. Single-vertical (tile and bathroom remodeling), so
  * services are /services/{service}; cities are /locations/{city-or}. Flat core pages: /about,
- * /projects (real job photos), /contact, /privacy, /terms, /cookies, /accessibility, /sitemap (HTML).
+ * /projects (real job photos) with /projects/{slug} case studies, /contact, /privacy, /terms, /cookies, /accessibility, /sitemap (HTML).
  * Service and city lists live in lib/site.ts; change them there only.
  */
+
+import { CASE_STUDY_SLUGS } from '@/content/projects/case-studies'
 
 import { CITIES, SERVICES } from './site'
 
@@ -42,6 +44,7 @@ export const routes = {
   location: (slug: string) => `/locations/${slug}`,
   about: '/about',
   projects: '/projects',
+  project: (slug: string) => `/projects/${slug}`,
   contact: '/contact',
   sitemapPage: '/sitemap',
   blog: '/blog',
@@ -61,6 +64,7 @@ export const allRoutes: string[] = [
   ...Object.values(CITY_SLUGS).map(routes.location),
   routes.about,
   routes.projects,
+  ...CASE_STUDY_SLUGS.map(routes.project),
   routes.contact,
   routes.sitemapPage,
   routes.blog,

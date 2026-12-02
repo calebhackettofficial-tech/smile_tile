@@ -9,6 +9,8 @@ import { TextModule } from '@/components/site/TextModule'
 import {
   blackBathGroup,
   blackBathText,
+  caseStudiesGroup,
+  caseStudiesText,
   galleryGroup,
   galleryText,
   oakridgeGroup,
@@ -27,10 +29,16 @@ export default function ProjectsPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.page('Projects', routes.projects)} />
         <HeroModule {...projectsHero} />
         <TextModule {...projectsIntro} />
+        <TextModule {...caseStudiesText} />
+        <MediaGroup layout={caseStudiesGroup.layout}>
+          {caseStudiesGroup.cards.map((card) => (
+            <MediaCard key={card.asset} {...card} />
+          ))}
+        </MediaGroup>
         <TextModule {...oakridgeText} />
         <MediaGroup layout={oakridgeGroup.layout}>
           {oakridgeGroup.cards.map((card) => (

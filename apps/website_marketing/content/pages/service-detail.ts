@@ -1,3 +1,4 @@
+import { blogIndexContent } from '@/content/pages/blog'
 import type { BlogPost } from '@/components/site/BlogIndexShared'
 import type { HeadlineProps } from '@/components/site/Headline'
 import type { HeroProps } from '@/components/site/Hero'
@@ -60,7 +61,8 @@ function isArticleSlug(value: string): value is ArticleSlug {
 
 function articlePost(slug: string): BlogPost {
   if (!isArticleSlug(slug)) throw new Error(`Related article slug is not in ARTICLE_SLUGS: ${slug}`)
-  return ARTICLE_POSTS[slug]
+  // The hub list carries the cover image once article-images.ts lists it.
+  return blogIndexContent.posts.find((post) => post.slug === slug) ?? ARTICLE_POSTS[slug]
 }
 
 const SERVICE_COPY: readonly ServiceCopy[] = [
@@ -123,6 +125,7 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
         date: post.tags[0]?.label ?? 'Guide',
         title: post.title,
         mediaLabel: `Cover photo: ${post.title}`,
+        ...withImage(post.image),
         link: { href: routes.article(post.slug) },
       }
     }),

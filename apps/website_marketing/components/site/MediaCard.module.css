@@ -173,3 +173,8 @@
     transform: scale(1.033);
   }
 }
+
+/* Upright photos (case-study galleries): 2:3 instead of the square crop. */
+.asset.assetPortrait {
+  aspect-ratio: 2 / 3;
+}

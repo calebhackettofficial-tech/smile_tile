@@ -21,8 +21,8 @@ const FONT_SIZE = 28
 const heroPath = path.join(siteDir, 'public/images/site/home/hero.webp')
 const logoPath = path.join(siteDir, 'public/brand/logo-light.svg')
 const outputs = [
-  path.join(siteDir, 'app/opengraph-image.png'),
-  path.join(siteDir, 'app/twitter-image.png'),
+  // Served at /og/default.png; lib/seo.ts socialMetadata() points every page at it.
+  path.join(siteDir, 'public/og/default.png'),
 ]
 
 const hero = await sharp(heroPath)

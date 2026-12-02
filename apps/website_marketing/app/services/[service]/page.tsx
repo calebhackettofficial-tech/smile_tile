@@ -53,7 +53,7 @@ export default async function ServicePage({ params }: Params) {
         data={faqPageSchema(content.faqs.map((faq) => ({ question: faq.q, answer: faq.a })))}
       />
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.service(content.service)} />
         <HeroModule {...content.hero} />
         <TextModule {...content.intro} />

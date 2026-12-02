@@ -25,7 +25,7 @@ export default function BlogPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.guides()} />
         <BlogIndex {...blogIndexContent} />
       </main>

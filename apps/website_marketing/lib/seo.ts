@@ -23,11 +23,17 @@ export function absoluteUrl(path: string): string {
  * Open Graph and Twitter fields for one page. Pass the full page title (without the site suffix)
  * and the route path. Pages spread the result into their `metadata` or `generateMetadata` return.
  */
+/** Default share image (1200x630), built by scripts/assets/og.mjs. */
+export const DEFAULT_SHARE_IMAGE = '/og/default.png'
+
 export function socialMetadata(
   title: string,
   description: string,
-  path: string
+  path: string,
+  /** A page-specific share image under /public; defaults to the site image. */
+  image: string = DEFAULT_SHARE_IMAGE
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
+  const images = [{ url: absoluteUrl(image), alt: title }]
   return {
     openGraph: {
       type: 'website',
@@ -36,7 +42,8 @@ export function socialMetadata(
       title,
       description,
       url: absoluteUrl(path),
+      images,
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }

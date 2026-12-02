@@ -22,7 +22,7 @@ export default function CookiesPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <TextFormatted {...cookiesContent} />
       </main>
       <Footer />

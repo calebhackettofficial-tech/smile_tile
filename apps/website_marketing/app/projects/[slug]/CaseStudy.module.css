@@ -1,0 +1,130 @@
+/*
+ * Case study layout only. Portrait heroes split the photo and the title; the facts list sits under
+ * the hero; the back link closes the page. Every colour, size and gap is a token from app/globals.css.
+ */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: end;
+  gap: var(--margin-5xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--margin-6xl) var(--margin-2xl) 0;
+  box-sizing: border-box;
+}
+
+.splitMedia {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+}
+
+.splitAsset {
+  width: 100%;
+  border-radius: var(--radius-large);
+}
+
+.splitText {
+  padding-bottom: var(--margin-3xl);
+}
+
+.title {
+  margin: 0 0 var(--margin-xl);
+  font-size: var(--size-heading-lg);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--color-black);
+}
+
+.summary {
+  max-width: 36em;
+  margin: 0;
+  font-size: var(--size-body-md);
+  line-height: 1.5;
+  color: var(--color-grey1);
+}
+
+.summaryStandalone {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--margin-3xl) var(--margin-2xl) 0;
+  box-sizing: border-box;
+}
+
+.facts {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: var(--margin-5xl) auto 0;
+  padding: 0 var(--margin-2xl);
+  box-sizing: border-box;
+}
+
+.factList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--margin-2xl) var(--margin-3xl);
+  margin: 0;
+  padding: var(--margin-2xl) 0 0;
+  border-top: 1px solid var(--color-grey3);
+}
+
+.fact {
+  margin: 0;
+}
+
+.factTerm {
+  margin: 0 0 var(--margin-xs);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-grey2);
+}
+
+.factValue {
+  margin: 0;
+  font-size: var(--size-body-md);
+  line-height: var(--line-height);
+  color: var(--color-black);
+}
+
+.factLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.back {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--margin-3xl) var(--margin-2xl) var(--margin-4xl);
+  box-sizing: border-box;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1080px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--margin-3xl);
+    padding-top: var(--margin-3xl);
+  }
+
+  .splitMedia {
+    max-width: none;
+  }
+
+  .title {
+    font-size: var(--size-heading-md);
+  }
+}

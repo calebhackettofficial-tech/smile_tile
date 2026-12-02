@@ -23,7 +23,7 @@ export default function AccessibilityPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <TextFormatted
           isFirst
           heading="Accessibility"

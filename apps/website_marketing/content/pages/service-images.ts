@@ -34,7 +34,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': card('services/material-membrane', 'Sheet waterproofing membrane rolled out on a board'),
     'material-3': card('process/trowel-lines', 'Thinset combed in even ridges on a cement board wall, with a notched trowel resting on it'),
     'material-4': card('services/material-glass', 'Hand-cut glass tiles on a sheet in sea-glass green and clear'),
-    prefooter: full('prefooter/w2', 'Wide view of a shower with a back-lit stained glass panel in the niche'),
+    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'bathroom-remodeling': {
     hero: full('services/hero-bathroom-remodeling', 'Bathroom with a freestanding tub and a large-format tile floor beside a window'),
@@ -54,10 +54,10 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': card('services/material-membrane', 'Sheet waterproofing membrane rolled out on a board'),
     'material-3': card('process/trowel-lines', 'Thinset combed in even ridges on a cement board wall, with a notched trowel resting on it'),
     'material-4': card('services/material-steel', 'Brushed nickel and matte black shower trim pieces on a plain board'),
-    prefooter: full('prefooter/w2', 'Wide view of a shower with a back-lit stained glass panel in the niche'),
+    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'mosaic-and-glass-tile-art': {
-    hero: full('services/hero-mosaic-glass-art', 'Shower wall of blue and green glass mosaic with a stained glass panel in the niche'),
+    hero: full('services/hero-mosaic-glass-art', 'Back-lit stained glass fern panel set in a tiled shower niche'),
     'feature-1': card('services/detail-02', 'White and grey penny round mosaic floor around a brass drain cover'),
     'feature-2': card('services/detail-01', 'Matte grey hex mosaic floor tile with fine grout lines'),
     'feature-3': card('services/detail-04', 'Honed limestone niche ledge with a glass mosaic back, close'),
@@ -74,7 +74,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
     'material-3': card('process/grout-joint', 'Close view of freshly grouted porcelain edges with even pale joints'),
     'material-4': card('services/material-steel', 'Brushed nickel and matte black shower trim pieces on a plain board'),
-    prefooter: full('prefooter/w2', 'Wide view of a shower with a back-lit stained glass panel in the niche'),
+    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'backsplash-installation': {
     hero: full('services/hero-backsplash-installation', 'Tile backsplash behind a range with a window in the kitchen'),
@@ -93,7 +93,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': card('services/material-glass', 'Hand-cut glass tiles on a sheet in sea-glass green and clear'),
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout colour swatches on a tile sample board in pale, grey and charcoal'),
-    prefooter: full('prefooter/w2', 'Wide view of a shower with a back-lit stained glass panel in the niche'),
+    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'kitchen-remodeling': {
     hero: full('services/hero-kitchen-remodeling', 'Kitchen with a zellige tile backsplash under a window'),
@@ -112,7 +112,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': card('services/material-glass', 'Hand-cut glass tiles on a sheet in sea-glass green and clear'),
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout colour swatches on a tile sample board in pale, grey and charcoal'),
-    prefooter: full('prefooter/w2', 'Wide view of a shower with a back-lit stained glass panel in the niche'),
+    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   services: {
     'card-custom-tile-showers': card('services/hero-custom-tile-showers', 'Walk-in tile shower with large porcelain walls and a recessed niche'),
@@ -120,6 +120,6 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'card-mosaic-and-glass-tile-art': card('services/hero-mosaic-glass-art', 'Shower wall of blue and green glass mosaic with a stained glass panel in the niche'),
     'card-backsplash-installation': card('services/hero-backsplash-installation', 'Tile backsplash behind a range with a window in the kitchen'),
     'card-kitchen-remodeling': card('services/hero-kitchen-remodeling', 'Kitchen with a zellige tile backsplash under a window'),
-    prefooter: full('prefooter/w1', 'Wide view of a tiled shower with a glass mosaic wall under overcast light'),
+    prefooter: full('prefooter/w1', 'Wide view of a tiled shower with a teal mosaic niche and a glass screen beside a timber window'),
   },
 }

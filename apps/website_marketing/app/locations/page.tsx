@@ -31,7 +31,7 @@ export default function LocationsPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.locations()} />
         <Headline {...locationsHeadline} />
         <TextModule {...locationsIntro} />

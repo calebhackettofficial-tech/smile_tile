@@ -138,12 +138,16 @@
   width: 40%;
 }
 
-/* svg: width 100%, max-width 47rem, height auto (measured 470 x 176). Inline like the svg. */
-.logoAsset {
-  display: inline-block !important;
-  width: 100%;
+/* The logo svg (viewBox 552 x 92) fills the logo cell up to the reference width. */
+.logoLink {
+  display: block;
   max-width: 470px;
-  aspect-ratio: 470 / 176;
+}
+
+.logoAsset {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .copyright {

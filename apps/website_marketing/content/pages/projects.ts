@@ -6,6 +6,7 @@ import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
+import { CASE_STUDIES } from '@/content/projects/case-studies'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
@@ -218,6 +219,22 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       caption: 'Grey hex mosaic floor, recessed niche.',
     },
   ],
+}
+
+/** Case studies, above the photo gallery. Titles, places and summaries come from case-studies.ts. */
+export const caseStudiesText = {
+  heading: 'Case studies',
+} satisfies TextModuleProps
+
+/** One MediaCard per case study; the caption carries the title, place and summary. */
+export const caseStudiesGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
+  layout: 'equal',
+  cards: CASE_STUDIES.map((study) => ({
+    asset: `${study.title} photo`,
+    image: { src: study.hero.src, alt: study.hero.alt, position: study.hero.position ?? '50% 50%' },
+    cta: { label: 'View the case study', href: routes.project(study.slug) },
+    caption: `${study.title}. ${study.place}. ${study.summary}`,
+  })),
 }
 
 /** Closing quote prefooter (Prefooter module, with the shared quote and phone links). */

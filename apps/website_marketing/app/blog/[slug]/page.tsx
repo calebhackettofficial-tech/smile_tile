@@ -61,7 +61,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.article(content.header.title, slug)} />
         <JsonLd
           data={articleSchema({

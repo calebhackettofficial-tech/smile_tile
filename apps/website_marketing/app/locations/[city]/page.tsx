@@ -43,7 +43,7 @@ export default async function LocationPage({ params }: { params: Promise<Params>
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={content.crumbs} />
         {content.hero ? (
           <HeroModule

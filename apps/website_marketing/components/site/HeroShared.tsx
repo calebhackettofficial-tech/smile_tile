@@ -13,6 +13,8 @@ import { Link, Motion, type MotionComponentProps } from '@otesse/design-system'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
+import { LinkLabel } from './LinkLabel'
+
 /** A CTA or card link. `external` opens in a new tab (the reference's external CTA type). */
 export type CtaLink = {
   label: string
@@ -87,7 +89,7 @@ export function CtaAnchor({
       className={`focus:ring-0 focus-visible:ring-2 ${className}`}
       {...rest}
     >
-      {children}
+      <LinkLabel external={external}>{children}</LinkLabel>
     </Link>
   )
 }

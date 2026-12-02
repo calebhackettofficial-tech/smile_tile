@@ -25,7 +25,7 @@ const c = (name: string): string => styles[name] ?? ''
 
 export type BlogTag = {
   label: string
-  /** Tag archive link. There is no tag route yet, so it defaults to '#'. */
+  /** Tag archive link. There is no tag route yet, so tags without it render as plain text. */
   href?: string
 }
 
@@ -34,6 +34,12 @@ export type BlogAuthor = {
   /** Author archive link. There is no author route yet; without it the name renders as plain text. */
   href?: string
 }
+
+/**
+ * Heading level of the card titles. Default h3 (under an h2 section title, as on the article's related posts).
+ * The blog hub passes h2, since its only h1 is the page title.
+ */
+export type HeadingLevel = 2 | 3
 
 export type BlogPost = {
   slug: string
@@ -77,17 +83,23 @@ export function BlogTags({ tags, className }: BlogTagsProps) {
     <ul className={`${c('tags')} ${className ?? ''}`}>
       {tags.map((tag, i) => (
         <li key={`${tag.label}-${i}`}>
-          <Link
-            href={tag.href ?? '#'}
-            color="inherit"
-            underline="never"
-            linkComponent={NextLink}
-            classNames={{ root: c('tagLink') }}
-          >
+          {tag.href ? (
+            <Link
+              href={tag.href}
+              color="inherit"
+              underline="never"
+              linkComponent={NextLink}
+              classNames={{ root: c('tagLink') }}
+            >
+              <Tag variant="filled" size="sm" classNames={{ root: c('tag') }}>
+                {tag.label}
+              </Tag>
+            </Link>
+          ) : (
             <Tag variant="filled" size="sm" classNames={{ root: c('tag') }}>
               {tag.label}
             </Tag>
-          </Link>
+          )}
         </li>
       ))}
     </ul>
@@ -136,8 +148,9 @@ function PlainLink({
   )
 }
 
-export function BlogCard({ post }: { post: BlogPost }) {
+export function BlogCard({ post, headingLevel = 3 }: { post: BlogPost; headingLevel?: HeadingLevel }) {
   const href = routes.article(post.slug)
+  const HeadingTag = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <Card
       variant="ghost"
@@ -164,7 +177,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       }
       title={
         <PlainLink href={href}>
-          <h3 className={c('cardTitle')}>{post.title}</h3>
+          <HeadingTag className={c('cardTitle')}>{post.title}</HeadingTag>
         </PlainLink>
       }
       footer={<BlogTags tags={post.tags} />}
@@ -180,8 +193,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
   )
 }
 
-export function BlogListRow({ post }: { post: BlogPost }) {
+export function BlogListRow({ post, headingLevel = 3 }: { post: BlogPost; headingLevel?: HeadingLevel }) {
   const href = routes.article(post.slug)
+  const HeadingTag = headingLevel === 2 ? 'h2' : 'h3'
   return (
     <Card
       variant="ghost"
@@ -192,7 +206,7 @@ export function BlogListRow({ post }: { post: BlogPost }) {
     >
       <div className={c('listTitleWrap')}>
         <PlainLink href={href}>
-          <h3 className={c('listTitle')}>{post.title}</h3>
+          <HeadingTag className={c('listTitle')}>{post.title}</HeadingTag>
         </PlainLink>
       </div>
       <div className={c('listMediaWrap')}>
@@ -214,23 +228,23 @@ export function BlogListRow({ post }: { post: BlogPost }) {
   )
 }
 
-export type BlogGridProps = { posts: BlogPost[]; columns?: 3 | 4 | 5 }
+export type BlogGridProps = { posts: BlogPost[]; columns?: 3 | 4 | 5; headingLevel?: HeadingLevel }
 
-export function BlogGrid({ posts, columns = 3 }: BlogGridProps) {
+export function BlogGrid({ posts, columns = 3, headingLevel = 3 }: BlogGridProps) {
   return (
     <div className={`${c('grid')} ${c(`cols${columns}`)}`}>
       {posts.map((post, i) => (
-        <BlogCard key={`${post.slug}-${i}`} post={post} />
+        <BlogCard key={`${post.slug}-${i}`} post={post} headingLevel={headingLevel} />
       ))}
     </div>
   )
 }
 
-export function BlogList({ posts }: { posts: BlogPost[] }) {
+export function BlogList({ posts, headingLevel = 3 }: { posts: BlogPost[]; headingLevel?: HeadingLevel }) {
   return (
     <div className={c('list')}>
       {posts.map((post, i) => (
-        <BlogListRow key={`${post.slug}-${i}`} post={post} />
+        <BlogListRow key={`${post.slug}-${i}`} post={post} headingLevel={headingLevel} />
       ))}
     </div>
   )

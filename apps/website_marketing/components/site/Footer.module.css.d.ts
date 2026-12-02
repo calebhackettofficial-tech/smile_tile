@@ -11,6 +11,7 @@ declare const styles: {
   readonly list: string
   readonly logo: string
   readonly logoAsset: string
+  readonly logoLink: string
   readonly nav: string
   readonly plain: string
   readonly prefix: string

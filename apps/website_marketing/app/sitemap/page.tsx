@@ -8,6 +8,7 @@ import { blogIndexContent } from '@/content/pages/blog'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
+import { CASE_STUDIES } from '@/content/projects/case-studies'
 import { CITIES, SERVICES } from '@/lib/site'
 
 import styles from './sitemap.module.css'
@@ -52,6 +53,13 @@ const GROUPS: SitemapGroup[] = [
     ],
   },
   {
+    title: 'Projects',
+    links: [
+      { label: 'All projects', href: routes.projects },
+      ...CASE_STUDIES.map((study) => ({ label: study.title, href: routes.project(study.slug) })),
+    ],
+  },
+  {
     title: 'Company',
     links: [
       { label: 'Home', href: routes.home },
@@ -77,7 +85,7 @@ export default function SitemapPage() {
   return (
     <>
       <Header />
-      <main className={styles.main}>
+      <main id="main-content" className={styles.main}>
         <div className={styles.inner}>
           <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
           <h1 className={styles.heading}>Sitemap</h1>

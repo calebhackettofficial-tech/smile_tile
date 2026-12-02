@@ -34,7 +34,7 @@ export default function ServicesPage() {
   return (
     <>
       <Header />
-      <main>
+      <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.services()} />
         <Headline {...servicesHeadline} />
         <TextModule {...servicesIntro} />

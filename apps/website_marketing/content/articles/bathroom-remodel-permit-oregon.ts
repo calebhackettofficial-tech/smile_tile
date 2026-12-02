@@ -5,7 +5,7 @@ import { routes } from '@/lib/routes'
 import { site } from '@/lib/site'
 
 const SLUG = 'bathroom-remodel-permit-oregon'
-const TITLE = 'Bathroom Remodel Permits in Oregon: When Needed'
+const TITLE = 'Do You Need a Permit to Remodel a Bathroom?'
 const DATE = '2026-10-06'
 const TAGS: BlogTag[] = [{ label: 'Costs and permits' }]
 
@@ -169,7 +169,7 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: 'Smile Tile' },
   tags: TAGS,
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {

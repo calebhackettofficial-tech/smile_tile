@@ -158,11 +158,12 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: 'Smile Tile' },
   tags: TAGS,
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
   primaryKeyword: 'shower bench ideas',
+  description: 'A built-in shower bench is the sturdiest seat: framed, sloped, waterproofed, and set 17 to 19 inches high. Heights, depths and materials.',
   updated: '2026-12-02',
   takeaways: [
     'A built-in bench is the sturdiest shower seat: framed, sloped, waterproofed, and set 17 to 19 inches above the finished floor.',
@@ -211,7 +212,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: 'Smile Tile',
     tags: TAGS,
-    mediaLabel: 'Built-in shower bench with mosaic tile in a sunlit Oregon bathroom',
+    mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
   },
   summary: {
     heading:

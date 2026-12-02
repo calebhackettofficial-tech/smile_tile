@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-08-18',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Planning' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Level shower floor with a linear drain at a glass entry and large-format tile',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -62,7 +62,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Level curbless shower floor, linear drain at the entry, mosaic tile',
+    mediaLabel: 'Level shower floor with a linear drain at a glass entry and large-format tile',
   },
   summary: {
     heading:

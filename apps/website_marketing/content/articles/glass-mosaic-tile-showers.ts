@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-10-21',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Mosaic and glass' }, { label: 'Materials' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Blue-grey glass mosaic shower walls around a recessed niche, with a tile floor',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -62,7 +62,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Glass mosaic shower wall lit from behind, layout detail',
+    mediaLabel: 'Blue-grey glass mosaic shower walls around a recessed niche, with a tile floor',
   },
   summary: {
     heading:

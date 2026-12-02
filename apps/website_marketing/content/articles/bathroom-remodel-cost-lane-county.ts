@@ -11,7 +11,7 @@ export const post: BlogPost = {
   date: '2026-10-14',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Costs and permits' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Empty bathroom with a tiled tub surround under a window and a pale tile floor',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -64,7 +64,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Tiled shower with wet tile and a glass door',
+    mediaLabel: 'Empty bathroom with a tiled tub surround under a window and a pale tile floor',
   },
   summary: {
     heading:

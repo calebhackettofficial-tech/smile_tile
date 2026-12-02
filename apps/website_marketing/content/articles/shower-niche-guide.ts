@@ -11,7 +11,7 @@ export const post: BlogPost = {
   date: '2026-08-19',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Recessed shower niche with a shelf in large-format grey tile beside a window',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -64,7 +64,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Tiled shower niche with a small mosaic accent, wet tile',
+    mediaLabel: 'Recessed shower niche with a shelf in large-format grey tile beside a window',
   },
   summary: {
     heading:

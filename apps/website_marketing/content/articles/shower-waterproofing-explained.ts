@@ -9,11 +9,12 @@ export const post: BlogPost = {
   date: '2026-07-14',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Materials' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
   primaryKeyword: 'shower waterproofing',
+  description: 'Shower waterproofing is the layer behind the tile that keeps water out of the framing. Compare mortar beds, sheet and liquid membranes, and flood tests.',
   updated: '2026-12-02',
   takeaways: [
     'Shower waterproofing is the layer behind the tile that stops water from reaching the wall and floor framing, because tile and grout are not waterproof.',
@@ -62,7 +63,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: '2026-07-14',
     authorName: 'Smile Tile',
     tags: [{ label: 'Showers' }, { label: 'Materials' }],
-    mediaLabel: 'Tile shower floor with membrane being brushed on, morning light',
+    mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
   },
   summary: {
     heading:

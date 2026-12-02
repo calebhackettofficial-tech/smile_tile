@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-10-06',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Costs and permits' }, { label: 'Showers' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Tiled shower with a glass door, a window and a wall-mounted shower head',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -62,7 +62,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Former bathtub space opened into a tiled shower with glass door',
+    mediaLabel: 'Tiled shower with a glass door, a window and a wall-mounted shower head',
   },
   summary: {
     heading:

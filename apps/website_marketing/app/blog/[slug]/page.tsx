@@ -37,6 +37,7 @@ const DESCRIPTION_MAX = 155
 
 /** The summary heading, cut to at most 155 characters at a word boundary. */
 function articleDescription(content: ArticleContent): string {
+  if (content.description) return content.description
   const text = content.summary.heading ?? content.header.title
   if (text.length <= DESCRIPTION_MAX) return text
   const cut = text.slice(0, DESCRIPTION_MAX - 1)
@@ -125,7 +126,11 @@ export default async function ArticlePage({ params }: Props) {
         <BlogRelatedPosts {...content.related} />
         <Prefooter
           heading="Tell us about the room you want to change."
-          mediaLabel="Tile shower wall"
+          mediaLabel="Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees"
+          image={{
+            src: '/images/site/prefooter/w1.webp',
+            alt: 'Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees',
+          }}
           {...quoteActions}
         />
       </main>

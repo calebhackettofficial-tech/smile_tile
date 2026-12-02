@@ -5,15 +5,16 @@ import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'epoxy-vs-cement-grout',
-  title: 'Epoxy vs Cement Grout for Showers: Which to Choose',
+  title: 'Epoxy Grout vs Cementitious Grout for Showers',
   date: '2026-09-16',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Materials' }, { label: 'Showers' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Shower wall tiles with light grout lines beside a glass enclosure',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
   primaryKeyword: 'epoxy grout vs cementitious grout',
+  description: 'Cement grout suits most showers, while epoxy grout suits wet floors that must resist water and stains. Compare cost, sealing and cleaning.',
   updated: '2026-12-02',
   takeaways: [
     'Cement grout suits most showers, and epoxy grout suits wet floors that must resist water and stains for years.',
@@ -62,7 +63,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Tile shower with pale grout, close-up of joints',
+    mediaLabel: 'Shower wall tiles with light grout lines beside a glass enclosure',
   },
   summary: {
     heading:

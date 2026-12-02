@@ -59,10 +59,10 @@ export default function BlogPage() {
         />
         <Prefooter
           heading="Start with the shower you want to change."
-          mediaLabel="Wide view of a tiled shower with a glass mosaic wall under overcast light"
+          mediaLabel="Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees"
           image={{
             src: '/images/site/prefooter/w1.webp',
-            alt: 'Wide view of a tiled shower with a glass mosaic wall under overcast light',
+            alt: 'Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees',
           }}
           {...quoteActions}
         />

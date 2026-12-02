@@ -5,11 +5,11 @@ import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'how-long-does-a-bathroom-remodel-take',
-  title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
+  title: 'How Long Does a Bathroom Remodel Take?',
   date: '2026-09-22',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
-  mediaLabel: 'Article cover 16:9',
+  mediaLabel: 'Bathroom under renovation: open studs with a shower valve rough-in, a wrapped freestanding tub, tile boxes by the window',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -63,7 +63,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     },
   ],
   header: {
-    title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
+    title: 'How Long Does a Bathroom Remodel Take?',
     date: '2026-09-22',
     authorName: 'Smile Tile',
     tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],

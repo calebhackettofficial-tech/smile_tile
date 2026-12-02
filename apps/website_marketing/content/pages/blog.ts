@@ -39,6 +39,8 @@ export type ArticleContent = {
   updated?: string
   /** Primary keyword the article targets (one per article). Not rendered. */
   primaryKeyword?: string
+  /** Meta and JSON-LD description, 120 to 155 characters. Unset, the summary heading is used. */
+  description?: string
 }
 
 /** Shape every article file in content/articles/ exports. */

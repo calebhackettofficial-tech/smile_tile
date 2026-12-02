@@ -4,7 +4,11 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
 import { Button, Link } from '@otesse/design-system'
+import { handoffScrollY } from '@/components/site/headerHandoff'
 import { Logo } from '@/components/site/Logo'
+
+/** Bottom of the mobile logo: header padding + 30px logo. */
+const LOGO_BOTTOM_MOBILE = 66
 import NextLink from 'next/link'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -68,8 +72,8 @@ export function HeaderMobile() {
   }, [])
 
   useEffect(() => {
-    // Logo hides past 75% of the viewport (onScroll).
-    const onScroll = () => setScrolled(window.scrollY > 0.75 * window.innerHeight)
+    // The logo hides while it still sits on the hero, so it never shows over the page behind it.
+    const onScroll = () => setScrolled(window.scrollY > handoffScrollY(LOGO_BOTTOM_MOBILE))
     const onResize = () => {
       updateSubmenuHeights()
       const nav = navRef.current

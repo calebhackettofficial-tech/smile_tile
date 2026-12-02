@@ -57,7 +57,10 @@ export function ArticleHeader({
 }: ArticleHeaderProps) {
   const hasImage = mediaLabel !== undefined || image !== undefined
   return (
-    <section className={`${c('hero')} ${hasImage ? c('hasImage') : ''}`}>
+    <section
+      className={`${c('hero')} ${hasImage ? c('hasImage') : ''}`}
+      data-header-on-image={hasImage ? 'true' : undefined}
+    >
       {hasImage && (
         <div className={c('background')} aria-hidden="true">
           <AssetPlaceholder

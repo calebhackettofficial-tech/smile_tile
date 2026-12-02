@@ -6,7 +6,11 @@ import { Flip } from 'gsap/Flip'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Link } from '@otesse/design-system'
+import { handoffScrollY } from '@/components/site/headerHandoff'
 import { Logo } from '@/components/site/Logo'
+
+/** Bottom of the top-left logo: 36px header padding + 44px logo. */
+const LOGO_BOTTOM_DESKTOP = 80
 import NextLink from 'next/link'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -103,7 +107,8 @@ export function HeaderDesktop() {
   useEffect(() => {
     let first = true
     const onScroll = () => {
-      const next = window.scrollY > window.innerHeight
+      // Hand off while the logo still sits on the hero, so it never shows over the page behind it.
+      const next = window.scrollY > handoffScrollY(LOGO_BOTTOM_DESKTOP)
       if (next === scrolledRef.current && !first) return
       scrolledRef.current = next
       setScrolled(next)

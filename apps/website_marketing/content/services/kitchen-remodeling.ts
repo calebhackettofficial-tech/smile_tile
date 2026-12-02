@@ -2,12 +2,12 @@ import type { ServiceCopy } from '@/content/copy-types'
 
 export const service: ServiceCopy = {
   slug: 'kitchen-remodeling',
-  metaTitle: 'Kitchen Remodeling in Eugene, OR',
+  metaTitle: 'Kitchen Remodeling in Lane County, Oregon',
   metaDescription:
     'Kitchen remodeling in Lane County: tile floors, backsplashes, layout and general contracting from Smile Tile, licensed by Oregon CCB #250535.',
   headline: 'Kitchen remodeling',
   intro:
-    'Smile Tile is a tile contractor, and kitchen remodels are a smaller part of the work. We take on the tile and the floor and wall work that goes with it: backsplashes, tile floors, demolition of old finishes, and repair of water damage under sinks. Smile Tile also does general contracting, so a kitchen remodel can run under one contract when the scope goes beyond tile.',
+    'Smile Tile does kitchen remodeling as general contracting as well as tile. We take on backsplashes, tile floors, demolition of old finishes, and repair of water damage under sinks. A kitchen remodel that goes beyond tile can run under one contract.',
   features: [
     {
       title: 'Tile floors',
@@ -15,11 +15,11 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Backsplashes',
-      text: 'Backsplashes are the most common kitchen tile job. The layout is set from the range and counter edge, and outlets are brought to the new tile surface.',
+      text: 'Backsplashes are the most common kitchen tile job, and the layout is set from the range and the counter edge.',
     },
     {
       title: 'Backsplash art',
-      text: 'A glass or mosaic panel can be the single feature above the range.',
+      text: 'One panel of glass or mosaic can sit above the range as the room’s focal point.',
     },
     {
       title: 'Demolition',
@@ -41,7 +41,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Layout and selections',
-      text: 'We agree on the floor and backsplash tile, the pattern and the grout. Samples are checked in the kitchen’s own light.',
+      text: 'We agree on the floor and backsplash tile, the pattern and the grout. Floor and wall samples are laid out on site before anything is ordered.',
     },
     {
       title: 'Demo, repair and prep',
@@ -49,11 +49,11 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Set and grout',
-      text: 'Tile is set from marked layout lines, then grouted and sealed where the grout requires it. Caulk goes at the counter line.',
+      text: 'Floor and wall tile are set to the marked layout, then grouted and sealed where the grout requires it. Caulk goes at the counter line.',
     },
     {
       title: 'Walkthrough',
-      text: 'We walk the finished floor and wall with the owner, show the cleaning each surface needs, and address any open item.',
+      text: 'We walk the finished floor and wall with the owner and go over the care each surface needs before the job is closed out.',
     },
   ],
   materials: [
@@ -71,17 +71,17 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Underlayment, thinset and grout',
-      text: 'Underlayment stiffens a floor that flexes. Polymer-modified thinset holds the tile, and cement or epoxy grout is chosen for the joint.',
+      text: 'Underlayment stiffens a floor that flexes. Thinset holds the tile on that base, and cement or epoxy grout is chosen for the joint.',
     },
   ],
   faqs: [
     {
       q: 'Can Smile Tile handle a full kitchen remodel?',
-      a: 'Smile Tile does general contracting as well as tile. A full remodel with a new layout is a general contracting job, and tile is part of it. We can take on the whole scope or the tile and wall work alone. Tell us the scope when you call, and we will say what we handle directly.',
+      a: 'Yes. Smile Tile does general contracting as well as tile. A full remodel with a new layout is a general contracting job, and tile is part of it. We can take on the whole scope or the tile and wall work alone. Send the scope and we will say which parts Smile Tile does itself.',
     },
     {
       q: 'Do I need a permit to change a kitchen?',
-      a: 'Often, yes. Moving or adding plumbing, adding electrical circuits, or changing walls needs a permit. Replacing a backsplash or tiling a floor without moving utilities usually does not. We check the permit list for the scope and tell you before work starts.',
+      a: 'Often, yes. Moving or adding plumbing, adding electrical circuits, or changing walls needs a permit. Replacing a backsplash or tiling a floor without moving utilities usually does not. We check the scope against the permit list and tell you before work starts.',
     },
     {
       q: 'What floor tile works in a kitchen?',
@@ -89,7 +89,7 @@ export const service: ServiceCopy = {
     },
     {
       q: 'How is the rest of the house kept clear during a kitchen job?',
-      a: 'Before demolition we agree how the work area is separated from the rest of the house, and when the sink and range are out of use. The schedule for those losses is set with the owner, so the kitchen is never a surprise.',
+      a: 'Before demolition we agree how the work area is separated from the rest of the house, and when the sink and range are out of use. Those dates are fixed with the owner first.',
     },
   ],
   relatedArticles: ['bathroom-remodel-permit-oregon', 'epoxy-vs-cement-grout'],

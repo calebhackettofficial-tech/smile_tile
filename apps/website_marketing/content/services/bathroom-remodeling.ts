@@ -2,7 +2,7 @@ import type { ServiceCopy } from '@/content/copy-types'
 
 export const service: ServiceCopy = {
   slug: 'bathroom-remodeling',
-  metaTitle: 'Bathroom Remodeling in Eugene, OR',
+  metaTitle: 'Bathroom Remodeling in Lane County, Oregon',
   metaDescription:
     'Bathroom remodeling in Lane County by Smile Tile: demolition, water-damage repair, tile showers, curbless floors and grab bars. Oregon CCB #250535.',
   headline: 'Bathroom remodeling',
@@ -53,11 +53,11 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Set and grout',
-      text: 'Tile is set from marked layout lines, then grouted, cleaned and sealed where the grout requires it.',
+      text: 'Tile goes up to the marked layout, then the joints are grouted, cleaned and sealed where the grout requires it.',
     },
     {
       title: 'Walkthrough',
-      text: 'We walk the finished room with the owner, show the fixtures and the cleaning each surface needs, and address any open item.',
+      text: 'We walk the finished room with the owner, show the fixtures, and close out any open item.',
     },
   ],
   materials: [
@@ -75,13 +75,13 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Fixtures and glass',
-      text: 'Valves, heads, grab bars and shower doors are chosen for the people who use the room. Glass is tempered safety glass.',
+      text: 'Valves, heads, grab bars and shower doors are picked with the people who use the room in mind. Glass is tempered safety glass.',
     },
   ],
   faqs: [
     {
       q: 'Do I need a permit to remodel a bathroom?',
-      a: 'Often, yes. Moving or adding plumbing inside a wall needs a plumbing permit, adding circuits needs an electrical permit, and moving a wall needs a building permit. Replacing fixtures and tile in place usually does not. We check the permit list for the scope before work starts.',
+      a: 'Often, yes. Moving or adding plumbing inside a wall needs a plumbing permit, adding circuits needs an electrical permit, and moving a wall needs a building permit. Replacing fixtures and tile in place usually does not. We check the permit list against the scope before work starts.',
     },
     {
       q: 'How long does a bathroom remodel take?',
@@ -89,11 +89,11 @@ export const service: ServiceCopy = {
     },
     {
       q: 'What if the subfloor or studs are damaged?',
-      a: 'Rot is common in bathrooms with a history of leaks. We open the area to see its extent before the layout is fixed. Damaged framing is repaired or replaced and shown before the walls close. The repair is written as its own line, so its cost is clear.',
+      a: 'Damaged framing is repaired or replaced before the walls close. Rot is common in bathrooms with a history of leaks, so we open the area to see its extent before the layout is fixed. The repair is written as its own line, so its cost is clear.',
     },
     {
       q: 'Can one contract cover the whole remodel?',
-      a: 'Yes. Smile Tile does general contracting as well as tile, so a bathroom remodel can run under one contract. Smile Tile is licensed with the Oregon Construction Contractors Board under CCB #250535. Tell us the scope when you call, and we will say what we handle directly.',
+      a: 'Yes. Smile Tile also does general contracting, so a bathroom remodel can run under one contract. Smile Tile is licensed with the Oregon Construction Contractors Board under CCB #250535. Call with the scope, and we will say what we carry ourselves.',
     },
   ],
   relatedArticles: [

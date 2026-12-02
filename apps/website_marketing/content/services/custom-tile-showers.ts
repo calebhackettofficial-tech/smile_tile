@@ -15,7 +15,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Water-damage repair',
-      text: 'Wood rotted by old leaks is cut back and replaced. The repair is shown before the wall is closed.',
+      text: 'Soft or rotted wood behind the shower is cut out to sound material and replaced before the wall closes.',
     },
     {
       title: 'Curbless entry',
@@ -45,19 +45,19 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Design and tile selection',
-      text: 'We agree on the layout, entry, niches and glass. Tile samples are held in the room’s own light before anything is ordered.',
+      text: 'We agree on the layout, entry, niches and glass. Tile is not ordered until its samples have been checked on the wall.',
     },
     {
       title: 'Demo and repair',
-      text: 'The old shower comes out and the framing is opened. Damaged wood is replaced and the wall is dried before work continues.',
+      text: 'The old shower comes out and the framing is opened. Damaged wood is cut back, and the wall is dried before the next step.',
     },
     {
       title: 'Waterproof and flood test',
-      text: 'A membrane goes on the walls and pan. The pan is flood tested with the drain plugged for a set period, so any leak is found before tile is set.',
+      text: 'A membrane goes on the walls and pan, with seams and corners sealed. The pan holds water for a set period with the drain plugged, and any leak shows before tile is set.',
     },
     {
       title: 'Set and grout',
-      text: 'Tile is set from marked layout lines. Once the thinset cures, the joints are grouted, cleaned and sealed where required.',
+      text: 'Tile goes up to the marked layout. Once the thinset cures, grout goes in, and the joints are sealed where required.',
     },
     {
       title: 'Walkthrough',
@@ -67,11 +67,11 @@ export const service: ServiceCopy = {
   materials: [
     {
       title: 'Porcelain and ceramic tile',
-      text: 'Porcelain is dense and suits floors and wet walls. Each tile’s rating and finish are checked for wet areas.',
+      text: 'Porcelain is dense and suits shower floors. Each tile’s rating and finish are checked for wet areas.',
     },
     {
       title: 'Membrane and cement board',
-      text: 'Walls and pans are built on cement board with a waterproofing membrane chosen for the substrate.',
+      text: 'Cement board forms the shower walls and pan, with a membrane chosen for the substrate.',
     },
     {
       title: 'Thinset mortar',
@@ -85,19 +85,19 @@ export const service: ServiceCopy = {
   faqs: [
     {
       q: 'Do I need a permit for a custom tile shower?',
-      a: 'It depends on the work. Replacing tile in the same layout usually needs no permit. Moving plumbing inside a wall needs a plumbing permit, and moving a wall or changing a window opening needs a building permit. We tell you which permits apply before work starts.',
+      a: 'It depends on the work. Replacing tile in the same layout usually needs no permit. Moving pipe inside a wall needs a plumbing permit, and moving a wall or changing a window opening needs a building permit. We tell you which permits apply before work starts.',
     },
     {
       q: 'What decides how long a shower job takes?',
-      a: 'The condition of the wall behind the old shower sets most of the schedule. Water damage, rotted framing and a moved drain each add time. We give a schedule after the first visit, once we have seen what is behind the tile.',
+      a: 'The condition of the wall behind the old shower sets most of the schedule. Water damage, rotted framing and a moved drain each add time. The first visit gives a schedule.',
     },
     {
       q: 'Can a curbless shower go into an older house?',
-      a: 'Often, when the floor framing and subfloor are sound. Older floors sometimes need repair first. The floor is sloped to the drain, and the height change at the doorway is planned with the next room. The drain and membrane are checked before the tile goes on.',
+      a: 'Often, when the floor framing and subfloor are sound. Older floors sometimes need repair first. The floor is sloped to the drain, and the threshold height is set with the next room. The drain and membrane are checked before the tile goes on.',
     },
     {
       q: 'Will shower glass hold up to daily use?',
-      a: 'Doors and separators use tempered safety glass. The hinges, bottom seal and clips take most of the wear, so they are chosen with the glass. Squeegeeing after each use slows mineral spotting, and the glass is checked for a true fit once the tile is set.',
+      a: 'Yes, when the hardware is chosen with the glass. Doors and separators use tempered safety glass, and the hinges, bottom seal and clips take most of the wear. Squeegeeing after each use slows mineral spotting, and the glass is checked for a true fit once the tile is set.',
     },
   ],
   relatedArticles: [

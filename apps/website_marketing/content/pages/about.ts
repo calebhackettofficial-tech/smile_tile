@@ -19,7 +19,7 @@ import { CITIES, site } from '@/lib/site'
 
 export const aboutMetadata: Metadata = {
   title: 'About',
-  description: `Smile Tile Inc. is a tile and bathroom remodeling contractor in Creswell, Oregon. One crew, ${site.license.label} #${site.license.number}, serving Lane County.`,
+  description: `Smile Tile Inc. is a tile and bathroom remodeling contractor in Creswell, Oregon. ${site.license.label} #${site.license.number}, serving Lane County.`,
 }
 
 export const aboutHero = {
@@ -37,7 +37,7 @@ export const aboutHero = {
 
 export const aboutMission = {
   heading: 'Who we are',
-  text: 'Smile Tile Inc. is a tile and bathroom remodeling contractor based in Creswell, Oregon. We build showers, bathrooms and kitchens, and we make custom mosaic and light-up stained-glass tile art to go with them. We work across Lane County from one crew.',
+  text: 'Smile Tile Inc. is a tile and bathroom remodeling contractor based in Creswell, Oregon. We build showers, bathrooms and kitchens, and we make custom mosaic and light-up stained-glass tile art to go with them. We work across Lane County.',
 } satisfies TextModuleProps
 
 /*
@@ -48,9 +48,9 @@ export const aboutHowWeWork = {
   heading: 'How we work',
   items: [
     {
-      title: 'One crew',
+      title: 'Demolition to finish',
       description:
-        'The same crew demolishes the old shower, repairs the framing and sets the tile.',
+        'Demolition, framing, tile and grout are planned as one job, starting from the first visit.',
       image: {
         src: '/images/projects/work-05-black-fixtures-hex-floor-1200.webp',
         alt: 'Walk-in shower with black fixtures, a grab bar, a wall niche and a grey hex mosaic floor',
@@ -139,7 +139,7 @@ export const aboutCredentials = {
 
 /** Closing quote prefooter (Prefooter module, with the shared quote and phone links). */
 export const aboutPrefooter = {
-  heading: "Planning a shower or bath? Send a few photos and we'll take it from there.",
+  heading: "Planning a shower or bath? Tell us about the room.",
   mediaLabel: 'Finished shower, wide photo',
   image: {
     src: '/images/projects/work-15-hex-floor-niche-1200.webp',

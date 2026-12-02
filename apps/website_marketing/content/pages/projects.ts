@@ -42,7 +42,7 @@ export const projectsHero = {
 } satisfies HeroProps
 
 export const projectsIntro = {
-  text: 'Real jobs, photographed on site.',
+  text: 'Photos of Smile Tile work, with the materials in each.',
 } satisfies TextModuleProps
 
 export const oakridgeText = {
@@ -190,9 +190,9 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       asset: 'work-13 corner shelves 1:1',
       image: {
         src: `${IMG}/work-13-corner-glass-shelves-1200.webp`,
-        alt: 'Corner glass shower with marble-look tile walls and two tile corner shelves',
+        alt: 'Corner glass shower with marble-look tile walls and two corner shelves',
       },
-      caption: 'Two tile corner shelves in a glass corner shower.',
+      caption: 'Two corner shelves in a glass corner shower, with marble-look wall tile.',
     },
     {
       asset: 'work-14 kitchen backsplash 1:1',
@@ -215,7 +215,7 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
 
 /** Closing quote prefooter (Prefooter module, with the shared quote and phone links). */
 export const projectsPrefooter = {
-  heading: "Planning a shower or bath? Send a few photos and we'll take it from there.",
+  heading: "Planning a shower or bath? Tell us about the room.",
   mediaLabel: 'Oakridge shower, wide photo',
   image: {
     src: `${IMG}/oakridge-onyx-shower-3-1200.webp`,

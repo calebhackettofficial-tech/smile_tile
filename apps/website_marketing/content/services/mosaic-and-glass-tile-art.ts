@@ -92,8 +92,8 @@ export const service: ServiceCopy = {
       a: 'No. The grout stores light from a lamp or daylight and releases it slowly in the dark. The glow is strongest soon after exposure and fades over the night. It works as an accent in the design, not as a night light.',
     },
     {
-      q: 'Who handles the wiring for a lit panel?',
-      a: 'The lighting path is planned during framing, so power is in place before the wall closes. Where the work adds circuits, an electrical permit applies under Oregon rules, and the inspection happens before the wall closes. We confirm the permit list with the owner at the design stage.',
+      q: 'Is power planned for a lit panel?',
+      a: 'Yes. Power is planned during framing, so it is in place before the wall closes. Adding circuits needs an electrical permit under Oregon rules, and the inspection happens before the wall closes. We confirm the permit list with the owner at the design stage.',
     },
   ],
   relatedArticles: ['glass-mosaic-tile-showers', 'epoxy-vs-cement-grout'],

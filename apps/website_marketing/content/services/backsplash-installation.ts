@@ -15,7 +15,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Water-damage repair',
-      text: 'Water that has run behind a backsplash soaks the board and sometimes the framing. Damaged wood is replaced, and the wall is dried before tile goes on.',
+      text: 'Water that has run behind a backsplash soaks the board and sometimes the framing. Rotted wood is replaced, and the wall is dried before tile goes on.',
     },
     {
       title: 'Layout and pattern',
@@ -41,7 +41,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Design and tile selection',
-      text: 'We agree on the pattern, the tile and the grout colour. Samples are held against the counter in the kitchen’s own light.',
+      text: 'We agree on the pattern, the tile and the grout colour. Samples are held against the counter and checked under the kitchen’s light.',
     },
     {
       title: 'Demo and repair',
@@ -81,7 +81,7 @@ export const service: ServiceCopy = {
     },
     {
       q: 'How long does a backsplash take?',
-      a: 'Most of the time goes to layout and to cutting around outlets, not to setting tile. A simple run on a sound wall moves quickly. A wall with damage or art takes longer. We give a timeline after the first visit.',
+      a: 'A simple run on a sound wall moves quickly. Most of the time goes to layout and to cutting around outlets, and a wall with damage or art takes longer. We give a timeline after the first visit.',
     },
     {
       q: 'What grout should go behind a range?',
@@ -89,7 +89,7 @@ export const service: ServiceCopy = {
     },
     {
       q: 'Can a backsplash include glass art?',
-      a: 'Yes. Backsplash art is set as a panel or mosaic, with outlets and the range hood planned into the layout. Designs are shared for approval before glass is cut. The wall is checked for flatness before the art goes in.',
+      a: 'Yes. Backsplash art is set as a panel or mosaic, with outlets and the range hood planned into the layout. The drawing is shown on the wall and approved before any glass is cut. The wall is checked for flatness before the art goes in.',
     },
   ],
   relatedArticles: ['epoxy-vs-cement-grout', 'glass-mosaic-tile-showers'],

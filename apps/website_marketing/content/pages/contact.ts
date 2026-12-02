@@ -17,7 +17,7 @@ export const contactHeadline = {
 } satisfies HeadlineProps
 
 export const contactIntro = {
-  text: `Tell us the room and the work you have in mind. Send the form, or call or text ${site.phone.display}.`,
+  text: `Tell us the room and the work you have in mind. Send the form, or call ${site.phone.display}.`,
 } satisfies TextModuleProps
 
 /** Direct-contact block under the form. */

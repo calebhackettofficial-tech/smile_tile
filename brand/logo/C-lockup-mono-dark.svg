@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -52 306 124" role="img">
+  <title>Smile Tile (SMTILE)</title>
+  <g fill="none" stroke="#0f0e12" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="10">
+    <path d="M40 10C40 6 34 4 22 4C10 4 4 8 4 16C4 24 10 28 22 30C34 32 40 36 40 44C40 52 34 56 22 56C10 56 4 52 4 48" stroke-width="8"/><path d="M56 0H64V3L82 32.5L100 3V0H108V60H100V18.2L85.4 42.1H78.6L64 18.2V60H56Z" fill="#0f0e12" stroke="none"/><path d="M176 4V56M196 4V56H226M278 4H246V56H278M246 30H272" stroke-width="8"/>
+    <path d="M18 -24Q54 -52 90 -24M204 -24Q240 -52 276 -24" stroke-width="4"/>
+    <path d="M124 4H156M140 4V56" stroke-width="8"/>
+  </g>
+</svg>

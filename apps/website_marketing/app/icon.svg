@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 23 80 80" role="img" aria-label="Smile Tile">
+  <rect x="10" y="23" width="80" height="80" rx="10" fill="#0f0e12"/>
+  <path d="M28 51Q36 43 44 51M56 51Q64 43 72 51" fill="none" stroke="#f0efe9" stroke-width="7" stroke-linecap="round"/>
+  <path d="M30 66Q50 92 70 66" fill="none" stroke="#5fb3a9" stroke-width="8.5" stroke-linecap="round"/>
+</svg>

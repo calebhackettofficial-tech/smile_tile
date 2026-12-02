@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 100 112" role="img">
+  <title>Smile Tile mark</title>
+  <g fill="none" stroke="#f0efe9" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M20 20Q31 10 42 20M58 20Q69 10 80 20"/>
+    <rect x="14" y="36" width="72" height="72"/>
+    <path d="M26 66Q50 98 74 66"/>
+  </g>
+</svg>

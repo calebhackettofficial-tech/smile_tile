@@ -15,10 +15,13 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
 ## Status
 
 - `apps/admin`: foundation only. Do not build out pages until the owner says so.
-- `apps/website_marketing` (owner 2026-12-01/02): every page is an exact rebuild of https://t1energy.com/
-  (layout, design, animations; Refero style e79b761d). No assets: `components/site/AssetPlaceholder` marks each
-  asset box. Never T1 Energy's words, names, logos or fonts (Inter + JetBrains Mono stand in for T1 Sans).
-  Method: the `reference-site-dissection` skill.
+- `apps/website_marketing` (owner 2026-12-02): the site for **Smile Tile Inc.** (Creswell, OR; tile showers,
+  bathroom remodeling, mosaic and glass tile art; Lane County). Layout, rhythm and motion keep the t1energy.com
+  system in `components/site/`; content, nav and assets are Smile Tile's. Business facts live only in
+  `lib/site.ts` (source: `brand/company_info.txt`). Voice and research: `docs/brand/`, `docs/seo/`.
+- Images: real job photos (graded) are proof; everything else is generated with fal (stills only, no video)
+  via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
+  Generated images never pose as a specific real job. Logo: `brand/logo/B2-*` (site copies in `public/brand`).
 
 ## URLs (BINDING)
 

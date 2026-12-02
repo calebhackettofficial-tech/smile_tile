@@ -6,7 +6,7 @@ const slug = 'shower-niche-guide'
 
 export const post: BlogPost = {
   slug,
-  title: 'Shower Niche Guide: Sizes, Placement and Waterproofing',
+  title: 'Shower Niche Guide: Sizes and Placement',
   date: '2026-08-19',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Design' }],
@@ -23,7 +23,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   summary: {
     heading:
-      'A shower niche works best at 12 by 12 inches or larger, framed between the studs, with a sloped sill and a continuous waterproof membrane behind the tile.',
+      'A common shower niche is 12 by 12 inches, framed between the studs, with a sloped sill and a continuous waterproof membrane behind the tile.',
     largeHeading: true,
     blocks: [
       {
@@ -58,7 +58,7 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.finehomebuilding.com/project-guides/tiling/installing-a-shower-niche',
             external: true,
           },
-          ' uses that size and recommends about 14 inches tall for large shampoo bottles. Size the niche to the bottles and products that will actually sit in it, not to the tile count.',
+          ' builds that size often and notes that a niche about 14 inches tall holds oversize shampoo bottles a little better. Size the niche to the bottles and products that will actually sit in it, not to the tile count.',
         ],
       },
       {
@@ -82,13 +82,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'The best wall is one that gets the least direct water. The Journal of Light Construction’s niche guidance says to locate the niche on a wall that receives a minimal amount of direct water from the shower. ',
-          {
-            text: 'Journal of Light Construction’s waterproof niche article',
-            href: 'https://www.jlconline.com/how-to/interiors/waterproof-shower-niche_o/',
-            external: true,
-          },
-          ' makes the same point. On a shower wall that is not the plumbing wall, keep these rules:',
+          'The best wall is one that gets the least direct water. Locate the niche on a wall that receives a minimal amount of direct water from the shower. On a shower wall that is not the plumbing wall, keep these rules:',
         ],
       },
       {
@@ -148,7 +142,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Schluter’s KERDI-BOARD-SN niche instructions bond the membrane with Schluter SET, ALL-SET, FAST-SET, or unmodified thinset, embed it fully in the mortar, and remove air pockets. Use the bonding mortar the membrane maker specifies. ',
+          'Manufacturer niche instructions bond the membrane with the mortar the membrane maker specifies, embed it fully in the mortar, and remove air pockets. ',
           {
             text: 'Schluter niche installation instructions',
             href: 'https://www.schluter.com/design-niche-installation-instructions',
@@ -201,6 +195,11 @@ export const content: Omit<ArticleContent, 'related'> = {
         ],
       },
       {
+        type: 'paragraph',
+        content:
+          'Check the niche before the tile goes on. Hold a level along the sill, look for a pitch toward the shower, and confirm the opening is square on all four sides. A mistake caught at the framing stage costs a few minutes. The same mistake found after the tile is set means cutting out finished work.',
+      },
+      {
         type: 'heading',
         level: 2,
         text: 'Mistakes that show up after the first use',
@@ -222,7 +221,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Porous tile in a niche needs one more step. The Journal of Light Construction’s niche article notes that porous tile has to be sealed properly before the clients use the shower. Add the sealing to the schedule, and to the bid, so it does not get skipped at the end of the job.',
+          'Porous tile in a niche needs one more step. It has to be sealed properly before the shower is used. Add the sealing to the schedule, and to the bid, so it does not get skipped at the end of the job.',
       },
       {
         type: 'heading',

@@ -4,7 +4,7 @@ import { routes } from '@/lib/routes'
 
 export const post: BlogPost = {
   slug: 'tub-to-shower-conversion-cost',
-  title: 'Tub to Shower Conversion Cost: Ranges and What Drives Them',
+  title: 'Tub to Shower Conversion Cost: Ranges and Drivers',
   date: '2026-10-06',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Costs' }],
@@ -21,13 +21,20 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   summary: {
     heading:
-      'A tub to shower conversion usually costs a few thousand dollars for a prefab stall and more for a tiled shower with new plumbing and glass.',
+      'A tub to shower conversion averages about $4,000, and a tiled shower with new plumbing and glass costs more than a prefab stall.',
     largeHeading: true,
     blocks: [
       {
         type: 'paragraph',
-        content:
-          'Most published estimates put a conversion between about $1,500 and $8,000. The spread comes from three things: whether the drain and water lines move, whether the new shower is a prefab unit or a tiled build, and whether the walls and floor are opened to bare framing.',
+        content: [
+          'One published guide puts the average tub to shower conversion at $4,000, with most projects between $1,200 and $10,000 (',
+          {
+            text: 'Fixr',
+            href: 'https://www.fixr.com/articles/bathtub-to-shower-conversion',
+            external: true,
+          },
+          '). The spread comes from three things: whether the drain and water lines move, whether the new shower is a prefab unit or a tiled build, and whether the walls and floor are opened to bare framing.',
+        ],
       },
       {
         type: 'paragraph',
@@ -60,48 +67,29 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'list',
         items: [
-          'Tier one: a prefab acrylic or fiberglass unit set into the existing framing, with the same drain and water location. Angi lists a small stall replacement at $1,000 to $2,800 on average.',
-          'Tier two: a prefab base with tiled walls on cement board, a new valve or trim, and a glass or curtain enclosure. Most of the middle-range quotes fall here.',
-          'Tier three: a custom tiled shower with a site-built or sheet-membrane pan, a niche, a linear drain, and a framed glass wall. Angi says a large custom shower can cost over $4,000 before any plumbing move.',
-          'Tier four: a curbless or walk-in shower, which needs a different floor build. Angi gives a walk-in shower average of about $9,000, usually between $6,000 and $12,000.',
+          'Tier one: a prefab acrylic or fiberglass unit set into the existing framing, with the same drain and water location. This is the lowest-cost route, and it still needs a permit if the drain or water lines move.',
+          'Tier two: a prefab base with tiled walls on cement board, a new valve or trim, and a glass or curtain enclosure. Most middle-range quotes fall here.',
+          'Tier three: a custom tiled shower with a site-built or sheet-membrane pan, a niche, a linear drain, and a framed glass wall. High-end materials with custom installation can reach $20,000 or more.',
+          'Tier four: a curbless or walk-in shower, which needs a different floor build.',
         ],
       },
       {
         type: 'paragraph',
         content: [
-          'The four tiers explain why the published ranges are so wide. Fixr reports an average near $4,000, with most projects between $1,200 and $10,000. Best Company reports most homeowners spend $3,000 to $10,000. HomeAdvisor lists $1,200 to $15,000 across all scopes (',
+          'For walk-in showers, This Old House gives installed ranges by build type: prefabricated units at $4,000 to $7,000, midrange tiled showers at $8,000 to $13,000, and high-end custom showers at $20,000 or more (',
           {
-            text: 'Angi',
-            href: 'https://angi.com/articles/convert-tub-to-shower-cost.htm',
+            text: 'This Old House walk-in shower cost',
+            href: 'https://www.thisoldhouse.com/bathrooms/walk-in-shower-cost',
             external: true,
           },
-          '; ',
-          {
-            text: 'Fixr',
-            href: 'https://www.fixr.com/articles/bathtub-to-shower-conversion',
-            external: true,
-          },
-          '; ',
-          {
-            text: 'HomeAdvisor',
-            href: 'https://www.homeadvisor.com/cost/plumbing/convert-tub-shower',
-            external: true,
-          },
-          ').',
+          '). Those figures map onto tiers one through four. They are national averages, so a Lane County bid will differ.',
         ],
       },
       { type: 'heading', level: 2, text: 'Tub removal and disposal' },
       {
         type: 'paragraph',
-        content: [
-          'Removing a standard tub is a small line item. Angi lists tub removal at $150 to $300. Some contractors fold it into the base price, so ask whether removal and disposal are separate lines (',
-          {
-            text: 'Angi',
-            href: 'https://angi.com/articles/convert-tub-to-shower-cost.htm',
-            external: true,
-          },
-          ').',
-        ],
+        content:
+          'Removing a standard tub is usually a small line item. Some contractors fold it into the base price, so ask whether removal and disposal are separate lines.',
       },
       {
         type: 'paragraph',
@@ -111,15 +99,8 @@ export const content: Omit<ArticleContent, 'related'> = {
       { type: 'heading', level: 2, text: 'Plumbing moves' },
       {
         type: 'paragraph',
-        content: [
-          'The biggest swing in cost is the drain. A tub drain sits in a different place from a shower drain. If the new drain can sit where the old one is, the job stays simple. If the waste line must move, the floor is opened and the line rerouted. HomeAdvisor lists a plumbing addition at $300 to $2,400 (',
-          {
-            text: 'HomeAdvisor',
-            href: 'https://www.homeadvisor.com/cost/plumbing/convert-tub-shower',
-            external: true,
-          },
-          ').',
-        ],
+        content:
+          'The biggest swing in cost is the drain. A tub drain sits in a different place from a shower drain. If the new drain can sit where the old one is, the job stays simple. If the waste line must move, the floor is opened and the line rerouted. That is a separate line on the bid, and it adds a permit.',
       },
       {
         type: 'list',
@@ -159,7 +140,13 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Tile material cost ranges widely, from simple ceramic to natural stone or custom mosaic. On a small shower, labor is a large part of the bill because the work is cut-heavy and slow. Waterproofing is a required layer under any tiled walls and floor, and it is the part a homeowner cannot see later. For how membranes differ, read ',
+          'Tile material cost ranges widely, from simple ceramic to natural stone or custom mosaic. This Old House puts ceramic or porcelain tile at $12 to $30 per square foot, and natural stone at $20 to $50 (',
+          {
+            text: 'This Old House',
+            href: 'https://www.thisoldhouse.com/bathrooms/walk-in-shower-cost',
+            external: true,
+          },
+          '). On a small shower, labor is a large part of the bill because the work is cut-heavy and slow. Waterproofing is a required layer under any tiled walls and floor, and it is the part a homeowner cannot see later. For how membranes differ, read ',
           {
             text: 'how shower waterproofing works',
             href: routes.article('shower-waterproofing-explained'),
@@ -171,7 +158,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'A simple prefab conversion takes about one to three days, according to HomeAdvisor. A standard job with plumbing work runs about three to seven days of continuous crew time. A tiled or custom shower takes longer. Block Renovation estimates at least two weeks for a custom build, and tile can add days of cure time.',
+          'A simple prefab swap in the same footprint takes days of crew time. A job with plumbing moves takes longer, and a tiled or custom shower takes longer again, because the tile and the membrane each need a cure period before the next step. Ask the contractor for the schedule and the inspection dates before the job starts.',
       },
       {
         type: 'paragraph',
@@ -182,60 +169,43 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'The sources do not measure the same job. Some price a basic prefab swap, some price a tiled walk-in, and some price a full bathroom remodel with new fixtures. A figure near $3,000 usually means a prefab stall in the existing space. A figure near $10,000 usually means tile, a new valve, a glass enclosure and some framing work. Neither figure is wrong for its own scope.',
+          'The sources do not measure the same job. Some price a basic prefab swap, some price a tiled walk-in, and some price a full bathroom remodel with new fixtures. A figure near $4,000 is an average across those scopes. A figure near $10,000 usually means tile, a new valve, a glass enclosure and some framing work. Neither figure is wrong for its own scope.',
       },
       {
         type: 'paragraph',
         content:
-          'Dates matter too. Several guides were updated in 2024 or 2025, and labor and material prices change from year to year. Treat any published figure as a starting point, then compare it with a written quote for the same scope.',
+          'Dates matter too. Cost guides are updated on their own schedules, and labor and material prices change from year to year. Treat any published figure as a starting point, then compare it with a written quote for the same scope.',
       },
       { type: 'heading', level: 2, text: 'Permit and contractor check' },
       {
         type: 'paragraph',
         content: [
-          'Moving a drain, a supply line or a vent usually needs a plumbing permit and inspection. Permit offices differ by address in Lane County. Creswell handles permits inside its city limits through ePermitting (',
-          {
-            text: 'City of Creswell building',
-            href: 'https://creswellcityor.sites.thrillshare.com/page/building',
-            external: true,
-          },
-          '). Eugene runs plumbing trade permits through eBuild (',
+          'Moving a drain, a supply line or a vent usually needs a plumbing permit and inspection. Permit offices differ by city in Lane County. Eugene runs plumbing trade permits through eBuild (',
           {
             text: 'Eugene eBuild FAQ',
             href: 'https://pdd.eugene-or.gov/EBuild/Help/FAQ',
             external: true,
           },
-          ').',
+          '). The ',
+          { text: 'Oregon permit guide', href: routes.article('bathroom-remodel-permit-oregon') },
+          ' lists the office for each Lane County city.',
         ],
       },
       {
         type: 'paragraph',
-        content: [
-          "Oregon's plumbing code sets a minimum size for a shower compartment: 1,024 square inches of finished interior that also fits a 30-inch circle (",
-          {
-            text: 'Oregon Plumbing Specialty Code amendments, section 408.6',
-            href: 'https://www.oregon.gov:443/bcd/codes-stand/Documents/17opsc-20201001-amendments.pdf',
-            external: true,
-          },
-          '). A small prefab stall can meet it, and a custom layout should be checked against it before the framing is closed.',
-        ],
+        content:
+          'Oregon’s plumbing code sets a minimum size for a shower compartment. The 2017 Oregon Plumbing Specialty Code amendments require 1,024 square inches of finished interior that also fits a 30-inch circle. A small prefab stall can meet it, and a custom layout should be checked against it before the framing is closed. Confirm the edition in force with the building official.',
       },
       {
         type: 'paragraph',
         content: [
-          'Hire a contractor with a current Oregon CCB license. The CCB says work valued at $1,000 or more needs a license (',
+          'Hire a contractor with a current Oregon CCB license. The CCB requires the license number on bids, business cards and contracts, and it requires a written contract once a residential job exceeds $2,000 (',
           {
-            text: 'CCB realtor guide',
-            href: 'https://www.Oregon.Gov/ccb/Documents/Realtors%20guide%20to%20working%20with%20contractors.pdf',
+            text: 'Oregon CCB',
+            href: 'https://www.oregon.gov/ccb/Pages/contractor-tools.aspx',
             external: true,
           },
-          '). Check the license at the CCB online search (',
-          {
-            text: 'CCB License Search',
-            href: 'http://search.ccb.state.or.us/search',
-            external: true,
-          },
-          ').',
+          '). Check the license on the CCB website before any deposit.',
         ],
       },
       { type: 'heading', level: 2, text: 'Ways to plan the budget' },
@@ -266,7 +236,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          "Lane County bathrooms often date from decades before the current code. Eugene's median housing year is 1980, Springfield's is 1976, and Oakridge's is 1959, according to ",
+          "Lane County bathrooms often date from decades before the current code. Eugene's median housing year is 1980 and Oakridge's is 1959, according to ",
           {
             text: 'Point2Homes',
             href: 'https://www.point2homes.com/US/Neighborhood/OR/Eugene-Demographics.html',
@@ -278,13 +248,7 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://city-stats.com/oregon/oakridge/housing',
             external: true,
           },
-          ". An older tub bed often hides rot, so a conversion here starts with an open-up check. Creswell's building department handles permits inside city limits (",
-          {
-            text: 'City of Creswell',
-            href: 'https://creswellcityor.sites.thrillshare.com/page/building',
-            external: true,
-          },
-          '). Call Smile Tile at 541-914-1249.',
+          '. An older tub bed often hides rot, so a conversion here starts with an open-up check. Call Smile Tile at 541-914-1249.',
         ],
       },
     ],

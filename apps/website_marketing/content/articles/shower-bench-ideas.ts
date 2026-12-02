@@ -4,7 +4,7 @@ import type { RichBlock, RichInline } from '@/components/site/TextFormatted'
 import { routes } from '@/lib/routes'
 
 const SLUG = 'shower-bench-ideas'
-const TITLE = 'Shower Bench Ideas: Built-In, Floating, and Corner Benches'
+const TITLE = 'Shower Bench Ideas: Built-In, Floating and Corner'
 const DATE = '2026-09-14'
 const TAGS: BlogTag[] = [{ label: 'Showers' }, { label: 'Planning' }]
 
@@ -59,7 +59,7 @@ const blocks: RichBlock[] = [
   P([
     'Water must reach the drain, including water that lands on the bench. The shower floor should fall 1/4 inch per foot toward the drain. The ',
     {
-      text: 'Ceramic Tile Education Foundation',
+      text: 'Ceramic Tile Foundation',
       href: 'https://www.ceramictilefoundation.org/blog/everything-must-slope-to-the-drain',
       external: true,
     },
@@ -194,7 +194,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       P([
         'Lane County is wet for much of the year. The NWS 1991 to 2020 normals put Eugene at 40.83 inches of precipitation a year, with December the wettest month at 7.21 inches (',
         {
-          text: 'NWS Portland climate normals',
+          text: 'NWS Eugene climate normals',
           href: 'https://www.weather.gov/media/pqr/climate/2020Normals/Eugene.pdf',
           external: true,
         },

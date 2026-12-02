@@ -4,7 +4,7 @@ import { routes } from '@/lib/routes'
 
 export const post: BlogPost = {
   slug: 'how-long-does-a-bathroom-remodel-take',
-  title: 'How Long Does a Bathroom Remodel Take? A Phase-by-Phase Guide',
+  title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
   date: '2026-09-22',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Remodeling' }, { label: 'Guides' }],
@@ -13,7 +13,7 @@ export const post: BlogPost = {
 
 export const content: Omit<ArticleContent, 'related'> = {
   header: {
-    title: 'How Long Does a Bathroom Remodel Take? A Phase-by-Phase Guide',
+    title: 'How Long a Bathroom Remodel Takes, Phase by Phase',
     date: '2026-09-22',
     authorName: 'Smile Tile',
     tags: [{ label: 'Remodeling' }, { label: 'Guides' }],
@@ -21,18 +21,25 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   summary: {
     heading:
-      'A bathroom remodel takes about two to eight weeks on site, after two to four weeks of planning and ordering.',
+      'A typical bathroom remodel takes six to 12 weeks from design meeting to walkthrough, with three to six weeks of active construction.',
     largeHeading: true,
     blocks: [
       {
         type: 'paragraph',
-        content:
-          'The total time depends on scope. A bathroom that keeps its layout and its shower pan can move quickly. A bathroom that needs new framing, a relocated drain or a custom glass shower takes longer. The schedule has three parts: planning and ordering, permits and inspections, and the build itself, which runs in a fixed order because each phase has to pass before the next one starts.',
+        content: [
+          'Modernize’s bathroom remodel timeline puts most full remodels at six to 12 weeks from the first design meeting to the final walkthrough, with roughly three to six weeks of that spent on active construction (',
+          {
+            text: 'Modernize bathroom timeline',
+            href: 'https://modernize.com/bathroom-remodel/timeline',
+            external: true,
+          },
+          ').',
+        ],
       },
       {
         type: 'paragraph',
         content:
-          'The biggest sources of delay are not the trades. They are permit reviews, materials that arrive late, and damage found behind the walls once the old finish is off. Ordering early and settling the design before demolition removes most of the risk.',
+          'The total time depends on scope. A bathroom that keeps its layout and its shower pan can move quickly. A bathroom that needs new framing, a relocated drain or a custom glass shower takes longer. The schedule has three parts: planning and ordering, permits and inspections, and the build itself, which runs in a fixed order because each phase has to pass before the next one starts.',
       },
     ],
   },
@@ -65,27 +72,26 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Most bathroom remodels that move plumbing, add a circuit or change framing need a permit. A plumbing or electrical permit usually adds an inspection at rough-in, before the walls are closed, and a final inspection when the work is done. Rough-in is the step most often missed, and a wall closed before its inspection has to be opened again.',
+          'Most bathroom remodels that move plumbing, add wiring or change framing need a permit. A plumbing or electrical permit usually adds an inspection at rough-in, before the walls are closed, and a final inspection when the work is done. Rough-in is the step most often missed, and a wall closed before its inspection has to be opened again.',
       },
       {
         type: 'paragraph',
         content:
-          'Permit timing depends on the city and the permit type. Lane County cities use different systems and different office hours, so check before the schedule is set:',
+          'Permit timing depends on the city and the permit type. Lane County cities use different offices, so check before the schedule is set:',
       },
       {
         type: 'list',
         items: [
           'Eugene: plumbing is a trade permit with no plan review, applied through eBuild',
-          'Springfield: the Development and Public Works office at 225 Fifth Street issues plumbing permits',
-          'Creswell: the Building Department uses ePermitting and schedules inspections on set days',
-          'Cottage Grove: the Building Department uses ePermitting and is closed on Thursday afternoons',
+          'Springfield: the Development Center at 225 Fifth Street issues the city’s permits',
+          'Creswell and Cottage Grove: Lane County’s list places them under Lane County Building Safety, while each city publishes its own building information',
           'Unincorporated Lane County: Lane County Building Safety issues the permit',
         ],
       },
       {
         type: 'paragraph',
         content:
-          'Each city publishes its own fee calculator and inspection rules, and those change. Confirm the current process with the office that will issue the permit, and build the inspection dates into the schedule. The Oregon Building Codes Division publishes the state rules that the cities apply.',
+          'Each office publishes its own fee schedule and inspection rules, and those change. Confirm the current process with the office that will issue the permit, and build the inspection dates into the schedule. The Oregon Building Codes Division publishes the state rules that the local offices apply.',
       },
       {
         type: 'heading',
@@ -95,26 +101,26 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'The build itself follows a fixed order. The durations below are typical for a single bathroom with no major framing change. Each one moves when the phase before it moves.',
+          'The build itself follows a fixed order. The durations below are planning ranges for a single bathroom with no major framing change. They are not a quote, and each one moves when the phase before it moves.',
       },
       {
         type: 'list',
         ordered: true,
         items: [
-          'Demolition, 1 to 3 days: old tile, tub or shower, vanity and fixtures come out, and the framing is exposed',
-          'Framing and rot repair, 1 to 5 days: damaged studs, plates and subfloor are replaced, and blocking is added for niches and grab bars',
-          'Rough-in plumbing and electrical, 3 to 7 days: new drain and supply lines, a new circuit or fan, then the rough-in inspection',
-          'Substrate and waterproofing, 2 to 4 days: cement board or foam board, then the membrane, with a cure period before the flood test',
+          'Demolition: old tile, tub or shower, vanity and fixtures come out, and the framing is exposed',
+          'Framing and rot repair: damaged studs, plates and subfloor are replaced, and blocking is added for niches and grab bars',
+          'Rough-in plumbing and electrical: new drain and supply lines, a new circuit or fan, then the rough-in inspection',
+          'Substrate and waterproofing: cement board or foam board, then the membrane, with a cure period before the flood test',
           'Flood test, 24 hours minimum: the pan is filled and held, and the level and ceiling below are checked before tile goes on',
-          'Tile setting, 3 to 7 days: floor and walls are set in thinset or mortar, with a cure period before grout',
-          'Grout and sealing, 2 to 3 days plus cure: grout is applied, cleaned and kept under the grout maker’s cure rules before the room is used heavily',
-          'Final trim, fixtures and glass, 2 to 5 days: vanity, toilet, shower door, lighting and fan are set, followed by the final inspection',
+          'Tile setting: floor and walls are set in thinset or mortar, with a cure period before grout',
+          'Grout and sealing: grout is applied, cleaned and kept under the grout maker’s cure rules before the room is used heavily',
+          'Final trim, fixtures and glass: vanity, toilet, shower door, lighting and fan are set, followed by the final inspection',
         ],
       },
       {
         type: 'paragraph',
         content:
-          'Adding these ranges gives about two to four weeks of crew time for a bathroom with a simple layout, and four to eight weeks when framing repair, a custom shower or a relocated drain is part of the job. Tile and waterproofing take the most calendar time because each cure period has to pass before the next step.',
+          'Simple layouts with no framing change run on the short end of these phases. A custom shower, rot repair or a relocated drain adds time to several of them, and it adds inspections. Tile and waterproofing take the most calendar time because each cure period has to pass before the next step.',
       },
       {
         type: 'heading',
@@ -124,7 +130,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Waterproofing and grout set by chemistry, not by the crew. A liquid membrane is commonly given about 24 hours of cure before a flood test, and longer in cold or damp rooms. Cementitious grout has to stay damp while it cures and needs time before it takes water. Epoxy grout has its own rules. Follow the data sheet for each product, and do not seal grout or run water over it early.',
+          'Waterproofing and grout set by chemistry, not by the crew. Each membrane and grout has a cure time on its data sheet, and that time is longer in cold or damp rooms. Cementitious grout has to stay damp while it cures and needs time before it takes water. Epoxy grout has its own rules. Follow the data sheet for each product, and do not seal grout or run water over it early.',
       },
       {
         type: 'heading',
@@ -178,6 +184,11 @@ export const content: Omit<ArticleContent, 'related'> = {
           'Dust control and protection of the rest of the house add a little time at the start and end of each day. Ask the crew to set up a dust barrier at the door and to keep the hallway clear. Pick up the vanity, lighting and fan well before the final week, so the last phase is not waiting on a box that arrived late.',
       },
       {
+        type: 'paragraph',
+        content:
+          'Inspections are the fixed points in the schedule, and they are the easiest to plan around. Book the rough-in inspection as soon as the trades finish, and keep the wall open until it passes. If the crew is waiting on an inspector, the cure periods in the next phase still run, so the calendar keeps moving even when the crew does not. A schedule that shows the inspection dates beside the cure times makes those gaps visible before they cost a week.',
+      },
+      {
         type: 'heading',
         level: 2,
         text: 'Reading a bathroom schedule',
@@ -205,12 +216,6 @@ export const content: Omit<ArticleContent, 'related'> = {
           {
             text: 'Eugene eBuild FAQ',
             href: 'https://pdd.eugene-or.gov/EBuild/Help/FAQ',
-            external: true,
-          },
-          '. Typical remodel time ranges are also covered in the ',
-          {
-            text: 'Modernize bathroom timeline guide',
-            href: 'https://modernize.com/bathroom-remodel/timeline',
             external: true,
           },
           '. Smile Tile works across Lane County and can lay out a schedule for your city. Call 541-914-1249 or ',

@@ -4,7 +4,7 @@ import type { RichBlock, RichInline, RichSpan } from '@/components/site/TextForm
 import { routes } from '@/lib/routes'
 
 const SLUG = 'bathroom-remodel-permit-oregon'
-const TITLE = 'Do You Need a Permit to Remodel a Bathroom in Oregon?'
+const TITLE = 'Bathroom Remodel Permits in Oregon: When Needed'
 const DATE = '2026-10-06'
 const TAGS: BlogTag[] = [{ label: 'Permits' }, { label: 'Oregon' }]
 
@@ -27,31 +27,31 @@ const blocks: RichBlock[] = [
   ),
   H2('When a bathroom remodel needs a permit'),
   P([
-    'The Oregon Building Codes Division (BCD) lists the installations and alterations that need a local permit on homes. The person doing the work, homeowner or contractor, is responsible for getting it ',
-    EXT('from the BCD permit guide', BCD_URL),
-    '.',
+    'The Oregon Building Codes Division (BCD) explains which work needs a local permit on homes. Moved plumbing, new or altered wiring, and changes to structure all need one. The BCD guide is the state baseline (',
+    EXT('Oregon BCD permit guide', BCD_URL),
+    ').',
   ]),
   UL(
     'Building: moving or removing walls, and any framing change. A new shower opening or a larger shower footprint usually falls here.',
-    'Plumbing: relocating supply or drain lines, or altering piping inside walls, ceilings, or floors. A new drain position is a plumbing change.',
-    'Electrical: installing or altering permanent wiring or devices, running new circuits, and adding outlets or light fixtures.',
+    'Plumbing: relocating drain or supply lines. The BCD lists a remodel that requires existing plumbing to be relocated as a permit item.',
+    'Electrical: running additional wiring, or installing a new or upgraded outlet or light fixture.',
     'Mechanical: heating, cooling, and ventilation work, including bath fans and their ducting.'
   ),
   P(
-    'A remodel that adds a bathroom is a larger project. Adding a bathroom can need a building permit plus an electrical permit, and the local office sets the exact scope.'
+    'Exempt work is not always exempt from every trade. The BCD notes that work exempt from a building permit can still need a mechanical, electrical, or plumbing permit. Adding a bathroom is a larger project, and the local office sets its scope.'
   ),
   H2('Cosmetic work that usually needs no permit'),
   P([
-    'BCD’s list of exempt work covers most finish work. Replacing a sink, faucet, or shower head in place is exempt. So is painting, tiling, carpeting, and cabinet work. Replacing doors and windows is exempt when the structure does not change. Like-for-like outlets, switches, and fixtures are exempt on the electrical side (',
+    'The BCD list of exempt work covers most finish work. Applying paint, paper, or tile to walls, floors, and ceilings is exempt. So is replacing a sink, toilet, faucet, or shower head that is not concealed in a wall. Replacing doors and windows is exempt when the structure does not change. Like-for-like outlets, switches, and light fixtures are exempt on the electrical side (',
     EXT('Oregon BCD', BCD_URL),
     ').',
   ]),
   P(
-    'Exempt work has to meet every condition of its exemption, and exempt building work can still need a trade permit. A new tile floor over the same drain is exempt. A new drain position is not.'
+    'Exempt work has to meet every condition of its exemption. A new tile floor over the same drain is exempt. A new drain position is not.'
   ),
   UL(
     'Usually no permit: new tile, paint, a new vanity in the same spot, a new faucet, a new shower head, a new toilet on the same drain.',
-    'Usually a permit: a new shower in a new location, moved drains, a new circuit or GFCI run, a new or relocated bath fan, a wall removed or framed.'
+    'Usually a permit: a new shower in a new location, moved drains, a new circuit or added wiring, a new or relocated bath fan, a wall removed or framed.'
   ),
   H2('Who may do the work: homeowners and contractors'),
   P([
@@ -61,75 +61,61 @@ const blocks: RichBlock[] = [
   ]),
   H3('Contractor licensing'),
   P([
-    'A contractor who performs residential remodel work must hold a CCB license. The CCB requires the license number on bids, business cards, and written contracts (',
+    'A contractor who does residential remodel work needs a CCB license. The CCB requires the license number on everything from business cards to written bids and contracts. A written contract is required once a residential job exceeds $2,000 (',
     EXT('Oregon CCB', CCB_URL),
-    '). The CCB also expects a written contract once a residential job exceeds $2,000 (same source). Smile Tile’s CCB number is 250535. Check any contractor’s license on the CCB site before you sign.',
+    '). Smile Tile’s CCB number is 250535. Check any contractor’s license on the CCB site before you sign.',
   ]),
   H3('Homeowner exemptions'),
   P([
-    'ORS 701.010 exempts several owners from the license requirement. Subsection (7) covers a person doing work on property that person owns, or on that person’s own residence. Subsection (5) covers an owner who hires licensed contractors. Subsection (6) limits that exemption to three existing residential structures a year, and it does not apply to permit work unless a residential general contractor performs or directs it (',
+    'ORS 701.010 exempts several owners from the license requirement. Subsection (7) covers a person performing work on property that person owns. Subsection (5) covers an owner who contracts with licensed contractors. Subsection (6) limits the owner exemption to three existing residential structures, and it does not cover permit work unless a residential general contractor performs or directs that work (',
     EXT('ORS 701.010', ORS701_URL),
     ').',
   ]),
   P(
     'The homeowner exemption removes the license requirement. It does not remove the permit, the inspection, or the code. Electrical and plumbing work carries its own rules on who may perform it, so call the issuing office before you start a trade task yourself.'
   ),
-  P(
-    'ORS 701.010 also exempts casual, minor work under $1,000 in total price, unless the person advertises as a contractor. A bathroom remodel rarely fits under that limit.'
-  ),
+  P([
+    'ORS 701.010 also exempts casual, minor work where the total price of all labor and materials is under $1,000 (',
+    EXT('ORS 701.010', ORS701_URL),
+    '). A bathroom remodel rarely fits under that limit.',
+  ]),
   H2('Which office issues the permit in Lane County'),
   P([
-    'The office depends on the city. Lane County’s jurisdiction list shows which authority issues permits inside each city limit (',
+    'Lane County’s jurisdiction list shows which office issues building permits inside each city limit (',
     EXT('Lane County jurisdictions', LANE_LIST_URL),
-    '). The offices below come from each city’s published information. Call first, because hours and online systems change.',
+    '). Lane County Building Safety issues the permit for most of the county. The cities of Eugene and Springfield issue their own. Some cities also publish their own building pages, and the sources do not always agree. Call first, because hours and online systems change.',
   ]),
   UL(
     [
       BOLD('Eugene: '),
-      'City of Eugene Building Permit Services, 99 W. 10th Ave., Suite 100, 541-682-5086. Plumbing is a trade permit applied for through eBuild (',
+      'the Permit Information Center is at 99 West 10th. Plumbing is a trade permit applied for through eBuild, with no plan review (',
       EXT('Eugene eBuild FAQ', 'https://pdd.eugene-or.gov/EBuild/Help/FAQ'),
       ').',
     ],
     [
       BOLD('Springfield: '),
-      'City Development and Public Works, 225 Fifth Street, 541-726-3753. The city issues its own plumbing permits (',
+      'the city issues its own permits from the Development Center at 225 Fifth Street, 541-726-3753. Its plumbing permit application is on the city site (',
       EXT(
-        'Springfield permits',
+        'Springfield building permits',
         'https://springfield-or.gov/city/development-public-works/applications-licenses-and-permits/building-permits-and-applications/'
       ),
       ').',
     ],
     [
-      BOLD('Creswell: '),
-      'City of Creswell Building Department, which enforces state codes inside city limits and uses ePermitting (',
-      EXT('City of Creswell', 'https://creswellcityor.sites.thrillshare.com/page/building'),
-      ').',
-    ],
-    [
-      BOLD('Cottage Grove: '),
-      'City Building Department, 541-942-3340, using ePermitting (',
-      EXT('Cottage Grove', 'https://www.cottagegroveor.gov/cd/page/building-department'),
-      ').',
-    ],
-    [
-      BOLD('Coburg: '),
-      'City of Coburg, 541-682-7850, through ePermitting (',
-      EXT('Coburg', 'https://coburgoregon.gov/planning/page/building-permits'),
-      ').',
-    ],
-    [
       BOLD('Veneta: '),
-      'City Building Department, 88184 8th Street, 541-935-2191. Building and electrical plan review is contracted to Cottage Grove (',
-      EXT('Veneta', 'https://venetaoregon.gov/176/Building'),
+      'the city’s building office is at 88184 8th Street, 541-935-2191. The city says it contracts building and electrical permit services to Cottage Grove (',
+      EXT('Veneta building', 'https://venetaoregon.gov/176/Building'),
       ').',
     ],
     [
-      BOLD('Junction City, Lowell, and Oakridge: '),
-      'the city issues permits inside city limits, per the Lane County list. Confirm the office and phone with the city before you apply.',
+      BOLD('Creswell, Coburg, Cottage Grove, Junction City, Lowell, Oakridge, Westfir: '),
+      'Lane County’s list places these under Lane County Building Safety. Creswell publishes its own building page (',
+      EXT('City of Creswell building', 'https://creswellcityor.sites.thrillshare.com/page/building'),
+      '), so confirm the office before you apply.',
     ],
     [
       BOLD('Florence: '),
-      'Lane County Building Safety runs a satellite office at Florence City Hall, 250 Highway 101, open every other Thursday by appointment (',
+      'Lane County Building Safety runs a satellite office at Florence City Hall, 250 Highway 101. It is open every other Thursday from 9:30 a.m. to noon, by appointment (',
       EXT(
         'Lane County Florence office',
         'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/florence_office'
@@ -141,15 +127,6 @@ const blocks: RichBlock[] = [
       'the city says it is “not a full-service city.” Permits are filed through Oregon ePermitting. City Hall is at 82877 Spruce St., Westlake, 541-997-3338 (',
       EXT('Dunes City permits', 'https://www.dunescity.gov/city-permits'),
       ').',
-    ],
-    [
-      BOLD('Westfir: '),
-      'Lane County Building Safety (',
-      EXT(
-        'Lane County building permits',
-        'https://www.lanecountyor.gov/how_do_i/apply/building_permits'
-      ),
-      ').',
     ]
   ),
   P([
@@ -159,17 +136,28 @@ const blocks: RichBlock[] = [
     { text: 'Eugene page', href: routes.location('eugene-or') },
     '.',
   ]),
+  H2('Questions to ask before you apply'),
+  P(
+    'A permit application is easier to finish when the scope is written down first. Bring the same details to the office and to every contractor who bids the job.'
+  ),
+  UL(
+    'Which office issues the permit for this address, and whether it takes applications online.',
+    'Which trades the permit covers: building, plumbing, electrical, or mechanical, and whether each one is a separate permit.',
+    'Whether a plan review is required, and how long the office takes to review a plan.',
+    'Who schedules the inspections, and what must be open for each one, such as the rough-in before the walls close.'
+  ),
+  P(
+    'The answers shape the schedule. A trade permit with no plan review can move faster than a building permit that needs drawings, so ask early and build the inspection dates into the plan.'
+  ),
   H2('Timing, inspections, and unpermitted work'),
   P([
-    'A permit expires if work does not start within 180 days of issue. Once work starts, it expires if work stops for 180 days or more. An extension must come from the local building official before the permit lapses (',
+    'A permit expires if work does not start within 180 days of issue. Once work starts, it expires if work is suspended or abandoned for 180 days or more. Keep the permit and approved plans on site for the inspector (',
     EXT('Oregon BCD', BCD_URL),
-    '). Keep the permit and approved plans on site for the inspector.',
+    ').',
   ]),
-  P([
-    'Work done without a required permit can be fined, or the building official can require the unpermitted work to be removed. Some cities treat the permit as something to pull after the fact, but that is the office’s decision (',
-    EXT('City of Gresham permit FAQ', 'https://www.greshamoregon.gov/building-permit-faqs'),
-    '). Pulling the permit first avoids that conversation and the cost of opening finished walls.',
-  ]),
+  P(
+    'Work done without a required permit can be fined, and the building official can require the work to be opened for inspection or removed. Pulling the permit before demolition avoids that risk and the cost of reopening finished walls.'
+  ),
 ]
 
 export const post: BlogPost = {
@@ -213,9 +201,9 @@ export const content: Omit<ArticleContent, 'related'> = {
   note: {
     blocks: [
       P([
-        'Lane County runs on a mix of city and county permit offices. The ',
+        'Lane County cities differ on which office issues a permit. The ',
         EXT('county jurisdiction list', LANE_LIST_URL),
-        ' shows which one covers each city limit, and the list above is the state baseline. Call Smile Tile at 541-914-1249 and we will tell you which office handles your address before any drawings are made.',
+        ' is the starting point, and the city’s own office confirms the details. Call Smile Tile at 541-914-1249 and we will tell you which office handles your address before any drawings are made.',
       ]),
     ],
   },

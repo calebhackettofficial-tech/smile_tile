@@ -23,7 +23,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   },
   summary: {
     heading:
-      'The Pacific region’s average midrange bathroom remodel cost about $27,700 in 2025, and a custom tile shower or a moved drain raises that number.',
+      'The Pacific region’s midrange bathroom remodel cost about $27,700 in 2025, and a custom tile shower or a moved drain raises that number.',
     largeHeading: true,
     blocks: [
       {
@@ -69,7 +69,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'heading',
         level: 2,
-        text: 'Shower remodel cost and walk-in shower cost',
+        text: 'Walk-in shower cost by build type',
       },
       {
         type: 'paragraph',
@@ -80,15 +80,15 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.thisoldhouse.com/bathrooms/walk-in-shower-cost',
             external: true,
           },
-          ', marked updated October 7, 2026, uses Homewyse cost data. It puts the installed cost of a walk-in shower between $4,000 and $20,000, with an average of about $12,000, by build type:',
+          ', updated October 7, 2026, puts the installed cost between $4,000 and $20,000, with an average of about $12,000. By build type, it gives these ranges:',
         ],
       },
       {
         type: 'list',
         items: [
-          'Basic prefabricated shower: $4,000 to $7,000',
+          'Prefabricated walk-in shower: $4,000 to $7,000 installed',
           'Midrange tiled shower: $8,000 to $13,000',
-          'High-end custom shower: $14,000 to $20,000 or more',
+          'High-end custom shower: $20,000 or more',
         ],
       },
       {
@@ -120,15 +120,8 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content: [
-          'Waterproofing is the line most often cut from a low bid and the one that costs the most later. As the ',
-          {
-            text: 'Journal of Light Construction puts it',
-            href: 'https://www.jlconline.com/how-to/interiors/preventing-leaks-in-tiled-showers_o',
-            external: true,
-          },
-          ', tile is not a waterproof surface, and neither is the mortar bed under it. The membrane does the waterproofing, so it belongs on the bid as its own line.',
-        ],
+        content:
+          'Waterproofing is the line most often cut from a low bid, and it is the one that costs the most later. Tile is not a waterproof surface, and neither is the mortar bed under it. The membrane does the waterproofing, so it belongs on the bid as its own line.',
       },
       {
         type: 'heading',
@@ -172,7 +165,13 @@ export const content: Omit<ArticleContent, 'related'> = {
             href: 'https://www.point2homes.com/US/Neighborhood/OR/Eugene-Demographics.html',
             external: true,
           },
-          ' by Point2Homes using Census data. The 2023 American Community Survey medians from City-Stats are 1976 for Springfield, 1977 for Cottage Grove, and 1959 for Oakridge. Homes from those years often have 2x4 walls, older supply and drain pipe, and subfloors that have taken years of water. Expect opened walls to reveal framing work that the first estimate did not include.',
+          ' according to Point2Homes, and Oakridge’s median is 1959 according to ',
+          {
+            text: 'City-Stats',
+            href: 'https://city-stats.com/oregon/oakridge/housing',
+            external: true,
+          },
+          '. Homes from those decades were framed and plumbed for older fixtures. Expect opened walls to reveal framing work that the first estimate did not include.',
         ],
       },
       {
@@ -209,14 +208,16 @@ export const content: Omit<ArticleContent, 'related'> = {
       },
       {
         type: 'paragraph',
-        content: [
+        content:
           'Tile choice changes the labor more than the square footage suggests. Small mosaic pieces need more grout joints and more time per square foot than large-format porcelain. Porous natural stone also needs sealing before the shower is used, and that sealing is a line on the bid.',
-        ],
       },
       {
         type: 'paragraph',
-        content:
-          'Grout is a cost choice too. A cementitious grout is the standard for most joints. Epoxy grout costs more and resists staining and moisture better in a shower that is used every day. Ask the bidder which grout is in the price, and whether the same grout is used on the floor and the walls.',
+        content: [
+          'Grout is a cost choice too. A cement grout is the standard for most joints. Epoxy grout costs more and resists staining and moisture better in a shower that is used every day. Ask the bidder which grout is in the price, and whether the same grout is used on the floor and the walls. The ',
+          { text: 'epoxy and cement grout guide', href: routes.article('epoxy-vs-cement-grout') },
+          ' compares the two.',
+        ],
       },
       {
         type: 'paragraph',
@@ -231,13 +232,15 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'The permit office depends on the city. Creswell’s building department enforces state building, plumbing, mechanical, and electrical codes inside city limits and uses ePermitting. Cottage Grove runs its own building department, and Coburg runs its own program. In Eugene, a plumbing permit is a trade permit that goes through eBuild with no plan review, according to the ',
+          'The permit office depends on the city. Lane County’s jurisdiction list places most small towns under Lane County Building Safety, while Eugene and Springfield issue their own permits. In Eugene, a plumbing permit is a trade permit that goes through eBuild with no plan review, according to the ',
           {
             text: 'city’s eBuild FAQ',
             href: 'https://pdd.eugene-or.gov/EBuild/Help/FAQ',
             external: true,
           },
-          '. Check the current fee calculator before you budget the permit, because minimum fees differ between city forms.',
+          '. Check the current fee schedule before you budget the permit, because fees differ between offices. The ',
+          { text: 'permit guide for Oregon bathrooms', href: routes.article('bathroom-remodel-permit-oregon') },
+          ' covers each city.',
         ],
       },
       {
@@ -288,10 +291,10 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Lane County cities differ on permits and water. Coburg, Creswell, and Eugene each run their own permit path, and Creswell’s building office is listed at 541-895-2531 on the ',
+          'Lane County cities differ on permits and water. Eugene runs its own plumbing trade permits through eBuild. Most other towns are listed under Lane County Building Safety on the ',
           {
-            text: 'city’s building page',
-            href: 'https://creswellcityor.sites.thrillshare.com/page/building',
+            text: 'county jurisdiction list',
+            href: 'https://www.lanecountyor.gov/government/county_departments/public_works/land_management_division/building_safety/common_building_topics/list_of_jurisdictional_boundaries',
             external: true,
           },
           '. For a bathroom in any Lane County town, call Smile Tile at 541-914-1249 before the first bid.',

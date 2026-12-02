@@ -4,7 +4,7 @@ import { routes } from '@/lib/routes'
 
 export const post: BlogPost = {
   slug: 'shower-waterproofing-explained',
-  title: 'Shower Waterproofing Explained: Membranes, Flood Tests, Repairs',
+  title: 'Shower Waterproofing: Membranes and Flood Tests',
   date: '2026-07-14',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Guides' }],
@@ -13,7 +13,7 @@ export const post: BlogPost = {
 
 export const content: Omit<ArticleContent, 'related'> = {
   header: {
-    title: 'Shower Waterproofing Explained: Membranes, Flood Tests, Repairs',
+    title: 'Shower Waterproofing: Membranes and Flood Tests',
     date: '2026-07-14',
     authorName: 'Smile Tile',
     tags: [{ label: 'Showers' }, { label: 'Guides' }],
@@ -118,7 +118,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Thickness and cure time are the two things that go wrong most often. Each product sets a minimum wet film thickness, and a thin coat leaves pinholes. Cure time depends on temperature and humidity. Manufacturers commonly call for about 24 hours of cure before a flood test, and longer in cold or damp rooms. Tiling early traps moisture under the tile.',
+          'Thickness and cure time are the two things that go wrong most often. Each product sets a minimum wet film thickness, and a thin coat leaves pinholes. Cure time depends on temperature and humidity. Check the data sheet for the cure time before a flood test. Many products need a day or more, and longer in cold or damp rooms. Tiling early traps moisture under the tile.',
       },
       {
         type: 'heading',
@@ -128,7 +128,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'A flood test is the only direct check that the membrane holds water. ANSI A118.10 covers the membrane materials. The TCNA Handbook describes the installation details, including how a shower pan is tested. ASTM D5957 is the standard guide for flood testing horizontal waterproofing, and it describes tests of 24 to 72 hours on horizontal surfaces.',
+          'A flood test is the only direct check that the membrane holds water. ANSI A118.10 covers the membrane materials. The TCNA Handbook describes the installation details, including how a shower pan is tested. ASTM D5957 is the standard guide for flood testing horizontal waterproofing.',
       },
       {
         type: 'paragraph',

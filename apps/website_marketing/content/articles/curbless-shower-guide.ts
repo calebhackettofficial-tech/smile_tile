@@ -4,7 +4,7 @@ import { routes } from '@/lib/routes'
 
 export const post: BlogPost = {
   slug: 'curbless-shower-guide',
-  title: 'Curbless Shower Guide: Zero Entry Floors, Drains and Slope',
+  title: 'Curbless Shower Guide: Drains, Slope and Floors',
   date: '2026-08-18',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Showers' }, { label: 'Accessibility' }],
@@ -47,7 +47,7 @@ export const content: Omit<ArticleContent, 'related'> = {
         content: [
           'This guide explains how a curbless shower is built, what a linear drain changes, how water is kept in the room, and what older Lane County houses mean for the work. Smile Tile builds curbless floors as part of its ',
           { text: 'custom tile showers', href: routes.service('custom-tile-showers') },
-          '. Each job starts with the floor, not the tile.',
+          ' work. Each job starts with the floor, not the tile.',
         ],
       },
       { type: 'heading', level: 2, text: 'What a curbless shower changes' },
@@ -64,63 +64,56 @@ export const content: Omit<ArticleContent, 'related'> = {
       { type: 'heading', level: 2, text: 'Recessed subfloor or built-up floor' },
       {
         type: 'paragraph',
-        content: [
-          'Schluter describes recessing the subfloor inside the shower area, so the sloped shower assembly fits below the finished bathroom floor and the bathroom keeps its normal height (',
-          {
-            text: 'Schluter',
-            href: 'https://www.schluter.com/recessing-the-shower-floor',
-            external: true,
-          },
-          ').',
-        ],
+        content:
+          'There are two common methods. A recessed floor lowers the shower area so the sloped assembly sits below the finished bathroom floor. A built-up floor leaves the subfloor alone and adds a thin tray on top. The choice depends on the joists, the drain and the height of the finished floor.',
       },
       { type: 'heading', level: 3, text: 'Recessed subfloor' },
       {
         type: 'paragraph',
         content:
-          'The framer lowers the shower area by reframing the floor, or by hanging the subfloor on brackets so the joists stay whole. The older method cuts the tops off the joists to make room, sometimes up to 3 inches, and then reinforces them. A good crew avoids cutting the joists when it can. Recessing takes more framing and more labor, and it affects the floor around the shower as well as the shower itself.',
+          'The framer lowers the shower area by reframing the floor, or by hanging the subfloor so the joists stay whole. Cutting joists to make room is the older approach, and a good crew avoids it when it can. Recessing takes more framing and more labor, and it affects the floor around the shower as well as the shower itself.',
       },
       { type: 'heading', level: 3, text: 'Built-up floor with a sloped tray' },
       {
         type: 'paragraph',
         content: [
-          'The other method leaves the subfloor alone and builds up. Fine Homebuilding describes a curbless shower built on the existing subfloor with a half-inch underlayment and an uncoupling membrane. The tray is 7/8 inch at its thinnest, the linear drain sits at the entrance, and the floor slopes away from the door. The article reports a cost reduction of roughly $1,000 from framing materials and about a day of labor for two workers, compared with cutting the joists (',
+          'The other method leaves the subfloor alone and builds up. ',
           {
             text: 'Fine Homebuilding',
             href: 'https://www.finehomebuilding.com/project-guides/tiling/curbless-shower-build-up-not-down',
             external: true,
           },
-          ').',
+          ' describes a curbless shower built on the existing subfloor, with a half-inch underlayment and an uncoupling membrane. The tray is 7/8 inch at its thinnest, and the linear drain sits at the entrance. The article estimates framing savings of about $1,000 and about a day of labor for two workers, compared with cutting the joists.',
         ],
       },
       {
         type: 'paragraph',
         content:
-          'Building up only works when the existing subfloor is stiff enough. The method in that article depends on a deflection check of L/360 on the floor before tile goes down. Measure the finished floor height and the door clearance before choosing either method. A floor that is already high leaves little room for a tray.',
+          'Building up only works when the existing subfloor is stiff enough. That article sets a deflection limit of L/360 for the joists before tile goes down. Measure the finished floor height and the door clearance before choosing either method. A floor that is already high leaves little room for a tray.',
       },
       { type: 'heading', level: 2, text: 'Slope and the drain' },
       {
         type: 'paragraph',
         content: [
-          'Tile needs a slope of 1/4 inch per foot toward the drain. Fine Homebuilding uses that slope for its single-plane tray. The Ceramic Tile Foundation calls the sloped layer under the membrane "pre-slope" or sloped fill, and it is set before the waterproofing (',
+          'Tile needs a slope of 1/4 inch per foot toward the drain. Fine Homebuilding uses that single slope for its tray, which allows large-format tile. The ',
           {
             text: 'Ceramic Tile Foundation',
             href: 'https://www.ceramictilefoundation.org/blog/everything-must-slope-to-the-drain',
             external: true,
           },
-          ').',
+          ' calls the sloped layer under the membrane “pre-slope” or sloped fill, and it sits below the waterproofing.',
         ],
       },
       {
         type: 'paragraph',
         content:
-          'A linear drain sits along one edge, and the whole floor falls in one direction. A center drain needs the floor to fall toward a point from all four sides. That four-way fall usually means smaller tile, about 4 by 4 inches or less to hold the slope, according to Angi. A single plane suits large-format tile and leaves fewer grout lines to clean.',
+          'A linear drain sits along one edge, and the whole floor falls in one direction. A center drain needs the floor to fall toward a point from all four sides. That four-way fall usually means smaller tile to hold the slope. A single plane suits large-format tile and leaves fewer grout lines to clean.',
       },
       { type: 'heading', level: 2, text: 'Linear drain or center drain' },
       {
         type: 'list',
         items: [
-          'Linear drain: single-plane slope, large tiles, and the best fit for a curbless entry. It costs more. One comparison puts a good linear drain at $200 to $700 and a center drain assembly at $30 to $80 (DG Floors).',
+          'Linear drain: single-plane slope, large tiles, and the best fit for a curbless entry. It costs more than a center drain, and the price depends on the model.',
           'Center drain: lower cost, fits many existing rough-ins, and suits small mosaic tile. Its opening is small, so it clogs more easily.',
           'Linear drain: placement depends on the waste line. Moving the line costs more than swapping the drain.',
           'Linear drain: the channel needs regular cleaning, and installation is less forgiving than a center drain.',
@@ -136,7 +129,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'The waterproofing layer does the job a curb used to do. Two families are common. Sheet membranes are bonded to the walls and floor. Liquid-applied membranes are rolled or troweled on and cured. Both sit under the thinset and the mortar bed, and both must lap onto the wall membrane and the drain flange. The standard for bonded membranes under thin-set tile is ANSI A118.10.',
+          'The waterproofing layer does the job a curb used to do. Two families are common. Sheet membranes are bonded to the walls and floor. Liquid-applied membranes are rolled or troweled on and cured. Both sit under the thinset and the mortar bed, and both must lap onto the wall membrane and the drain flange. Bonded membranes under thin-set tile are rated under ANSI A118.10.',
       },
       { type: 'heading', level: 3, text: 'Checks before tile' },
       {
@@ -164,15 +157,8 @@ export const content: Omit<ArticleContent, 'related'> = {
       { type: 'heading', level: 2, text: 'Accessibility and aging in place' },
       {
         type: 'paragraph',
-        content: [
-          'A low threshold leaves a step of about 1 to 2 inches. A zero threshold removes the step, which lets a wheelchair roll in and lets a walker or cane move in without lifting a foot. Angi describes roll-in shower entries on its guide to roll-in showers (',
-          {
-            text: 'Angi',
-            href: 'https://angi.com/articles/what-is-a-roll-in-shower.htm',
-            external: true,
-          },
-          ').',
-        ],
+        content:
+          'A low threshold leaves a step at the entry. A zero threshold removes that step, which lets a wheelchair roll in and lets a walker or cane move in without lifting a foot.',
       },
       {
         type: 'paragraph',
@@ -196,25 +182,25 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          "The age of the house changes the work. Eugene's median housing year is 1980, according to Point2Homes. Springfield's is 1976 and Oakridge's is 1959, according to City-Stats. These are medians. The pre-1980 share varies by neighborhood, and each house needs its own check (",
+          'The age of the house changes the work. Eugene’s median housing year is 1980, according to ',
           {
             text: 'Point2Homes',
             href: 'https://www.point2homes.com/US/Neighborhood/OR/Eugene-Demographics.html',
             external: true,
           },
-          '; ',
+          ', and Oakridge’s is 1959, according to ',
           {
             text: 'City-Stats',
             href: 'https://city-stats.com/oregon/oakridge/housing',
             external: true,
           },
-          ').',
+          '. These are medians. Each house needs its own check.',
         ],
       },
       {
         type: 'paragraph',
         content:
-          "A bathroom framed in the 1950s or 1970s was not framed for a curbless entry. Expect less depth to work with, an older subfloor, and sometimes rot at the base of the wall where an old tub or curb sat. Coburg's historic district dates to 1875 and includes Craftsman and Victorian houses, where floor framing varies from one house to the next.",
+          'A bathroom framed decades ago was not framed for a curbless entry. Expect less depth to work with, an older subfloor, and sometimes rot at the base of the wall where an old tub or curb sat.',
       },
       { type: 'paragraph', content: 'On the site visit, check these first:' },
       {
@@ -230,10 +216,10 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          "The wet season adds risk. Eugene's 1991 to 2020 normal annual precipitation is 40.83 inches, and December is the wettest month at 7.21 inches (",
+          'The wet season adds risk. The National Weather Service puts Eugene’s 1991 to 2020 normal annual precipitation at 40.83 inches, with December the wettest month at 7.21 inches (',
           {
             text: 'National Weather Service Eugene normals',
-            href: 'https://www.weather.gov/media/pqr/climate/2020Normals/Eugene.pdf',
+            href: 'https://www.weather.gov/media/pqr/climate/ClimateBookEugene/pg61.pdf',
             external: true,
           },
           ').',
@@ -243,49 +229,32 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          "A curbless shower changes the drain, the floor and often the framing. Plumbing work needs a permit and inspection in most Lane County cities. Permit offices differ by address. Creswell's building department enforces the state codes inside city limits and uses ePermitting (",
-          {
-            text: 'City of Creswell building',
-            href: 'https://creswellcityor.sites.thrillshare.com/page/building',
-            external: true,
-          },
-          '). Eugene runs its plumbing trade permits through eBuild (',
+          'A curbless shower changes the drain, the floor and often the framing. Plumbing work needs a permit and inspection in most Lane County cities, and the office depends on the address. Eugene runs its plumbing trade permits through eBuild (',
           {
             text: 'Eugene eBuild FAQ',
             href: 'https://pdd.eugene-or.gov/EBuild/Help/FAQ',
             external: true,
           },
-          ').',
+          '). The ',
+          { text: 'Oregon permit guide', href: routes.article('bathroom-remodel-permit-oregon') },
+          ' lists the office for each Lane County city.',
         ],
       },
       {
         type: 'paragraph',
-        content: [
-          "Oregon's plumbing code sets a minimum size for a shower compartment: 1,024 square inches of finished interior that also fits a 30-inch circle, regardless of shape. A curbless design still has to meet it (",
-          {
-            text: 'Oregon Plumbing Specialty Code amendments, section 408.6',
-            href: 'https://www.oregon.gov:443/bcd/codes-stand/Documents/17opsc-20201001-amendments.pdf',
-            external: true,
-          },
-          ').',
-        ],
+        content:
+          'Oregon’s plumbing code sets a minimum size for a shower compartment. The 2017 Oregon Plumbing Specialty Code amendments require 1,024 square inches of finished interior that also fits a 30-inch circle, regardless of shape. A curbless design still has to meet it. Confirm the edition in force with the building official.',
       },
       {
         type: 'paragraph',
         content: [
-          'Hire a contractor with a current Oregon CCB license. The CCB says work valued at $1,000 or more needs a license (',
+          'Hire a contractor with a current Oregon CCB license. The CCB requires the license number on bids, business cards and contracts, and it requires a written contract once a residential job exceeds $2,000 (',
           {
-            text: 'CCB realtor guide',
-            href: 'https://www.Oregon.Gov/ccb/Documents/Realtors%20guide%20to%20working%20with%20contractors.pdf',
+            text: 'Oregon CCB',
+            href: 'https://www.oregon.gov/ccb/Pages/contractor-tools.aspx',
             external: true,
           },
-          '). Check any license at the CCB online search (',
-          {
-            text: 'CCB License Search',
-            href: 'http://search.ccb.state.or.us/search',
-            external: true,
-          },
-          ').',
+          '). Check any license on the CCB website before signing.',
         ],
       },
       {

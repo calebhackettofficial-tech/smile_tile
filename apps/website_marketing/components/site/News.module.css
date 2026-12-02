@@ -1,0 +1,227 @@
+/* Reference: css/a1607b2.css (.module-news, .card-news). 1rem = 10px. */
+
+.section {
+  position: relative;
+  width: 100%;
+  margin: var(--gutter) 0;
+  padding: var(--margin-6xl);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.eyebrow {
+  width: 50%;
+}
+
+.eyebrow > h2 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.eyebrow > h2::before {
+  content: '';
+  display: block;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--margin-3xl);
+  width: 50%;
+}
+
+.text {
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.text > p {
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--gutter);
+  min-width: calc(100% + var(--margin-6xl) * 2);
+  margin-top: var(--margin-3xl);
+  margin-left: calc(var(--margin-6xl) * -1);
+  padding: 0 var(--gutter);
+}
+
+.item {
+  width: 25%;
+}
+
+/* .card-news */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-xl);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cardMedia {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  transition: border-radius var(--duration-default) cubic-bezier(0.42, 0, 0, 1);
+}
+
+.cardAsset {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  transition: transform var(--duration-longer)
+    linear(
+      0,
+      0.1641 3.52%,
+      0.311 7.18%,
+      0.4413 10.99%,
+      0.5553 14.96%,
+      0.6539 19.12%,
+      0.738 23.5%,
+      0.8086 28.15%,
+      0.8662 33.12%,
+      0.9078 37.92%,
+      0.9405 43.12%,
+      0.965 48.84%,
+      0.9821 55.28%,
+      0.992 61.97%,
+      0.9976 70.09%,
+      1
+    );
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-xl);
+  width: 100%;
+}
+
+.cardDate {
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.cardTitle {
+  padding-right: 2em;
+  font-size: var(--size-heading-sm);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: var(--line-height);
+  text-wrap: pretty;
+  transition: color var(--duration-default) ease;
+}
+
+.cardTitle > h3 {
+  margin: 0;
+  font: inherit;
+}
+
+@media (hover: hover) {
+  .card:hover .cardMedia {
+    border-radius: var(--radius-large);
+  }
+
+  .card:hover .cardAsset {
+    transform: scale(1.05);
+  }
+
+  .card:hover .cardTitle {
+    color: var(--color-grey3);
+  }
+}
+
+@media (max-width: 1179.98px) {
+  .section {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+
+  .list {
+    flex-wrap: wrap;
+    row-gap: var(--margin-6xl);
+    min-width: calc(100% + var(--margin-3xl) * 2);
+    margin-left: calc(var(--margin-3xl) * -1);
+  }
+
+  .item {
+    width: calc(50% - var(--gutter) * 0.5);
+  }
+
+  .cardTitle {
+    padding-right: 1em;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--margin-6xl) var(--pwx);
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: var(--margin-3xl);
+  }
+
+  .eyebrow,
+  .content {
+    width: 100%;
+  }
+
+  .text {
+    max-width: 100%;
+    padding-right: 1em;
+  }
+
+  .list {
+    flex-direction: column;
+    gap: var(--margin-6xl);
+    width: 100%;
+    min-width: auto;
+    margin-top: var(--margin-6xl);
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .item {
+    width: 100% !important;
+  }
+}

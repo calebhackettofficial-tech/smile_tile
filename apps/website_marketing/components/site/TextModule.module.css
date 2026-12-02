@@ -1,0 +1,128 @@
+/* Reference: css/5f8825e.css (.module-text). 1rem = 10px. */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--margin-4xl);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.eyebrow {
+  width: 50%;
+}
+
+.eyebrow > h2 {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.eyebrow > h2::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--margin-3xl);
+  width: 50%;
+}
+
+.text {
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.text > p {
+  margin: 0;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25em 1.6em;
+  border: 1px solid var(--color-grey3);
+  border-radius: var(--radius-button);
+  outline: none;
+  background-color: transparent;
+  color: currentColor;
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.cta:hover:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background-color: var(--color-grey3);
+  }
+}
+
+@media (max-width: 1179.98px) {
+  .section {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--margin-6xl) var(--pwx);
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: var(--margin-3xl);
+  }
+
+  .eyebrow,
+  .content {
+    width: 100%;
+  }
+
+  .text {
+    padding-right: 1em;
+  }
+}

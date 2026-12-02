@@ -1,0 +1,169 @@
+/* Reference: css/eb04da8.css (.footer-main). 1rem = 10px. */
+
+.footer {
+  padding: 0 var(--margin-6xl) 30px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+@media (max-width: 1179.98px) {
+  .footer {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 0 var(--pwx) var(--pwx);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 82px;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.nav {
+  display: flex;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  width: 20%;
+  margin: 0;
+  padding: 0 var(--gutter) 0 0;
+  list-style: none;
+}
+
+@media (max-width: 1179.98px) {
+  .list {
+    width: 50%;
+  }
+}
+
+.link {
+  display: flex;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: opacity var(--duration-default);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    opacity: 0.66;
+  }
+}
+
+.textWrapper {
+  display: flex;
+}
+
+.prefix {
+  width: 4.5em;
+  color: var(--color-grey3);
+  text-align: left;
+}
+
+@media (max-width: 1179.98px) {
+  .prefix {
+    width: 3em;
+  }
+}
+
+@media (max-width: 767px) {
+  .nav {
+    flex-wrap: wrap;
+    column-gap: 0;
+    row-gap: var(--margin-3xl);
+    width: 100%;
+    min-width: calc(100% + var(--pwx) * 2);
+    margin-left: calc(var(--pwx) * -1);
+  }
+
+  .list {
+    width: 50%;
+    padding: 0 var(--pwx);
+  }
+}
+
+.bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 210px;
+}
+
+.logo {
+  width: 40%;
+}
+
+/* svg: width 100%, max-width 47rem, height auto (measured 470 x 176). Inline like the svg. */
+.logoAsset {
+  display: inline-block !important;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 470 / 176;
+}
+
+.copyright {
+  display: flex;
+  align-items: baseline;
+  width: 40%;
+}
+
+.year {
+  width: 4.5em;
+  color: var(--color-grey3);
+}
+
+@media (max-width: 1179.98px) {
+  .copyright {
+    width: 50%;
+  }
+
+  .year {
+    width: 3em;
+  }
+}
+
+@media (max-width: 767px) {
+  .bottom {
+    flex-direction: column;
+    gap: 120px;
+    margin-top: 120px;
+  }
+
+  .logo {
+    order: 1;
+    width: 100%;
+  }
+
+  .copyright {
+    order: 0;
+    width: 100%;
+  }
+}

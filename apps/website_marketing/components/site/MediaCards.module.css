@@ -1,0 +1,157 @@
+/* module-group (css/ef14c76.css) wrapping two module-mediaCard sections (css/d413274.css). */
+
+.group {
+  position: relative;
+  width: 100%;
+  padding: var(--gutter) var(--gutter);
+}
+
+.groupInner {
+  display: flex;
+  gap: var(--gutter);
+}
+
+/* .module-group-inner > .module: margin/padding reset, equal widths (is-equal). */
+.card {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 100px;
+}
+
+.cardInner {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  cursor: pointer;
+}
+
+/* .media wrapper: black behind the 0.8-opacity image. */
+.mediaFill {
+  display: block;
+  width: 100%;
+  background-color: var(--color-black);
+}
+
+.asset {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  opacity: 0.8;
+  transition: transform var(--duration-longer)
+    linear(
+      0,
+      0.1641 3.52%,
+      0.311 7.18%,
+      0.4413 10.99%,
+      0.5553 14.96%,
+      0.6539 19.12%,
+      0.738 23.5%,
+      0.8086 28.15%,
+      0.8662 33.12%,
+      0.9078 37.92%,
+      0.9405 43.12%,
+      0.965 48.84%,
+      0.9821 55.28%,
+      0.992 61.97%,
+      0.9976 70.09%,
+      1
+    );
+}
+
+.cta {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, 50%);
+}
+
+.ctaIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.7em;
+  padding: 4px 4px 4px 1.6em;
+  border: none;
+  border-radius: 100px;
+  outline: none;
+  background-color: var(--color-bg-blur-dark);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+  color: var(--color-white);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  text-wrap: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.ctaIcon:hover:active {
+  transform: scale(0.985);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.428em;
+  height: 3.428em;
+  border-radius: 50%;
+  background-color: var(--color-bg-blur-light);
+  color: inherit;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.iconWrapper svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  /* The reference sets white on hover and then forces it back with !important: the pill stays dark. */
+  .ctaIcon:hover {
+    background-color: var(--color-bg-blur-dark);
+    color: var(--color-white);
+  }
+
+  .ctaIcon:hover .iconWrapper,
+  .media:hover .iconWrapper {
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .media:hover .asset {
+    transform: scale(1.033);
+  }
+}
+
+@media (max-width: 767px) {
+  .group {
+    padding: var(--gutter) var(--pwx);
+  }
+
+  .groupInner {
+    flex-direction: column;
+  }
+}

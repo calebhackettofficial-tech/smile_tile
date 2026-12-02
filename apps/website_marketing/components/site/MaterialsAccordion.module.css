@@ -1,0 +1,312 @@
+/*
+ * Reference: css/386efeb.css (.module-materialsAccordion) and css/5413c29.css (.part-dropdown). 1rem = 10px.
+ * Breakpoints: tablet <= 1179.98px, mobile <= 767px.
+ */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--margin-3xl) var(--gutter);
+  /* Keeps the z-index:-1 background above any ancestor background. */
+  isolation: isolate;
+}
+
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-white-off);
+  pointer-events: none;
+  will-change: transform, border-radius;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Layer visual: one square box, one stacked asset per layer, the active one faded in. */
+.media {
+  position: relative;
+  align-self: center;
+  width: 50%;
+  height: fit-content;
+  aspect-ratio: 1;
+}
+
+.mediaItem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-default) linear 0.25s;
+}
+
+.mediaItem.isActive {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  padding: var(--margin-3xl);
+}
+
+.accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.heading {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: var(--margin-3xl);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.heading::before {
+  content: '';
+  display: block;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.heading h2 {
+  margin: 0;
+  font: inherit;
+}
+
+/* .part-dropdown with the module overrides */
+.dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 18px;
+  background-color: transparent;
+  color: var(--color-grey1);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-heading-sm);
+  font-weight: 300;
+  line-height: var(--line-height);
+  letter-spacing: normal;
+  text-transform: none;
+  text-wrap: pretty;
+  transition: color var(--duration-default);
+}
+
+.dropdown:not(.isOpen) .title {
+  color: var(--color-grey2);
+}
+
+.title sub {
+  position: static;
+  bottom: auto;
+  font-size: smaller;
+  line-height: var(--line-height);
+  vertical-align: sub;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  transition: background-color var(--duration-default) ease;
+}
+
+.toggle:hover:active {
+  transform: scale(0.95);
+}
+
+.toggle svg {
+  position: absolute;
+  display: block;
+  width: 50%;
+  height: 50%;
+  object-fit: contain;
+  transition: all var(--duration-default) var(--ease-in-out);
+}
+
+.toggle .iconMinus {
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+.toggle.isOpen .iconPlus {
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+.toggle.isOpen .iconMinus {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* Spring-like ease used by the reference for the open/close. */
+.body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dropdown-duration, 0.5s)
+    linear(
+      0,
+      0.1641 3.52%,
+      0.311 7.18%,
+      0.4413 10.99%,
+      0.5553 14.96%,
+      0.6539 19.12%,
+      0.738 23.5%,
+      0.8086 28.15%,
+      0.8662 33.12%,
+      0.9078 37.92%,
+      0.9405 43.12%,
+      0.965 48.84%,
+      0.9821 55.28%,
+      0.992 61.97%,
+      0.9976 70.09%,
+      1
+    );
+}
+
+.body.isOpen {
+  max-height: var(--inner-height, none);
+}
+
+.bodyInner {
+  padding-top: 12px;
+  padding-right: 1em;
+  padding-bottom: var(--margin-2xl);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  opacity: 0;
+  transform: translate3d(0, -20px, 0);
+  transition: all var(--duration-longer)
+    linear(
+      0,
+      0.1641 3.52%,
+      0.311 7.18%,
+      0.4413 10.99%,
+      0.5553 14.96%,
+      0.6539 19.12%,
+      0.738 23.5%,
+      0.8086 28.15%,
+      0.8662 33.12%,
+      0.9078 37.92%,
+      0.9405 43.12%,
+      0.965 48.84%,
+      0.9821 55.28%,
+      0.992 61.97%,
+      0.9976 70.09%,
+      1
+    );
+}
+
+.body.isOpen .bodyInner {
+  opacity: 1;
+  transform: translateZ(0);
+}
+
+.bodyInner p {
+  max-width: 33em;
+  margin: 0;
+}
+
+@media (max-width: 1179.98px) {
+  .media {
+    width: 60%;
+  }
+
+  .content {
+    flex-shrink: 0;
+    width: 40%;
+    min-width: 40%;
+    padding-left: var(--pwx);
+    padding-right: var(--gutter);
+  }
+
+  .accordions {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--pwx);
+    padding-bottom: var(--margin-6xl);
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: var(--margin-3xl);
+  }
+
+  .media {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .content {
+    width: 100%;
+    padding: 0;
+  }
+}

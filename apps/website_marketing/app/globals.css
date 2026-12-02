@@ -1,1 +1,88 @@
-/* App-only overrides. Tailwind layers and the design-system tokens come from @otesse/design-system/styles (imported in layout.tsx). */
+/*
+ * Site tokens for the marketing site. Values mirror the reference layout; the reference sets html to 62.5%
+ * (1rem = 10px), so every value here is written in px to stay independent of the design-system rem scale.
+ * Breakpoints: tablet <= 1179.98px, mobile <= 767px.
+ */
+:root {
+  --color-black: #0f0e12;
+  --color-grey1: #322d2a;
+  --color-grey2: #625b58;
+  --color-grey3: #bfb8b5;
+  --color-grey4: #f0efe9;
+  --color-white: #fff;
+  --color-white-off: #f0efe9;
+  --color-bg-blur-dark: hsla(0, 0%, 9%, 0.5);
+  --color-bg-blur-light: hsla(0, 0%, 100%, 0.2);
+
+  --site-font-primary: var(--font-site-sans), 'Helvetica', 'Arial', sans-serif;
+  --site-font-secondary: var(--font-site-mono), 'Courier New', monospace;
+
+  --size-caption: 12px;
+  --size-body: 14px;
+  --size-body-md: 16px;
+  --size-heading-xs: 20px;
+  --size-heading-sm: 24px;
+  --size-heading-md: 32px;
+  --size-heading-lg: 52px;
+  --size-heading-xl: 96px;
+  --line-height: 1.3;
+
+  --margin-xs: 4px;
+  --margin-sm: 8px;
+  --margin-lg: 18px;
+  --margin-xl: 24px;
+  --margin-2xl: 36px;
+  --margin-3xl: 48px;
+  --margin-4xl: 60px;
+  --margin-5xl: 96px;
+  --margin-6xl: 120px;
+  --margin-7xl: 240px;
+  --gutter: var(--margin-sm);
+  --gutter-half: var(--margin-xs);
+  --pwx: 36px;
+  --pwy: 36px;
+  --container-max-width: 1440px;
+  --sticky-top: var(--margin-6xl);
+
+  --radius-button: 16px;
+  --radius-medium: 40px;
+  --radius-large: 80px;
+
+  --duration-default: 0.25s;
+  --duration-long: 0.35s;
+  --duration: 0.5s;
+  --duration-longer: 666ms;
+  --ease-out: cubic-bezier(0, 0.01, 0.38, 0.95);
+  --ease-in-out: cubic-bezier(0.42, 0, 0, 1);
+  --ease-in-out-strong: cubic-bezier(0.52, 0, 0, 1);
+}
+
+@media (max-width: 1179.98px) {
+  :root {
+    --size-heading-sm: 20px;
+    --size-heading-md: 28px;
+    --size-heading-lg: 40px;
+    --size-heading-xl: 60px;
+    --radius-large: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pwx: 12px;
+    --size-heading-xl: 52px;
+  }
+}
+
+body {
+  background-color: var(--color-white-off);
+  color: var(--color-grey1);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}

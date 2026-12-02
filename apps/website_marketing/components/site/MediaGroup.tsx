@@ -17,7 +17,7 @@
  * Children reveal with v-animate-in-stagger { delay: 0.2 }: design-system Motion, 100 ms apart.
  */
 
-import { Children } from 'react'
+import { Children, createContext } from 'react'
 import type { ReactNode } from 'react'
 
 import { Motion } from '@otesse/design-system'
@@ -47,6 +47,25 @@ export type MediaGroupProps = {
   paddingBottom?: MediaGroupSpacing
   id?: string
 }
+
+/**
+ * The `sizes` a child image should request, from the group's layout and column count. Phones (one
+ * column, <= 767 px) always get 100vw; tablet and desktop widths match the CSS breakpoints.
+ */
+export function groupImageSizes(layout: MediaGroupLayout, total: number, index: number): string {
+  if (layout === 'left-leading') {
+    return index === 0 ? '(min-width: 768px) 67vw, 100vw' : '(min-width: 768px) 33vw, 100vw'
+  }
+  if (layout === 'right-leading') {
+    return index === 0 ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 67vw, 100vw'
+  }
+  if (total >= 4) return '(min-width: 1180px) 25vw, (min-width: 768px) 50vw, 100vw'
+  if (total === 3) return '(min-width: 768px) 33vw, 100vw'
+  return '(min-width: 768px) 50vw, 100vw'
+}
+
+/** Provided per child by MediaGroup; MediaCard and MediaFormFactor read it for their image `sizes`. */
+export const MediaGroupSizesContext = createContext<string | undefined>(undefined)
 
 const LAYOUT_CLASS: Record<MediaGroupLayout, string> = {
   equal: 'isEqual',
@@ -85,7 +104,9 @@ export function MediaGroup({
             motionDelay={200 + i * REVEAL_STAGGER_MS}
             className={c('item')}
           >
-            {child}
+            <MediaGroupSizesContext.Provider value={groupImageSizes(layout, total, i)}>
+              {child}
+            </MediaGroupSizesContext.Provider>
           </Motion>
         ))}
       </div>

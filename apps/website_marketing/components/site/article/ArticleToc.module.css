@@ -184,4 +184,19 @@
   .disclosure {
     display: block;
   }
+
+  /* Mobile disclosure: 44px tap targets for the section links and the accordion trigger. */
+  .disclosure .link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .disclosure .trigger {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

@@ -205,8 +205,10 @@
   transition: color var(--duration-default);
 }
 
-.tab:hover {
-  color: var(--color-grey1);
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--color-grey1);
+  }
 }
 
 .tabActive.tabActive,
@@ -291,5 +293,12 @@
 
   .cardTitle {
     font-size: var(--size-heading-md);
+  }
+
+  /* Topic tabs: 44px tap height. */
+  .tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 }

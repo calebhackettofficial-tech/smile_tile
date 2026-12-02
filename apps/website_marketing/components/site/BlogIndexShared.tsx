@@ -141,7 +141,22 @@ function PlainLink({
   )
 }
 
-export function BlogCard({ post, headingLevel = 3 }: { post: BlogPost; headingLevel?: HeadingLevel }) {
+/** Columns at each width: the grid is 1 column on phones, 2 from tablet, 3-5 on desktop (BlogIndexShared.module.css). */
+const GRID_SIZES: Record<3 | 4 | 5, string> = {
+  3: '(min-width: 1180px) 33vw, (min-width: 768px) 50vw, 100vw',
+  4: '(min-width: 1180px) 25vw, (min-width: 768px) 50vw, 100vw',
+  5: '(min-width: 1180px) 20vw, (min-width: 768px) 50vw, 100vw',
+}
+
+export function BlogCard({
+  post,
+  headingLevel = 3,
+  sizes = '100vw',
+}: {
+  post: BlogPost
+  headingLevel?: HeadingLevel
+  sizes?: string
+}) {
   const href = routes.article(post.slug)
   const HeadingTag = headingLevel === 2 ? 'h2' : 'h3'
   return (
@@ -157,7 +172,7 @@ export function BlogCard({ post, headingLevel = 3 }: { post: BlogPost; headingLe
             <AssetPlaceholder
               label={post.mediaLabel ?? ''}
               image={post.image}
-              sizes="(min-width: 1080px) 25vw, (min-width: 640px) 50vw, 100vw"
+              sizes={sizes}
               className={c('cardAsset')}
             />
           </PlainLink>
@@ -186,13 +201,25 @@ export function BlogCard({ post, headingLevel = 3 }: { post: BlogPost; headingLe
   )
 }
 
-export type BlogGridProps = { posts: BlogPost[]; columns?: 3 | 4 | 5; headingLevel?: HeadingLevel }
+export type BlogGridProps = {
+  posts: BlogPost[]
+  columns?: 3 | 4 | 5
+  headingLevel?: HeadingLevel
+  /** Image sizes override; defaults from the column count. */
+  sizes?: string
+}
 
-export function BlogGrid({ posts, columns = 3, headingLevel = 3 }: BlogGridProps) {
+export function BlogGrid({ posts, columns = 3, headingLevel = 3, sizes }: BlogGridProps) {
+  const imageSizes = sizes ?? GRID_SIZES[columns]
   return (
     <div className={`${c('grid')} ${c(`cols${columns}`)}`}>
       {posts.map((post, i) => (
-        <BlogCard key={`${post.slug}-${i}`} post={post} headingLevel={headingLevel} />
+        <BlogCard
+          key={`${post.slug}-${i}`}
+          post={post}
+          headingLevel={headingLevel}
+          sizes={imageSizes}
+        />
       ))}
     </div>
   )
@@ -213,7 +240,12 @@ export function BlogRelatedPosts({ title, posts }: BlogRelatedPostsProps) {
     <section className={c('related')}>
       <div className={c('relatedInner')}>
         <h2 className={c('relatedTitle')}>{title}</h2>
-        <BlogGrid posts={items} columns={4} />
+        {/* Phones swipe a row of 85vw cards (BlogIndexShared.module.css), so they ask for 85vw. */}
+        <BlogGrid
+          posts={items}
+          columns={4}
+          sizes="(min-width: 1180px) 25vw, (min-width: 768px) 50vw, 85vw"
+        />
       </div>
     </section>
   )

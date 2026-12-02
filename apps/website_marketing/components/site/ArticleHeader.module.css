@@ -135,6 +135,12 @@
     line-height: 1.2;
     text-wrap: pretty;
   }
+
+  .left .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* Same top-left shade as the photo heroes, behind the white logo (owner 2026-12-02). */

@@ -193,7 +193,7 @@ function GridGuide({ guide, index, visible }: { guide: GuideEntry; index: number
             <GuideCover
               guide={guide}
               image={guide.image}
-              sizes="(min-width: 1080px) 33vw, (min-width: 640px) 50vw, 100vw"
+              sizes="(min-width: 1180px) 33vw, (min-width: 768px) 50vw, 100vw"
             />
           }
           eyebrow={metaLine(guide)}

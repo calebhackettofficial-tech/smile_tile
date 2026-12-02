@@ -182,15 +182,41 @@
     width: 100%;
   }
 
+  .eyebrow {
+    padding-right: 0;
+  }
+
   .text {
     padding-right: 1em;
+  }
+
+  /* Pill CTA: 44px tap height on phones. */
+  .content .cta {
+    min-height: 44px;
   }
 }
 
 /* ---------- rich text ---------- */
 
+/* Long unbroken URLs and words (legal text, citations) wrap inside the column instead of pushing it wider. */
 .richText {
   white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* A table in body copy scrolls inside its own box on phones instead of widening the page. */
+.richText table,
+.styled table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.richText pre,
+.styled pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
 }
 
 .richText ul,
@@ -243,6 +269,7 @@
   font-weight: 300;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
+  overflow-wrap: anywhere;
 }
 
 .styled h2 {

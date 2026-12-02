@@ -18,7 +18,7 @@
  */
 
 import NextLink from 'next/link'
-import { useRef } from 'react'
+import { useContext, useRef } from 'react'
 import type { MouseEvent } from 'react'
 
 import { Button, Card, Link } from '@otesse/design-system'
@@ -26,6 +26,7 @@ import { Button, Card, Link } from '@otesse/design-system'
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { LinkLabel } from '@/components/site/LinkLabel'
 
+import { MediaGroupSizesContext } from './MediaGroup'
 import styles from './MediaCard.module.css'
 
 const c = (name: string): string => styles[name] ?? ''
@@ -90,6 +91,8 @@ function ArrowRight() {
 
 export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: MediaCardProps) {
   const ctaRef = useRef<HTMLElement | null>(null)
+  // Inside a MediaGroup the group's layout sets the sizes; standalone the card is full width.
+  const groupSizes = useContext(MediaGroupSizesContext) ?? '100vw'
 
   // Reference onClickMedia: a click anywhere on the media clicks the CTA.
   const onClickMedia = (event: MouseEvent<HTMLDivElement>) => {
@@ -170,7 +173,7 @@ export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: 
       <AssetPlaceholder
         label={asset}
         image={image}
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes={groupSizes}
         className={cx('asset', shape === 'portrait' && 'assetPortrait')}
       />
       {cta && <div className={c('cta')}>{renderCta(cta)}</div>}

@@ -27,6 +27,7 @@
   letter-spacing: normal;
   line-height: 1;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .headline > :is(h1, h2) {

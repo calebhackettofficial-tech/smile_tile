@@ -24,6 +24,7 @@
   width: 100%;
   max-width: 68ch;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Every anchor target (h2s, takeaways, questions) lands below the floating header. */

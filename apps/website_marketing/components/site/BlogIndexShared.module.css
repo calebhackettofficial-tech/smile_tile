@@ -260,4 +260,15 @@
     width: 85vw;
     scroll-snap-align: center;
   }
+
+  /* Tag pills: 44px tap target and a readable 12px label on phones. */
+  .tags .tagLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .tags .tag {
+    font-size: 12px;
+  }
 }

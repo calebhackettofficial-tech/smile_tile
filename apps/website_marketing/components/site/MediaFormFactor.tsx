@@ -12,10 +12,13 @@
  * Built from the design-system Card (media + title + body) and Tag (the heading pill).
  */
 
+import { useContext } from 'react'
+
 import { Card, Tag } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 
+import { MediaGroupSizesContext } from './MediaGroup'
 import styles from './MediaFormFactor.module.css'
 
 const c = (name: string): string => styles[name] ?? ''
@@ -61,6 +64,8 @@ export function MediaFormFactor({
   id,
 }: MediaFormFactorProps) {
   const hasBody = Boolean(specs || text)
+  // Inside a MediaGroup the group's layout sets the sizes; standalone the panel is full width.
+  const groupSizes = useContext(MediaGroupSizesContext) ?? '100vw'
   return (
     <section id={id} className={c('section')}>
       <div className={c('inner')}>
@@ -74,7 +79,7 @@ export function MediaFormFactor({
             <AssetPlaceholder
               label={asset}
               image={image}
-              sizes="(min-width: 1180px) 50vw, 100vw"
+              sizes={groupSizes}
               className={c('asset')}
               style={{ aspectRatio: assetAspect, position: 'absolute' }}
             />

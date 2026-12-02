@@ -93,12 +93,18 @@
 
 .headingRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: var(--gutter);
+  max-width: 100%;
 }
 
 .heading {
+  min-width: 0;
+  max-width: 100%;
   margin: 0;
+  overflow-wrap: break-word;
   font-size: var(--size-heading-md);
   font-weight: 300;
   letter-spacing: normal;
@@ -133,6 +139,7 @@
 
 .text {
   max-width: 23em;
+  overflow-wrap: break-word;
   font-size: var(--size-body-md);
   font-weight: 300;
   letter-spacing: 0.01em;

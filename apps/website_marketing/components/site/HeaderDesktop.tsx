@@ -222,6 +222,14 @@ export function HeaderDesktop() {
             onMouseOver={() => setNavHover(true)}
             onMouseLeave={() => setNavHover(false)}
             data-submenu-visible={isSubmenuVisible}
+            onKeyDown={(event) => {
+              // Escape dismisses the open menu (WCAG 1.4.13) and keeps focus on the item.
+              if (event.key !== 'Escape' || !isSubmenuVisible) return
+              setNavHover(false)
+              setSubmenuHover(false)
+              setNavFocus(false)
+              setActiveIndex(null)
+            }}
             onFocus={(event) => {
               // Keyboard focus opens the menus; a mouse click that leaves focus on a link does not.
               if ((event.target as HTMLElement).matches(':focus-visible')) setNavFocus(true)

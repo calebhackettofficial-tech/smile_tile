@@ -76,6 +76,11 @@
 
 /* Lenis (smooth wheel, components/site/scroll): the html class is set while it runs. Copied from
    lenis/dist/lenis.css so the page keeps its height and stops cleanly. No scroll-behavior anywhere. */
+/* Anchor jumps and focused controls land below the fixed header and breadcrumb pill (WCAG 2.4.11). */
+html {
+  scroll-padding-top: 112px;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;

@@ -1,9 +1,12 @@
 import { NextResponse } from 'next/server'
 
-import { projectLabel, timelineLabel, validateQuote } from '@/lib/quote'
+import { isHoneypotFilled, projectLabel, timelineLabel, validateQuote } from '@/lib/quote'
 
 /**
  * POST /api/quote: validates a quote request and emails it through the Resend REST API.
+ *
+ * Order of checks: body size, JSON, honeypot (silent 200), field validation (400), configuration
+ * (503), rate limit (429), send (502 on upstream failure).
  *
  * Env (all server-side, never NEXT_PUBLIC):
  * - RESEND_API_KEY: Resend API key.
@@ -12,28 +15,106 @@ import { projectLabel, timelineLabel, validateQuote } from '@/lib/quote'
  *
  * Without all three the route answers 503 { error: 'not_configured' } and the form falls back to
  * the phone number. Nothing personal is logged: failures log the upstream status only.
+ *
+ * Rate limit: in-memory, per client IP, counts send attempts only (not validation or honeypot
+ * replies). Best effort: each server instance has its own map, and the client IP comes from
+ * x-forwarded-for, which a client can set itself when the host does not overwrite it.
  */
 
 const RESEND_URL = 'https://api.resend.com/emails'
 const SEND_TIMEOUT_MS = 10_000
+const MAX_BODY_BYTES = 16 * 1024
+const RATE_WINDOW_MS = 10 * 60_000
+const RATE_MAX_SENDS = 5
+const RATE_SWEEP_AT = 1000
 
-function json(body: Record<string, unknown>, status: number) {
-  return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+const sendLog = new Map<string, number[]>()
+
+function json(body: Record<string, unknown>, status: number, headers: Record<string, string> = {}) {
+  return NextResponse.json(body, {
+    status,
+    headers: { 'Cache-Control': 'no-store', ...headers },
+  })
+}
+
+/** Reads the body up to MAX_BODY_BYTES. Returns null when it is larger. */
+async function readCappedBody(request: Request): Promise<Uint8Array | null> {
+  const declared = Number(request.headers.get('content-length') ?? 0)
+  if (declared > MAX_BODY_BYTES) return null
+  if (!request.body) return new Uint8Array(0)
+
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let total = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    total += value.byteLength
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel()
+      return null
+    }
+    chunks.push(value)
+  }
+
+  const bytes = new Uint8Array(total)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  return bytes
+}
+
+function clientKey(request: Request): string {
+  const forwarded = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+  return forwarded || request.headers.get('x-real-ip')?.trim() || 'unknown'
+}
+
+/** Records a send attempt. Returns null when allowed, or the seconds to wait when limited. */
+function takeSendSlot(key: string, now: number): number | null {
+  if (sendLog.size > RATE_SWEEP_AT) {
+    for (const [oldKey, stamps] of sendLog) {
+      if (stamps.every((stamp) => now - stamp >= RATE_WINDOW_MS)) sendLog.delete(oldKey)
+    }
+  }
+
+  const recent = (sendLog.get(key) ?? []).filter((stamp) => now - stamp < RATE_WINDOW_MS)
+  if (recent.length >= RATE_MAX_SENDS) {
+    sendLog.set(key, recent)
+    const oldest = recent[0] ?? now
+    return Math.max(1, Math.ceil((oldest + RATE_WINDOW_MS - now) / 1000))
+  }
+
+  recent.push(now)
+  sendLog.set(key, recent)
+  return null
+}
+
+/** Single-line fields cannot break the notification text with embedded newlines. */
+function oneLine(value: string): string {
+  return value.replace(/[\r\n\t]+/g, ' ')
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env['RESEND_API_KEY']
-  const to = process.env['QUOTE_TO_EMAIL']
-  const from = process.env['QUOTE_FROM_EMAIL']
-  if (!apiKey || !to || !from) {
-    return json({ error: 'not_configured' }, 503)
+  const bytes = await readCappedBody(request)
+  if (bytes === null) {
+    return json(
+      { error: 'too_large', message: `Send under ${MAX_BODY_BYTES / 1024} KB.` },
+      413
+    )
   }
 
   let body: unknown
   try {
-    body = await request.json()
+    body = JSON.parse(new TextDecoder().decode(bytes))
   } catch {
-    return json({ error: 'invalid_json' }, 400)
+    return json({ error: 'invalid_json', message: 'Send the request as JSON.' }, 400)
+  }
+
+  // Honeypot first: bots get the same success reply and nothing is validated, sent or logged.
+  if (isHoneypotFilled(body)) {
+    return json({ ok: true }, 200)
   }
 
   const result = validateQuote(body)
@@ -41,22 +122,40 @@ export async function POST(request: Request) {
     return json({ error: 'invalid', fields: result.errors }, 400)
   }
 
-  const quote = result.data
-  // Honeypot filled: report success so the bot learns nothing, and send nothing.
-  if (quote.website) {
-    return json({ ok: true }, 200)
+  const apiKey = process.env['RESEND_API_KEY']
+  const to = process.env['QUOTE_TO_EMAIL']
+  const from = process.env['QUOTE_FROM_EMAIL']
+  if (!apiKey || !to || !from) {
+    return json(
+      {
+        error: 'not_configured',
+        message: 'Quote requests are not available right now. Call the phone number on this page.',
+      },
+      503
+    )
   }
 
+  const waitSeconds = takeSendSlot(clientKey(request), Date.now())
+  if (waitSeconds !== null) {
+    return json(
+      { error: 'rate_limited', message: 'Too many requests. Try again later.' },
+      429,
+      { 'Retry-After': String(waitSeconds) }
+    )
+  }
+
+  const quote = result.data
   const recipients = to
     .split(',')
     .map((address) => address.trim())
     .filter((address) => address.length > 0)
 
+  // Plain text only (no HTML part), so field values are never rendered as markup.
   const lines = [
-    `Name: ${quote.name}`,
-    `Phone: ${quote.phone}`,
-    `Email: ${quote.email || 'not given'}`,
-    `City: ${quote.city}`,
+    `Name: ${oneLine(quote.name)}`,
+    `Phone: ${oneLine(quote.phone)}`,
+    `Email: ${quote.email ? oneLine(quote.email) : 'not given'}`,
+    `City: ${oneLine(quote.city)}`,
     `Work: ${projectLabel(quote.project)}`,
     `Timeline: ${timelineLabel(quote.timeline)}`,
     `Photos by text later: ${quote.photosByText ? 'yes' : 'no'}`,
@@ -76,7 +175,7 @@ export async function POST(request: Request) {
         from,
         to: recipients,
         ...(quote.email ? { reply_to: quote.email } : {}),
-        subject: `Quote request: ${projectLabel(quote.project)}, ${quote.city}`,
+        subject: oneLine(`Quote request: ${projectLabel(quote.project)}, ${quote.city}`),
         text: lines.join('\n'),
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
@@ -86,13 +185,17 @@ export async function POST(request: Request) {
       'quote: send failed before response',
       error instanceof Error ? error.name : 'unknown'
     )
-    return json({ error: 'send_failed' }, 502)
+    return json({ error: 'send_failed', message: 'The request did not send. Please call us.' }, 502)
   }
 
   if (!upstream.ok) {
     console.error('quote: resend responded', upstream.status)
-    return json({ error: 'send_failed' }, 502)
+    return json({ error: 'send_failed', message: 'The request did not send. Please call us.' }, 502)
   }
 
   return json({ ok: true }, 200)
+}
+
+export function GET() {
+  return json({ error: 'method_not_allowed', message: 'Use POST.' }, 405, { Allow: 'POST' })
 }

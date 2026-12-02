@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start -p 3300",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "check:quote": "node scripts/check-quote.mjs"
   },
   "dependencies": {
     "@otesse/design-system": "github:nathanielmaddox/storybook#ds-v0.1.6",

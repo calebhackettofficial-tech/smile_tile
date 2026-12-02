@@ -67,6 +67,16 @@ export function timelineLabel(value: string): string {
   return TIMELINES.find((timeline) => timeline.value === value)?.label ?? value
 }
 
+/**
+ * True when the honeypot field carries text. Checked on the raw body, before validation, so a bot
+ * gets the same success reply whatever else it sent.
+ */
+export function isHoneypotFilled(raw: unknown): boolean {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return false
+  const value = (raw as Record<string, unknown>)['website']
+  return typeof value === 'string' && value.trim().length > 0
+}
+
 function str(input: Record<string, unknown>, key: keyof QuoteValues): string {
   const value = input[key]
   return typeof value === 'string' ? value.trim() : ''

@@ -6,7 +6,7 @@ import { Flip } from 'gsap/Flip'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Link } from '@otesse/design-system'
-import Image from 'next/image'
+import { Logo } from '@/components/site/Logo'
 import NextLink from 'next/link'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -168,14 +168,7 @@ export function HeaderDesktop() {
           data-scrolled={scrolled}
           onClick={onLogoClick}
         >
-          <Image
-            src="/brand/logo.svg"
-            alt="Smile Tile"
-            width={128}
-            height={48}
-            unoptimized
-            className={styles.mainLogoAsset}
-          />
+          <Logo className={styles.mainLogoAsset} />
         </Link>
         <nav ref={navRef} className={styles.nav} aria-label="Main">
           <div
@@ -197,14 +190,7 @@ export function HeaderDesktop() {
               className={styles.navLogo}
               onClick={onLogoClick}
             >
-              <Image
-                src="/brand/logo.svg"
-                alt="Smile Tile"
-                width={59}
-                height={22}
-                unoptimized
-                className={styles.navLogoAsset}
-              />
+              <Logo className={styles.navLogoAsset} />
             </Link>
             {NAV_ITEMS.map((item, index) => (
               <div key={item.label} className={styles.navItem}>

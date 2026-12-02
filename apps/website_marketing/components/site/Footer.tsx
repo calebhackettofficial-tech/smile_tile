@@ -155,8 +155,8 @@ export function Footer() {
               <Image
                 src="/brand/logo-light.svg"
                 alt="Smile Tile"
-                width={552}
-                height={92}
+                width={544}
+                height={80}
                 unoptimized
                 className={styles.logoAsset}
               />

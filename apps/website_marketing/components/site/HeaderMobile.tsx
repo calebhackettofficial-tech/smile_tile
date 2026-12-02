@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
 import { Button, Link } from '@otesse/design-system'
-import Image from 'next/image'
+import { Logo } from '@/components/site/Logo'
 import NextLink from 'next/link'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -206,14 +206,7 @@ export function HeaderMobile() {
           data-open={isOpen}
           onClick={onLogoClick}
         >
-          <Image
-            src="/brand/logo.svg"
-            alt="Smile Tile"
-            width={75}
-            height={28}
-            unoptimized
-            className={styles.mobileLogoAsset}
-          />
+          <Logo className={styles.mobileLogoAsset} />
         </Link>
         <div className={styles.mobileActions}>
           <Link

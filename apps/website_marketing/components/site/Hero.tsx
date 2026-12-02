@@ -138,7 +138,12 @@ export function HeroModule({
     .join(' ')
 
   return (
-    <section ref={sectionRef} id={id} className={c('section')}>
+    <section
+      ref={sectionRef}
+      id={id}
+      className={c('section')}
+      data-header-on-image={isFirst && image ? 'true' : undefined}
+    >
       {/* Scroll-scrubbed shrink/round stays on GSAP: the library has no scroll-scrub preset for it. */}
       <div ref={bgRef} className={c('bg')}>
         <AssetPlaceholder

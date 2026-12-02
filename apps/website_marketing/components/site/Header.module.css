@@ -61,7 +61,7 @@
 
 .mainLogo {
   display: block;
-  color: var(--color-white);
+  color: var(--color-black);
   pointer-events: auto;
   transition:
     opacity var(--duration-default) ease,
@@ -73,11 +73,18 @@
   pointer-events: none;
 }
 
-/* .logo-lottie: height 4.8rem, width auto (measured 128.2 x 48 on the reference). */
+/* Logo artwork is 544 x 80 (6.8:1); components/site/Logo.tsx. */
 .mainLogoAsset {
   display: block;
-  width: 128px;
-  height: 48px;
+  width: calc(34px * 6.8);
+  height: 34px;
+}
+
+/* The logo is dark on off-white pages and white when the page opens on a photo hero
+   (components/site/Hero.tsx sets data-header-on-image on the first hero). */
+:global(body:has([data-header-on-image='true'])) .mainLogo,
+:global(body:has([data-header-on-image='true'])) .mobileLogo {
+  color: var(--color-white);
 }
 
 /* Pill nav and the contact group (phone + quote) sit side by side on the right. */
@@ -124,7 +131,7 @@
   flex-wrap: nowrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--margin-4xl);
+  gap: var(--margin-2xl);
   min-height: 44px;
   padding: var(--gutter-half) var(--margin-xl);
   border-radius: var(--radius-button);
@@ -179,11 +186,11 @@
   display: block;
 }
 
-/* svg: height 1.57em, width auto (508:188 artwork, measured 59.4 x 22). */
+/* Inside the dark pill: white, 6.8:1 artwork. */
 .navLogoAsset {
   display: block;
-  width: calc(1.57em * 508 / 188);
-  height: 1.57em;
+  width: calc(1.1em * 6.8);
+  height: 1.1em;
 }
 
 .navItem {
@@ -371,7 +378,7 @@
   position: relative;
   z-index: 100;
   display: block;
-  color: var(--color-white);
+  color: var(--color-black);
   pointer-events: auto;
   transition: all var(--duration-long) ease;
 }
@@ -388,11 +395,10 @@
   transition-delay: 0.2s;
 }
 
-/* .logo-lottie: height 2.8rem (measured 74.8 x 28). */
 .mobileLogoAsset {
   display: block;
-  width: 74.8px;
-  height: 28px;
+  width: calc(22px * 6.8);
+  height: 22px;
 }
 
 .toggle {

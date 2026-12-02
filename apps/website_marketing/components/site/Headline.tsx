@@ -42,7 +42,11 @@ export type HeadlineProps = {
 export function Headline({ headline, cta, isFirst = false, id }: HeadlineProps) {
   const HeadingTag = isFirst ? 'h1' : 'h2'
   return (
-    <section id={id} className={`${c('section')} ${isFirst ? c('first') : ''}`}>
+    <section
+      id={id}
+      className={`${c('section')} ${isFirst ? c('first') : ''}`}
+      data-hero={isFirst ? 'true' : undefined}
+    >
       <RevealIn motionDelay={isFirst ? 250 : 0} className={c('inner')}>
         <div className={c('headline')}>
           <HeadingTag>{renderRich(headline)}</HeadingTag>

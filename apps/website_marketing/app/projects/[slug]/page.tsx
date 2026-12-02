@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: Params) {
         <Breadcrumbs crumbs={breadcrumbs.project(study.title, study.slug)} />
 
         {study.hero.orientation === 'portrait' ? (
-          <section className={c('split')}>
+          <section className={c('split')} data-hero="true">
             <div className={c('splitMedia')}>
               <AssetPlaceholder
                 label={study.hero.alt}

@@ -232,7 +232,7 @@ export function BlogIndex({ title, intro, featuredSlug, guides }: BlogIndexProps
   return (
     <section className={c('page')}>
       <div className={c('inner')}>
-        <header className={c('head')}>
+        <header className={c('head')} data-hero="true">
           <h1 className={c('title')}>{title}</h1>
           <p className={c('lead')}>{intro}</p>
         </header>

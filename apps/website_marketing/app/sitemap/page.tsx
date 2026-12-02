@@ -100,7 +100,9 @@ export default function SitemapPage() {
       <main id="main-content" className={styles.main}>
         <div className={styles.inner}>
           <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
-          <h1 className={styles.heading}>Sitemap</h1>
+          <h1 className={styles.heading} data-hero="true">
+            Sitemap
+          </h1>
           {GROUPS.map((group) => (
             <section
               key={group.title}

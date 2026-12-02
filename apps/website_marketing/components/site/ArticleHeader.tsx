@@ -60,6 +60,7 @@ export function ArticleHeader({
     <section
       className={`${c('hero')} ${hasImage ? c('hasImage') : ''}`}
       data-header-on-image={hasImage ? 'true' : undefined}
+      data-hero="true"
     >
       {hasImage && (
         <div className={c('background')} aria-hidden="true">

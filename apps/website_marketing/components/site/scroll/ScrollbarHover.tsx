@@ -11,8 +11,9 @@ import { handoffScrollY } from '@/components/site/headerHandoff'
  * <html data-scrollbar-hover> while the pointer sits in the column; app/globals.css does the rest.
  * Fine pointers only; touch devices use overlay scrollbars and never get the attribute.
  *
- * On a page that opens on a photo hero, the scrollbar is hidden (<html data-scrollbar-hidden>) until
- * the header hands off (components/site/headerHandoff), so the photo runs to the window edge.
+ * On every page the scrollbar is hidden (<html data-scrollbar-hidden>) while the opening hero is on
+ * screen, until the header hands off (components/site/headerHandoff); owner 2026-12-02: the same on
+ * every hero, photo or not.
  * Past that same point every page gets <html data-past-hero>; the header breadcrumb shows only then
  * (owner 2026-12-02: no breadcrumb while the hero is on screen; Breadcrumbs.module.css).
  */
@@ -23,14 +24,13 @@ export function ScrollbarHover() {
 
   useEffect(() => {
     const root = document.documentElement
-    const hasPhotoHero = () => document.querySelector('main section[data-header-on-image="true"]') !== null
     let frame = 0
     const update = () => {
       frame = 0
       const past = window.scrollY > handoffScrollY(LOGO_BOTTOM)
       if (past) root.setAttribute('data-past-hero', '')
       else root.removeAttribute('data-past-hero')
-      if (hasPhotoHero() && !past) root.setAttribute('data-scrollbar-hidden', '')
+      if (!past) root.setAttribute('data-scrollbar-hidden', '')
       else root.removeAttribute('data-scrollbar-hidden')
     }
     const onScroll = () => {

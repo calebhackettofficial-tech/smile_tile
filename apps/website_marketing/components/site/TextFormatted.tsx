@@ -171,7 +171,11 @@ export function TextFormatted({
           {...REVEAL}
           className={`${c('eyebrow')} ${largeHeading ? c('eyebrowLarge') : ''}`}
         >
-          {heading ? <Heading className={c('heading')}>{heading}</Heading> : null}
+          {heading ? (
+            <Heading className={c('heading')} data-hero={isFirst ? 'true' : undefined}>
+              {heading}
+            </Heading>
+          ) : null}
         </Motion>
         <Motion preset="in-view-up" {...REVEAL} motionDelay={200} className={c('content')}>
           {blocks.length > 0 && (

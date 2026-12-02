@@ -5,12 +5,13 @@
  * `logoBottom + HANDOFF_MARGIN` px of the viewport top. The margin covers the logo's fade so it is gone
  * before the hero edge reaches it.
  *
- * Hero = the first section in <main> (the first module on every page). Without one, one viewport.
+ * Hero = the page's opening module, marked data-hero (Hero, Headline and ArticleHeader when first).
+ * A page without one (guide index, legal, sitemap) uses one viewport.
  */
 export const HANDOFF_MARGIN = 120
 
 export function handoffScrollY(logoBottom: number): number {
-  const hero = document.querySelector('main section')
+  const hero = document.querySelector('main [data-hero="true"]')
   const heroBottom = hero
     ? hero.getBoundingClientRect().bottom + window.scrollY
     : window.innerHeight

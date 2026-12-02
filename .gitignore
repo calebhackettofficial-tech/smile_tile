@@ -1,0 +1,16 @@
+node_modules/
+.next/
+dist/
+out/
+.vercel/
+.env
+.env.local
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+*.log
+.DS_Store
+Thumbs.db
+.pnpm-store/
+.claude/worktrees/

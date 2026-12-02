@@ -1,0 +1,28 @@
+{
+  "name": "smile_tile",
+  "version": "0.0.0",
+  "private": true,
+  "description": "smile_tile monorepo: website_marketing (public site) and admin (operator app).",
+  "scripts": {
+    "dev:website": "pnpm --filter @smile_tile/website_marketing dev",
+    "dev:admin": "pnpm --filter @smile_tile/admin dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r --no-bail lint",
+    "type-check": "pnpm -r --no-bail type-check",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,cjs,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,mjs,cjs,json,md,css}\"",
+    "preflight": "pnpm lint && pnpm type-check && pnpm build",
+    "predeploy": "echo 'Refusing: deploy from apps/<app>/, never the monorepo root.' && exit 1",
+    "deploy": "exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "packageManager": "pnpm@10.11.0"
+}

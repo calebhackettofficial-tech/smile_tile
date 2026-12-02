@@ -107,6 +107,7 @@ export const brief = {
     { id: 'you', title: 'About you', short: 'You' },
   ],
   progress: (step: number, total: number) => `Step ${step} of ${total}`,
+  optional: 'Optional',
 
   room: { legend: 'What are we working on?' },
   existing: { legend: 'What is there now?' },

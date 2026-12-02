@@ -21,8 +21,8 @@ import { CITIES } from '@/lib/site'
 /** Town value for "Outside Lane County". */
 export const OUTSIDE_TOWN = 'outside'
 
-/** Rooms that ask what is there now. */
-const EXISTING_ROOMS: readonly string[] = ['shower', 'bathroom']
+/** Rooms that ask what is there now. The form reads this list too, so there is one source. */
+export const EXISTING_ROOMS: readonly string[] = ['shower', 'bathroom']
 
 const MESSAGE_MAX = 2000
 const NAME_MIN = 2

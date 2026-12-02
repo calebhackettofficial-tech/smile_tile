@@ -1,6 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from 'react'
 
 import {
   Accordion,
@@ -34,6 +41,7 @@ import { contactDetails } from '@/content/pages/contact'
 import {
   choiceLabel,
   detailsFor,
+  EXISTING_ROOMS,
   OUTSIDE_TOWN,
   roomLabel,
   STEP_FIELDS,
@@ -87,9 +95,6 @@ const EMPTY_FORM: Form = {
 
 const TOTAL_STEPS = brief.steps.length
 
-/** Rooms that ask what is there now. Matches lib/quote.ts. */
-const EXISTING_ROOMS: readonly string[] = ['shower', 'bathroom']
-
 const TOWN_OPTIONS = [
   ...CITIES.map((city) => ({ value: city.slug, label: city.name })),
   { value: OUTSIDE_TOWN, label: brief.town.outside },
@@ -101,6 +106,9 @@ function stepOf(field: QuoteField): number {
 }
 
 const FIRST_ROOM_ID = ROOMS[0]?.value ?? 'shower'
+
+/** Radio-group fields. An error links to their first option, which is the focusable control. */
+const RADIO_FIELDS: readonly QuoteField[] = ['existing', 'condition', 'start', 'preference']
 
 const COMPACT_QUERY = '(max-width: 1023.98px)'
 
@@ -244,6 +252,24 @@ export function QuoteModule() {
     }))
   }
 
+  /** Room cards are one radio group: one tab stop (the chosen card), arrow keys move and choose. */
+  const activeRoom = form.room || FIRST_ROOM_ID
+  const moveRoomFocus = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const delta =
+      event.key === 'ArrowRight' || event.key === 'ArrowDown'
+        ? 1
+        : event.key === 'ArrowLeft' || event.key === 'ArrowUp'
+          ? -1
+          : 0
+    if (delta === 0) return
+    event.preventDefault()
+    const current = Math.max(0, ROOMS.findIndex((item) => item.value === activeRoom))
+    const next = ROOMS[(current + delta + ROOMS.length) % ROOMS.length]
+    if (!next) return
+    chooseRoom(next.value)
+    document.getElementById(`brief-room-${next.value}`)?.focus()
+  }
+
   const toggleDetail = (value: string) => {
     clearServerErrors('details')
     setForm((current) => ({
@@ -254,8 +280,9 @@ export function QuoteModule() {
     }))
   }
 
-  const goToStep = (next: number) => {
-    moveFocusToHeading.current = true
+  /** Moves to a step. Focus goes to the step heading, unless an error summary takes focus instead. */
+  const goToStep = (next: number, focusHeading = true) => {
+    moveFocusToHeading.current = focusHeading
     setStep(next)
   }
 
@@ -268,7 +295,8 @@ export function QuoteModule() {
     if (first === undefined) return false
     setAttempted((current) => ({ ...current, [first]: true }))
     setAttemptKey((key) => key + 1)
-    if (first !== step) goToStep(first)
+    // The error summary on the target step takes focus, so the heading must not take it back.
+    if (first !== step) goToStep(first, false)
     return true
   }
 
@@ -350,9 +378,9 @@ export function QuoteModule() {
   }
   for (const field of STEP_FIELDS[step] ?? []) {
     if (field === 'room') pushEntry(field, `brief-room-${form.room || FIRST_ROOM_ID}`)
-    else if (field === 'existing' || field === 'start' || field === 'preference') {
-      pushEntry(field, `brief-${field}-option-0`)
-    } else pushEntry(field)
+    else if (field === 'details') pushEntry(field, 'brief-details-error')
+    else if (RADIO_FIELDS.includes(field)) pushEntry(field, `brief-${field}-option-0`)
+    else pushEntry(field)
   }
 
   const stepper = (
@@ -415,11 +443,13 @@ export function QuoteModule() {
                         aria-labelledby="brief-room-legend"
                         aria-describedby={stepErrors['room'] ? 'brief-room-error' : undefined}
                         className={styles.cards}
+                        onKeyDown={moveRoomFocus}
                       >
                         {ROOMS.map((item) => (
                           <Card
                             key={item.value}
                             id={`brief-room-${item.value}`}
+                            tabIndex={item.value === activeRoom ? 0 : -1}
                             selectionMode="single"
                             selected={form.room === item.value}
                             onSelect={() => chooseRoom(item.value)}
@@ -446,6 +476,9 @@ export function QuoteModule() {
                       <fieldset className={styles.fieldset}>
                         <legend id="brief-existing-legend" className={styles.legend}>
                           {brief.existing.legend}
+                          <Tag variant="subtle" size="sm" className={styles.optionalTag}>
+                            {brief.optional}
+                          </Tag>
                         </legend>
                         <RadioGroup
                           id="brief-existing"
@@ -463,8 +496,20 @@ export function QuoteModule() {
                 {step === 1 ? (
                   <>
                     {showDetails ? (
-                      <fieldset className={styles.fieldset}>
-                        <legend className={styles.legend}>{brief.details.legend}</legend>
+                      <fieldset
+                        className={styles.fieldset}
+                        aria-describedby={
+                          stepErrors['details']
+                            ? 'brief-details-hint brief-details-error'
+                            : 'brief-details-hint'
+                        }
+                      >
+                        <legend className={styles.legend}>
+                          {brief.details.legend}
+                          <Tag variant="subtle" size="sm" className={styles.optionalTag}>
+                            {brief.optional}
+                          </Tag>
+                        </legend>
                         <p id="brief-details-hint" className={styles.hint}>
                           {brief.details.hint}
                         </p>
@@ -486,25 +531,42 @@ export function QuoteModule() {
                             )
                           })}
                         </div>
+                        {stepErrors['details'] ? (
+                          <ValidationMessage
+                            id="brief-details-error"
+                            variant="error"
+                            message={stepErrors['details']}
+                          />
+                        ) : null}
                       </fieldset>
                     ) : null}
 
-                    <Textarea
-                      id="brief-vision"
-                      name="vision"
-                      label={brief.vision.label}
-                      helperText={brief.vision.hint}
-                      placeholder={brief.vision.placeholder}
-                      rows={5}
-                      maxLength={2000}
-                      showCharacterCount
-                      value={form.vision}
-                      onChange={(event) => setField('vision', event.target.value)}
-                      className={styles.field}
-                    />
+                    <div className={styles.optionalField}>
+                      <Textarea
+                        id="brief-vision"
+                        name="vision"
+                        label={brief.vision.label}
+                        helperText={brief.vision.hint}
+                        placeholder={brief.vision.placeholder}
+                        rows={5}
+                        maxLength={2000}
+                        showCharacterCount
+                        value={form.vision}
+                        onChange={(event) => setField('vision', event.target.value)}
+                        className={styles.field}
+                      />
+                      <Tag variant="subtle" size="sm" className={styles.fieldTag}>
+                        {brief.optional}
+                      </Tag>
+                    </div>
 
                     <fieldset className={styles.fieldset}>
-                      <legend className={styles.legend}>{brief.condition.legend}</legend>
+                      <legend className={styles.legend}>
+                        {brief.condition.legend}
+                        <Tag variant="subtle" size="sm" className={styles.optionalTag}>
+                          {brief.optional}
+                        </Tag>
+                      </legend>
                       <RadioGroup
                         id="brief-condition"
                         name="condition"

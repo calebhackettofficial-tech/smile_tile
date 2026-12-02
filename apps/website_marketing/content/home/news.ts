@@ -1,33 +1,35 @@
 import type { NewsProps } from '@/components/site/News'
+import { routes } from '@/lib/routes'
 
-/** Homepage news module (reference index.html): heading, intro, four external news cards. */
+/** Homepage guides: four articles from the /blog hub. */
 export const newsContent = {
-  heading: 'News',
-  text: 'Short intro line about the latest updates and other announcements',
+  heading: 'Guides',
+  text: 'Straight answers on cost, waterproofing and design,\nfrom the people who build the showers.',
+  cta: { label: 'All guides', href: routes.blog },
   items: [
     {
-      date: '00.00.0000',
-      title: 'Card title placeholder for news item one',
-      mediaLabel: 'News photo 1',
-      link: { href: '#', external: true },
+      date: 'Cost',
+      title: 'What a bathroom remodel costs in Lane County',
+      mediaLabel: 'Bathroom remodel in progress 1:1',
+      link: { href: routes.article('bathroom-remodel-cost-lane-county') },
     },
     {
-      date: '00.00.0000',
-      title: 'Card title placeholder for item two',
-      mediaLabel: 'News photo 2',
-      link: { href: '#', external: true },
+      date: 'Design',
+      title: 'Curbless showers: what it takes to go zero-entry',
+      mediaLabel: 'Curbless shower 1:1',
+      link: { href: routes.article('curbless-shower-guide') },
     },
     {
-      date: '00.00.0000',
-      title: 'Card title placeholder for the third news item',
-      mediaLabel: 'News photo 3',
-      link: { href: '#', external: true },
+      date: 'Build',
+      title: 'Shower waterproofing, explained layer by layer',
+      mediaLabel: 'Shower membrane 1:1',
+      link: { href: routes.article('shower-waterproofing-explained') },
     },
     {
-      date: '00.00.0000',
-      title: 'Card title placeholder for the fourth news item',
-      mediaLabel: 'News photo 4',
-      link: { href: '#', external: true },
+      date: 'Design',
+      title: 'Glass mosaic tile showers',
+      mediaLabel: 'Glass mosaic shower wall 1:1',
+      link: { href: routes.article('glass-mosaic-tile-showers') },
     },
   ],
 } satisfies NewsProps

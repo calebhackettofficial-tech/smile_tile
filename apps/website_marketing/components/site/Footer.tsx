@@ -1,107 +1,137 @@
 'use client'
 
-import { Button, Link, Motion } from '@otesse/design-system'
+import { Link, Motion } from '@otesse/design-system'
 import NextLink from 'next/link'
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
+import { CITIES, mailHref, SERVICES, site, telHref } from '@/lib/site'
 
 import styles from './Footer.module.css'
-import { COPYRIGHT_LINES, COPYRIGHT_YEAR } from './HeaderNavData'
 import { REVEAL, REVEAL_STAGGER } from './TextFormattedAnimate'
 
-type FooterLink = { label: string; href?: string }
+type FooterLink = { label: string; href: string }
+type FooterColumn = { title: string; links: FooterLink[] }
 
-/* Four numbered columns; prefixes are "column.row" like the reference (Cta link-prefix). */
-const FOOTER_NAV: FooterLink[][] = [
-  [
-    { label: 'Home', href: routes.home },
-    { label: 'Services', href: routes.services },
-    { label: 'Locations', href: routes.locations },
-    { label: 'Company', href: routes.about },
-    { label: 'Subscribe' },
-  ],
-  [
-    { label: 'Partners', href: routes.partners },
-    { label: 'Articles', href: routes.blog },
-    { label: 'News', href: '#' },
-    { label: 'Governance', href: '#' },
-    { label: 'Careers', href: routes.careers },
-  ],
-  [
-    { label: 'LinkedIn', href: '#' },
-    { label: 'X [Twitter]', href: '#' },
-    { label: 'YouTube', href: '#' },
-    { label: 'Instagram', href: '#' },
-  ],
-  [
-    { label: 'Terms of Use', href: routes.terms },
-    { label: 'Privacy Policy', href: routes.privacy },
-    { label: 'Cookies', href: routes.cookies },
-  ],
+/* Three link columns, then the contact column. Prefixes are "column.row" as in the reference. */
+const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'All services', href: routes.services },
+      ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+    ],
+  },
+  {
+    title: 'Service areas',
+    links: [
+      { label: 'All service areas', href: routes.locations },
+      ...CITIES.map((city) => ({ label: city.name, href: routes.location(city.slug) })),
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', href: routes.about },
+      { label: 'Projects', href: routes.projects },
+      { label: 'Guides', href: routes.blog },
+      { label: 'Contact', href: routes.contact },
+    ],
+  },
+]
+
+/** Legal and machine-readable links. `internal: false` renders a plain anchor for a file, not a route. */
+const LEGAL_LINKS: { label: string; href: string; internal: boolean }[] = [
+  { label: 'Privacy', href: routes.privacy, internal: true },
+  { label: 'Terms', href: routes.terms, internal: true },
+  { label: 'Cookies', href: routes.cookies, internal: true },
+  { label: 'Accessibility', href: routes.accessibility, internal: true },
+  { label: 'Sitemap', href: routes.sitemapPage, internal: true },
+  { label: 'sitemap.xml', href: '/sitemap.xml', internal: false },
 ]
 
 /** v-animate-in-stagger { delay: 0.2 } on the footer's children. */
 const revealDelay = (index: number): number => 200 + index * REVEAL_STAGGER
 
 /**
- * Footer (reference component FooterMain, js/d66f3a0.js module 504).
- * Entry: v-animate-in-stagger { delay: 0.2 }: each column and copyright line rises 40 px and fades in
- * (0.75 s, power4.out, 0.1 s apart) as it enters the viewport, as design-system `Motion preset="in-view-up"`.
- *
- * Library components: Link (footer links), Button (Subscribe), Motion (reveal). The column layout stays
- * page-level until the library Footer takes classNames.
+ * Site footer. Keeps the reference footer's layout and motion: a black panel, numbered link
+ * columns that rise in on view (Motion `in-view-up`, staggered), a logo box and a copyright line.
+ * Columns: Services, Service areas (all twelve cities), Company, and Contact (tel, mailto, the
+ * registered address and the CCB licence). The bottom row carries the legal pages and sitemap.xml.
  */
 export function Footer() {
+  const year = new Date().getFullYear()
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
-        {/* DS gap: Footer.classNames */}
-        <nav className={styles.nav}>
-          {FOOTER_NAV.map((column, columnIndex) => (
+        <nav aria-label="Footer" className={styles.nav}>
+          {FOOTER_COLUMNS.map((column, columnIndex) => (
             <Motion
-              key={columnIndex}
-              as="ul"
+              key={column.title}
+              as="div"
               preset="in-view-up"
               {...REVEAL}
               motionDelay={revealDelay(columnIndex)}
-              className={styles.list}
+              className={styles.column}
             >
-              {column.map((link, linkIndex) => {
-                const content = (
-                  <span className={styles.textWrapper}>
-                    <span aria-hidden="true" className={styles.prefix}>
-                      {columnIndex + 1}.{linkIndex + 1}
-                    </span>{' '}
-                    {link.label}
-                  </span>
-                )
-                return (
-                  <li key={link.label}>
-                    {link.href ? (
-                      <Link
-                        href={link.href}
-                        color="inherit"
-                        underline="never"
-                        linkComponent={NextLink}
-                        className={styles.link}
-                      >
-                        {content}
-                      </Link>
-                    ) : (
-                      <Button variant="ghost" focusRing="soft" className={styles.link}>
-                        {content}
-                      </Button>
-                    )}
+              <h2 className={styles.title}>{column.title}</h2>
+              <ul className={styles.list}>
+                {column.links.map((link, linkIndex) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      color="inherit"
+                      underline="never"
+                      linkComponent={NextLink}
+                      className={styles.link}
+                    >
+                      <span className={styles.textWrapper}>
+                        <span aria-hidden="true" className={styles.prefix}>
+                          {columnIndex + 1}.{linkIndex + 1}
+                        </span>{' '}
+                        {link.label}
+                      </span>
+                    </Link>
                   </li>
-                )
-              })}
+                ))}
+              </ul>
             </Motion>
           ))}
+
+          <Motion
+            as="div"
+            preset="in-view-up"
+            {...REVEAL}
+            motionDelay={revealDelay(FOOTER_COLUMNS.length)}
+            className={styles.column}
+          >
+            <h2 className={styles.title}>Contact</h2>
+            <ul className={styles.list}>
+              <li>
+                <Link href={telHref} color="inherit" underline="never" className={styles.link}>
+                  {site.phone.display}
+                </Link>
+              </li>
+              <li>
+                <Link href={mailHref} color="inherit" underline="never" className={styles.link}>
+                  {site.email}
+                </Link>
+              </li>
+              <li className={styles.plain}>
+                {site.address.street}
+                <br />
+                {site.address.city}, {site.address.region} {site.address.postalCode}
+              </li>
+              <li className={styles.plain}>
+                {site.license.label} #{site.license.number}
+              </li>
+            </ul>
+          </Motion>
         </nav>
+
         <div className={styles.bottom}>
           <div className={styles.logo}>
-            <AssetPlaceholder label="Footer logo animation" className={styles.logoAsset} />
+            <AssetPlaceholder label="Smile Tile logo" className={styles.logoAsset} />
           </div>
           <div className={styles.copyright}>
             <Motion
@@ -110,15 +140,39 @@ export function Footer() {
               motionDelay={revealDelay(0)}
               className={styles.year}
             >
-              {COPYRIGHT_YEAR}
+              &copy; {year}
             </Motion>
             <Motion preset="in-view-up" {...REVEAL} motionDelay={revealDelay(1)}>
-              {COPYRIGHT_LINES[0]}
+              {site.legalName}
               <br />
-              {COPYRIGHT_LINES[1]}
+              {site.address.city}, Oregon
             </Motion>
           </div>
         </div>
+
+        <nav aria-label="Legal" className={styles.legal}>
+          <ul className={styles.legalList}>
+            {LEGAL_LINKS.map((link) => (
+              <li key={link.href}>
+                {link.internal ? (
+                  <Link
+                    href={link.href}
+                    color="inherit"
+                    underline="never"
+                    linkComponent={NextLink}
+                    className={styles.link}
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <Link href={link.href} color="inherit" underline="never" className={styles.link}>
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   )

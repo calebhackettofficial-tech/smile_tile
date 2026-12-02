@@ -1,0 +1,138 @@
+/*
+ * Quote module (/contact): the request form beside the direct-contact block. Spacing and type use
+ * the site tokens from app/globals.css; controls are @otesse/design-system components.
+ */
+
+.module {
+  padding: 0 var(--pwx) var(--margin-6xl);
+  color: var(--color-grey1);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--margin-3xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 1023.98px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.formWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--gutter);
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field {
+  min-width: 0;
+}
+
+.span {
+  grid-column: 1 / -1;
+}
+
+.photos {
+  padding-top: var(--gutter-half);
+}
+
+/* Off-screen for people and assistive tech; still in the DOM for bots to fill. */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--margin-lg);
+  margin-top: var(--margin-lg);
+}
+
+.note {
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-grey1);
+}
+
+.statusOk,
+.statusError {
+  margin: var(--gutter) 0 0;
+  font-size: var(--size-body);
+  line-height: var(--line-height);
+  color: var(--color-grey1);
+}
+
+.statusError {
+  padding-left: var(--gutter-half);
+  box-shadow: inset 2px 0 0 var(--color-grey1);
+}
+
+.details {
+  min-width: 0;
+  padding-top: var(--margin-lg);
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+
+.detailRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.25em;
+  padding: var(--gutter) 0;
+  border-top: 1px solid hsla(0, 0%, 9%, 0.2);
+}
+
+.detailRow:last-child {
+  border-bottom: 1px solid hsla(0, 0%, 9%, 0.2);
+}
+
+.detailLabel {
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-grey1);
+}
+
+.detailValue {
+  margin: 0;
+  font-size: var(--size-body);
+  line-height: var(--line-height);
+  color: var(--color-grey1);
+}

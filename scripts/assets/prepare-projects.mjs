@@ -68,12 +68,12 @@ async function main() {
       const source = path.join(brandDir, folder, shot.file)
       const cropped = await cropShot(source, shot)
       const base = `${project}-${shot.n}`
-      await (await gradeImage(cropped, { width: 2400, format: 'webp' })).toFile(
-        path.join(outDir, `${base}.webp`),
-      )
-      await (await gradeImage(cropped, { width: 1200, format: 'webp' })).toFile(
-        path.join(outDir, `${base}-1200.webp`),
-      )
+      await (
+        await gradeImage(cropped, { width: 2400, format: 'webp' })
+      ).toFile(path.join(outDir, `${base}.webp`))
+      await (
+        await gradeImage(cropped, { width: 1200, format: 'webp' })
+      ).toFile(path.join(outDir, `${base}-1200.webp`))
       console.log('wrote', base, `(${shot.box.width}x${shot.box.height} crop)`)
     }
   }

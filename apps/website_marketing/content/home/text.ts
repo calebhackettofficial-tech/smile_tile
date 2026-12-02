@@ -1,5 +1,5 @@
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { routes, SERVICE_SLUGS } from '@/lib/routes'
+import { routes } from '@/lib/routes'
 
 /** Homepage "Mission" text module (reference index.html module 1). */
 export const missionTextContent = {
@@ -14,5 +14,5 @@ export const missionTextContent = {
 export const supplyChainTextContent = {
   heading: 'Supply Chain',
   text: 'Placeholder text about the common materials used here, such as stone, glass and steel. The company is building a placeholder supply line.',
-  cta: { label: 'Learn More', href: `${routes.service(SERVICE_SLUGS.serviceOne)}#design` },
+  cta: { label: 'Learn More', href: `${routes.service('custom-tile-showers')}#design` },
 } satisfies TextModuleProps

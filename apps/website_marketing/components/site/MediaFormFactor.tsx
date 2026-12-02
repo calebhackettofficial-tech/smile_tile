@@ -14,7 +14,7 @@
 
 import { Card, Tag } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 
 import styles from './MediaFormFactor.module.css'
 
@@ -32,6 +32,8 @@ export type MediaFormFactorProps = {
   colorScheme?: 'light' | 'dark'
   /** Placeholder label for the product image. */
   asset: string
+  /** Real product image; renders instead of the placeholder. */
+  image?: SiteImage
   /** CSS aspect-ratio of the product image (its natural size), e.g. '1' or '1558 / 1800'. Default '1'. */
   assetAspect?: string
   id?: string
@@ -54,6 +56,7 @@ export function MediaFormFactor({
   text,
   colorScheme = 'light',
   asset,
+  image,
   assetAspect = '1',
   id,
 }: MediaFormFactorProps) {
@@ -70,6 +73,8 @@ export function MediaFormFactor({
           media={
             <AssetPlaceholder
               label={asset}
+              image={image}
+              sizes="(min-width: 1180px) 50vw, 100vw"
               className={c('asset')}
               style={{ aspectRatio: assetAspect, position: 'absolute' }}
             />

@@ -6,13 +6,13 @@ import { Flip } from 'gsap/Flip'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Link } from '@otesse/design-system'
+import Image from 'next/image'
 import NextLink from 'next/link'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
 import styles from './Header.module.css'
-import { NAV_CTAS, NAV_ITEMS } from './HeaderNavData'
+import { NAV_ITEMS, NAV_PHONE, NAV_QUOTE } from './HeaderNavData'
 
 gsap.registerPlugin(Flip, ScrollToPlugin)
 
@@ -33,17 +33,16 @@ export function scrollToTop(event: ReactMouseEvent<HTMLAnchorElement>, duration:
 
 /**
  * Desktop header (reference component HeaderMain, js/d66f3a0.js module 500):
- * big logo top left, floating dark pill nav top right, one shared submenu panel that drops
- * under the pill on hover, and a GSAP Flip that brings a small logo into the pill once the
- * page scrolls past one viewport height.
+ * big logo top left, floating dark pill nav top right with the phone and the quote pill beside it,
+ * one shared submenu panel that drops under the pill on hover, and a GSAP Flip that brings a small
+ * logo into the pill once the page scrolls past one viewport height.
  *
- * Library components: Link (logo links and the pill CTAs). The nav itself (shared submenu panel, Flip on
+ * Library components: Link (logo, phone, quote pill). The nav itself (shared submenu panel, Flip on
  * scroll) stays hand-built until the library Navbar has it.
  */
 export function HeaderDesktop() {
   const navRef = useRef<HTMLElement>(null)
   const sectionRefs = useRef<(HTMLUListElement | null)[]>([])
-  const ctasRowRef = useRef<HTMLDivElement>(null)
   const flipRef = useRef<ReturnType<typeof Flip.from> | null>(null)
   const scrolledRef = useRef(false)
   const firstVisibleRun = useRef(true)
@@ -56,16 +55,13 @@ export function HeaderDesktop() {
 
   const isSubmenuVisible = isNavHover || isSubmenuHover
 
-  // checkSubmenuHeight: tallest section + 36px + (CTA row height + 7rem).
+  // checkSubmenuHeight: tallest section + 36px (the panel's own padding).
   const checkSubmenuHeight = useCallback(() => {
     const sections = sectionRefs.current.filter((el): el is HTMLUListElement => el !== null)
     if (!sections.length) return
     const contentMax = sections.reduce((max, el) => Math.max(max, el.offsetHeight), 0)
-    // The reference adds 7rem with a 10px root; written here as 70px.
-    const ctaSpace =
-      ctasRowRef.current && NAV_CTAS.length ? ctasRowRef.current.offsetHeight + 70 : 0
     setSubmenuContentMaxHeight(contentMax)
-    setSubmenuMaxHeight(contentMax + 36 + ctaSpace)
+    setSubmenuMaxHeight(contentMax + 36)
   }, [])
 
   // doFlip: Flip the pill, its logo and its items while toggling the scrolled state.
@@ -133,7 +129,6 @@ export function HeaderDesktop() {
     const targets: HTMLElement[] = sectionRefs.current.filter(
       (el): el is HTMLUListElement => el !== null
     )
-    if (ctasRowRef.current) targets.push(ctasRowRef.current)
     if (!targets.length) return
     gsap.killTweensOf(targets)
     const reduced = prefersReducedMotion()
@@ -163,7 +158,7 @@ export function HeaderDesktop() {
       <div className={styles.mainInner}>
         <Link
           href="/"
-          aria-label="Home"
+          aria-label="Smile Tile, home"
           color="inherit"
           underline="never"
           linkComponent={NextLink}
@@ -171,10 +166,16 @@ export function HeaderDesktop() {
           data-scrolled={scrolled}
           onClick={onLogoClick}
         >
-          <AssetPlaceholder label="Logo" className={styles.mainLogoAsset} />
+          <Image
+            src="/brand/logo.svg"
+            alt="Smile Tile"
+            width={128}
+            height={48}
+            unoptimized
+            className={styles.mainLogoAsset}
+          />
         </Link>
-        {/* DS gap: Navbar.submenuMode/collapseOnScroll */}
-        <nav ref={navRef} className={styles.nav}>
+        <nav ref={navRef} className={styles.nav} aria-label="Main">
           <div
             className={styles.navInner}
             style={innerStyle}
@@ -183,22 +184,27 @@ export function HeaderDesktop() {
           >
             <Link
               href="/"
-              aria-label="Home"
+              aria-label="Smile Tile, home"
               color="inherit"
               underline="never"
               linkComponent={NextLink}
               className={styles.navLogo}
               onClick={onLogoClick}
             >
-              <AssetPlaceholder label="" className={styles.navLogoAsset} />
+              <Image
+                src="/brand/logo.svg"
+                alt="Smile Tile"
+                width={59}
+                height={22}
+                unoptimized
+                className={styles.navLogoAsset}
+              />
             </Link>
             {NAV_ITEMS.map((item, index) => (
               <div key={item.label} className={styles.navItem}>
-                <a href={item.href} className={styles.navItemLink}>
-                  <div className={`${styles.textWrapper} ${item.external ? styles.external : ''}`}>
-                    {item.label}
-                  </div>
-                </a>
+                <NextLink href={item.href} className={styles.navItemLink}>
+                  <div className={styles.textWrapper}>{item.label}</div>
+                </NextLink>
                 {item.submenu?.length ? (
                   <ul
                     ref={(el) => {
@@ -208,13 +214,9 @@ export function HeaderDesktop() {
                   >
                     {item.submenu.map((sub) => (
                       <li key={sub.label} className={styles.submenuItem}>
-                        <a href={sub.href}>
-                          <div
-                            className={`${styles.textWrapper} ${sub.external ? styles.external : ''}`}
-                          >
-                            {sub.label}
-                          </div>
-                        </a>
+                        <NextLink href={sub.href}>
+                          <div className={styles.textWrapper}>{sub.label}</div>
+                        </NextLink>
                       </li>
                     ))}
                   </ul>
@@ -226,22 +228,21 @@ export function HeaderDesktop() {
               data-visible={isSubmenuVisible}
               onMouseEnter={() => setSubmenuHover(true)}
               onMouseLeave={() => setSubmenuHover(false)}
+            />
+          </div>
+          <div className={styles.contactPill}>
+            <Link href={NAV_PHONE.href} color="inherit" underline="never" className={styles.phone}>
+              {NAV_PHONE.label}
+            </Link>
+            <Link
+              href={NAV_QUOTE.href}
+              variant="pill"
+              color="inherit"
+              linkComponent={NextLink}
+              className={`${styles.cta} ${styles.ctaPrimary}`}
             >
-              <div ref={ctasRowRef} className={styles.ctasRow}>
-                {NAV_CTAS.map((cta, index) => (
-                  <Link
-                    key={cta.label}
-                    href={cta.href}
-                    variant="pill"
-                    color="inherit"
-                    linkComponent={NextLink}
-                    className={`${styles.cta} ${styles.submenuCta} ${index === 0 ? styles.ctaWhite : styles.ctaBlackfade}`}
-                  >
-                    <span className={styles.ctaText}>{cta.label}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+              <span className={styles.ctaText}>{NAV_QUOTE.label}</span>
+            </Link>
           </div>
         </nav>
       </div>

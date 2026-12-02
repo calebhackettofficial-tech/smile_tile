@@ -1,0 +1,59 @@
+/**
+ * Business facts for Smile Tile, from brand/company_info.txt (owner-supplied, 2026-12-02).
+ * The ONE place NAP, licence and service-area values live: header, footer, contact page,
+ * JSON-LD and llms.txt all read this file. Never hard-code these values elsewhere.
+ */
+
+export const site = {
+  name: 'Smile Tile',
+  legalName: 'Smile Tile Inc.',
+  url: process.env['NEXT_PUBLIC_SITE_URL'] ?? 'https://smiletile541.com',
+  phone: { display: '541-914-1249', e164: '+15419141249' },
+  email: 'smiletile541@gmail.com',
+  license: { label: 'Oregon CCB', number: '250535' },
+  address: {
+    street: '945 Evergreen Dr.',
+    city: 'Creswell',
+    region: 'OR',
+    postalCode: '97426',
+    country: 'US',
+  },
+  county: 'Lane County',
+  /** Oregon only. The owner's expansion order after Lane County: Portland, Bend, the coast. */
+  expansion: ['Portland', 'Bend', 'Oregon Coast'],
+} as const
+
+export type City = { slug: string; name: string }
+
+/** Lane County service area, in the owner's order. Slugs carry the state code (url-architecture.md). */
+export const CITIES: readonly City[] = [
+  { slug: 'coburg-or', name: 'Coburg' },
+  { slug: 'cottage-grove-or', name: 'Cottage Grove' },
+  { slug: 'creswell-or', name: 'Creswell' },
+  { slug: 'dunes-city-or', name: 'Dunes City' },
+  { slug: 'eugene-or', name: 'Eugene' },
+  { slug: 'florence-or', name: 'Florence' },
+  { slug: 'junction-city-or', name: 'Junction City' },
+  { slug: 'lowell-or', name: 'Lowell' },
+  { slug: 'oakridge-or', name: 'Oakridge' },
+  { slug: 'springfield-or', name: 'Springfield' },
+  { slug: 'veneta-or', name: 'Veneta' },
+  { slug: 'westfir-or', name: 'Westfir' },
+]
+
+export type Service = { slug: string; name: string; short: string }
+
+/**
+ * What Smile Tile does (company_info.txt). Slugs are provisional until the DataForSEO keyword
+ * study (docs/seo/keyword-research.md) confirms the demand terms; rename here only.
+ */
+export const SERVICES: readonly Service[] = [
+  { slug: 'custom-tile-showers', name: 'Custom tile showers', short: 'Showers' },
+  { slug: 'bathroom-remodeling', name: 'Bathroom remodeling', short: 'Bathrooms' },
+  { slug: 'mosaic-and-glass-tile-art', name: 'Mosaic and glass tile art', short: 'Mosaic art' },
+  { slug: 'backsplash-installation', name: 'Backsplash installation', short: 'Backsplashes' },
+  { slug: 'kitchen-remodeling', name: 'Kitchen remodeling', short: 'Kitchens' },
+]
+
+export const telHref = `tel:${site.phone.e164}`
+export const mailHref = `mailto:${site.email}`

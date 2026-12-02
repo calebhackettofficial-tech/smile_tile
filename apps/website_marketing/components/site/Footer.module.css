@@ -36,26 +36,45 @@
 
 .nav {
   display: flex;
+  align-items: flex-start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  width: 20%;
+  padding: 0 var(--gutter) 0 0;
+}
+
+.title {
+  margin: 0;
+  font: inherit;
+  color: var(--color-grey3);
 }
 
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--gutter);
-  width: 20%;
   margin: 0;
-  padding: 0 var(--gutter) 0 0;
+  padding: 0;
   list-style: none;
 }
 
+.plain {
+  font-style: normal;
+}
+
 @media (max-width: 1179.98px) {
-  .list {
+  .column {
     width: 50%;
   }
 }
 
-/* Library Link and Button. Scoped under .list so the rules outrank the components' utility classes. */
-.list .link {
+/* Library Link. Scoped under the lists so the rules outrank the component's utility classes. */
+.list .link,
+.legalList .link {
   display: flex;
   justify-content: flex-start;
   height: auto;
@@ -78,14 +97,16 @@
   transition: opacity var(--duration-default);
 }
 
-.list .link:hover {
+.list .link:hover,
+.legalList .link:hover {
   border: none;
   background-color: transparent;
   color: inherit;
 }
 
 @media (hover: hover) {
-  .list .link:hover {
+  .list .link:hover,
+  .legalList .link:hover {
     opacity: 0.66;
   }
 }
@@ -103,22 +124,6 @@
 @media (max-width: 1179.98px) {
   .prefix {
     width: 3em;
-  }
-}
-
-@media (max-width: 767px) {
-  .nav {
-    flex-wrap: wrap;
-    column-gap: 0;
-    row-gap: var(--margin-3xl);
-    width: 100%;
-    min-width: calc(100% + var(--pwx) * 2);
-    margin-left: calc(var(--pwx) * -1);
-  }
-
-  .list {
-    width: 50%;
-    padding: 0 var(--pwx);
   }
 }
 
@@ -144,25 +149,47 @@
 .copyright {
   display: flex;
   align-items: baseline;
+  gap: var(--margin-lg);
   width: 40%;
 }
 
 .year {
-  width: 4.5em;
   color: var(--color-grey3);
+}
+
+.legal {
+  margin-top: var(--margin-3xl);
+  padding-top: var(--margin-xl);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.legalList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--margin-xl) var(--margin-3xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (max-width: 1179.98px) {
   .copyright {
     width: 50%;
   }
-
-  .year {
-    width: 3em;
-  }
 }
 
 @media (max-width: 767px) {
+  .nav {
+    flex-wrap: wrap;
+    row-gap: var(--margin-3xl);
+    width: 100%;
+  }
+
+  .column {
+    width: 50%;
+    padding: 0 var(--pwx);
+  }
+
   .bottom {
     flex-direction: column;
     gap: 120px;

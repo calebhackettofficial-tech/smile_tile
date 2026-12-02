@@ -1,51 +1,37 @@
 /**
- * Canonical URL tree for the marketing site, per seo_strategy/frameworks/url-architecture.md:
- * lowercase, hyphenated, no trailing slash. Single-vertical site, so services are /services/{service}.
- * Locations are /locations/{city} (city slug carries the state code, e.g. portland-or).
- *
- * Service, city and article slugs are PLACEHOLDERS until the real offering, cities and articles
- * are named. Change them here only; every link and page reads this file.
- *
- * Reference page -> canonical route:
- *   /                          -> /
- *   /solutions                 -> /services             (overview of all offerings = services hub)
- *   /technology                -> /services/{serviceOne}
- *   /storage                   -> /services/{serviceTwo}
- *   /manufacturing             -> /locations            (overview of all sites = locations hub)
- *   /factory/g1-dallas         -> /locations/{cityOne}
- *   /factory/g2-austin         -> /locations/{cityTwo}
- *   /company                   -> /about
- *   /p4tf                      -> /partners
- *   /careers                   -> /careers
- *   /articles                  -> /blog
- *   /articles/{slug}           -> /blog/{slug}
- *   /legal/privacy-policy      -> /privacy
- *   /legal/terms-of-use        -> /terms
- *   /legal/cookie-policy       -> /cookies
+ * Canonical URL tree for smiletile541.com, per seo_strategy/frameworks/url-architecture.md:
+ * lowercase, hyphenated, no trailing slash. Single-vertical (tile and bathroom remodeling), so
+ * services are /services/{service}; cities are /locations/{city-or}. Flat core pages: /about,
+ * /projects (real job photos), /contact, /privacy, /terms, /cookies, /accessibility, /sitemap (HTML).
+ * Service and city lists live in lib/site.ts; change them there only.
  */
 
-export const SERVICE_SLUGS = {
-  serviceOne: 'service-one',
-  serviceTwo: 'service-two',
-} as const
+import { CITIES, SERVICES } from './site'
 
-export const CITY_SLUGS = {
-  cityOne: 'city-one-st',
-  cityTwo: 'city-two-st',
-} as const
+/** Service slugs, keyed by slug, from lib/site.ts. */
+export const SERVICE_SLUGS = Object.fromEntries(SERVICES.map((s) => [s.slug, s.slug])) as Record<
+  string,
+  string
+>
 
-/** Ten placeholder articles, matching the reference hub's card count. */
+/** City slugs from lib/site.ts (Lane County, OR). */
+export const CITY_SLUGS = Object.fromEntries(CITIES.map((c) => [c.slug, c.slug])) as Record<
+  string,
+  string
+>
+
+/** Guide articles, from docs/seo/keyword-research.md (DataForSEO demand, 2026-12-02). */
 export const ARTICLE_SLUGS = [
-  'placeholder-article-1',
-  'placeholder-article-2',
-  'placeholder-article-3',
-  'placeholder-article-4',
-  'placeholder-article-5',
-  'placeholder-article-6',
-  'placeholder-article-7',
-  'placeholder-article-8',
-  'placeholder-article-9',
-  'placeholder-article-10',
+  'bathroom-remodel-cost-lane-county',
+  'shower-niche-guide',
+  'curbless-shower-guide',
+  'tub-to-shower-conversion-cost',
+  'shower-waterproofing-explained',
+  'how-long-does-a-bathroom-remodel-take',
+  'shower-bench-ideas',
+  'bathroom-remodel-permit-oregon',
+  'epoxy-vs-cement-grout',
+  'glass-mosaic-tile-showers',
 ] as const
 
 export const routes = {
@@ -55,13 +41,15 @@ export const routes = {
   locations: '/locations',
   location: (slug: string) => `/locations/${slug}`,
   about: '/about',
-  partners: '/partners',
-  careers: '/careers',
+  projects: '/projects',
+  contact: '/contact',
+  sitemapPage: '/sitemap',
   blog: '/blog',
   article: (slug: string) => `/blog/${slug}`,
   privacy: '/privacy',
   terms: '/terms',
   cookies: '/cookies',
+  accessibility: '/accessibility',
 } as const
 
 /** Every canonical page, for the sitemap and link checks. */
@@ -72,11 +60,13 @@ export const allRoutes: string[] = [
   routes.locations,
   ...Object.values(CITY_SLUGS).map(routes.location),
   routes.about,
-  routes.partners,
-  routes.careers,
+  routes.projects,
+  routes.contact,
+  routes.sitemapPage,
   routes.blog,
   ...ARTICLE_SLUGS.map(routes.article),
   routes.privacy,
   routes.terms,
   routes.cookies,
+  routes.accessibility,
 ]

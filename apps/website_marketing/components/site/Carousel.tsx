@@ -14,7 +14,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { Button, Carousel as DsCarousel, type CarouselSlide, Motion } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { REVEAL } from '@/components/site/MaterialsAccordionShared'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
@@ -37,6 +37,8 @@ export type CarouselItem = {
   text?: string
   /** Placeholder label for the item's image. */
   asset: string
+  /** Real image for the item; renders instead of the placeholder. */
+  image?: SiteImage
 }
 
 export type CarouselProps = {
@@ -169,7 +171,12 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
               onClick={goToNext}
               onSlideChange={(i) => goToIndex(i)}
               renderItem={(_slide, i) => (
-                <AssetPlaceholder label={items[i]?.asset ?? ''} className={c('asset')} />
+                <AssetPlaceholder
+                  label={items[i]?.asset ?? ''}
+                  image={items[i]?.image}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className={c('asset')}
+                />
               )}
               className={c('media')}
               classNames={{ viewport: c('viewport'), track: c('track'), slide: c('slide') }}

@@ -1,15 +1,15 @@
 import type { StatsProps } from '@/components/site/Stats'
 import { routes } from '@/lib/routes'
 
-/** Homepage "Company" stats module (reference index.html): text, CTA, three stats, 1:1 photo. */
+/** Homepage stats: verifiable facts only (licence, service area, the slope rule every floor gets). */
 export const statsContent = {
-  heading: 'Section',
-  text: 'A short company statement goes here in about ten words.',
-  cta: { label: 'Learn More', href: routes.about },
+  heading: 'Smile Tile',
+  text: 'A licensed Oregon contractor, based in Creswell.\nSmall crew, one job at a time.',
+  cta: { label: 'About us', href: routes.about },
   stats: [
-    { prefix: '($', number: '00.0', suffix: 'M)', caption: 'Q0 0000 Stat caption' },
-    { number: '0,000', suffix: 'MW', caption: 'Q0 0000 Stat caption' },
-    { prefix: '$', number: '000.0', suffix: 'M', caption: 'Q0 0000 Stat caption' },
+    { number: '12', caption: 'Towns served across Lane County' },
+    { prefix: 'CCB ', number: '250535', caption: 'Oregon Construction Contractors Board' },
+    { number: '1/4', suffix: ' in', caption: 'Floor slope per foot, toward the drain' },
   ],
-  mediaLabel: 'Company photo 1:1',
+  mediaLabel: 'Tile setter tools on site 1:1',
 } satisfies StatsProps

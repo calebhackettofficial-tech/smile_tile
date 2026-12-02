@@ -23,7 +23,7 @@ import type { MouseEvent } from 'react'
 
 import { Button, Card, Link } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 
 import styles from './MediaCard.module.css'
 
@@ -60,6 +60,8 @@ export type MediaCardCta = MediaCardLinkCta | MediaCardOverlayCta
 export type MediaCardProps = {
   /** Placeholder label for the square image. */
   asset: string
+  /** Real square image; renders instead of the placeholder. */
+  image?: SiteImage
   /** Pill CTA centred on the image. Omit for the image-only (no-cta) card. */
   cta?: MediaCardCta
   /** Optional mono caption under the image. */
@@ -80,7 +82,7 @@ function ArrowRight() {
   )
 }
 
-export function MediaCard({ asset, cta, caption, id }: MediaCardProps) {
+export function MediaCard({ asset, image, cta, caption, id }: MediaCardProps) {
   const ctaRef = useRef<HTMLElement | null>(null)
 
   // Reference onClickMedia: a click anywhere on the media clicks the CTA.
@@ -143,7 +145,12 @@ export function MediaCard({ asset, cta, caption, id }: MediaCardProps) {
   const media = (
     // The media box is clickable like the reference; the CTA inside it is the keyboard target.
     <div className={cx('mediaFill', !cta && 'noCta')} onClick={cta ? onClickMedia : undefined}>
-      <AssetPlaceholder label={asset} className={c('asset')} />
+      <AssetPlaceholder
+        label={asset}
+        image={image}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        className={c('asset')}
+      />
       {cta && <div className={c('cta')}>{renderCta(cta)}</div>}
     </div>
   )

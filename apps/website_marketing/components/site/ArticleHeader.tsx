@@ -14,7 +14,7 @@
 import { Link } from '@otesse/design-system'
 import NextLink from 'next/link'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
 
 import { type BlogTag, BlogTags, formatShortDate } from './BlogIndexShared'
@@ -30,6 +30,8 @@ export type ArticleHeaderProps = {
   tags: BlogTag[]
   /** Label of the full-bleed cover placeholder. Omit for the plain variant. */
   mediaLabel?: string
+  /** Real cover image; shown behind the gradient. Setting it also makes the cover variant. */
+  image?: SiteImage
   /** Default "← Back to Articles". */
   backLabel?: string
   /** Default routes.blog. */
@@ -44,16 +46,22 @@ export function ArticleHeader({
   authorName,
   tags,
   mediaLabel,
+  image,
   backLabel = '← Back to Articles',
   backHref = routes.blog,
   postedByLabel = 'Posted by',
 }: ArticleHeaderProps) {
-  const hasImage = mediaLabel !== undefined
+  const hasImage = mediaLabel !== undefined || image !== undefined
   return (
     <section className={`${c('hero')} ${hasImage ? c('hasImage') : ''}`}>
       {hasImage && (
         <div className={c('background')} aria-hidden="true">
-          <AssetPlaceholder label={mediaLabel} className={c('backgroundAsset')} />
+          <AssetPlaceholder
+            label={mediaLabel ?? image?.alt ?? ''}
+            image={image}
+            sizes="100vw"
+            className={c('backgroundAsset')}
+          />
         </div>
       )}
       <div className={c('inner')}>

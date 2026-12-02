@@ -1,0 +1,174 @@
+import type { ArticleContent } from '@/content/pages/blog'
+import type { BlogPost } from '@/components/site/BlogIndexShared'
+import { routes } from '@/lib/routes'
+
+export const post: BlogPost = {
+  slug: 'glass-mosaic-tile-showers',
+  title: 'Glass Mosaic Tile Showers: Design, Install and Care',
+  date: '2026-10-21',
+  author: { name: 'Smile Tile' },
+  tags: [{ label: 'Mosaic tile' }],
+  mediaLabel: 'Article cover 16:9',
+}
+
+export const content: Omit<ArticleContent, 'related'> = {
+  header: {
+    title: post.title,
+    date: post.date,
+    authorName: post.author.name,
+    tags: post.tags,
+    mediaLabel: 'Glass mosaic shower wall lit from behind, layout detail',
+  },
+  summary: {
+    heading:
+      'A glass mosaic shower needs white thinset, a flat bed and careful cutting, and it rewards a layout planned around light.',
+    largeHeading: true,
+    blocks: [
+      {
+        type: 'paragraph',
+        content:
+          'Glass mosaic tile is small glass pieces on a paper or mesh sheet. It reflects and transmits light, so it suits a shower that gets daylight or a designed light source. It is installed with white thinset because the glass is translucent, and any grey in the bed shows through. Porcelain mosaic is the lower-maintenance and lower-risk choice for a floor. Glass is the choice when the wall is the feature.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Smile Tile builds custom mosaic and light-up stained-glass art into showers, from a single niche to a full wall. The design is planned around the light, the grout and the cuts before the first sheet is set.',
+      },
+    ],
+  },
+  quote: {
+    text: 'Glass shows what is behind it, so plan the bed, the thinset and the layout before the first tile goes up.',
+    footer: '- Smile Tile',
+  },
+  body: {
+    blocks: [
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Glass mosaic or porcelain mosaic',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Both are sold as mosaic sheets of small tiles on a paper face or a mesh back. The difference is the material. Glass is non-porous, bright and light-transmitting, and it has a smooth face that shows every flaw. Porcelain mosaic is denser and more slip-resistant on a floor, and it is more forgiving of a rough bed and of grout colour. Many glass tiles are sold for walls only, so a shower floor needs a glass product the maker rates for floors and a textured face. Check the manufacturer data sheet for the floor rating before you pick glass for the pan.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Glass: best for shower walls, niches and feature panels. Shows light and colour. Shows every bed flaw.',
+          'Porcelain: best for shower floors and high-wear areas. Slip-resistant with a textured face. Forgives a rougher bed.',
+          'Stone or ceramic: a middle choice, with more variety in colour and a porous face that needs sealing.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Why glass needs white thinset',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Glass tile is translucent, so the colour of the thinset under it shows through the face. Installers use white thinset, and often the exact product the glass maker specifies, because grey mixes darken and muddy the glass colour. A white thinset can still look slightly grey once mixed, so match the bag and the mix to the tile sample, not to the colour of the bag. Mesh backing can also show through, so the bed is the place to get it right.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Trowel ridges and small voids in the bed show as shadows through clear glass. The fix is a smooth, level bed, back-buttering each tile or sheet, and removing thinset that pushes up through the mesh before it sets. Check the substrate for flatness before the glass goes on. A dip that a dark or textured tile hides can read clearly through a clear glass face.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Installing mosaic on a shower wall and floor',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'A wall in a shower sits on a waterproof membrane, a cement backer or a tile backer board, and the glass goes on top. The same membrane logic applies to the floor, where the bed must be sloped to the drain at about 1/4 inch per foot. A mosaic floor has many joints, so the slope and the drain must be right before the first sheet is set, or water sits in the grout. ([JLC, mortar bed shower floors](https://www.jlconline.com/how-to/interiors/mortar-bed-shower-floors_o))',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Set mosaic sheets with the joints lined up on a level, straight-edged line. Press each sheet firmly and check for coverage with a lifted sheet. Mesh-backed sheets set faster but need the mesh fully bedded in thinset. Paper-faced sheets are set paper side out, and the paper is soaked and removed once the thinset has set, so check the sheet layout before the paper comes off. For glass installation details, the JLC guide on glass tile over Kerdi membranes covers the bed and the mesh in depth. ([JLC, glass tile and Kerdi membranes](https://www.jlconline.com/how-to/interiors/glass-tile-and-kerdi-membranes_o/))',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Cutting glass mosaic',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Glass cuts clean with a wet saw fitted with a diamond blade, or with a glass cutter for straight scores. Cut slowly with water running on the blade, and wear eye protection, because glass chips fly. Curved cuts and small pieces at an edge are cut with a tile nipper or a glass nipper, one bite at a time. A cut that chips at the edge is usually a dull blade or a fast feed.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Plan the cuts before the install. Edges in a shower wall should land on a full tile wherever possible, and a niche or a corner should be set so the cut pieces fall in the least visible places. A layout drawn to the full wall, with the cut lines marked, keeps the glass straight and saves waste.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Design layouts that suit a shower',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Glass mosaic works best as a deliberate shape, not as a uniform field. Three layouts suit a shower. A feature wall behind the head, set in a single colour family, gives the room a focal point. A niche or a row of niches, framed in a contrasting sheet, gives the glass a border and a place for soap and light. A full mosaic wall or a band at eye height, from floor to ceiling, adds drama and is the most demanding to set.',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Custom mosaic murals go a step further: the glass is cut and arranged into an image, with the colours chosen to read well under the shower light. Light-up stained-glass art places backlit panels into the wall or niche, so the glass glows from inside the shower. Both are built to the room, and both start with a plan drawn to the wall.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Glow-in-the-dark grout for a mosaic',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Glow-in-the-dark grout works well in a mosaic because the joints make a fine pattern that stands out in the dark. The additive is mixed into the grout and charges from light, then releases a soft glow for about an hour. It is a feature for a night walk, not a night light. Laticrete and Litokol both sell grout-based photoluminescent options. ([Litokol Starlike Night Vision](https://archiexpo.com/prod/litokol/product-70812-2401687.html); [Laticrete SpectraLOCK Dazzle](https://laticrete.com/products/spectralock-dazzle))',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Test the additive on a sample board before you commit to a wall. Check that the grout maker approves the additive for your grout type, and that the sealer on the glass does not block the light that charges it. Look at the sample in daylight and in the dark, because the grout colour and the glow change with the light.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Caring for a glass mosaic shower',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'Glass is easy to clean because it does not absorb water. Soap scum and mineral film are the real problem, and hard water leaves more of it. Eugene public water measures about 16 as calcium carbonate on average, according to the EWEB 2024 testing summary, so a daily squeegee after a shower prevents most of the film. Use a pH-neutral cleaner on glass and grout. Avoid acid cleaners on cement grout and on any sealed stone.',
+      },
+      {
+        type: 'list',
+        items: [
+          'Squeegee the glass after each use, or at least every second day in a shared shower.',
+          'Clean the grout monthly with a pH-neutral cleaner and a soft brush.',
+          'Reseal cement grout on the manufacturer schedule, and check the seal on any stone in the mosaic.',
+          'Never use steel wool or an abrasive pad on glass; it scratches the face.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        content:
+          'A glass mosaic shower that is set on a sound bed and cleaned on a steady schedule keeps its light for many years. The bed and the membrane do the waterproofing, so the glass can be picked for how it looks. For a wetter Willamette Valley house, a sealed grout and a squeegee habit are the two habits that matter most.',
+      },
+    ],
+    cta: { label: 'Get a quote', href: routes.contact },
+  },
+  note: {
+    blocks: [
+      {
+        type: 'paragraph',
+        content:
+          'An existing shower often has a wall that is out of plumb, a bed that is not flat and a drain that is not where the plan says. Those are the things that show through clear glass. A site check before the design is fixed saves rework. Creswell permits run through the city building department and ePermitting ([City of Creswell building](https://creswellcityor.sites.thrillshare.com/page/building)). To plan a glass or mosaic shower in Creswell, Eugene or elsewhere in Lane County, call Smile Tile at 541-914-1249.',
+      },
+    ],
+  },
+}

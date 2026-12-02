@@ -1,0 +1,107 @@
+import type { Metadata } from 'next'
+
+import { Breadcrumbs } from '@/components/site/Breadcrumbs'
+import { Footer } from '@/components/site/Footer'
+import { Header } from '@/components/site/Header'
+import { SiteLink } from '@/components/site/SiteLink'
+import { blogIndexContent } from '@/content/pages/blog'
+import { breadcrumbs } from '@/lib/breadcrumbs'
+import { routes } from '@/lib/routes'
+import { CITIES, SERVICES } from '@/lib/site'
+
+import styles from './sitemap.module.css'
+
+export const metadata: Metadata = {
+  title: 'Sitemap',
+  description:
+    'Every page on the Smile Tile website, grouped by services, service areas, guides, company and legal pages.',
+}
+
+type SitemapLink = { label: string; href: string }
+type SitemapGroup = { title: string; links: SitemapLink[] }
+
+const GROUPS: SitemapGroup[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'All services', href: routes.services },
+      ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+    ],
+  },
+  {
+    title: 'Service areas',
+    links: [
+      { label: 'All service areas', href: routes.locations },
+      ...CITIES.map((city) => ({ label: city.name, href: routes.location(city.slug) })),
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      { label: 'All guides', href: routes.blog },
+      ...blogIndexContent.posts.map((post) => ({
+        label: post.title,
+        href: routes.article(post.slug),
+      })),
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'Home', href: routes.home },
+      { label: 'About', href: routes.about },
+      { label: 'Projects', href: routes.projects },
+      { label: 'Contact', href: routes.contact },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy', href: routes.privacy },
+      { label: 'Terms', href: routes.terms },
+      { label: 'Cookies', href: routes.cookies },
+      { label: 'Accessibility', href: routes.accessibility },
+    ],
+  },
+]
+
+/** HTML sitemap: every canonical page, grouped. Lists the same routes as sitemap.xml. */
+export default function SitemapPage() {
+  return (
+    <>
+      <Header />
+      <main className={styles.main}>
+        <div className={styles.inner}>
+          <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
+          <h1 className={styles.heading}>Sitemap</h1>
+          {GROUPS.map((group) => (
+            <section
+              key={group.title}
+              className={styles.group}
+              aria-labelledby={`sitemap-${group.title}`}
+            >
+              <h2 id={`sitemap-${group.title}`} className={styles.groupTitle}>
+                {group.title}
+              </h2>
+              <ul className={styles.list}>
+                {group.links.map((link) => (
+                  <li key={link.href}>
+                    <SiteLink
+                      href={link.href}
+                      color="inherit"
+                      underline="hover"
+                      className={styles.link}
+                    >
+                      {link.label}
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}

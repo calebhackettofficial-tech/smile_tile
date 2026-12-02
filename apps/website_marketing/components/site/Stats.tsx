@@ -12,7 +12,7 @@
  * - factory g1 / g2: eyebrow and three stats only.
  */
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   CtaAnchor,
   renderRich,
@@ -44,6 +44,8 @@ export type StatsProps = {
   stats: StatItem[]
   /** Label for the optional 1:1 photo placeholder (bottom-left on desktop). Omit for no photo. */
   mediaLabel?: string
+  /** Real 1:1 photo; renders instead of the placeholder (same slot as mediaLabel). */
+  image?: SiteImage
   id?: string
 }
 
@@ -53,7 +55,7 @@ export type StatsProps = {
  * DS gap: MotionGroup.motionDistance/motionDuration/motionEasing (and its 300 ms spread cap), so
  * the stagger is one RevealIn per stat with its own delay.
  */
-export function StatsModule({ heading, text, cta, stats, mediaLabel, id }: StatsProps) {
+export function StatsModule({ heading, text, cta, stats, mediaLabel, image, id }: StatsProps) {
   return (
     <section id={id} className={c('section')}>
       <div className={c('inner')}>
@@ -90,7 +92,12 @@ export function StatsModule({ heading, text, cta, stats, mediaLabel, id }: Stats
         </RevealIn>
         {mediaLabel && (
           <div className={c('media')}>
-            <AssetPlaceholder label={mediaLabel} className={c('mediaAsset')} />
+            <AssetPlaceholder
+              label={mediaLabel}
+              image={image}
+              sizes="30vw"
+              className={c('mediaAsset')}
+            />
           </div>
         )}
       </div>

@@ -16,7 +16,7 @@ import { Card, Link, Tag } from '@otesse/design-system'
 import NextLink from 'next/link'
 import type { ReactNode } from 'react'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
 
 import styles from './BlogIndexShared.module.css'
@@ -44,8 +44,15 @@ export type BlogPost = {
   tags: BlogTag[]
   /** Label of the square cover placeholder. Omit for a post without a cover. */
   mediaLabel?: string
+  /** Real square cover; renders instead of the placeholder. Setting it also shows the cover. */
+  image?: SiteImage
   /** Page views, used by "Most popular" sorting. */
   views?: number
+}
+
+/** True when a post has a cover slot (placeholder label or real image). */
+export function hasPostMedia(post: BlogPost): boolean {
+  return post.mediaLabel !== undefined || post.image !== undefined
 }
 
 /** "2026-10-30" -> "10.30.26" (grid card, article header). */
@@ -139,9 +146,14 @@ export function BlogCard({ post }: { post: BlogPost }) {
       density="compact"
       // Hover zoom/rounding stays a page-level CSS rule on the media wrapper. DS gap: Card.mediaHoverZoom
       media={
-        post.mediaLabel !== undefined ? (
+        hasPostMedia(post) ? (
           <PlainLink href={href} className={c('cardMedia')} hidden>
-            <AssetPlaceholder label={post.mediaLabel} className={c('cardAsset')} />
+            <AssetPlaceholder
+              label={post.mediaLabel ?? ''}
+              image={post.image}
+              sizes="(min-width: 1080px) 25vw, (min-width: 640px) 50vw, 100vw"
+              className={c('cardAsset')}
+            />
           </PlainLink>
         ) : undefined
       }
@@ -184,9 +196,9 @@ export function BlogListRow({ post }: { post: BlogPost }) {
         </PlainLink>
       </div>
       <div className={c('listMediaWrap')}>
-        {post.mediaLabel !== undefined ? (
+        {hasPostMedia(post) ? (
           <PlainLink href={href} className={c('listMedia')} hidden>
-            <AssetPlaceholder label="" className={c('listAsset')} />
+            <AssetPlaceholder label="" image={post.image} sizes="48px" className={c('listAsset')} />
           </PlainLink>
         ) : (
           <div className={`${c('listMedia')} ${c('listMediaEmpty')}`} />

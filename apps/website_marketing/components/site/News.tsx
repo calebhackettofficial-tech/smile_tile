@@ -14,7 +14,7 @@
 
 import { Card } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   CtaAnchor,
   renderRich,
@@ -37,6 +37,8 @@ export type NewsItem = {
   title: string
   /** Label for the 1:1 photo placeholder. */
   mediaLabel: string
+  /** Real 1:1 photo; renders instead of the placeholder. */
+  image?: SiteImage
   /** Card link. The reference news cards open external press releases in a new tab. */
   link?: Omit<CtaLink, 'label'>
 }
@@ -61,7 +63,12 @@ function NewsCard({ item }: { item: NewsItem }) {
       mediaPlacement="top"
       media={
         // DS gap: Card.mediaHoverZoom (zoom and corner rounding stay page-level CSS rules)
-        <AssetPlaceholder label={item.mediaLabel} className={c('cardAsset')} />
+        <AssetPlaceholder
+          label={item.mediaLabel}
+          image={item.image}
+          sizes="(min-width: 1080px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className={c('cardAsset')}
+        />
       }
       eyebrow={<span>{item.date}</span>}
       title={<h3>{item.title}</h3>}

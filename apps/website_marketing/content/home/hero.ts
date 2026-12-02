@@ -1,16 +1,16 @@
 import type { HeroProps } from '@/components/site/Hero'
-import { ARTICLE_SLUGS, routes } from '@/lib/routes'
+import { routes } from '@/lib/routes'
 
-/** Homepage hero (reference index.html module 0): 16:9 video, scroll-next CTA, corner news card. */
+/** Homepage hero. The corner card shows the signature work (glass mosaic) instead of news. */
 export const heroContent = {
-  mediaLabel: 'Hero video 16:9',
+  mediaLabel: 'Hero: finished tile shower with glass mosaic niche, 16:9',
   mediaAspect: 16 / 9,
-  headline: 'Placeholder headline for hero section',
-  cta: { label: 'Discover', action: 'scroll-next' },
+  headline: 'Tile showers, built layer by layer in Lane County',
+  cta: { label: 'See the work', action: 'scroll-next' },
   corner: {
-    heading: 'Announcement',
-    text: 'Placeholder news title for this card',
-    link: { label: 'Placeholder news title for this card', href: routes.article(ARTICLE_SLUGS[0]) },
-    mediaLabel: 'Photo 1:1',
+    heading: 'Signature work',
+    text: 'Glass mosaic and light-up stained-glass art, set into the shower wall',
+    link: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
+    mediaLabel: 'Glass mosaic detail 1:1',
   },
 } satisfies HeroProps

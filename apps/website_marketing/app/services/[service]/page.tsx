@@ -15,8 +15,7 @@ import { ProductOverlay } from '@/components/site/ProductOverlay'
 import { StatsModule } from '@/components/site/Stats'
 import { TextModule } from '@/components/site/TextModule'
 import {
-  isServiceSlug,
-  serviceDetailContent,
+  getServiceContent,
   type ServiceOneContent,
   type ServiceTwoContent,
 } from '@/content/pages/service-detail'
@@ -31,9 +30,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { service } = await params
-  if (!isServiceSlug(service)) return {}
-  return serviceDetailContent[service].meta
+  const content = getServiceContent((await params).service)
+  if (!content) return {}
+  return content.meta
 }
 
 function CardGroup({ layout, cards }: { layout: MediaGroupLayout; cards: MediaCardProps[] }) {
@@ -85,9 +84,8 @@ function ServiceTwoModules({ content }: { content: ServiceTwoContent }) {
 }
 
 export default async function ServicePage({ params }: Params) {
-  const { service } = await params
-  if (!isServiceSlug(service)) notFound()
-  const content = serviceDetailContent[service]
+  const content = getServiceContent((await params).service)
+  if (!content) notFound()
 
   return (
     <>

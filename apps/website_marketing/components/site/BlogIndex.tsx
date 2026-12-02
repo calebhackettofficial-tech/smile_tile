@@ -38,7 +38,14 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
 
-import { type BlogPost, type BlogTag, BlogGrid, BlogList, BlogTags } from './BlogIndexShared'
+import {
+  type BlogPost,
+  type BlogTag,
+  BlogGrid,
+  BlogList,
+  BlogTags,
+  hasPostMedia,
+} from './BlogIndexShared'
 import styles from './BlogIndex.module.css'
 
 const c = (name: string): string => styles[name] ?? ''
@@ -248,11 +255,19 @@ function BlogSearch({ posts, placeholder, noResults }: SearchProps) {
         }}
         renderItem={({ item }) => (
           <>
-            {bySlug.get(item.value)?.mediaLabel !== undefined && (
-              <span className={c('resultMedia')}>
-                <AssetPlaceholder label="" className={c('resultAsset')} />
-              </span>
-            )}
+            {(() => {
+              const post = bySlug.get(item.value)
+              return post && hasPostMedia(post) ? (
+                <span className={c('resultMedia')}>
+                  <AssetPlaceholder
+                    label=""
+                    image={post.image}
+                    sizes="60px"
+                    className={c('resultAsset')}
+                  />
+                </span>
+              ) : null
+            })()}
             <span className={c('resultTitle')}>{item.label}</span>
           </>
         )}

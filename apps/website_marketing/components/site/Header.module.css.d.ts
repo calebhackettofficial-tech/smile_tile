@@ -1,17 +1,13 @@
 /* Class names of Header.module.css (keep in sync with the stylesheet). */
 declare const styles: {
+  readonly callIcon: string
+  readonly contactPill: string
   readonly cta: string
-  readonly ctaBlackfade: string
+  readonly ctaPrimary: string
   readonly ctaText: string
-  readonly ctaWhite: string
-  readonly ctasRow: string
-  readonly external: string
   readonly mArrow: string
   readonly mCopyright: string
   readonly mCopyrightText: string
-  readonly mCta: string
-  readonly mCtaGrey1: string
-  readonly mCtaGrey3: string
   readonly mFooter: string
   readonly mFooterContent: string
   readonly mFooterLinks: string
@@ -20,7 +16,6 @@ declare const styles: {
   readonly mNav: string
   readonly mNavInner: string
   readonly mNavItem: string
-  readonly mNavItemCta: string
   readonly mNavLink: string
   readonly mNavList: string
   readonly mSubmenu: string
@@ -30,6 +25,7 @@ declare const styles: {
   readonly mainLogo: string
   readonly mainLogoAsset: string
   readonly mobile: string
+  readonly mobileActions: string
   readonly mobileInner: string
   readonly mobileLogo: string
   readonly mobileLogoAsset: string
@@ -39,13 +35,14 @@ declare const styles: {
   readonly navItemLink: string
   readonly navLogo: string
   readonly navLogoAsset: string
+  readonly phone: string
   readonly root: string
-  readonly submenuCta: string
   readonly submenuItem: string
   readonly submenuSection: string
   readonly submenuWrapper: string
   readonly textWrapper: string
   readonly toggle: string
+  readonly toggleLabel: string
   readonly toggleX: string
 }
 export default styles

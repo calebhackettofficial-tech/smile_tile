@@ -14,3 +14,6 @@ next-env.d.ts
 Thumbs.db
 .pnpm-store/
 .claude/worktrees/
+
+# Generated fal raw images (graded WebP outputs are committed under public/images)
+scripts/assets/raw/

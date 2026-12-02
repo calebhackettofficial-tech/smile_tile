@@ -1,16 +1,14 @@
 /*
- * Placeholder navigation for the site header (desktop pill, mobile menu).
- * Structure mirrors the reference: four items with submenus, one plain item, two CTAs,
- * then a four-section footer inside the mobile menu. `external` items carry the "↗" mark
- * the reference draws after target=_blank links.
+ * Navigation for the site header (desktop pill, mobile menu, mobile bar) and the copyright lines
+ * that the header and footer share. Every business value reads lib/site.ts; every path reads lib/routes.ts.
  */
 
-import { CITY_SLUGS, routes, SERVICE_SLUGS } from '@/lib/routes'
+import { CITIES, site, SERVICES, telHref, mailHref } from '@/lib/site'
+import { routes } from '@/lib/routes'
 
 export type NavLink = {
   label: string
   href: string
-  external?: boolean
 }
 
 export type NavItem = NavLink & {
@@ -22,91 +20,50 @@ export type NavFooterSection = {
   links: NavLink[]
 }
 
-export const NAV_ITEMS: NavItem[] = [
-  {
-    label: 'Services',
-    href: routes.services,
-    submenu: [
-      { label: 'Service_One', href: routes.service(SERVICE_SLUGS.serviceOne) },
-      { label: 'Service_Two', href: routes.service(SERVICE_SLUGS.serviceTwo) },
-      { label: 'All Services', href: routes.services },
-    ],
-  },
-  {
-    label: 'Locations',
-    href: routes.locations,
-    submenu: [
-      { label: 'Overview', href: routes.locations },
-      { label: 'City_One', href: routes.location(CITY_SLUGS.cityOne) },
-      { label: 'City_Two', href: routes.location(CITY_SLUGS.cityTwo) },
-    ],
-  },
-  {
-    label: 'Company',
-    href: routes.about,
-    submenu: [
-      { label: 'About', href: routes.about },
-      { label: 'Team', href: `${routes.about}#team` },
-      { label: 'Articles', href: routes.blog },
-      { label: 'Partners', href: routes.partners },
-    ],
-  },
-  {
-    label: 'Investors',
-    href: '#',
-    external: true,
-    submenu: [
-      { label: 'Releases', href: '#', external: true },
-      { label: 'Resources', href: '#', external: true },
-      { label: 'Filings', href: '#', external: true },
-    ],
-  },
-  { label: 'Shop', href: '#', external: true },
+const SERVICE_LINKS: NavLink[] = [
+  ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+  { label: 'All services', href: routes.services },
 ]
 
-/** First CTA is the light one (white / grey3), second the dark one (blackfade / grey1). */
-export const NAV_CTAS: NavLink[] = [
-  { label: 'Get in Touch', href: '#' },
-  { label: 'Careers', href: routes.careers },
+const AREA_LINKS: NavLink[] = [
+  ...CITIES.map((city) => ({ label: city.name, href: routes.location(city.slug) })),
+  { label: 'All areas', href: routes.locations },
 ]
+
+export const NAV_ITEMS: NavItem[] = [
+  { label: 'Services', href: routes.services, submenu: SERVICE_LINKS },
+  { label: 'Projects', href: routes.projects },
+  { label: 'Service areas', href: routes.locations, submenu: AREA_LINKS },
+  { label: 'About', href: routes.about },
+  { label: 'Guides', href: routes.blog },
+]
+
+/** Right-hand contact group: the phone link (tel:) and the primary quote pill. */
+export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
+export const NAV_QUOTE: NavLink = { label: 'Get a quote', href: routes.contact }
 
 export const NAV_FOOTER: NavFooterSection[] = [
   {
-    title: 'Brand',
+    title: 'Services',
+    links: SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+  },
+  {
+    title: 'Company',
     links: [
-      { label: 'Home', href: routes.home },
-      { label: 'Services', href: routes.services },
-      { label: 'Locations', href: routes.locations },
-      { label: 'Company', href: routes.about },
+      { label: 'About', href: routes.about },
+      { label: 'Projects', href: routes.projects },
+      { label: 'Guides', href: routes.blog },
+      { label: 'Get a quote', href: routes.contact },
     ],
   },
   {
-    title: 'Partners',
+    title: 'Contact',
     links: [
-      { label: 'Articles', href: routes.blog },
-      { label: 'News', href: '#', external: true },
-      { label: 'Governance', href: '#', external: true },
-      { label: 'Contact', href: '#', external: true },
-    ],
-  },
-  {
-    title: 'Social',
-    links: [
-      { label: 'Linkedin', href: '#', external: true },
-      { label: 'X [Twitter]', href: '#', external: true },
-      { label: 'YouTube', href: '#', external: true },
-      { label: 'Instagram', href: '#', external: true },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'Terms of Use', href: routes.terms },
-      { label: 'Privacy Policy', href: routes.privacy },
-      { label: 'Cookies', href: routes.cookies },
+      { label: site.phone.display, href: telHref },
+      { label: site.email, href: mailHref },
     ],
   },
 ]
 
-export const COPYRIGHT_YEAR = '© 2026'
-export const COPYRIGHT_LINES = ['All rights reserved, Company Name Inc.', 'City, State, Country']
+export const COPYRIGHT_YEAR = `© ${new Date().getFullYear()}`
+export const COPYRIGHT_LINES = [site.legalName, `${site.license.label} #${site.license.number}`]

@@ -22,7 +22,7 @@
 import { Button, Card, Modal, Motion } from '@otesse/design-system'
 import { useState } from 'react'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 
 import { type RichBlock, RichText } from './TextFormatted'
 import { REVEAL, staggerDelay } from './TextFormattedAnimate'
@@ -35,10 +35,14 @@ export type TeamMember = {
   role: string
   /** Portrait placeholder label. Default "Portrait". */
   portraitLabel?: string
+  /** Real 0.82 portrait; renders instead of the placeholder. */
+  portraitImage?: SiteImage
   /** Bio shown in the overlay. Without it the card has no button. */
   bio?: RichBlock[]
   /** Overlay media placeholder label (square photo beside the bio). Omit for the narrow text-only overlay. */
   bioMediaLabel?: string
+  /** Real square photo for the overlay; renders instead of the placeholder. */
+  bioImage?: SiteImage
 }
 
 export type TeamProps = {
@@ -101,6 +105,8 @@ function TeamOverlay({ member, onClose }: OverlayProps) {
             <div className={c('overlayMedia')}>
               <AssetPlaceholder
                 label={member.bioMediaLabel ?? ''}
+                image={member.bioImage}
+                sizes="(min-width: 1180px) 40vw, 100vw"
                 className={c('overlayMediaAsset')}
               />
             </div>
@@ -146,6 +152,8 @@ export function Team({ heading, members, ctaLabel = 'View', id, isFirst = false 
                 media={
                   <AssetPlaceholder
                     label={member.portraitLabel ?? 'Portrait'}
+                    image={member.portraitImage}
+                    sizes="(min-width: 1400px) 17vw, (min-width: 768px) 25vw, 50vw"
                     className={c('portrait')}
                   />
                 }

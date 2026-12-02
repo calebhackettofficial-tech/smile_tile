@@ -9,10 +9,11 @@ import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { ProductOverlayItem } from '@/components/site/ProductOverlay'
 import type { StatsProps } from '@/components/site/Stats'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { CITY_SLUGS, routes, SERVICE_SLUGS } from '@/lib/routes'
+import { routes, SERVICE_SLUGS } from '@/lib/routes'
+import { SERVICES } from '@/lib/site'
 
 /*
- * Service detail pages, keyed by SERVICE_SLUGS. Each service follows one reference layout:
+ * Service detail pages, keyed by every SERVICES slug (lib/site.ts). Each service follows one reference layout:
  * - serviceOne (reference technology.html): hero (first, 1.44:1, CTA to #formfactor), two image-only
  *   mediaCards (right-leading), headline #formfactor, two mediaFormFactors (equal), stats, text, four
  *   overlay mediaCards (equal), materialsAccordion #design, factoryAsset to location one, prefooter.
@@ -21,7 +22,7 @@ import { CITY_SLUGS, routes, SERVICE_SLUGS } from '@/lib/routes'
  * The overlay mediaCards open ProductOverlay with the matching `overlays` slug.
  */
 
-export type ServiceSlug = (typeof SERVICE_SLUGS)[keyof typeof SERVICE_SLUGS]
+export type ServiceSlug = (typeof SERVICES)[number]['slug']
 
 type CardGroup = { layout: MediaGroupLayout; cards: MediaCardProps[] }
 
@@ -64,7 +65,7 @@ const NEWSLETTER = { placeholder: 'Enter your email address', submitLabel: 'Subs
 // No contact form URL yet; the reference opens an external form in a new tab.
 const CONTACT_CTA = { label: 'Get in touch', href: '#', external: true }
 
-const serviceOnePath = routes.service(SERVICE_SLUGS.serviceOne)
+const serviceOnePath = routes.service('custom-tile-showers')
 
 const serviceOne: ServiceOneContent = {
   layout: 'serviceOne',
@@ -195,7 +196,7 @@ const serviceOne: ServiceOneContent = {
   },
   factory: {
     headline: 'Site_01',
-    href: routes.location(CITY_SLUGS.cityOne),
+    href: routes.location('coburg-or'),
     mediaLabel: 'Site one photo 1.83:1',
     location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site one map' },
     production: {
@@ -322,11 +323,22 @@ const serviceTwo: ServiceTwoContent = {
   ],
 }
 
-export const serviceDetailContent: Record<ServiceSlug, ServiceDetailContent> = {
-  [SERVICE_SLUGS.serviceOne]: serviceOne,
-  [SERVICE_SLUGS.serviceTwo]: serviceTwo,
-}
+/** Every service gets a page. Placeholder content alternates layouts until real copy exists. */
+export const serviceDetailContent: Record<ServiceSlug, ServiceDetailContent> = Object.fromEntries(
+  SERVICES.map((service, index): [ServiceSlug, ServiceDetailContent] => {
+    const base = index % 2 === 0 ? serviceOne : serviceTwo
+    return [service.slug, { ...base, meta: { ...base.meta, title: service.name } }]
+  })
+)
 
 export function isServiceSlug(value: string): value is ServiceSlug {
   return Object.values<string>(SERVICE_SLUGS).includes(value)
+}
+
+/** Content for a service slug, or undefined when the slug is not a service. */
+export function getServiceContent(value: string): ServiceDetailContent | undefined {
+  const found: ServiceDetailContent | undefined = Object.hasOwn(serviceDetailContent, value)
+    ? serviceDetailContent[value]
+    : undefined
+  return found
 }

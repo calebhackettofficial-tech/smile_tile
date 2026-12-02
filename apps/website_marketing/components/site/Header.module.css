@@ -27,20 +27,6 @@
   position: relative;
 }
 
-/* a[target=_blank] .text-wrapper:after { content: "↗" } */
-.external {
-  display: flex;
-  align-items: center;
-  gap: 0.2em;
-}
-
-.external::after {
-  content: '\2197';
-  display: block;
-  font-size: 0.9em;
-  transform: translateY(-5%);
-}
-
 /* ======================================================================
  * Desktop: header.header-main
  * ====================================================================== */
@@ -88,13 +74,42 @@
   height: 48px;
 }
 
+/* Pill nav and the contact group (phone + quote) sit side by side on the right. */
 .nav {
   position: absolute;
   top: 0;
   right: 0;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-half);
   padding: var(--pwy) var(--pwx) 0;
   font-size: var(--size-body);
+}
+
+.contactPill {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--gutter-half);
+  padding: var(--gutter-half);
+  border-radius: var(--radius-button);
+  background-color: var(--color-bg-blur-dark);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  color: var(--color-white);
+  pointer-events: auto;
+}
+
+.phone.phone {
+  padding: 0.6em 0.9em;
+  color: var(--color-white);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 .navInner {
@@ -260,24 +275,7 @@
   transition-delay: 0s;
 }
 
-.ctasRow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 15px;
-  z-index: 1;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  gap: var(--gutter-half);
-  width: 100%;
-  padding: 0 15px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, -2em, 0);
-}
-
-/* .button-cta shared by both menus: mono caption, uppercase, arrow after the label. */
+/* .button-cta for the quote pill (desktop and mobile bar): mono caption, uppercase, arrow after the label. */
 .cta {
   display: inline-flex;
   align-items: center;
@@ -321,31 +319,16 @@
   transform: translateY(-5%);
 }
 
-.submenuCta {
-  flex: 1 1 0;
-  min-width: 0;
-  width: 100%;
-  border-radius: var(--radius-button);
-}
-
-.ctaWhite {
-  background-color: var(--color-grey4);
-  color: var(--color-grey1) !important;
-}
-
-.ctaBlackfade {
-  background-color: rgba(0, 0, 0, 0.2);
+/* Primary quote pill: solid near-black fill, white label, hairline so it holds its edge on the dark bar. */
+.ctaPrimary {
+  background-color: var(--color-black);
   color: var(--color-white) !important;
+  box-shadow: inset 0 0 0 1px hsla(0, 0%, 100%, 0.35);
 }
 
 @media (hover: hover) {
-  .ctaWhite:hover {
-    background-color: var(--color-white);
-    color: var(--color-grey1) !important;
-  }
-
-  .ctaBlackfade:hover {
-    background-color: rgba(0, 0, 0, 0.1);
+  .ctaPrimary:hover {
+    background-color: var(--color-grey1);
     color: var(--color-white) !important;
   }
 }
@@ -505,14 +488,6 @@
   width: 100%;
 }
 
-.mNavItemCta {
-  margin-top: var(--margin-2xl);
-}
-
-.mNavItemCta + .mNavItemCta {
-  margin-top: 0;
-}
-
 .mNavLink {
   display: flex;
   align-items: center;
@@ -654,28 +629,34 @@
   transform: translateZ(0);
 }
 
-/* .header-nav-item-link.is-cta: 2em padding, 1.8rem radius, full width. */
-.mCta {
-  width: 100%;
-  padding: 2em !important;
-  border-radius: 18px;
+/* Mobile bar actions: call icon, quote pill, menu toggle. */
+.mobileActions {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter-half);
+  pointer-events: auto;
 }
 
-.mCtaGrey3 {
-  background-color: var(--color-grey3);
-  color: var(--color-grey1) !important;
+.callIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-button);
+  background-color: var(--color-bg-blur-dark);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+  color: var(--color-white);
 }
 
-.mCtaGrey1 {
-  background-color: var(--color-grey1);
-  color: var(--color-white) !important;
+.callIcon svg {
+  display: block;
 }
 
-@media (hover: hover) {
-  .mCtaGrey3:hover,
-  .mCtaGrey1:hover {
-    background-color: var(--color-black);
-    color: var(--color-white) !important;
+@media (max-width: 419.98px) {
+  .toggleLabel {
+    display: none;
   }
 }
 
@@ -770,46 +751,15 @@
     color var(--duration-default);
 }
 
-.submenuCta.submenuCta {
+.ctaPrimary.ctaPrimary,
+.ctaPrimary.ctaPrimary:hover {
   border-radius: var(--radius-button);
-}
-
-.mCta.mCta {
-  border-radius: 18px;
-}
-
-.ctaWhite.ctaWhite,
-.ctaWhite.ctaWhite:hover {
-  background-color: var(--color-grey4);
-}
-
-.ctaBlackfade.ctaBlackfade,
-.ctaBlackfade.ctaBlackfade:hover {
-  background-color: rgba(0, 0, 0, 0.2);
-}
-
-.mCtaGrey3.mCtaGrey3,
-.mCtaGrey3.mCtaGrey3:hover {
-  background-color: var(--color-grey3);
-}
-
-.mCtaGrey1.mCtaGrey1,
-.mCtaGrey1.mCtaGrey1:hover {
-  background-color: var(--color-grey1);
+  background-color: var(--color-black);
 }
 
 @media (hover: hover) {
-  .ctaWhite.ctaWhite:hover {
-    background-color: var(--color-white);
-  }
-
-  .ctaBlackfade.ctaBlackfade:hover {
-    background-color: rgba(0, 0, 0, 0.1);
-  }
-
-  .mCtaGrey3.mCtaGrey3:hover,
-  .mCtaGrey1.mCtaGrey1:hover {
-    background-color: var(--color-black);
+  .ctaPrimary.ctaPrimary:hover {
+    background-color: var(--color-grey1);
   }
 }
 

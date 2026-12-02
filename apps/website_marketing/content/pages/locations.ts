@@ -1,7 +1,7 @@
 import type { FactoryAssetProps } from '@/components/site/FactoryAsset'
 import type { HeadlineProps } from '@/components/site/Headline'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { CITY_SLUGS, routes } from '@/lib/routes'
+import { routes } from '@/lib/routes'
 
 /**
  * Locations hub (reference manufacturing.html): headline (first), text, then one FactoryAsset
@@ -11,7 +11,7 @@ import { CITY_SLUGS, routes } from '@/lib/routes'
 /** Location one's card. Shared with location two's page, which links back to it. */
 export const siteOneCard = {
   headline: 'Site_01',
-  href: routes.location(CITY_SLUGS.cityOne),
+  href: routes.location('coburg-or'),
   mediaLabel: 'Site one photo 1.83:1',
   location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site one map' },
   production: {
@@ -26,7 +26,7 @@ export const siteOneCard = {
 /** Location two's card. Shared with location one's page, which links on to it. */
 export const siteTwoCard = {
   headline: 'Site_02',
-  href: routes.location(CITY_SLUGS.cityTwo),
+  href: routes.location('cottage-grove-or'),
   mediaLabel: 'Site two photo 16:9',
   location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site two map' },
   production: {

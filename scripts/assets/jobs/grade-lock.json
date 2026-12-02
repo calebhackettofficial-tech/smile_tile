@@ -1,0 +1,36 @@
+[
+  {
+    "id": "lock-seedream-shower",
+    "model": "seedream",
+    "prompt": "A finished walk-in tile shower with a glass mosaic niche in soft overcast daylight. Large-format porcelain wall tile, a recessed glass mosaic niche with a stone ledge, clear glass shower screen, brushed fixtures.",
+    "aspect": "3:2",
+    "width": 2400,
+    "out": "grade-lock/seedream-shower"
+  },
+  {
+    "id": "lock-gpt-mosaic-detail",
+    "model": "gpt",
+    "prompt": "A close detail of hand-cut glass mosaic tesserae with grout lines. Small irregular glass tiles in blue and sea-glass green set in pale grout, shallow depth of field, a thin edge of a tile setter's trowel in frame.",
+    "aspect": "3:2",
+    "width": 1536,
+    "out": "grade-lock/gpt-mosaic-detail",
+    "quality": "medium"
+  },
+  {
+    "id": "lock-seedream-oregon-bath",
+    "model": "seedream",
+    "prompt": "A bright Oregon bathroom with a freestanding tub and large-format porcelain floor. Light grey stone-look porcelain tiles, a white freestanding tub beside a window with a view of conifer trees, plain white walls.",
+    "aspect": "3:2",
+    "width": 2400,
+    "out": "grade-lock/seedream-oregon-bath"
+  },
+  {
+    "id": "lock-gpt-tile-tools",
+    "model": "gpt",
+    "prompt": "A tile setter's tools on a plywood subfloor. A notched trowel, a level, a tile spacer bag, a rubber float and a bucket of thinset on bare plywood, a snap line on the floor, no people.",
+    "aspect": "3:2",
+    "width": 1536,
+    "out": "grade-lock/gpt-tile-tools",
+    "quality": "medium"
+  }
+]

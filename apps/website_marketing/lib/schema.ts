@@ -1,0 +1,145 @@
+/**
+ * JSON-LD builders for Smile Tile. Every fact comes from lib/site.ts and every URL from
+ * lib/routes.ts through lib/seo.ts. Nothing here invents reviews, ratings, prices, awards or
+ * years in business.
+ */
+
+import { ORIGIN, absoluteUrl } from '@/lib/seo'
+import { CITIES, site, type Service } from '@/lib/site'
+
+export type JsonLdValue =
+  string | number | boolean | null | JsonLdValue[] | { [key: string]: JsonLdValue }
+
+export type JsonLdNode = { [key: string]: JsonLdValue }
+
+/** The business node's @id. Service nodes point here as their provider. */
+const BUSINESS_ID = `${ORIGIN}/#business`
+
+/** The twelve Lane County cities, as schema.org City places. */
+const serviceAreas = (): JsonLdNode[] =>
+  CITIES.map((city) => ({ '@type': 'City', name: `${city.name}, Oregon` }))
+
+/** HomeAndConstructionBusiness: the one business entity for the whole site. */
+export function businessSchema(): JsonLdNode {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
+    '@id': BUSINESS_ID,
+    name: site.name,
+    legalName: site.legalName,
+    url: ORIGIN,
+    telephone: site.phone.e164,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.address.street,
+      addressLocality: site.address.city,
+      addressRegion: site.address.region,
+      postalCode: site.address.postalCode,
+      addressCountry: site.address.country,
+    },
+    areaServed: serviceAreas(),
+    identifier: {
+      '@type': 'PropertyValue',
+      propertyID: site.license.label,
+      value: site.license.number,
+    },
+    hasCredential: {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'license',
+      name: `${site.license.label} contractor licence`,
+      identifier: site.license.number,
+      recognizedBy: {
+        '@type': 'GovernmentOrganization',
+        name: 'Oregon Construction Contractors Board',
+      },
+    },
+    sameAs: [],
+  }
+}
+
+/** Service: one per service page, provided by the business. */
+export function serviceSchema(service: Service, description?: string): JsonLdNode {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.name,
+    serviceType: service.name,
+    url: absoluteUrl(`/services/${service.slug}`),
+    ...(description ? { description } : {}),
+    provider: { '@id': BUSINESS_ID },
+    areaServed: serviceAreas(),
+  }
+}
+
+/** BreadcrumbList from a visible trail. Items are absolute URLs, Home first. */
+export function breadcrumbSchema(crumbs: readonly { name: string; path: string }[]): JsonLdNode {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  }
+}
+
+export type ArticleInput = {
+  headline: string
+  description: string
+  /** Route path, e.g. /blog/{slug}. */
+  path: string
+  datePublished: string
+  dateModified?: string | undefined
+  /** Route path of the article's lead image, if it has one. */
+  imagePath?: string | undefined
+}
+
+/** Article for a guide. The publisher is the company; no individual author is named. */
+export function articleSchema(input: ArticleInput): JsonLdNode {
+  const organization: JsonLdNode = {
+    '@type': 'Organization',
+    name: site.legalName,
+    url: ORIGIN,
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.headline,
+    description: input.description,
+    mainEntityOfPage: absoluteUrl(input.path),
+    datePublished: input.datePublished,
+    dateModified: input.dateModified ?? input.datePublished,
+    ...(input.imagePath ? { image: absoluteUrl(input.imagePath) } : {}),
+    author: organization,
+    publisher: { ...organization, '@id': BUSINESS_ID },
+  }
+}
+
+export type FaqItem = { question: string; answer: string }
+
+/** FAQPage. Pass only questions whose answers are also visible on the page. */
+export function faqPageSchema(items: readonly FaqItem[]): JsonLdNode {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}
+
+/**
+ * JSON text for a script tag. `<`, `>` and `&` are escaped so no value can close the script
+ * element early.
+ */
+export function serializeJsonLd(data: JsonLdValue): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+}

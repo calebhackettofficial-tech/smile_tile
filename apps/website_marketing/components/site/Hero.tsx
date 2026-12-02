@@ -21,7 +21,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Button, Card } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   CtaAnchor,
   renderRich,
@@ -50,11 +50,18 @@ export type HeroCorner = {
   link: CtaLink
   /** Label for the 1:1 thumbnail placeholder. */
   mediaLabel: string
+  /** Real 1:1 thumbnail; renders instead of the placeholder. */
+  image?: SiteImage
 }
 
 export type HeroProps = {
   /** Label for the background asset placeholder. */
   mediaLabel: string
+  /**
+   * Real background image; renders instead of the placeholder. `image.priority` preloads it (LCP);
+   * when unset it defaults to true on the first module.
+   */
+  image?: SiteImage
   /** Background asset width / height. The reference assets are 16:9, 1.44, 1.6 and 1.745. */
   mediaAspect?: number
   /** Headline; `\n` breaks the line and `{ strong }` renders grey. Omit for a media-only hero. */
@@ -73,6 +80,7 @@ export type HeroProps = {
 
 export function HeroModule({
   mediaLabel,
+  image,
   mediaAspect = 16 / 9,
   headline,
   cta,
@@ -135,6 +143,8 @@ export function HeroModule({
       <div ref={bgRef} className={c('bg')}>
         <AssetPlaceholder
           label={mediaLabel}
+          image={image && { ...image, priority: image.priority ?? isFirst }}
+          sizes="100vw"
           className={`${c('bgMedia')} ${isFirst ? c('bgMediaFirst') : ''}`}
           style={{ aspectRatio: String(mediaAspect) }}
         />
@@ -182,6 +192,8 @@ export function HeroModule({
                           {/* DS gap: Card.mediaHoverZoom (zoom stays a page-level CSS rule) */}
                           <AssetPlaceholder
                             label={corner.mediaLabel}
+                            image={corner.image}
+                            sizes="100px"
                             className={c('cornerMediaAsset')}
                           />
                         </div>

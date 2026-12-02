@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Accordion, type AccordionItem, Motion, Tag } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   type AccordionTitle,
   DROPDOWN_EASE,
@@ -43,6 +43,8 @@ export type MaterialsAccordionItem = {
   description: string
   /** Placeholder label for this item's 1:1 visual. */
   mediaLabel?: string
+  /** Real 1:1 visual for this item; renders instead of the placeholder. */
+  image?: SiteImage
 }
 
 export type MaterialsAccordionProps = {
@@ -122,6 +124,8 @@ export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccord
             >
               <AssetPlaceholder
                 label={item.mediaLabel ?? `Item ${index + 1} visual 1:1`}
+                image={item.image}
+                sizes="(min-width: 1081px) 50vw, 100vw"
                 className={c('mediaAsset')}
               />
             </Motion>

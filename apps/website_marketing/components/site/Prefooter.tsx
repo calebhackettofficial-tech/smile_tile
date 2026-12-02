@@ -15,7 +15,7 @@ import { useState, type FormEvent } from 'react'
 
 import { Button, Input } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { renderRich, RevealIn, type RichText } from '@/components/site/HeroShared'
 
 import styles from './Prefooter.module.css'
@@ -36,6 +36,8 @@ export type PrefooterProps = {
   heading: RichText
   /** Label for the background photo placeholder. */
   mediaLabel: string
+  /** Real background photo; renders instead of the placeholder. */
+  image?: SiteImage
   /** Inline newsletter form on the right. Omit to hide it. */
   newsletter?: PrefooterNewsletter
   id?: string
@@ -78,11 +80,16 @@ function NewsletterInline({ placeholder, submitLabel }: PrefooterNewsletter) {
  * v-animate-in on the heading block with the default values (delay 0).
  * Section `backgroundImage` waits for the real photo; until then the AssetPlaceholder holds its place.
  */
-export function Prefooter({ heading, mediaLabel, newsletter, id }: PrefooterProps) {
+export function Prefooter({ heading, mediaLabel, image, newsletter, id }: PrefooterProps) {
   return (
     <section id={id} className={c('section')}>
       <div className={c('media')}>
-        <AssetPlaceholder label={mediaLabel} className={c('mediaAsset')} />
+        <AssetPlaceholder
+          label={mediaLabel}
+          image={image}
+          sizes="100vw"
+          className={c('mediaAsset')}
+        />
       </div>
       <div className={c('content')}>
         <div className={c('inner')}>

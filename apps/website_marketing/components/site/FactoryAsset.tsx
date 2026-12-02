@@ -11,7 +11,7 @@
  * - manufacturing (locations hub): two cards, one per location, linking to each location page.
  * - factory g1 (location one): one card linking to location two (after Stats).
  * - factory g2 (location two): one card linking to location one (after Stats).
- * Links use routes.location(CITY_SLUGS.x). Omit `href` for a static card, `location` or `production`
+ * Links use routes.location(citySlug). Omit `href` for a static card, `location` or `production`
  * to hide a tile. On mobile only the first stat shows, as in the reference.
  * Built from design-system Card (photo card and the two tiles), Link (the linked card) and Motion
  * (v-animate-in on the card and the headline).
@@ -21,7 +21,7 @@ import NextLink from 'next/link'
 
 import { Card, Link, Motion } from '@otesse/design-system'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { nl2br, REVEAL } from '@/components/site/MaterialsAccordionShared'
 
 import styles from './FactoryAsset.module.css'
@@ -34,12 +34,14 @@ export type FactoryAssetProps = {
   id?: string
   /** Large headline over the photo (the reference shows the site name). `\n` becomes a line break. */
   headline: string
-  /** Internal link to the location page: routes.location(CITY_SLUGS.x). Omit for a static card. */
+  /** Internal link to the location page: routes.location(citySlug). Omit for a static card. */
   href?: string
   /** Placeholder label for the photo. */
   mediaLabel?: string
-  /** Map tile. `caption` is the coordinates line, e.g. "00.00000º N, -00.00000º W". */
-  location?: { caption: string; mapLabel?: string }
+  /** Real site photo; renders instead of the placeholder. */
+  image?: SiteImage
+  /** Map tile. `caption` is the coordinates line, e.g. "00.00000º N, -00.00000º W". `mapImage` replaces the map placeholder. */
+  location?: { caption: string; mapLabel?: string; mapImage?: SiteImage }
   /** Stats tile: pulsing caption heading and up to two stats. */
   production?: { heading?: string; stats: readonly FactoryAssetStat[] }
 }
@@ -52,6 +54,7 @@ export function FactoryAsset({
   headline,
   href,
   mediaLabel,
+  image,
   location,
   production,
 }: FactoryAssetProps) {
@@ -64,7 +67,12 @@ export function FactoryAsset({
       radius="none"
       mediaPlacement="top"
       media={
-        <AssetPlaceholder label={mediaLabel ?? 'Site photo 1.83:1'} className={c('mediaAsset')} />
+        <AssetPlaceholder
+          label={mediaLabel ?? 'Site photo 1.83:1'}
+          image={image}
+          sizes="100vw"
+          className={c('mediaAsset')}
+        />
       }
       className={c('card')}
       classNames={{ media: c('media'), content: c('cardContent'), body: c('cardBody') }}
@@ -88,6 +96,8 @@ export function FactoryAsset({
             </div>
             <AssetPlaceholder
               label={location.mapLabel ?? 'Map'}
+              image={location.mapImage}
+              sizes="(min-width: 1180px) 25vw, 50vw"
               className={c('map')}
               style={{ position: 'absolute' }}
             />

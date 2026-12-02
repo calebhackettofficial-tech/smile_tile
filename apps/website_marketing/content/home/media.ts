@@ -1,6 +1,6 @@
 import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { MediaGroupLayout } from '@/components/site/MediaGroup'
-import { CITY_SLUGS, routes } from '@/lib/routes'
+import { routes } from '@/lib/routes'
 
 /** Homepage module-group: two mediaCards linking to the two location pages. */
 export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
@@ -8,11 +8,11 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
   cards: [
     {
       asset: 'Factory photo 1:1',
-      cta: { label: 'Site_01', href: routes.location(CITY_SLUGS.cityOne) },
+      cta: { label: 'Site_01', href: routes.location('coburg-or') },
     },
     {
       asset: 'Factory photo 1:1',
-      cta: { label: 'Site_02', href: routes.location(CITY_SLUGS.cityTwo) },
+      cta: { label: 'Site_02', href: routes.location('cottage-grove-or') },
     },
   ],
 }

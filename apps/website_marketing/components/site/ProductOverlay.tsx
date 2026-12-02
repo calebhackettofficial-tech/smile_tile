@@ -15,7 +15,7 @@
 import { Modal } from '@otesse/design-system'
 import { Fragment, useEffect, useId, useState } from 'react'
 
-import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { OVERLAY_OPEN_EVENT, type OverlayOpenDetail } from '@/components/site/MediaCard'
 
 export type ProductOverlayItem = {
@@ -26,6 +26,8 @@ export type ProductOverlayItem = {
   text: string
   /** Placeholder label for the square media. Omit for the narrow text-only panel. */
   mediaLabel?: string
+  /** Real square image for the media; renders instead of the placeholder. */
+  image?: SiteImage
 }
 
 export type ProductOverlayProps = {
@@ -127,6 +129,8 @@ export function ProductOverlay({ items }: ProductOverlayProps) {
             <div className="flex w-[40%] items-center max-[1179.98px]:w-full">
               <AssetPlaceholder
                 label={current.mediaLabel}
+                image={current.image}
+                sizes="(min-width: 1180px) 40vw, 100vw"
                 className="aspect-square w-full rounded-[32px] max-[1179.98px]:aspect-[2] max-[767px]:aspect-[1.5]"
               />
             </div>

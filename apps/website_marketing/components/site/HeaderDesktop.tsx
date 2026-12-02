@@ -197,7 +197,6 @@ export function HeaderDesktop() {
               onClick={onLogoClick}
             >
               <Logo className={styles.navLogoAsset} />
-              <span className={styles.logoName}>Smile Tile</span>
             </Link>
             {NAV_ITEMS.map((item, index) => (
               <div key={item.label} className={styles.navItem}>

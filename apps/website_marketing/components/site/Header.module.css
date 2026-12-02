@@ -826,10 +826,9 @@
 }
 
 /* The client's logo mark with the name set beside it (owner 2026-12-02). The name takes the
-   logo's colour: white over a photo hero and in the dark pill, dark on off-white pages. */
+   logo's colour: white over a photo hero, dark on off-white pages. The compact bar shows the icon only. */
 .mainLogo.mainLogo,
-.mobileLogo.mobileLogo,
-.nav[data-scrolled='true'] .navLogo {
+.mobileLogo.mobileLogo {
   display: flex;
   align-items: center;
   gap: 0.55em;
@@ -845,10 +844,6 @@
   line-height: 1;
   white-space: nowrap;
   color: inherit;
-}
-
-.navLogo .logoName {
-  font-size: 1em;
 }
 
 .mobileLogo .logoName {

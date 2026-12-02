@@ -41,9 +41,9 @@ function inertPageExcept(keep: HTMLElement): () => void {
  * Mobile and tablet header (reference component HeaderMobile, js/d66f3a0.js module 502):
  * logo, then on the right a call icon, the "Start your project" pill and a "Menu" toggle that stay visible
  * in the bar. The toggle drops a full-screen black menu (max-height 0 -> viewport, items fade down in
- * a stagger), with accordion submenus behind chevrons.
+ * a stagger), with accordion submenus behind a dot marker (owner 2026-12-02: no chevrons).
  *
- * Library components: Link (logo, call icon, quote pill) and Button (menu toggle and submenu chevrons).
+ * Library components: Link (logo, call icon, quote pill) and Button (menu toggle and submenu toggles).
  * The top-drop menu panel and its item stagger stay hand-built until the library MobileMenu has them.
  */
 export function HeaderMobile() {
@@ -305,21 +305,7 @@ export function HeaderMobile() {
                       aria-expanded={open}
                       onClick={() => toggleSubmenu(index)}
                     >
-                      <svg
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M7 9.5L12 14.5L17 9.5"
-                          stroke="#0F0E12"
-                          strokeWidth="2"
-                          strokeLinecap="square"
-                        />
-                      </svg>
+                      <span className={styles.menuDot} aria-hidden="true" />
                     </Button>
                   ) : null}
                   {hasSubmenu ? (

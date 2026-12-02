@@ -50,7 +50,6 @@ export function HeaderDesktop() {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const flipRef = useRef<ReturnType<typeof Flip.from> | null>(null)
   const scrolledRef = useRef(false)
-  const firstVisibleRun = useRef(true)
 
   const [scrolled, setScrolled] = useState(false)
   const [isNavHover, setNavHover] = useState(false)
@@ -83,7 +82,8 @@ export function HeaderDesktop() {
     }
     if (!Number.isFinite(top)) return
     setSubmenuContentMaxHeight(contentMax)
-    setSubmenuMaxHeight(Math.ceil(bottom + top))
+    // Never shorter than the tallest list plus the panel padding.
+    setSubmenuMaxHeight(Math.ceil(Math.max(bottom + top, contentMax + 36)))
   }, [])
 
   // doFlip: Flip the pill, its logo and its items while toggling the scrolled state.
@@ -144,31 +144,10 @@ export function HeaderDesktop() {
     }
   }, [applyScrolled, checkSubmenuHeight])
 
-  // showSubmenuSections / hideSubmenuSections.
+  // The panel and the lists open and close together from one flag (data-submenu-visible on navInner,
+  // CSS in Header.module.css), so the links can never outlive the panel. Re-measure on every open.
   useEffect(() => {
-    if (firstVisibleRun.current) {
-      firstVisibleRun.current = false
-      return
-    }
-    const targets: HTMLElement[] = sectionRefs.current.filter(
-      (el): el is HTMLUListElement => el !== null
-    )
-    if (!targets.length) return
-    gsap.killTweensOf(targets)
-    const reduced = prefersReducedMotion()
-    if (isSubmenuVisible) {
-      checkSubmenuHeight()
-      gsap.to(targets, {
-        autoAlpha: 1,
-        y: 0,
-        duration: reduced ? 0 : 0.5,
-        stagger: reduced ? 0 : 0.02,
-        delay: reduced ? 0 : 0.15,
-        ease: 'power4.out',
-      })
-    } else {
-      gsap.to(targets, { autoAlpha: 0, duration: reduced ? 0 : 0.33, clearProps: 'all' })
-    }
+    if (isSubmenuVisible) checkSubmenuHeight()
   }, [isSubmenuVisible, checkSubmenuHeight])
 
   const innerStyle: SubmenuStyle = {
@@ -200,7 +179,11 @@ export function HeaderDesktop() {
             style={innerStyle}
             onMouseEnter={() => setNavHover(true)}
             onMouseLeave={() => setNavHover(false)}
-            onFocus={() => setNavFocus(true)}
+            data-submenu-visible={isSubmenuVisible}
+            onFocus={(event) => {
+              // Keyboard focus opens the menus; a mouse click that leaves focus on a link does not.
+              if ((event.target as HTMLElement).matches(':focus-visible')) setNavFocus(true)
+            }}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setNavFocus(false)
             }}
@@ -219,7 +202,10 @@ export function HeaderDesktop() {
             {NAV_ITEMS.map((item, index) => (
               <div key={item.label} className={styles.navItem}>
                 <NextLink href={item.href} className={styles.navItemLink}>
-                  <div className={styles.textWrapper}>{item.label}</div>
+                  <div className={styles.textWrapper}>
+                    {item.label}
+                    {item.submenu?.length ? <span className={styles.menuDot} aria-hidden="true" /> : null}
+                  </div>
                 </NextLink>
                 {item.submenu?.length ? (
                   <ul

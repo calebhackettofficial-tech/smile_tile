@@ -7,6 +7,7 @@ declare const styles: {
   readonly ctaText: string
   readonly logoName: string
   readonly mArrow: string
+  readonly menuDot: string
   readonly mCopyright: string
   readonly mCopyrightText: string
   readonly mFooter: string

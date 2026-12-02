@@ -534,36 +534,8 @@
   inset: -25%;
 }
 
-.mArrow svg {
-  display: block;
-  transition: transform 0.5s
-    linear(
-      0,
-      0.1641 3.52%,
-      0.311 7.18%,
-      0.4413 10.99%,
-      0.5553 14.96%,
-      0.6539 19.12%,
-      0.738 23.5%,
-      0.8086 28.15%,
-      0.8662 33.12%,
-      0.9078 37.92%,
-      0.9405 43.12%,
-      0.965 48.84%,
-      0.9821 55.28%,
-      0.992 61.97%,
-      0.9976 70.09%,
-      1
-    );
-}
 
-.mArrow svg path {
-  stroke: var(--color-grey2);
-}
 
-.mNavItem[data-open='true'] .mArrow svg {
-  transform: rotate(180deg);
-}
 
 .mSubmenu {
   display: block;
@@ -848,4 +820,72 @@
 
 .mobileLogo .logoName {
   font-size: 18px;
+}
+
+/* Submenu lists follow the same flag as the panel (data-submenu-visible on navInner), so the links
+   and the panel always open and close together. Open: the panel grows, then the lists rise in.
+   Close: lists and panel fade together. */
+.submenuSection {
+  transition:
+    opacity var(--duration-long) ease,
+    transform var(--duration-long) cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear var(--duration-long);
+}
+
+.navInner[data-submenu-visible='true'] .submenuSection {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.5s ease 0.15s,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
+    visibility 0s linear 0s;
+}
+
+.navInner[data-submenu-visible='false'] .submenuWrapper {
+  transition:
+    max-height var(--duration-long) cubic-bezier(0.42, 0, 0, 1),
+    opacity var(--duration-long) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submenuSection,
+  .navInner[data-submenu-visible='true'] .submenuSection {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Items with a menu carry a small dot after the label instead of a chevron (owner 2026-12-02). */
+.menuDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+  vertical-align: 0.2em;
+  transition:
+    opacity var(--duration-long) ease,
+    transform var(--duration-long) ease;
+}
+
+.navItem:hover .menuDot,
+.navInner[data-submenu-visible='true'] .navItem:hover .menuDot {
+  opacity: 1;
+}
+
+/* Mobile: the dot is the submenu toggle; it fills and grows while the submenu is open. */
+.mArrow .menuDot {
+  width: 7px;
+  height: 7px;
+  margin-left: 0;
+  vertical-align: middle;
+  background: var(--color-black);
+}
+
+.mNavItem[data-open='true'] .mArrow .menuDot {
+  opacity: 1;
+  transform: scale(1.3);
 }

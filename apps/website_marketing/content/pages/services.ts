@@ -1,75 +1,45 @@
-import type { HeroProps } from '@/components/site/Hero'
 import type { HeadlineProps } from '@/components/site/Headline'
-import type { MediaAccordionProps } from '@/components/site/MediaAccordion'
 import type { MediaCardProps } from '@/components/site/MediaCard'
-import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
+import { quoteActions } from '@/content/pages/cta'
+import { serviceImages } from '@/content/pages/service-images'
+import { serviceCopy, withImage } from '@/content/pages/service-detail'
+import { routes } from '@/lib/routes'
+import { CITIES, SERVICES, site } from '@/lib/site'
 
-/**
- * Services hub (reference solutions.html): hero (first, 1.745:1, two-line headline, scroll-next CTA),
- * one-colour headline, text with external CTA, two image-only mediaCards (equal), dark mediaAccordion
- * with a caption heading and five items, prefooter with the newsletter form.
+/*
+ * Services hub (/services): headline, short intro, one card per service, the service area line and
+ * a quote prefooter. Images come from serviceImages.services (keys: `hero`, `card-{slug}`, `prefooter`).
  */
 
-export const servicesHero = {
-  mediaLabel: 'Services hero image 1.745:1',
-  mediaAspect: 1.745,
-  headline: 'Placeholder service built\nfor the people we serve',
-  cta: { label: 'Learn More', action: 'scroll-next' },
-  isFirst: true,
-} satisfies HeroProps
-
 export const servicesHeadline = {
-  headline: 'Full Service Project Care',
+  headline: 'Tile showers, bathrooms and kitchens',
+  isFirst: true,
 } satisfies HeadlineProps
 
-export const servicesText = {
-  heading: 'Approach',
-  text: 'From first visit to final walkthrough, every part of the job must fit together without effort. Placeholder work is planned, done, and checked by our own local crew. Every time.',
-  // No contact form URL yet; the reference opens an external form in a new tab.
-  cta: { label: 'Get in touch', href: '#', external: true },
+export const servicesIntro = {
+  text: 'Smile Tile is a tile contractor in Creswell, Oregon. We build custom tile showers, remodel bathrooms and kitchens, and make mosaic and glass tile art. Every job is planned before demolition and checked at the final walkthrough.',
+  cta: { label: 'Get a quote', href: routes.contact },
 } satisfies TextModuleProps
 
-export const servicesGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
-  layout: 'equal',
-  cards: [{ asset: 'Services photo one 1:1' }, { asset: 'Services photo two 1:1' }],
-}
+export const servicesCards: MediaCardProps[] = SERVICES.map((service) => {
+  const copy = serviceCopy(service)
+  return {
+    asset: `Service photo: ${copy.headline.toLowerCase()}`,
+    ...withImage(serviceImages['services']?.[`card-${service.slug}`]),
+    cta: { label: service.name, href: routes.service(service.slug) },
+  }
+})
 
-export const servicesAccordion = {
-  scheme: 'dark',
-  heading: 'Process',
-  items: [
-    {
-      title: 'Site Visit',
-      description: 'A short look at the space, before any work begins',
-      mediaLabel: 'Process step 1 visual 1:1',
-    },
-    {
-      title: 'Planning',
-      description: 'Clear quotes, schedules, and material lists',
-      mediaLabel: 'Process step 2 visual 1:1',
-    },
-    {
-      title: 'Install',
-      description: 'Careful placeholder work, done right the first time',
-      mediaLabel: 'Process step 3 visual 1:1',
-    },
-    {
-      title: 'Inspection',
-      description: 'Every surface checked, measured, and signed off before handover',
-      mediaLabel: 'Process step 4 visual 1:1',
-    },
-    {
-      title: 'Aftercare',
-      description: 'Ongoing support line & on demand return visits when needed',
-      mediaLabel: 'Process step 5 visual 1:1',
-    },
-  ],
-} satisfies MediaAccordionProps
+export const servicesArea = {
+  text: `We work across ${CITIES.length} towns in ${site.county}, Oregon, from Creswell to Florence and Eugene.`,
+  cta: { label: 'Service areas', href: routes.locations },
+} satisfies TextModuleProps
 
 export const servicesPrefooter = {
-  heading: 'We Build Spaces',
-  mediaLabel: 'Prefooter photo 1440:700',
-  newsletter: { placeholder: 'Enter your email address', submitLabel: 'Subscribe' },
+  heading: 'Get a quote',
+  mediaLabel: 'Finished tile shower, wide photo',
+  ...withImage(serviceImages['services']?.['prefooter']),
+  ...quoteActions,
 } satisfies PrefooterProps

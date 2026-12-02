@@ -7,7 +7,7 @@ import { cookiesContent } from '@/content/pages/legal'
 
 export const metadata: Metadata = {
   title: 'Cookies Policy',
-  description: 'Placeholder description of the Cookies Policy page.',
+  description: 'The cookies and browser storage the Smile Tile website uses, and how to manage them.',
 }
 
 export default function CookiesPage() {

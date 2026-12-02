@@ -7,7 +7,7 @@ import { privacyContent } from '@/content/pages/legal'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Placeholder description of the Privacy Policy page.',
+  description: 'How Smile Tile collects, uses and keeps the information you send through this site, including quote requests and Oregon privacy rights.',
 }
 
 export default function PrivacyPage() {

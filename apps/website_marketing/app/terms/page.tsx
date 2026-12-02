@@ -7,7 +7,7 @@ import { termsContent } from '@/content/pages/legal'
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
-  description: 'Placeholder description of the Terms of Use page.',
+  description: 'Terms of Use for the Smile Tile website, including estimates, licence information and Oregon law.',
 }
 
 export default function TermsPage() {

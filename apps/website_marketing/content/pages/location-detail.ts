@@ -1,114 +1,181 @@
-import type { FactoryAssetProps } from '@/components/site/FactoryAsset'
 import type { HeadlineProps } from '@/components/site/Headline'
-import type { MediaProps } from '@/components/site/Media'
-import type { MediaAccordionProps } from '@/components/site/MediaAccordion'
+import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { PrefooterProps } from '@/components/site/Prefooter'
-import type { StatsProps } from '@/components/site/Stats'
+import type { RichBlock, RichSpan, TextFormattedProps } from '@/components/site/TextFormatted'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { siteOneCard, siteTwoCard } from '@/content/pages/locations'
-import { CITIES } from '@/lib/site'
+import type { CityCopy, Source } from '@/content/copy-types'
+import { city as coburg } from '@/content/cities/coburg-or'
+import { city as cottageGrove } from '@/content/cities/cottage-grove-or'
+import { city as creswell } from '@/content/cities/creswell-or'
+import { city as dunesCity } from '@/content/cities/dunes-city-or'
+import { city as eugene } from '@/content/cities/eugene-or'
+import { city as florence } from '@/content/cities/florence-or'
+import { city as junctionCity } from '@/content/cities/junction-city-or'
+import { city as lowell } from '@/content/cities/lowell-or'
+import { city as oakridge } from '@/content/cities/oakridge-or'
+import { city as springfield } from '@/content/cities/springfield-or'
+import { city as veneta } from '@/content/cities/veneta-or'
+import { city as westfir } from '@/content/cities/westfir-or'
+import { cityImages } from '@/content/pages/city-images'
+import { quoteActions } from '@/content/pages/cta'
+import { breadcrumbs, type Crumb } from '@/lib/breadcrumbs'
+import { routes } from '@/lib/routes'
+import type { FaqItem } from '@/lib/schema'
+import { CITIES, SERVICES, site, type City } from '@/lib/site'
 
-/**
- * Location detail pages, keyed by city slug.
- * - cityOne (reference factory_g1-dallas.html): headline, media, text, mediaAccordion (light),
- *   stats, factoryAsset linking to cityTwo.
- * - cityTwo (reference factory_g2-austin.html): headline, media, text, stats, factoryAsset linking
- *   to cityOne, prefooter.
- */
+/** Copy for each city, keyed by slug. Adding a city means adding its copy file here. */
+const COPY = {
+  'coburg-or': coburg,
+  'cottage-grove-or': cottageGrove,
+  'creswell-or': creswell,
+  'dunes-city-or': dunesCity,
+  'eugene-or': eugene,
+  'florence-or': florence,
+  'junction-city-or': junctionCity,
+  'lowell-or': lowell,
+  'oakridge-or': oakridge,
+  'springfield-or': springfield,
+  'veneta-or': veneta,
+  'westfir-or': westfir,
+} satisfies Record<string, CityCopy>
+
+export type CitySlug = keyof typeof COPY
+
+/** Everything a /locations/{city} page renders, already mapped onto the site modules. */
 export type LocationDetailContent = {
   title: string
   description: string
+  canonical: string
+  crumbs: Crumb[]
   headline: HeadlineProps
-  media: MediaProps
-  text: TextModuleProps
-  accordion?: MediaAccordionProps
-  stats: StatsProps
-  factoryAsset: FactoryAssetProps
-  prefooter?: PrefooterProps
+  intro: TextModuleProps
+  localContext: TextFormattedProps
+  work: { text: TextFormattedProps; cards: MediaCardProps[] }
+  permits: TextFormattedProps
+  faq: { text: TextFormattedProps; schema: FaqItem[] }
+  nearby: TextFormattedProps
+  services: TextFormattedProps
+  prefooter: PrefooterProps
 }
 
-export type CitySlug = (typeof CITIES)[number]['slug']
+const cityLink = (city: City): RichSpan[] => [{ text: city.name, href: routes.location(city.slug) }]
 
-const cityOne: LocationDetailContent = {
-  title: 'Site One',
-  description: 'Placeholder description of the first site and the work done there.',
-  headline: { headline: ['Site_01 ', { strong: 'Work: Built by locals' }], isFirst: true },
-  media: { asset: 'Site one video 16:9', aspect: '16 / 9' },
-  text: {
-    heading: 'Locations',
-    text: 'Site_01 delivers high-quality placeholder work using local and regional materials. The company is committed to building a steady local supply line.',
-  },
-  accordion: {
-    scheme: 'light',
-    items: [
-      {
-        title: 'Preparing',
-        description: 'High-speed placeholder prep step cuts waste.',
-        mediaLabel: 'Step one video 1:1',
-      },
-      {
-        title: 'Placement',
-        description:
-          'Guided placement tools greatly reduce breakage, creating less need for rework.',
-        mediaLabel: 'Step two video 1:1',
-      },
-      {
-        title: 'Sealing',
-        description: 'Solvent-free placeholder sealing keeps out moisture.',
-        mediaLabel: 'Step three video 1:1',
-      },
-      {
-        title: 'Framing',
-        description: 'Snap-fit metal trim finishes edges.',
-        mediaLabel: 'Step four video 1:1',
-      },
-      {
-        title: 'Testing',
-        description: 'Full placeholder inspection on every job ensures decades of reliable use.',
-        mediaLabel: 'Step five video 1:1',
-      },
-    ],
-  },
-  stats: {
-    heading: 'Site_01_Stats',
-    stats: [
-      { number: '0', suffix: 'GW/year', caption: 'Placeholder Output Capacity' },
-      { number: '0.0', suffix: 'million', caption: 'Total Square Feet' },
-      { prefix: '~', number: '00,000', suffix: '/day', caption: 'Avg Units Produced' },
-    ],
-  },
-  factoryAsset: siteTwoCard,
+const isInternal = (href: string): boolean => href.startsWith('/')
+
+function sourceSpan(source: Source): RichSpan[] {
+  return [{ text: source.label, href: source.href, external: !isInternal(source.href) }]
 }
 
-const cityTwo: LocationDetailContent = {
-  title: 'Site Two',
-  description: 'Placeholder description of the second site and its opening plan.',
-  headline: { headline: ['Site_02 ', { strong: 'Work: Coming Soon' }], isFirst: true },
-  media: { asset: 'Site two video 16:9', aspect: '16 / 9' },
-  text: {
-    heading: 'Locations',
-    text: 'The company has begun work on the first 0.0GW phase of the second placeholder site. The main frame is complete and tools delivered. The team is targeting a start of work in a future month.',
-  },
-  stats: {
-    heading: 'Site_02_Stats',
-    stats: [
-      { number: '0.0', suffix: 'GW/year', caption: 'Est. Placeholder Capacity' },
-      { number: '00', suffix: '%', caption: 'Targeted Resource Reuse' },
-      { number: '000', suffix: 'thousand', caption: 'Total Square Feet' },
-    ],
-  },
-  factoryAsset: siteOneCard,
-  prefooter: {
-    heading: 'Join the list',
-    mediaLabel: 'Prefooter photo 2528:1228',
-    newsletter: { placeholder: 'Enter your email address', submitLabel: 'Subscribe' },
-  },
+function buildContent(city: City, copy: CityCopy): LocationDetailContent {
+  const { name } = city
+  const images = cityImages[city.slug]
+
+  const permitOffice: RichSpan = copy.permits.href
+    ? {
+        text: copy.permits.office,
+        bold: true,
+        href: copy.permits.href,
+        external: !isInternal(copy.permits.href),
+      }
+    : { text: copy.permits.office, bold: true }
+
+  const nearby = copy.nearby.flatMap((slug) => {
+    const near = CITIES.find((c) => c.slug === slug)
+    return near ? [cityLink(near)] : []
+  })
+
+  const prefooterImage = images?.['prefooter']
+
+  return {
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    canonical: routes.location(city.slug),
+    crumbs: breadcrumbs.location(city),
+    headline: { headline: copy.headline, isFirst: true },
+    intro: {
+      text: `${copy.intro} Call ${site.phone.display}.`,
+      cta: { label: 'Get a quote', href: routes.contact },
+    },
+    localContext: {
+      align: 'left',
+      blocks: [
+        { type: 'heading', level: 2, text: copy.localContext.heading },
+        ...copy.localContext.paragraphs.map((p): RichBlock => ({ type: 'paragraph', content: p })),
+        { type: 'heading', level: 3, text: 'Sources' },
+        { type: 'list', items: copy.localContext.sources.map(sourceSpan) },
+      ],
+    },
+    work: {
+      text: {
+        align: 'left',
+        blocks: [
+          { type: 'heading', level: 2, text: `Common work in ${name}` },
+          ...copy.commonWork.flatMap((item): RichBlock[] => [
+            { type: 'heading', level: 3, text: item.title },
+            { type: 'paragraph', content: item.text },
+          ]),
+        ],
+      },
+      cards: copy.commonWork.map((item, index): MediaCardProps => {
+        const image = images?.[`work-${index + 1}`]
+        return {
+          asset: `${name}: ${item.title.toLowerCase()} photo 1:1`,
+          ...(image ? { image } : {}),
+        }
+      }),
+    },
+    permits: {
+      align: 'left',
+      blocks: [
+        { type: 'heading', level: 2, text: 'Permits' },
+        { type: 'paragraph', content: [permitOffice] },
+        { type: 'paragraph', content: copy.permits.text },
+      ],
+    },
+    faq: {
+      text: {
+        align: 'left',
+        blocks: [
+          { type: 'heading', level: 2, text: `Questions about tile work in ${name}` },
+          ...copy.faqs.flatMap((faq): RichBlock[] => [
+            { type: 'heading', level: 3, text: faq.q },
+            { type: 'paragraph', content: faq.a },
+          ]),
+        ],
+      },
+      schema: copy.faqs.map((faq) => ({ question: faq.q, answer: faq.a })),
+    },
+    nearby: {
+      align: 'left',
+      blocks: [
+        { type: 'heading', level: 2, text: 'Nearby towns' },
+        { type: 'list', items: nearby },
+      ],
+    },
+    services: {
+      align: 'left',
+      blocks: [
+        { type: 'heading', level: 2, text: 'Services' },
+        {
+          type: 'list',
+          items: SERVICES.map((service) => [
+            { text: service.name, href: routes.service(service.slug) },
+          ]),
+        },
+      ],
+    },
+    prefooter: {
+      heading: `Get a quote in ${name}`,
+      mediaLabel: `${name} finished tile shower, wide photo 2528:1228`,
+      ...(prefooterImage ? { image: prefooterImage } : {}),
+      ...quoteActions,
+    },
+  }
 }
 
-/** Every Lane County city gets a page. Placeholder content alternates until real copy exists. */
-export const locationDetails: Record<CitySlug, LocationDetailContent> = Object.fromEntries(
-  CITIES.map((city, index): [CitySlug, LocationDetailContent] => [
-    city.slug,
-    index % 2 === 0 ? cityOne : cityTwo,
-  ])
-)
+/** Content for one city page, or undefined for a slug that has no city. */
+export function getLocationContent(slug: string): LocationDetailContent | undefined {
+  const city = CITIES.find((c) => c.slug === slug)
+  if (!city || !Object.hasOwn(COPY, slug)) return undefined
+  return buildContent(city, COPY[slug as CitySlug])
+}

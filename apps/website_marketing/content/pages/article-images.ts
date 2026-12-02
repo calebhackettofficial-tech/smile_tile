@@ -1,0 +1,7 @@
+/**
+ * Article covers that exist as public/images/site/articles/<slug>.webp. A slug is listed as `true` once its
+ * file is in public/; content/pages/blog.ts then sets `image` on the post and on the article header, with
+ * src `/images/site/articles/<slug>.webp` and the header's mediaLabel as alt. Unlisted slugs keep the
+ * placeholder cover.
+ */
+export const ARTICLE_IMAGE_READY: Readonly<Partial<Record<string, true>>> = {}

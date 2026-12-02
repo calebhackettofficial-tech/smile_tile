@@ -1,344 +1,199 @@
-import type { FactoryAssetProps } from '@/components/site/FactoryAsset'
-import type { HeroProps } from '@/components/site/Hero'
+import type { BlogPost } from '@/components/site/BlogIndexShared'
 import type { HeadlineProps } from '@/components/site/Headline'
+import type { HeroProps } from '@/components/site/Hero'
 import type { MaterialsAccordionProps } from '@/components/site/MaterialsAccordion'
+import type { MediaAccordionProps } from '@/components/site/MediaAccordion'
 import type { MediaCardProps } from '@/components/site/MediaCard'
-import type { MediaFormFactorProps } from '@/components/site/MediaFormFactor'
 import type { MediaGroupLayout } from '@/components/site/MediaGroup'
+import type { NewsProps } from '@/components/site/News'
 import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { ProductOverlayItem } from '@/components/site/ProductOverlay'
-import type { StatsProps } from '@/components/site/Stats'
+import type { RichBlock, TextFormattedProps } from '@/components/site/TextFormatted'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { routes, SERVICE_SLUGS } from '@/lib/routes'
-import { SERVICES } from '@/lib/site'
+import type { ServiceCopy } from '@/content/copy-types'
+import { quoteActions } from '@/content/pages/cta'
+import { post as bathroomRemodelCostPost } from '@/content/articles/bathroom-remodel-cost-lane-county'
+import { post as bathroomRemodelPermitPost } from '@/content/articles/bathroom-remodel-permit-oregon'
+import { post as curblessShowerGuidePost } from '@/content/articles/curbless-shower-guide'
+import { post as epoxyVsCementGroutPost } from '@/content/articles/epoxy-vs-cement-grout'
+import { post as glassMosaicTileShowersPost } from '@/content/articles/glass-mosaic-tile-showers'
+import { post as howLongBathroomRemodelPost } from '@/content/articles/how-long-does-a-bathroom-remodel-take'
+import { post as showerBenchIdeasPost } from '@/content/articles/shower-bench-ideas'
+import { post as showerNicheGuidePost } from '@/content/articles/shower-niche-guide'
+import { post as showerWaterproofingPost } from '@/content/articles/shower-waterproofing-explained'
+import { post as tubToShowerCostPost } from '@/content/articles/tub-to-shower-conversion-cost'
+import { serviceImages } from '@/content/pages/service-images'
+import { service as backsplashInstallationCopy } from '@/content/services/backsplash-installation'
+import { service as bathroomRemodelingCopy } from '@/content/services/bathroom-remodeling'
+import { service as customTileShowersCopy } from '@/content/services/custom-tile-showers'
+import { service as kitchenRemodelingCopy } from '@/content/services/kitchen-remodeling'
+import { service as mosaicAndGlassTileArtCopy } from '@/content/services/mosaic-and-glass-tile-art'
+import { ARTICLE_SLUGS, routes } from '@/lib/routes'
+import { SERVICES, type Service } from '@/lib/site'
 
 /*
- * Service detail pages, keyed by every SERVICES slug (lib/site.ts). Each service follows one reference layout:
- * - serviceOne (reference technology.html): hero (first, 1.44:1, CTA to #formfactor), two image-only
- *   mediaCards (right-leading), headline #formfactor, two mediaFormFactors (equal), stats, text, four
- *   overlay mediaCards (equal), materialsAccordion #design, factoryAsset to location one, prefooter.
- * - serviceTwo (reference storage.html): hero (first, 1.6:1, scroll-next), text, three overlay
- *   mediaCards (equal), headline, two image-only mediaCards (right-leading), text, stats, prefooter.
- * The overlay mediaCards open ProductOverlay with the matching `overlays` slug.
+ * Service detail pages. Copy lives in content/services/{slug}.ts (ServiceCopy); this file maps it
+ * onto the site modules in one fixed order:
+ * hero (h1) -> intro -> feature cards (each opens an overlay with its text) -> how the job runs ->
+ * materials statement -> materials accordion -> questions -> related guides -> prefooter.
+ * Images come from content/pages/service-images.ts; a missing slot keeps its labelled placeholder.
  */
 
-export type ServiceSlug = (typeof SERVICES)[number]['slug']
+type ArticleSlug = (typeof ARTICLE_SLUGS)[number]
 
-type CardGroup = { layout: MediaGroupLayout; cards: MediaCardProps[] }
+const ARTICLE_POSTS = {
+  'bathroom-remodel-cost-lane-county': bathroomRemodelCostPost,
+  'shower-niche-guide': showerNicheGuidePost,
+  'curbless-shower-guide': curblessShowerGuidePost,
+  'tub-to-shower-conversion-cost': tubToShowerCostPost,
+  'shower-waterproofing-explained': showerWaterproofingPost,
+  'how-long-does-a-bathroom-remodel-take': howLongBathroomRemodelPost,
+  'shower-bench-ideas': showerBenchIdeasPost,
+  'bathroom-remodel-permit-oregon': bathroomRemodelPermitPost,
+  'epoxy-vs-cement-grout': epoxyVsCementGroutPost,
+  'glass-mosaic-tile-showers': glassMosaicTileShowersPost,
+} satisfies Record<ArticleSlug, BlogPost>
 
-type ServiceMeta = { title: string; description: string }
+function isArticleSlug(value: string): value is ArticleSlug {
+  return (ARTICLE_SLUGS as readonly string[]).includes(value)
+}
 
-export type ServiceOneContent = {
-  layout: 'serviceOne'
-  meta: ServiceMeta
+function articlePost(slug: string): BlogPost {
+  if (!isArticleSlug(slug)) throw new Error(`Related article slug is not in ARTICLE_SLUGS: ${slug}`)
+  return ARTICLE_POSTS[slug]
+}
+
+const SERVICE_COPY: readonly ServiceCopy[] = [
+  customTileShowersCopy,
+  bathroomRemodelingCopy,
+  mosaicAndGlassTileArtCopy,
+  backsplashInstallationCopy,
+  kitchenRemodelingCopy,
+]
+
+/** The ServiceCopy for a service from lib/site.ts. Throws when a service has no copy file. */
+export function serviceCopy(service: Service): ServiceCopy {
+  const copy = SERVICE_COPY.find((entry) => entry.slug === service.slug)
+  if (!copy) throw new Error(`No copy file for service: ${service.slug}`)
+  return copy
+}
+
+/** Spreads an optional image into a prop object without passing `undefined`. */
+export function withImage<T>(image: T | undefined): { image?: T } {
+  return image === undefined ? {} : { image }
+}
+
+const QUOTE_CTA = { label: 'Get a quote', href: routes.contact }
+
+export type ServiceDetailContent = {
+  service: Service
+  /** Page title and description, from ServiceCopy. The title template adds the brand. */
+  meta: { title: string; description: string }
+  faqs: ServiceCopy['faqs']
   hero: HeroProps
-  introGroup: CardGroup
-  formFactorHeadline: HeadlineProps
-  formFactors: MediaFormFactorProps[]
-  stats: StatsProps
-  text: TextModuleProps
-  detailGroup: CardGroup
-  materials: MaterialsAccordionProps
-  factory: FactoryAssetProps
-  prefooter: PrefooterProps
+  intro: TextModuleProps
+  featureGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
   overlays: ProductOverlayItem[]
-}
-
-export type ServiceTwoContent = {
-  layout: 'serviceTwo'
-  meta: ServiceMeta
-  hero: HeroProps
-  introText: TextModuleProps
-  detailGroup: CardGroup
-  headline: HeadlineProps
-  imageGroup: CardGroup
-  text: TextModuleProps
-  stats: StatsProps
+  process: MaterialsAccordionProps
+  materialsHeadline: HeadlineProps
+  materials: MediaAccordionProps
+  faqText: TextFormattedProps
+  news: NewsProps
   prefooter: PrefooterProps
-  overlays: ProductOverlayItem[]
 }
 
-export type ServiceDetailContent = ServiceOneContent | ServiceTwoContent
+export function buildServiceDetail(service: Service): ServiceDetailContent {
+  const copy = serviceCopy(service)
+  const images = serviceImages[service.slug]
 
-const NEWSLETTER = { placeholder: 'Enter your email address', submitLabel: 'Subscribe' }
+  const overlays: ProductOverlayItem[] = copy.features.map((feature, index) => ({
+    slug: `${service.slug}-feature-${index + 1}`,
+    title: feature.title,
+    text: feature.text,
+    mediaLabel: `Detail photo: ${feature.title.toLowerCase()}`,
+    ...withImage(images?.[`feature-${index + 1}`]),
+  }))
 
-// No contact form URL yet; the reference opens an external form in a new tab.
-const CONTACT_CTA = { label: 'Get in touch', href: '#', external: true }
+  const news: NewsProps = {
+    heading: 'Related guides',
+    cta: { label: 'All guides', href: routes.blog },
+    items: copy.relatedArticles.map((slug) => {
+      const post = articlePost(slug)
+      return {
+        date: post.tags[0]?.label ?? 'Guide',
+        title: post.title,
+        mediaLabel: `Cover photo: ${post.title}`,
+        link: { href: routes.article(post.slug) },
+      }
+    }),
+  }
 
-const serviceOnePath = routes.service('custom-tile-showers')
+  const faqBlocks: RichBlock[] = copy.faqs.flatMap((faq): RichBlock[] => [
+    { type: 'heading', level: 3, text: faq.q },
+    { type: 'paragraph', content: faq.a },
+  ])
 
-const serviceOne: ServiceOneContent = {
-  layout: 'serviceOne',
-  meta: {
-    title: 'Service One',
-    description: 'Placeholder overview of the first service, its options and how the work is done.',
-  },
-  hero: {
-    mediaLabel: 'Service one hero video 1.44:1',
-    mediaAspect: 1.44,
-    headline: 'Placeholder Leading Service Work',
-    cta: { label: 'Discover', href: `${serviceOnePath}#formfactor` },
-    isFirst: true,
-  },
-  introGroup: {
-    layout: 'right-leading',
-    cards: [{ asset: 'Service one detail photo 2:3' }, { asset: 'Service one wide photo 4:3' }],
-  },
-  formFactorHeadline: {
-    headline: ['Two service options. ', { strong: 'Many possibilities.' }],
-    id: 'formfactor',
-  },
-  formFactors: [
-    {
-      heading: 'Commercial',
-      headingTag: '000 & 000 sq ft',
-      text: 'A large-scale placeholder option planned for decades of steady, careful daily use. Designed for big sites.',
-      colorScheme: 'dark',
-      asset: 'Commercial option product 1:1',
-      assetAspect: '1',
+  return {
+    service,
+    meta: { title: copy.metaTitle, description: copy.metaDescription },
+    faqs: copy.faqs,
+    hero: {
+      mediaLabel: `Hero photo: ${copy.headline.toLowerCase()}`,
+      mediaAspect: 1.6,
+      headline: copy.headline,
+      cta: QUOTE_CTA,
+      isFirst: true,
+      ...withImage(images?.['hero']),
     },
-    {
-      heading: 'Residential',
-      headingTag: '000 sq ft',
-      text: 'Single-room placeholder work with dense detail delivers a lot of value for its small size.',
-      colorScheme: 'light',
-      asset: 'Residential option product 1558:1800',
-      assetAspect: '1558 / 1800',
+    intro: { text: copy.intro, cta: QUOTE_CTA },
+    featureGroup: {
+      layout: 'equal',
+      cards: overlays.map((item) => ({
+        asset: item.mediaLabel ?? item.title,
+        ...withImage(item.image),
+        cta: { label: item.title, overlay: item.slug },
+      })),
     },
-  ],
-  stats: {
-    heading: 'Quality',
-    text: 'Better Methods. Longer Life.',
-    stats: [
-      { number: '00', suffix: '%', caption: 'Placeholder Maximum Rating' },
-      { prefix: '+', number: '00', suffix: '%', caption: 'Placeholder output per room vs average' },
-      {
-        prefix: '+',
-        number: '00',
-        suffix: 'hrs',
-        caption: 'Hours saved per job yearly vs average',
-      },
-    ],
-  },
-  text: {
-    heading: 'Durability',
-    text: 'The company installs placeholder surfaces with a 30-year workmanship warranty.',
-  },
-  detailGroup: {
-    layout: 'equal',
-    cards: [
-      {
-        asset: 'Detail one photo 1:1',
-        cta: { label: 'Detail One', overlay: 'service-one-detail-one' },
-      },
-      {
-        asset: 'Detail two photo 1:1',
-        cta: { label: 'Detail Two Placeholder Name', overlay: 'service-one-detail-two' },
-      },
-      {
-        asset: 'Detail three photo 1:1',
-        cta: { label: 'Detail Three', overlay: 'service-one-detail-three' },
-      },
-      {
-        asset: 'Detail four photo 1:1',
-        cta: { label: 'Detail four', overlay: 'service-one-detail-four' },
-      },
-    ],
-  },
-  materials: {
-    id: 'design',
-    heading:
-      'Our promise: build a local supply line from placeholder materials found close to home in this region',
-    items: [
-      {
-        title: 'Stone',
-        description:
-          'Surface: The region is a leading producer of high-grade placeholder stone, used across the work we do. There are major stone sources in several nearby areas and towns.',
-        mediaLabel: 'Material 1 visual 1:1',
-      },
-      {
-        title: 'Glass',
-        description:
-          'Finish: The region has a strong placeholder glass industry, with real capacity for recycling scrap glass, which adds to new production. Local ceramic can also be used.',
-        mediaLabel: 'Material 2 visual 1:1',
-      },
-      {
-        title: 'Clay',
-        description:
-          'Body: The region has large deposits of fine clay that is a key raw material in this work.',
-        mediaLabel: 'Material 3 visual 1:1',
-      },
-      {
-        title: 'Grout',
-        description:
-          'Sealant: As a large placeholder producer, the region has easy access to grout and binders, which are made at plants along the nearby coast.',
-        mediaLabel: 'Material 4 visual 1:1',
-      },
-      {
-        title: 'Membrane',
-        description:
-          'Water-Proofing: While most membrane used here is shipped in, a group of local schools is at work on a regional placeholder supply. Synthetic membrane is made from local inputs.',
-        mediaLabel: 'Material 5 visual 1:1',
-      },
-      {
-        title: 'Steel',
-        description:
-          'Framing: The region has very large steel stocks, with estimates of many thousand tons held in towns such as these four placeholder places.',
-        mediaLabel: 'Material 6 visual 1:1',
-      },
-      {
-        title: 'Brass',
-        description:
-          'Trim: The region has real brass stocks and made about 0,000 metric tons of trim in a recent year. Major mills are located in two nearby towns, with ongoing growth expected to boost future output.',
-        mediaLabel: 'Material 7 visual 1:1',
-      },
-    ],
-  },
-  factory: {
-    headline: 'Site_01',
-    href: routes.location('coburg-or'),
-    mediaLabel: 'Site one photo 1.83:1',
-    location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site one map' },
-    production: {
-      heading: 'Site_01_Stats',
-      stats: [
-        { value: '0GW/year', caption: 'Placeholder Output Capacity' },
-        { value: '~00,000/day', caption: 'Avg Units Produced' },
-      ],
+    overlays,
+    process: {
+      heading: 'How the job runs',
+      items: copy.process.map((step, index) => ({
+        title: step.title,
+        description: step.text,
+        mediaLabel: `Photo: ${step.title.toLowerCase()}`,
+        ...withImage(images?.[`step-${index + 1}`]),
+      })),
     },
-  },
-  prefooter: {
-    heading: 'Join the list',
-    mediaLabel: 'Prefooter photo 2528:1228',
-    newsletter: NEWSLETTER,
-  },
-  overlays: [
-    {
-      slug: 'service-one-detail-one',
-      title: 'Detail One',
-      text: 'Placeholder text explains what this detail is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is made.\n\nA short closing line sums it up.',
-      mediaLabel: 'Detail one visual 1:1',
+    materialsHeadline: {
+      headline: ['Materials are chosen for ', { strong: 'how the room gets used.' }],
     },
-    {
-      slug: 'service-one-detail-two',
-      title: 'Detail Two Placeholder Name',
-      text: 'Placeholder text explains what this detail is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is made.\n\nA short closing line sums it up.',
-      mediaLabel: 'Detail two visual 1:1',
+    materials: {
+      scheme: 'light',
+      items: copy.materials.map((material, index) => ({
+        title: material.title,
+        description: material.text,
+        mediaLabel: `Photo: ${material.title.toLowerCase()}`,
+        ...withImage(images?.[`material-${index + 1}`]),
+      })),
     },
-    {
-      slug: 'service-one-detail-three',
-      title: 'Detail Three',
-      text: 'Placeholder text explains what this detail is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is made.\n\nA short closing line sums it up.',
-      mediaLabel: 'Detail three visual 1:1',
+    faqText: {
+      heading: `Questions about ${service.short.toLowerCase()}`,
+      largeHeading: true,
+      align: 'left',
+      blocks: faqBlocks,
     },
-    {
-      slug: 'service-one-detail-four',
-      title: 'Detail Four',
-      text: 'Placeholder text explains what this detail is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is made.\n\nA short closing line sums it up.',
-      mediaLabel: 'Detail four visual 1:1',
+    news,
+    prefooter: {
+      heading: 'Get a quote',
+      mediaLabel: `Finished ${service.short.toLowerCase()}, wide photo`,
+      ...withImage(images?.['prefooter']),
+      ...quoteActions,
     },
-  ],
-}
-
-const serviceTwo: ServiceTwoContent = {
-  layout: 'serviceTwo',
-  meta: {
-    title: 'Service Two',
-    description:
-      'Placeholder overview of the second service, what it includes and how it is delivered.',
-  },
-  hero: {
-    mediaLabel: 'Service two hero image 1.6:1',
-    mediaAspect: 1.6,
-    headline: 'Placeholder Scale Modular Work',
-    cta: { label: 'Discover', action: 'scroll-next' },
-    isFirst: true,
-  },
-  introText: {
-    heading: 'Service Two',
-    text: 'Placeholder work turns plans into rooms and rooms into homes. It is how local growth shapes the places we live. This service has changed the trade, making it more flexible and reliable.',
-    cta: CONTACT_CTA,
-  },
-  detailGroup: {
-    layout: 'equal',
-    cards: [
-      {
-        asset: 'Option one photo 1:1',
-        cta: { label: 'Option', overlay: 'service-two-option-one' },
-      },
-      {
-        asset: 'Option two photo 1:1',
-        cta: { label: 'Modular', overlay: 'service-two-option-two' },
-      },
-      {
-        asset: 'Option three photo 1:1',
-        cta: { label: 'Combined', overlay: 'service-two-option-three' },
-      },
-    ],
-  },
-  headline: {
-    headline: 'Placeholder work and care are the building blocks of every home',
-  },
-  imageGroup: {
-    layout: 'right-leading',
-    cards: [{ asset: 'Service two detail photo 2:3' }, { asset: 'Service two wide photo 4:3' }],
-  },
-  text: {
-    heading: 'Plan to Finish',
-    text: 'The company plans and installs the work, delivering reliability.',
-    cta: CONTACT_CTA,
-  },
-  stats: {
-    heading: 'Track Record',
-    stats: [
-      { number: '0,000', caption: 'Projects Delivered' },
-      { number: '00', caption: 'Years experience' },
-      { number: '00', suffix: '+', caption: 'Years aftercare support' },
-    ],
-  },
-  prefooter: {
-    heading: 'We Build Spaces',
-    mediaLabel: 'Prefooter photo 1440:700',
-    newsletter: NEWSLETTER,
-  },
-  overlays: [
-    {
-      slug: 'service-two-option-one',
-      title: 'Option',
-      text: 'Placeholder text explains what this option is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is delivered.\n\nA short closing line sums it up.',
-      mediaLabel: 'Option one visual 1:1',
-    },
-    {
-      slug: 'service-two-option-two',
-      title: 'Modular',
-      text: 'Placeholder text explains what this option is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is delivered.\n\nA short closing line sums it up.',
-      mediaLabel: 'Option two visual 1:1',
-    },
-    {
-      slug: 'service-two-option-three',
-      title: 'Combined',
-      text: 'Placeholder text explains what this option is, why it matters, and how it changes the finished work. A second sentence adds a little more about how it is delivered.\n\nA short closing line sums it up.',
-      mediaLabel: 'Option three visual 1:1',
-    },
-  ],
-}
-
-/** Every service gets a page. Placeholder content alternates layouts until real copy exists. */
-export const serviceDetailContent: Record<ServiceSlug, ServiceDetailContent> = Object.fromEntries(
-  SERVICES.map((service, index): [ServiceSlug, ServiceDetailContent] => {
-    const base = index % 2 === 0 ? serviceOne : serviceTwo
-    return [service.slug, { ...base, meta: { ...base.meta, title: service.name } }]
-  })
-)
-
-export function isServiceSlug(value: string): value is ServiceSlug {
-  return Object.values<string>(SERVICE_SLUGS).includes(value)
+  }
 }
 
 /** Content for a service slug, or undefined when the slug is not a service. */
-export function getServiceContent(value: string): ServiceDetailContent | undefined {
-  const found: ServiceDetailContent | undefined = Object.hasOwn(serviceDetailContent, value)
-    ? serviceDetailContent[value]
-    : undefined
-  return found
+export function getServiceDetail(slug: string): ServiceDetailContent | undefined {
+  const service = SERVICES.find((entry) => entry.slug === slug)
+  return service ? buildServiceDetail(service) : undefined
 }

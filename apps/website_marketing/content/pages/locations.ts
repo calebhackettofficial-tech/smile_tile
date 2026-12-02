@@ -1,55 +1,63 @@
-import type { FactoryAssetProps } from '@/components/site/FactoryAsset'
 import type { HeadlineProps } from '@/components/site/Headline'
+import type { MediaCardProps } from '@/components/site/MediaCard'
+import type { PrefooterProps } from '@/components/site/Prefooter'
 import type { TextModuleProps } from '@/components/site/TextModule'
+import { cityImages } from '@/content/pages/city-images'
+import { quoteActions } from '@/content/pages/cta'
 import { routes } from '@/lib/routes'
+import { CITIES, site } from '@/lib/site'
 
-/**
- * Locations hub (reference manufacturing.html): headline (first), text, then one FactoryAsset
- * per location, each linking to its location page.
- */
+/* Service areas hub (/locations): headline, two-sentence intro, the twelve towns grouped, quote prefooter. */
 
-/** Location one's card. Shared with location two's page, which links back to it. */
-export const siteOneCard = {
-  headline: 'Site_01',
-  href: routes.location('coburg-or'),
-  mediaLabel: 'Site one photo 1.83:1',
-  location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site one map' },
-  production: {
-    heading: 'Site_01_Stats',
-    stats: [
-      { value: '0GW/year', caption: 'Placeholder Output Capacity' },
-      { value: '~00,000/day', caption: 'Avg Units Produced' },
-    ],
-  },
-} satisfies FactoryAssetProps
-
-/** Location two's card. Shared with location one's page, which links on to it. */
-export const siteTwoCard = {
-  headline: 'Site_02',
-  href: routes.location('cottage-grove-or'),
-  mediaLabel: 'Site two photo 16:9',
-  location: { caption: '00.00000º N, -00.00000º W', mapLabel: 'Site two map' },
-  production: {
-    heading: 'Site_02_Stats',
-    stats: [
-      { value: '0GW/year', caption: 'Est. Placeholder Capacity' },
-      { value: '00%', caption: 'Target Resource Reuse' },
-    ],
-  },
-} satisfies FactoryAssetProps
+export const locationsMeta = {
+  title: 'Lane County tile and bathroom service areas',
+  description: `Smile Tile serves twelve Lane County, Oregon towns from Creswell: tile showers, bathroom and kitchen remodels. Oregon CCB #${site.license.number}.`,
+  canonical: routes.locations,
+}
 
 export const locationsHeadline = {
-  headline: ['The future of placeholder work ', { strong: 'Built close to home' }],
+  headline: 'Service areas',
   isFirst: true,
 } satisfies HeadlineProps
 
-export const locationsText = {
-  heading: 'Locations',
-  text: 'Placeholder copy describes how each site works. Modern tools and trained crews keep every job efficient and steady. Next up: a second site opening outside of a new city soon.',
+export const locationsIntro = {
+  text: 'Smile Tile is based in Creswell, Lane County, and works from there across the county. We take tile shower, bathroom and kitchen work in these twelve towns, from Eugene and Springfield to Oakridge and Westfir on Highway 58.',
+  cta: { label: 'Get a quote', href: routes.contact },
   afterHeadline: true,
 } satisfies TextModuleProps
 
-export const locationsCards = [
-  siteOneCard,
-  siteTwoCard,
-] as const satisfies readonly FactoryAssetProps[]
+const GROUPS: { heading: string; slugs: string[] }[] = [
+  { heading: 'Eugene–Springfield metro', slugs: ['eugene-or', 'springfield-or'] },
+  { heading: 'South county', slugs: ['creswell-or', 'cottage-grove-or', 'lowell-or'] },
+  { heading: 'West', slugs: ['veneta-or', 'florence-or', 'dunes-city-or'] },
+  { heading: 'North', slugs: ['coburg-or', 'junction-city-or'] },
+  { heading: 'Highway 58', slugs: ['oakridge-or', 'westfir-or'] },
+]
+
+/** One block per group: a heading, then a row of city cards linking to each location page. */
+export const locationGroups: { title: string; cards: MediaCardProps[] }[] = GROUPS.map(
+  (group) => ({
+    title: group.heading,
+    cards: group.slugs.flatMap((slug): MediaCardProps[] => {
+      const city = CITIES.find((c) => c.slug === slug)
+      if (!city) return []
+      const image = cityImages['locations']?.[`card-${city.slug}`]
+      return [
+        {
+          asset: `${city.name} tile project photo 1:1`,
+          ...(image ? { image } : {}),
+          cta: { label: city.name, href: routes.location(city.slug) },
+        },
+      ]
+    }),
+  })
+)
+
+const locationsImage = cityImages['locations']?.['prefooter']
+
+export const locationsPrefooter = {
+  heading: 'Get a quote',
+  mediaLabel: 'Service area wide photo 2528:1228',
+  ...(locationsImage ? { image: locationsImage } : {}),
+  ...quoteActions,
+} satisfies PrefooterProps

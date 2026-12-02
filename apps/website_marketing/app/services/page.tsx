@@ -1,27 +1,28 @@
 import type { Metadata } from 'next'
 
+import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
-import { HeroModule } from '@/components/site/Hero'
 import { Headline } from '@/components/site/Headline'
-import { MediaAccordion } from '@/components/site/MediaAccordion'
 import { MediaCard } from '@/components/site/MediaCard'
 import { MediaGroup } from '@/components/site/MediaGroup'
 import { Prefooter } from '@/components/site/Prefooter'
 import { TextModule } from '@/components/site/TextModule'
 import {
-  servicesAccordion,
-  servicesGroup,
+  servicesArea,
+  servicesCards,
   servicesHeadline,
-  servicesHero,
+  servicesIntro,
   servicesPrefooter,
-  servicesText,
 } from '@/content/pages/services'
+import { breadcrumbs } from '@/lib/breadcrumbs'
+import { routes } from '@/lib/routes'
 
 export const metadata: Metadata = {
-  title: 'Services',
+  title: 'Tile Showers, Bathrooms and Kitchens',
   description:
-    'Placeholder overview of every service and how each job is planned, done and checked.',
+    'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile in Lane County, Oregon. Oregon CCB #250535.',
+  alternates: { canonical: routes.services },
 }
 
 export default function ServicesPage() {
@@ -29,15 +30,15 @@ export default function ServicesPage() {
     <>
       <Header />
       <main>
-        <HeroModule {...servicesHero} />
+        <Breadcrumbs crumbs={breadcrumbs.services()} />
         <Headline {...servicesHeadline} />
-        <TextModule {...servicesText} />
-        <MediaGroup layout={servicesGroup.layout}>
-          {servicesGroup.cards.map((card) => (
+        <TextModule {...servicesIntro} />
+        <MediaGroup layout="equal">
+          {servicesCards.map((card) => (
             <MediaCard key={card.asset} {...card} />
           ))}
         </MediaGroup>
-        <MediaAccordion {...servicesAccordion} />
+        <TextModule {...servicesArea} />
         <Prefooter {...servicesPrefooter} />
       </main>
       <Footer />

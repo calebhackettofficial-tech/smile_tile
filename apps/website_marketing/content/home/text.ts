@@ -1,18 +1,18 @@
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { routes } from '@/lib/routes'
 
-/** Homepage "Mission" text module (reference index.html module 1). */
+/** Homepage intro: who Smile Tile is and what sets the work apart. */
 export const missionTextContent = {
-  heading: 'Mission',
+  heading: 'Smile Tile',
   text:
-    'Placeholder copy describes what the company is building here, so readers see the scope, scale, and the value it brings.\n\n' +
-    'Placeholder statement for this section goes here. Readers need these placeholder lines to see what the company does each day.',
-  cta: { label: 'Learn More', href: routes.locations },
+    'We are a small tile crew in Creswell, building showers, bathrooms and backsplashes across Lane County.\n\n' +
+    'We give the parts you never see the same care as the parts you do: framing, rot repair, waterproofing and slope. Then the tile.',
+  cta: { label: 'About us', href: routes.about },
 } satisfies TextModuleProps
 
-/** Homepage "Supply Chain" text module (reference index.html module 6). */
+/** Homepage materials intro, ahead of the shower layers. */
 export const supplyChainTextContent = {
-  heading: 'Supply Chain',
-  text: 'Placeholder text about the common materials used here, such as stone, glass and steel. The company is building a placeholder supply line.',
-  cta: { label: 'Learn More', href: `${routes.service('custom-tile-showers')}#design` },
+  heading: 'Materials',
+  text: 'Porcelain, natural stone, glass mosaic and hand-cut stained glass, set on a waterproof system rated for daily water in a damp Oregon house.',
+  cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
 } satisfies TextModuleProps

@@ -1,21 +1,20 @@
+import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { ArticleHeaderProps } from '@/components/site/ArticleHeader'
 import type { BlogIndexProps } from '@/components/site/BlogIndex'
-import { BLOG_POSTS_PLACEHOLDER } from '@/components/site/BlogIndexPlaceholder'
 import type { BlogPost, BlogRelatedPostsProps } from '@/components/site/BlogIndexShared'
 import type { TextFormattedProps } from '@/components/site/TextFormatted'
-import {
-  ARTICLE_BODY_PLACEHOLDER,
-  ARTICLE_NOTE_PLACEHOLDER,
-  ARTICLE_SUMMARY_PLACEHOLDER,
-} from '@/components/site/TextFormattedPlaceholder'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { ARTICLE_SLUGS } from '@/lib/routes'
-
-/** Blog hub (reference pages/articles.html): title, search, popular tags, ten posts. */
-export const blogIndexContent = {
-  title: 'Articles',
-  posts: BLOG_POSTS_PLACEHOLDER,
-} satisfies BlogIndexProps
+import * as bathroomRemodelCostLaneCounty from '@/content/articles/bathroom-remodel-cost-lane-county'
+import * as bathroomRemodelPermitOregon from '@/content/articles/bathroom-remodel-permit-oregon'
+import * as curblessShowerGuide from '@/content/articles/curbless-shower-guide'
+import * as epoxyVsCementGrout from '@/content/articles/epoxy-vs-cement-grout'
+import * as glassMosaicTileShowers from '@/content/articles/glass-mosaic-tile-showers'
+import * as howLongDoesABathroomRemodelTake from '@/content/articles/how-long-does-a-bathroom-remodel-take'
+import * as showerBenchIdeas from '@/content/articles/shower-bench-ideas'
+import * as showerNicheGuide from '@/content/articles/shower-niche-guide'
+import * as showerWaterproofingExplained from '@/content/articles/shower-waterproofing-explained'
+import * as tubToShowerConversionCost from '@/content/articles/tub-to-shower-conversion-cost'
+import { ARTICLE_IMAGE_READY } from '@/content/pages/article-images'
 
 export type ArticleContent = {
   header: ArticleHeaderProps
@@ -30,56 +29,73 @@ export type ArticleContent = {
   related: BlogRelatedPostsProps
 }
 
+/** Shape every article file in content/articles/ exports. */
+type ArticleModule = {
+  post: BlogPost
+  content: Omit<ArticleContent, 'related'>
+}
+
+const ARTICLE_MODULES: readonly ArticleModule[] = [
+  bathroomRemodelCostLaneCounty,
+  bathroomRemodelPermitOregon,
+  curblessShowerGuide,
+  epoxyVsCementGrout,
+  glassMosaicTileShowers,
+  howLongDoesABathroomRemodelTake,
+  showerBenchIdeas,
+  showerNicheGuide,
+  showerWaterproofingExplained,
+  tubToShowerConversionCost,
+]
+
 const RELATED_COUNT = 4
+
+/** The cover for a slug, once its image file is listed in article-images.ts. */
+function coverImage(slug: string, alt: string): SiteImage | undefined {
+  return ARTICLE_IMAGE_READY[slug] ? { src: `/images/site/articles/${slug}.webp`, alt } : undefined
+}
+
+const articles = ARTICLE_MODULES.map(({ post, content }) => {
+  const image = coverImage(post.slug, content.header.mediaLabel ?? post.title)
+  return {
+    post: image ? { ...post, image } : post,
+    content: image ? { ...content, header: { ...content.header, image } } : content,
+  }
+})
+
+/** Newest first. ISO dates sort correctly as strings. */
+const sortedArticles = [...articles].sort((a, b) => b.post.date.localeCompare(a.post.date))
+
+/** Hub list: every post, newest first. */
+const posts: BlogPost[] = sortedArticles.map((article) => article.post)
+
+/** Blog hub (reference pages/articles.html): title, search, popular tags, all posts. */
+export const blogIndexContent = {
+  title: 'Guides',
+  posts,
+} satisfies BlogIndexProps
 
 /** The four posts after this one in the hub list, wrapping round. */
 function relatedPosts(slug: string): BlogPost[] {
-  const index = BLOG_POSTS_PLACEHOLDER.findIndex((p) => p.slug === slug)
+  const index = posts.findIndex((p) => p.slug === slug)
   const others: BlogPost[] = []
-  for (let i = 1; others.length < RELATED_COUNT && i < BLOG_POSTS_PLACEHOLDER.length; i += 1) {
-    const post = BLOG_POSTS_PLACEHOLDER[(index + i) % BLOG_POSTS_PLACEHOLDER.length]
+  for (let i = 1; others.length < RELATED_COUNT && i < posts.length; i += 1) {
+    const post = posts[(index + i) % posts.length]
     if (post && post.slug !== slug) others.push(post)
   }
   return others
 }
 
-function articleContent(post: BlogPost): ArticleContent {
-  return {
-    header: {
-      title: post.title,
-      date: post.date,
-      authorName: post.author.name,
-      tags: post.tags,
-      mediaLabel: 'Article cover 16:9',
-    },
-    summary: {
-      heading:
-        'Placeholder headline sentence that sums up the article and its main announcement in one line.',
-      largeHeading: true,
-      blocks: ARTICLE_SUMMARY_PLACEHOLDER,
-    },
-    quote: {
-      text: '“Placeholder quote from a company leader about why this work matters, what it shows about the product and the team, and how it fits the plan for the years ahead. Placeholder words continue here to match the length of the reference quote, closing on the value it brings to customers.”',
-      footer: '- Person Name, Title at Company Name',
-    },
-    body: {
-      blocks: ARTICLE_BODY_PLACEHOLDER,
-      cta: { label: 'Read the full press release', href: '#', external: true },
-    },
-    note: {
-      blocks: ARTICLE_NOTE_PLACEHOLDER,
-    },
-    related: {
-      title: 'You might also like...',
-      posts: relatedPosts(post.slug),
-    },
-  }
-}
-
-/** Per-slug article content, keyed by every slug in ARTICLE_SLUGS that has a hub post. */
+/** Per-slug article content, keyed by slug, with related posts. */
 export const articleContentBySlug: ReadonlyMap<string, ArticleContent> = new Map(
-  ARTICLE_SLUGS.flatMap((slug) => {
-    const post = BLOG_POSTS_PLACEHOLDER.find((p) => p.slug === slug)
-    return post ? [[slug, articleContent(post)] as const] : []
-  })
+  sortedArticles.map(({ post, content }): [string, ArticleContent] => [
+    post.slug,
+    {
+      ...content,
+      related: {
+        title: 'You might also like...',
+        posts: relatedPosts(post.slug),
+      },
+    },
+  ])
 )

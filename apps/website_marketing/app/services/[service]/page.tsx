@@ -1,25 +1,25 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { FactoryAsset } from '@/components/site/FactoryAsset'
+import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { Headline } from '@/components/site/Headline'
+import { JsonLd } from '@/components/site/JsonLd'
 import { MaterialsAccordionModule } from '@/components/site/MaterialsAccordion'
-import { MediaCard, type MediaCardProps } from '@/components/site/MediaCard'
-import { MediaFormFactor } from '@/components/site/MediaFormFactor'
-import { MediaGroup, type MediaGroupLayout } from '@/components/site/MediaGroup'
+import { MediaAccordion } from '@/components/site/MediaAccordion'
+import { MediaCard } from '@/components/site/MediaCard'
+import { MediaGroup } from '@/components/site/MediaGroup'
+import { NewsModule } from '@/components/site/News'
 import { Prefooter } from '@/components/site/Prefooter'
 import { ProductOverlay } from '@/components/site/ProductOverlay'
-import { StatsModule } from '@/components/site/Stats'
+import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
-import {
-  getServiceContent,
-  type ServiceOneContent,
-  type ServiceTwoContent,
-} from '@/content/pages/service-detail'
-import { SERVICE_SLUGS } from '@/lib/routes'
+import { getServiceDetail } from '@/content/pages/service-detail'
+import { breadcrumbs } from '@/lib/breadcrumbs'
+import { faqPageSchema, serviceSchema } from '@/lib/schema'
+import { SERVICE_SLUGS, routes } from '@/lib/routes'
 
 type Params = { params: Promise<{ service: string }> }
 
@@ -30,72 +30,41 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const content = getServiceContent((await params).service)
+  const content = getServiceDetail((await params).service)
   if (!content) return {}
-  return content.meta
-}
-
-function CardGroup({ layout, cards }: { layout: MediaGroupLayout; cards: MediaCardProps[] }) {
-  return (
-    <MediaGroup layout={layout}>
-      {cards.map((card) => (
-        <MediaCard key={card.asset} {...card} />
-      ))}
-    </MediaGroup>
-  )
-}
-
-/* Reference technology.html. */
-function ServiceOneModules({ content }: { content: ServiceOneContent }) {
-  return (
-    <>
-      <HeroModule {...content.hero} />
-      <CardGroup {...content.introGroup} />
-      <Headline {...content.formFactorHeadline} />
-      <MediaGroup layout="equal">
-        {content.formFactors.map((formFactor) => (
-          <MediaFormFactor key={formFactor.heading} {...formFactor} />
-        ))}
-      </MediaGroup>
-      <StatsModule {...content.stats} />
-      <TextModule {...content.text} />
-      <CardGroup {...content.detailGroup} />
-      <MaterialsAccordionModule {...content.materials} />
-      <FactoryAsset {...content.factory} />
-      <Prefooter {...content.prefooter} />
-    </>
-  )
-}
-
-/* Reference storage.html. */
-function ServiceTwoModules({ content }: { content: ServiceTwoContent }) {
-  return (
-    <>
-      <HeroModule {...content.hero} />
-      <TextModule {...content.introText} />
-      <CardGroup {...content.detailGroup} />
-      <Headline {...content.headline} />
-      <CardGroup {...content.imageGroup} />
-      <TextModule {...content.text} />
-      <StatsModule {...content.stats} />
-      <Prefooter {...content.prefooter} />
-    </>
-  )
+  return {
+    title: content.meta.title,
+    description: content.meta.description,
+    alternates: { canonical: routes.service(content.service.slug) },
+  }
 }
 
 export default async function ServicePage({ params }: Params) {
-  const content = getServiceContent((await params).service)
+  const content = getServiceDetail((await params).service)
   if (!content) notFound()
 
   return (
     <>
+      <JsonLd data={serviceSchema(content.service, content.meta.description)} />
+      <JsonLd
+        data={faqPageSchema(content.faqs.map((faq) => ({ question: faq.q, answer: faq.a })))}
+      />
       <Header />
       <main>
-        {content.layout === 'serviceOne' ? (
-          <ServiceOneModules content={content} />
-        ) : (
-          <ServiceTwoModules content={content} />
-        )}
+        <Breadcrumbs crumbs={breadcrumbs.service(content.service)} />
+        <HeroModule {...content.hero} />
+        <TextModule {...content.intro} />
+        <MediaGroup layout={content.featureGroup.layout}>
+          {content.featureGroup.cards.map((card) => (
+            <MediaCard key={card.asset} {...card} />
+          ))}
+        </MediaGroup>
+        <MaterialsAccordionModule {...content.process} />
+        <Headline {...content.materialsHeadline} />
+        <MediaAccordion {...content.materials} />
+        <TextFormatted {...content.faqText} />
+        <NewsModule {...content.news} />
+        <Prefooter {...content.prefooter} />
       </main>
       <ProductOverlay items={content.overlays} />
       <Footer />

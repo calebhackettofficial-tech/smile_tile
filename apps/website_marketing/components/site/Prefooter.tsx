@@ -16,7 +16,7 @@ import { useState, type FormEvent } from 'react'
 import { Button, Input } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
-import { renderRich, RevealIn, type RichText } from '@/components/site/HeroShared'
+import { CtaAnchor, renderRich, RevealIn, type CtaLink, type RichText } from '@/components/site/HeroShared'
 
 import styles from './Prefooter.module.css'
 
@@ -40,6 +40,10 @@ export type PrefooterProps = {
   image?: SiteImage
   /** Inline newsletter form on the right. Omit to hide it. */
   newsletter?: PrefooterNewsletter
+  /** Primary call to action on the right (e.g. Get a quote). Shown instead of, or above, the newsletter. */
+  cta?: CtaLink
+  /** Secondary line under the CTA, e.g. the phone number as a tel: link. */
+  secondary?: CtaLink
   id?: string
 }
 
@@ -80,7 +84,15 @@ function NewsletterInline({ placeholder, submitLabel }: PrefooterNewsletter) {
  * v-animate-in on the heading block with the default values (delay 0).
  * Section `backgroundImage` waits for the real photo; until then the AssetPlaceholder holds its place.
  */
-export function Prefooter({ heading, mediaLabel, image, newsletter, id }: PrefooterProps) {
+export function Prefooter({
+  heading,
+  mediaLabel,
+  image,
+  newsletter,
+  cta,
+  secondary,
+  id,
+}: PrefooterProps) {
   return (
     <section id={id} className={c('section')}>
       <div className={c('media')}>
@@ -98,7 +110,21 @@ export function Prefooter({ heading, mediaLabel, image, newsletter, id }: Prefoo
               <h2>{renderRich(heading)}</h2>
             </RevealIn>
           </div>
-          <div className={c('right')}>{newsletter && <NewsletterInline {...newsletter} />}</div>
+          <div className={c('right')}>
+            {cta && (
+              <RevealIn className={c('actions')}>
+                <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
+                  {cta.label}
+                </CtaAnchor>
+                {secondary && (
+                  <CtaAnchor cta={secondary} className={c('secondary')}>
+                    {secondary.label}
+                  </CtaAnchor>
+                )}
+              </RevealIn>
+            )}
+            {newsletter && <NewsletterInline {...newsletter} />}
+          </div>
         </div>
       </div>
     </section>

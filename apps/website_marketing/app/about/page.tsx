@@ -1,46 +1,36 @@
-import type { Metadata } from 'next'
-
+import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
-import { Headline } from '@/components/site/Headline'
 import { HeroModule } from '@/components/site/Hero'
-import { MediaCard } from '@/components/site/MediaCard'
-import { MediaGroup } from '@/components/site/MediaGroup'
+import { MaterialsAccordionModule } from '@/components/site/MaterialsAccordion'
+import { TextFormatted } from '@/components/site/TextFormatted'
 import { Prefooter } from '@/components/site/Prefooter'
-import { Team } from '@/components/site/Team'
 import { TextModule } from '@/components/site/TextModule'
 import {
-  aboutBoard,
-  aboutGroup,
-  aboutHeadline,
+  aboutCredentials,
   aboutHero,
-  aboutLeadership,
+  aboutHowWeWork,
+  aboutMission,
+  aboutMetadata,
   aboutPrefooter,
-  aboutQuote,
-  aboutTeamText,
+  aboutServiceArea,
 } from '@/content/pages/about'
+import { breadcrumbs } from '@/lib/breadcrumbs'
+import { routes } from '@/lib/routes'
 
-export const metadata: Metadata = {
-  title: 'About',
-  description: 'Placeholder description of the company, its team and its board.',
-}
+export const metadata = aboutMetadata
 
 export default function AboutPage() {
   return (
     <>
       <Header />
       <main>
-        <Headline {...aboutHeadline} />
-        <MediaGroup layout={aboutGroup.layout}>
-          {aboutGroup.cards.map((card, i) => (
-            <MediaCard key={i} {...card} />
-          ))}
-        </MediaGroup>
-        <TextModule {...aboutTeamText} />
+        <Breadcrumbs crumbs={breadcrumbs.page('About', routes.about)} />
         <HeroModule {...aboutHero} />
-        <TextModule {...aboutQuote} />
-        <Team {...aboutLeadership} />
-        <Team {...aboutBoard} />
+        <TextModule {...aboutMission} />
+        <MaterialsAccordionModule {...aboutHowWeWork} />
+        <TextFormatted {...aboutServiceArea} />
+        <TextFormatted {...aboutCredentials} />
         <Prefooter {...aboutPrefooter} />
       </main>
       <Footer />

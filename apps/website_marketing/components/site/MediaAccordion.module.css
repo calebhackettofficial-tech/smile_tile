@@ -1,0 +1,265 @@
+/*
+ * Reference: css/7ed9559.css (.module-mediaAccordion) and css/5413c29.css (.part-dropdown, used here
+ * without overrides). 1rem = 10px. Breakpoints: tablet <= 1179.98px, mobile <= 767px.
+ */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--margin-6xl) var(--gutter);
+  background-color: var(--color-white-off);
+}
+
+.section.dark {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.media {
+  position: relative;
+  align-self: center;
+  width: 50%;
+  height: fit-content;
+  aspect-ratio: 1;
+}
+
+.mediaItem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  pointer-events: none;
+}
+
+/* Opacity is driven by the design-system crossfade Motion. */
+.mediaItem.isActive {
+  pointer-events: auto;
+}
+
+.mediaAsset {
+  width: 100%;
+  height: 100%;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50%;
+  padding: var(--margin-3xl);
+}
+
+.accordions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+  width: 100%;
+  max-width: 470px;
+}
+
+.heading {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin-bottom: var(--margin-5xl);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.heading::before {
+  content: '';
+  display: block;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.heading h2 {
+  margin: 0;
+  font: inherit;
+}
+
+/* Design-system Accordion (variant card) restyled as .part-dropdown. Doubled selectors beat the
+   library's utilities; open state reads data-accordion-state. */
+.list.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.dropdown.dropdown {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--margin-2xl);
+  border: 0;
+  border-radius: 18px;
+  background-color: var(--color-white);
+  color: var(--color-grey1);
+}
+
+.dark .dropdown.dropdown {
+  background-color: var(--color-bg-blur-light);
+  color: var(--color-white);
+}
+
+.header.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--margin-xl) 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-align: left;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.label.label,
+.titleSlot.titleSlot {
+  color: inherit;
+  font: inherit;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+  transition: color var(--duration-default);
+}
+
+.title sub,
+.title sup {
+  font-size: smaller;
+}
+
+/* The Accordion rotates its icon slot 90deg on open; the plus/minus swap replaces that. */
+.iconSlot.iconSlot {
+  width: auto;
+  height: auto;
+  margin-left: var(--gutter);
+  color: var(--color-black);
+  transform: none !important;
+}
+
+/* Icons keep the reference's hard-coded #0F0E12 fill on both schemes. */
+.toggle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  color: var(--color-black);
+}
+
+.toggle svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: all var(--duration-default) var(--ease-in-out);
+}
+
+.toggle .iconMinus {
+  opacity: 0;
+  transform: rotate(-45deg);
+}
+
+.toggle.isOpen .iconPlus {
+  opacity: 0;
+  transform: rotate(45deg);
+}
+
+.toggle.isOpen .iconMinus {
+  opacity: 1;
+  transform: rotate(0deg);
+}
+
+/* Panel height is animated by the Accordion (motionDuration 500). */
+.body.body {
+  overflow: hidden;
+  background: transparent;
+}
+
+.bodyContent.bodyContent {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+
+/* Content fades down into place (design-system Motion fade-down). */
+.bodyInner {
+  padding-top: 0;
+  padding-bottom: var(--margin-2xl);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+}
+
+.bodyInner p {
+  margin: 0;
+}
+
+@media (max-width: 1179.98px) {
+  .section {
+    padding: var(--pwx);
+    padding-bottom: var(--margin-6xl);
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: var(--margin-3xl);
+  }
+
+  .media {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .content {
+    width: 100%;
+    padding: 0;
+  }
+
+  .heading {
+    margin-bottom: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .accordions {
+    max-width: none;
+  }
+}

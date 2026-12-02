@@ -1,0 +1,96 @@
+/* module-group (css/ef14c76.css). Children are MediaCard / MediaFormFactor sections. */
+
+.group {
+  position: relative;
+  width: 100%;
+  padding: var(--gutter) var(--gutter);
+}
+
+.group[data-total='3'],
+.group[data-total='4'] {
+  padding-top: var(--margin-6xl);
+  padding-bottom: var(--margin-6xl);
+}
+
+@media (max-width: 767px) {
+  .group {
+    padding: var(--gutter) var(--pwx);
+  }
+}
+
+.group.ptNone {
+  padding-top: 0;
+}
+
+.group.pbNone {
+  padding-bottom: 0;
+}
+
+.group.ptSmall {
+  padding-top: var(--gutter);
+}
+
+.group.pbSmall {
+  padding-bottom: var(--gutter);
+}
+
+.groupInner {
+  display: flex;
+  gap: var(--gutter);
+}
+
+/* Each module sits in a design-system Motion wrapper (.item) that takes the column width. */
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+/* .module-group-inner > .module: drop the standalone module margin and padding. */
+.groupInner.groupInner > .item > * {
+  width: 100%;
+  margin: initial;
+  padding: initial;
+  scroll-margin-top: 100px;
+}
+
+/* .module-group-inner > .module > div[class*=-inner] */
+.groupInner.groupInner > .item > * > div {
+  max-width: none;
+}
+
+.groupInner.isEqual > * {
+  width: 100%;
+}
+
+.groupInner.isLeftLeading > :first-child {
+  width: calc(66.6666% - var(--gutter) / 2);
+}
+
+.groupInner.isLeftLeading > :last-child,
+.groupInner.isRightLeading > :first-child {
+  width: calc(33.3333% - var(--gutter) / 2);
+}
+
+.groupInner.isRightLeading > :last-child {
+  width: calc(66.6666% - var(--gutter) / 2);
+}
+
+@media (max-width: 1179.98px) {
+  .group[data-total='4'] .groupInner {
+    flex-wrap: wrap;
+  }
+
+  .group[data-total='4'] .groupInner > * {
+    width: calc(50% - var(--gutter) / 2);
+  }
+}
+
+@media (max-width: 767px) {
+  .groupInner {
+    flex-direction: column;
+  }
+
+  .groupInner > * {
+    width: 100% !important;
+  }
+}

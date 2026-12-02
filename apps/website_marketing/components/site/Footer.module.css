@@ -54,11 +54,17 @@
   }
 }
 
-.link {
+/* Library Link and Button. Scoped under .list so the rules outrank the components' utility classes. */
+.list .link {
   display: flex;
+  justify-content: flex-start;
+  height: auto;
+  min-width: 0;
   padding: 0;
   border: none;
+  border-radius: 0;
   outline: none;
+  white-space: normal;
   background-color: transparent;
   color: inherit;
   font: inherit;
@@ -72,8 +78,14 @@
   transition: opacity var(--duration-default);
 }
 
+.list .link:hover {
+  border: none;
+  background-color: transparent;
+  color: inherit;
+}
+
 @media (hover: hover) {
-  .link:hover {
+  .list .link:hover {
     opacity: 0.66;
   }
 }

@@ -1,0 +1,432 @@
+/* Reference: case-study-tags (css/c6533fb.css), case-study-card + case-studies-grid (css/87556d2.css),
+   case-study-card-list + case-studies-list (css/89f80f4.css), case-study-related-posts (css/7f1b637.css). */
+
+/* ---------- tags (library Link wrapping a library Tag) ---------- */
+/* Scoped under .tags so the rules outrank the Link's and Tag's own utility classes. */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags .tagLink {
+  display: inline-flex;
+  border-radius: 2px;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: none;
+}
+
+.tags .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0.625em 0.625em 0.6em;
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--color-grey4);
+  color: var(--color-grey2);
+  font-family: var(--site-font-secondary);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+@media (hover: hover) {
+  .tags .tagLink:hover .tag {
+    background-color: #d1d0cd;
+  }
+}
+
+/* Library Link used as plain text: inherits the surrounding type. */
+.textLink.textLink {
+  display: block;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  text-decoration: none;
+}
+
+/* ---------- grid + card ---------- */
+
+.grid {
+  display: grid;
+  column-gap: 8px;
+  row-gap: var(--margin-5xl);
+}
+
+.cols3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cols4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cols5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* Library Card (ghost). Double class outranks the Card's own utility classes. */
+.card.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-grey1);
+}
+
+.card .cardMediaSlot {
+  width: 100%;
+}
+
+/* Page-level hover rounding on the media wrapper. DS gap: Card.mediaHoverZoom */
+.card .cardMedia {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  transition: border-radius var(--duration-default) cubic-bezier(0.42, 0, 0, 1);
+}
+
+.cardAsset {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.card .cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-xl);
+  margin-top: var(--margin-xl);
+}
+
+.card .cardHeader > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-xl);
+}
+
+/* Three classes: outranks the header stack's space-y utility. */
+.card .cardHeader .cardMeta,
+.card .cardHeader .cardTitleSlot {
+  margin: 0;
+  color: inherit;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.card .cardHeader .cardMeta {
+  font-size: var(--size-caption);
+  line-height: 1;
+  text-transform: none;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.author.author {
+  display: inline;
+  color: var(--color-grey3);
+  text-decoration: none;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transition: color var(--duration-default);
+}
+
+.cols4 .cardTitle,
+.cols5 .cardTitle {
+  font-size: var(--size-heading-sm);
+  line-height: var(--line-height);
+}
+
+@media (hover: hover) {
+  .card:hover .cardMedia {
+    border-radius: var(--radius-large);
+  }
+
+  .card:hover .cardTitle {
+    color: var(--color-grey3);
+  }
+}
+
+/* ---------- list view ---------- */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-grey4);
+}
+
+.listCard.listCard {
+  --list-col: 8.33333%;
+  width: 100%;
+  padding: var(--margin-2xl) 0;
+  overflow: visible;
+  border: 0;
+  border-bottom: 1px solid var(--color-grey4);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-grey1);
+}
+
+.listRow {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.listTitleWrap {
+  flex: 0 0 calc(var(--list-col) * 4);
+  padding-right: var(--margin-2xl);
+}
+
+.listMediaWrap {
+  display: flex;
+  flex: 0 0 calc(var(--list-col) * 2);
+  justify-content: center;
+  padding-right: var(--margin-lg);
+}
+
+.listMedia {
+  display: block;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+}
+
+.listMediaEmpty {
+  background-color: var(--color-grey4);
+}
+
+.listAsset {
+  width: 100%;
+  height: 100%;
+}
+
+.listMeta {
+  flex: 0 0 calc(var(--list-col) * 2);
+  margin: 0;
+  padding-right: var(--margin-lg);
+  font-size: var(--size-caption);
+  line-height: 1.3;
+  text-transform: none;
+  white-space: nowrap;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.listTags {
+  flex: 0 0 calc(var(--list-col) * 4);
+  justify-content: flex-start;
+}
+
+.listTitle {
+  max-width: 422px;
+  margin: 0;
+  font-size: var(--size-heading-sm);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: var(--line-height);
+  text-wrap: pretty;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+  transition: color var(--duration-default);
+}
+
+@media (hover: hover) {
+  .listCard:hover .listTitle {
+    color: var(--color-grey3);
+  }
+}
+
+/* ---------- related posts ---------- */
+
+.related {
+  margin-top: var(--margin-7xl);
+  padding: 0 var(--pwx);
+}
+
+.relatedInner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-6xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.relatedTitle {
+  margin: 0;
+  font-size: var(--size-heading-lg);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1179.98px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .listRow {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .listTitleWrap {
+    flex: 0 0 calc(100% - 48px - var(--margin-lg));
+    padding-right: 0;
+  }
+
+  .listMediaWrap {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-right: 0;
+  }
+
+  .listMeta {
+    flex: 0 0 50%;
+    padding-right: 12px;
+    white-space: normal;
+  }
+
+  .listTags {
+    flex: 0 0 50%;
+  }
+}
+
+/* ---------- mobile ---------- */
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card .cardMedia {
+    border-radius: 40px !important;
+  }
+
+  .list {
+    border-top: 0;
+  }
+
+  .listRow {
+    display: grid;
+    grid-template-columns: 57px minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--margin-xl);
+    row-gap: 12px;
+  }
+
+  .listMediaWrap {
+    flex: none;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    justify-content: flex-start;
+    margin: 0;
+    padding-right: 0;
+  }
+
+  .listMedia {
+    width: 57px;
+    height: 57px;
+  }
+
+  .listTitleWrap {
+    flex: none;
+    grid-column: 2;
+    padding-right: 0;
+  }
+
+  .listTitle {
+    max-width: none;
+    font-size: var(--size-caption);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .listMeta,
+  .listTags {
+    flex: none;
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .listMeta {
+    padding-right: 0;
+    white-space: nowrap;
+  }
+
+  .related {
+    margin-top: 130px;
+  }
+
+  .relatedInner {
+    gap: var(--margin-3xl);
+  }
+
+  .relatedTitle {
+    font-size: var(--size-heading-md);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+
+  .related .grid {
+    display: flex;
+    margin-left: calc(var(--pwx) * -1);
+    margin-right: calc(var(--pwx) * -1);
+    padding: 0 var(--pwx) 2px var(--pwx);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .related .grid::-webkit-scrollbar {
+    display: none;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  .related .card.card {
+    flex: 0 0 85vw;
+    width: 85vw;
+    scroll-snap-align: center;
+  }
+}

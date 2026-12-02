@@ -46,15 +46,17 @@
   height: 100%;
   overflow: hidden;
   border-radius: var(--radius-large);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity var(--duration-default) linear 0.25s;
 }
 
+/* Opacity is driven by the design-system crossfade Motion. */
 .mediaItem.isActive {
-  opacity: 1;
   pointer-events: auto;
-  transition-delay: 0s;
+}
+
+.mediaAsset {
+  width: 100%;
+  height: 100%;
 }
 
 .content {
@@ -102,22 +104,34 @@
   font: inherit;
 }
 
-/* .part-dropdown with the module overrides */
-.dropdown {
+/* Design-system Accordion (variant divided) restyled as .part-dropdown with the module overrides.
+   Doubled selectors beat the library's utilities; open state reads data-accordion-state. */
+.list.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dropdown.dropdown {
   position: relative;
   display: block;
   width: 100%;
   padding: 0;
+  border: 0;
   border-radius: 18px;
   background-color: transparent;
   color: var(--color-grey1);
 }
 
-.header {
+.header.header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
   padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
   user-select: none;
   font-family: var(--site-font-secondary);
@@ -125,8 +139,15 @@
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.01em;
+  text-align: left;
   text-transform: uppercase;
   text-wrap: balance;
+}
+
+.label.label,
+.titleSlot.titleSlot {
+  color: inherit;
+  font: inherit;
 }
 
 .title {
@@ -143,7 +164,7 @@
   transition: color var(--duration-default);
 }
 
-.dropdown:not(.isOpen) .title {
+.dropdown[data-accordion-state='closed'] .title {
   color: var(--color-grey2);
 }
 
@@ -153,6 +174,45 @@
   font-size: smaller;
   line-height: var(--line-height);
   vertical-align: sub;
+}
+
+.title sup {
+  font-size: smaller;
+  line-height: var(--line-height);
+  vertical-align: super;
+}
+
+/* Optional pill after the title (reference .title-tag), a design-system Tag. */
+.titleTag.titleTag {
+  min-height: 0;
+  padding: 0.5em 0.5em 0.4em;
+  border: 1px solid var(--color-white);
+  border-radius: 50px;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  transition: all var(--duration-default);
+}
+
+.dropdown[data-accordion-state='closed'] .titleTag.titleTag {
+  border-color: var(--color-grey2);
+  background-color: transparent;
+  color: inherit;
+}
+
+/* The Accordion rotates its icon slot 90deg on open; the plus/minus swap replaces that. */
+.iconSlot.iconSlot {
+  width: auto;
+  height: auto;
+  margin-left: var(--gutter);
+  color: inherit;
+  transform: none !important;
 }
 
 .toggle {
@@ -170,7 +230,7 @@
   transition: background-color var(--duration-default) ease;
 }
 
-.toggle:hover:active {
+.header.header:hover:active .toggle {
   transform: scale(0.95);
 }
 
@@ -198,35 +258,18 @@
   transform: rotate(0deg);
 }
 
-/* Spring-like ease used by the reference for the open/close. */
-.body {
-  max-height: 0;
+/* Panel height is animated by the Accordion (motionDuration 500). */
+.body.body {
   overflow: hidden;
-  transition: max-height var(--dropdown-duration, 0.5s)
-    linear(
-      0,
-      0.1641 3.52%,
-      0.311 7.18%,
-      0.4413 10.99%,
-      0.5553 14.96%,
-      0.6539 19.12%,
-      0.738 23.5%,
-      0.8086 28.15%,
-      0.8662 33.12%,
-      0.9078 37.92%,
-      0.9405 43.12%,
-      0.965 48.84%,
-      0.9821 55.28%,
-      0.992 61.97%,
-      0.9976 70.09%,
-      1
-    );
 }
 
-.body.isOpen {
-  max-height: var(--inner-height, none);
+.bodyContent.bodyContent {
+  padding: 0;
+  color: inherit;
+  font: inherit;
 }
 
+/* Content fades down into place (design-system Motion fade-down). */
 .bodyInner {
   padding-top: 12px;
   padding-right: 1em;
@@ -238,32 +281,6 @@
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-wrap: balance;
-  opacity: 0;
-  transform: translate3d(0, -20px, 0);
-  transition: all var(--duration-longer)
-    linear(
-      0,
-      0.1641 3.52%,
-      0.311 7.18%,
-      0.4413 10.99%,
-      0.5553 14.96%,
-      0.6539 19.12%,
-      0.738 23.5%,
-      0.8086 28.15%,
-      0.8662 33.12%,
-      0.9078 37.92%,
-      0.9405 43.12%,
-      0.965 48.84%,
-      0.9821 55.28%,
-      0.992 61.97%,
-      0.9976 70.09%,
-      1
-    );
-}
-
-.body.isOpen .bodyInner {
-  opacity: 1;
-  transform: translateZ(0);
 }
 
 .bodyInner p {

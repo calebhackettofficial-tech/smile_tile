@@ -1,0 +1,308 @@
+/* Reference: module-textFormatted (css/7f1b637.css, be4831f.css) and .rich-text (css/eb04da8.css). 1rem = 10px. */
+
+/* ---------- module ---------- */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--margin-4xl) var(--margin-4xl);
+}
+
+/* .modules-wrapper > .module:first-child.module-textFormatted */
+.section.isFirst {
+  padding-top: var(--margin-7xl);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.inner.alignLeft {
+  flex-direction: column;
+  gap: var(--margin-3xl);
+}
+
+.inner.alignCenter {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--margin-3xl);
+}
+
+.eyebrow {
+  width: 50%;
+  padding-right: 50px;
+}
+
+.eyebrow:not(.eyebrowLarge) > .heading {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.eyebrow:not(.eyebrowLarge) > .heading::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.eyebrowLarge > .heading {
+  margin: 0;
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--margin-3xl);
+  width: 50%;
+}
+
+.text {
+  font-size: var(--size-body);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+}
+
+.footer {
+  margin-top: -15px;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.footer > p {
+  margin: 0;
+}
+
+/* Library Link variant="pill", restyled as the reference's bordered CTA. Scoped under .content so these rules
+   outrank the pill's own utility classes (including its :hover ones). */
+.content .cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25em 1.6em;
+  border: 1px solid var(--color-grey3);
+  border-radius: var(--radius-button);
+  outline: none;
+  background-color: transparent;
+  color: currentColor;
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.content .cta:hover {
+  background-color: transparent;
+  color: currentColor;
+}
+
+.content .cta:hover:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .content .cta:hover {
+    background-color: var(--color-grey3);
+  }
+}
+
+@media (max-width: 1179.98px) {
+  .section {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--margin-6xl) var(--pwx);
+  }
+
+  .section.isFirst {
+    padding-top: 130px;
+  }
+
+  .inner {
+    flex-direction: column;
+    gap: var(--margin-3xl);
+  }
+
+  .eyebrow,
+  .content {
+    width: 100%;
+  }
+
+  .text {
+    padding-right: 1em;
+  }
+}
+
+/* ---------- rich text ---------- */
+
+.richText {
+  white-space: pre-line;
+}
+
+.richText ul,
+.richText ol {
+  width: 100%;
+  margin: 0;
+  padding-left: 1em;
+  text-align: left;
+}
+
+.richText ul {
+  list-style-type: disc;
+}
+
+.richText ol {
+  list-style-type: decimal;
+}
+
+.richText p,
+.richText h2,
+.richText h3 {
+  margin: 0;
+}
+
+.richText .link {
+  display: inline;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+  text-decoration: none;
+  text-decoration-skip-ink: auto;
+}
+
+/* a.is-external-link */
+.richText .link.external {
+  position: relative;
+  text-decoration: underline dotted;
+  text-underline-position: from-font;
+  transition: opacity var(--duration-default);
+}
+
+@media (hover: hover) {
+  .richText .link.external:hover {
+    opacity: 0.66;
+  }
+}
+
+.styled {
+  font-size: var(--size-body-md);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+}
+
+.styled h2 {
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.styled h3 {
+  font-size: var(--size-heading-sm);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: var(--line-height);
+  text-wrap: pretty;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.styled strong {
+  font-weight: 400;
+}
+
+.styled > .flow > * {
+  margin-top: 1em;
+  margin-bottom: 0;
+}
+
+.styled > .flow > :first-child {
+  margin-top: 0;
+}
+
+.styled > .flow p,
+.styled > .flow ul,
+.styled > .flow ol {
+  margin-bottom: 1em;
+}
+
+.styled > .flow h2,
+.styled > .flow h3 {
+  margin-top: 2em;
+  margin-bottom: 1em;
+}
+
+.styled > .flow h2 + h2,
+.styled > .flow h2 + h3,
+.styled > .flow h3 + h2,
+.styled > .flow h3 + h3 {
+  margin-top: 1.5em;
+}
+
+.styled > .flow > :first-child:is(h2, h3) {
+  margin-top: 0;
+}
+
+.styled > .flow li {
+  margin-bottom: 0.5em;
+}
+
+.styled > .flow li:last-child {
+  margin-bottom: 0;
+}
+
+.styled > .flow > :last-child {
+  margin-bottom: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .styled h2 {
+    font-size: var(--size-heading-xs);
+    font-weight: 400;
+    line-height: var(--line-height);
+  }
+}

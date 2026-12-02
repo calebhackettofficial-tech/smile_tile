@@ -1,0 +1,114 @@
+/* Reference: css/e6c96c2.css (.module-headline) and css/0d475fa.css (first module). 1rem = 10px. */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--margin-6xl);
+}
+
+/* .module-headline:first-child / .modules-wrapper > .module:first-child.module-headline */
+.first {
+  padding-top: var(--margin-7xl);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--margin-3xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.headline {
+  font-size: var(--size-heading-lg);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.headline > :is(h1, h2) {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.headline strong {
+  color: var(--color-grey3);
+  font-weight: inherit;
+}
+
+/*
+ * Blurred dark pill: the design-system Link `pill`. Tokens are rgb channel lists because the
+ * library wraps them in rgb().
+ */
+.cta {
+  --link-pill-bg: 23 23 23 / 0.5;
+  --link-pill-fg: 255 255 255;
+  --link-pill-hover-bg: 255 255 255;
+  --link-pill-hover-fg: 15 14 18;
+  --link-pill-padding-x: 1.6em;
+  --link-pill-padding-y: 1.25em;
+  --link-pill-radius: var(--radius-button);
+  --link-pill-font-size: var(--size-body);
+  --link-pill-font-weight: 400;
+  --link-pill-font-family: var(--site-font-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25em 1.6em;
+  border: none;
+  border-radius: var(--radius-button);
+  outline: none;
+  background-color: var(--color-bg-blur-dark);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+  color: var(--color-white);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.cta:hover:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background-color: var(--color-white);
+    color: var(--color-black);
+  }
+}
+
+@media (max-width: 1179.98px) {
+  .section {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: var(--margin-6xl) var(--pwx);
+  }
+
+  .first {
+    padding-top: 130px;
+  }
+
+  .headline {
+    padding-right: 1.25em;
+    font-size: var(--size-heading-md);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+}

@@ -724,3 +724,114 @@
 .mCopyrightText {
   color: var(--color-grey3);
 }
+
+/* ======================================================================
+ * Library controls (Link, Button) restyled as the reference's controls.
+ * Doubled classes outrank the components' own utility classes, :hover variants included.
+ * Colours set with !important above keep winning; the rest is restated here.
+ * ====================================================================== */
+
+.mainLogo.mainLogo,
+.mobileLogo.mobileLogo {
+  display: block;
+  border-radius: 0;
+}
+
+.mainLogo.mainLogo {
+  transition:
+    opacity var(--duration-default) ease,
+    color 0.5s ease;
+}
+
+.mobileLogo.mobileLogo {
+  transition: all var(--duration-long) ease;
+}
+
+.navLogo.navLogo {
+  display: none;
+  border-radius: 0;
+}
+
+.nav[data-scrolled='true'] .navLogo.navLogo {
+  display: block;
+}
+
+.cta.cta {
+  gap: normal;
+  padding: 1em 1.3333em;
+  border-radius: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-default),
+    color var(--duration-default);
+}
+
+.submenuCta.submenuCta {
+  border-radius: var(--radius-button);
+}
+
+.mCta.mCta {
+  border-radius: 18px;
+}
+
+.ctaWhite.ctaWhite,
+.ctaWhite.ctaWhite:hover {
+  background-color: var(--color-grey4);
+}
+
+.ctaBlackfade.ctaBlackfade,
+.ctaBlackfade.ctaBlackfade:hover {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.mCtaGrey3.mCtaGrey3,
+.mCtaGrey3.mCtaGrey3:hover {
+  background-color: var(--color-grey3);
+}
+
+.mCtaGrey1.mCtaGrey1,
+.mCtaGrey1.mCtaGrey1:hover {
+  background-color: var(--color-grey1);
+}
+
+@media (hover: hover) {
+  .ctaWhite.ctaWhite:hover {
+    background-color: var(--color-white);
+  }
+
+  .ctaBlackfade.ctaBlackfade:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+  }
+
+  .mCtaGrey3.mCtaGrey3:hover,
+  .mCtaGrey1.mCtaGrey1:hover {
+    background-color: var(--color-black);
+  }
+}
+
+.toggle.toggle,
+.toggle.toggle:hover {
+  gap: 0.57em;
+  padding: 0.8571em;
+  border: none;
+  border-radius: var(--radius-button);
+  background-color: var(--color-bg-blur-dark);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.mArrow.mArrow,
+.mArrow.mArrow:hover {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}

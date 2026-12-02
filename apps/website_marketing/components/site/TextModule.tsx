@@ -1,119 +1,107 @@
 'use client'
 
-import { Fragment, useEffect, useRef } from 'react'
+/**
+ * module-text (css/5f8825e.css, js/540feb5.js module 697).
+ *
+ * Exports: TextModule (prop-driven, TextModuleProps), MissionText and SupplyChainText (homepage).
+ *
+ * Reference pages and variants (all use the default `alignment: 'right'`):
+ * - home: "Mission" (two paragraphs, internal CTA) and "Supply Chain" (one paragraph, internal CTA).
+ * - technology: eyebrow + one line, no CTA.
+ * - storage: two modules, eyebrow + text + external CTA ("Get in touch").
+ * - solutions: eyebrow + text + external CTA.
+ * - manufacturing, factory g1/g2: eyebrow + text, no CTA; follows the page headline.
+ * - company: "Team" eyebrow + text; and a quote with no eyebrow plus a caption footer (attribution).
+ * - p4tf: eyebrow + two paragraphs, no CTA.
+ * - article: quote with no eyebrow plus footer.
+ * The CSS also supports `align-left` and `align-center` (stacked eyebrow over content).
+ */
 
-import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { CtaAnchor, renderRich, RevealIn, type CtaLink } from '@/components/site/HeroShared'
+import { missionTextContent, supplyChainTextContent } from '@/content/home/text'
 
 import styles from './TextModule.module.css'
 
+// DS gap: Section and TextBlock are not exported from the package root (ds-v0.1.6); the section
+// and text wrappers stay page-level elements.
 const c = (name: string): string => styles[name] ?? ''
 
-type TextModuleProps = {
-  heading: string
-  /** Paragraphs joined with a blank line (the reference uses <br><br> inside one <p>). */
-  paragraphs: string[]
-  ctaLabel: string
-  ctaHref: string
+export type TextModuleProps = {
+  /** Caption eyebrow with the square marker. Omit for a quote (the eyebrow column stays empty). */
+  heading?: string
+  /** Large text; `\n` is a line break, `\n\n` a paragraph gap (the reference's nl2br). */
+  text?: string
+  /** Caption line under the text, e.g. a quote attribution. */
+  footer?: string
+  cta?: CtaLink
+  /** Default 'right': eyebrow left half, content right half. 'left' and 'center' stack them. */
+  alignment?: 'left' | 'center' | 'right'
+  /**
+   * Page's first module: padding-top 240 px (130 px under 768), reveal delay 0.25, and the heading
+   * renders as the page's h1.
+   */
+  isFirst?: boolean
+  /** Second module right after a Headline: reveal delay 0.33 instead of 0.1. */
+  afterHeadline?: boolean
+  id?: string
 }
 
 /*
- * v-animate-in (js/d66f3a0.js): from { y: 40, autoAlpha: 0 }, 0.75 s, power4.out, ScrollTrigger { trigger: el, once },
- * created 500 ms after bind. module-text (js/540feb5.js) is not module 0 here, so revealDelay is 0.1:
- * eyebrow delay 0.1, content block delay 0.2.
+ * v-animate-in (js/d66f3a0.js) with revealDelay (js/540feb5.js): 0.25 on module 0, 0.33 on
+ * module 1 after a headline, else 0.1. Eyebrow at revealDelay, content block at revealDelay + 0.1.
  */
-function TextModule({ heading, paragraphs, ctaLabel, ctaHref }: TextModuleProps) {
-  const eyebrowRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
+export function TextModule({
+  heading,
+  text,
+  footer,
+  cta,
+  alignment = 'right',
+  isFirst = false,
+  afterHeadline = false,
+  id,
+}: TextModuleProps) {
+  const delay = isFirst ? 250 : afterHeadline ? 330 : 100
+  const HeadingTag = isFirst ? 'h1' : 'h2'
 
-  useEffect(() => {
-    const eyebrow = eyebrowRef.current
-    const content = contentRef.current
-    if (!eyebrow || !content || prefersReducedMotion()) return
-    const items: [HTMLElement, number][] = [
-      [eyebrow, 0.1],
-      [content, 0.2],
-    ]
-    const props = 'y,transform,opacity,visibility'
-    // Hide at once so the blocks do not flash visible during the reference's 500 ms wait.
-    items.forEach(([el]) => gsap.set(el, { y: 40, autoAlpha: 0 }))
-    let ctx: ReturnType<typeof gsap.context> | undefined
-    const timer = window.setTimeout(() => {
-      ctx = gsap.context(() => {
-        items.forEach(([el, delay]) => {
-          gsap.to(el, {
-            y: 0,
-            autoAlpha: 1,
-            delay,
-            duration: 0.75,
-            ease: 'power4.out',
-            force3D: true,
-            clearProps: props,
-            scrollTrigger: { trigger: el, once: true },
-          })
-        })
-      })
-    }, 500)
-    return () => {
-      window.clearTimeout(timer)
-      ctx?.revert()
-      items.forEach(([el]) => gsap.set(el, { clearProps: props }))
-    }
-  }, [])
+  const sectionClass = `${c('section')} ${isFirst ? c('first') : ''}`
+  const innerClass = `${c('inner')} ${alignment === 'right' ? '' : c('stacked')} ${
+    alignment === 'center' ? c('alignCenter') : ''
+  }`
 
   return (
-    <section className={c('section')}>
-      <div className={c('inner')}>
-        <div ref={eyebrowRef} className={c('eyebrow')}>
-          <h2>{heading}</h2>
-        </div>
-        <div ref={contentRef} className={c('content')}>
-          <div className={c('text')}>
-            <p>
-              {paragraphs.map((paragraph, i) => (
-                <Fragment key={i}>
-                  {i > 0 && (
-                    <>
-                      <br />
-                      <br />
-                    </>
-                  )}
-                  {paragraph}
-                </Fragment>
-              ))}
-            </p>
-          </div>
-          <a href={ctaHref} className={c('cta')}>
-            {ctaLabel}
-          </a>
-        </div>
+    <section id={id} className={sectionClass}>
+      <div className={innerClass}>
+        <RevealIn motionDelay={delay} className={c('eyebrow')}>
+          {heading && <HeadingTag>{heading}</HeadingTag>}
+        </RevealIn>
+        <RevealIn motionDelay={delay + 100} className={c('content')}>
+          {text && (
+            <div className={c('text')}>
+              <p>{renderRich(text)}</p>
+            </div>
+          )}
+          {footer && (
+            <div className={c('footer')}>
+              <p>{renderRich(footer)}</p>
+            </div>
+          )}
+          {cta && (
+            <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
+              {cta.label}
+            </CtaAnchor>
+          )}
+        </RevealIn>
       </div>
     </section>
   )
 }
 
+/** Homepage "Mission" module (no props). */
 export function MissionText() {
-  return (
-    <TextModule
-      heading="Mission"
-      paragraphs={[
-        'Placeholder copy describes what the company is building here, so readers see the scope, scale, and the value it brings.',
-        'Placeholder statement for this section goes here. Readers need these placeholder lines to see what the company does each day.',
-      ]}
-      ctaLabel="Learn More"
-      ctaHref="#"
-    />
-  )
+  return <TextModule {...missionTextContent} />
 }
 
+/** Homepage "Supply Chain" module (no props). */
 export function SupplyChainText() {
-  return (
-    <TextModule
-      heading="Supply Chain"
-      paragraphs={[
-        'Placeholder text about the common materials used here, such as stone, glass and steel. The company is building a placeholder supply line.',
-      ]}
-      ctaLabel="Learn More"
-      ctaHref="#"
-    />
-  )
+  return <TextModule {...supplyChainTextContent} />
 }

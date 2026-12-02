@@ -1,47 +1,61 @@
-/* module-group (css/ef14c76.css) wrapping two module-mediaCard sections (css/d413274.css). */
+/* module-mediaCard (css/d413274.css). Inside MediaGroup, margin/padding/max-width are reset. */
 
-.group {
-  position: relative;
-  width: 100%;
-  padding: var(--gutter) var(--gutter);
-}
-
-.groupInner {
-  display: flex;
-  gap: var(--gutter);
-}
-
-/* .module-group-inner > .module: margin/padding reset, equal widths (is-equal). */
 .card {
   position: relative;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  scroll-margin-top: 100px;
+  margin-bottom: var(--margin-6xl);
+  padding: 0 var(--gutter);
 }
 
-.cardInner {
+/* Design-system Card (ghost, no padding) as module-mediaCard-inner. Doubled selectors beat the library's utilities. */
+.cardInner.cardInner {
   width: 100%;
+  max-width: var(--container-max-width);
   margin-left: auto;
   margin-right: auto;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
 }
 
-.media {
+/* Card content slot: holds only the optional caption. */
+.cardContent.cardContent:empty {
+  display: none;
+}
+
+.caption {
+  margin: 1em 0 0;
+  color: var(--color-grey2);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* Card media slot: rounded, clipped box. */
+.media.media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+/* .media wrapper: black behind the 0.8-opacity image; centres the CTA. */
+.mediaFill {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-large);
-  cursor: pointer;
+  background-color: var(--color-black);
 }
 
-/* .media wrapper: black behind the 0.8-opacity image. */
-.mediaFill {
-  display: block;
-  width: 100%;
-  background-color: var(--color-black);
+.mediaFill:not(.noCta) {
+  cursor: pointer;
 }
 
 .asset {
@@ -71,6 +85,10 @@
     );
 }
 
+.noCta .asset {
+  opacity: 1;
+}
+
 .cta {
   position: absolute;
   bottom: 50%;
@@ -79,39 +97,48 @@
   transform: translate(-50%, 50%);
 }
 
-.ctaIcon {
+.ctaIcon.ctaIcon {
   display: inline-flex;
+  height: auto;
   align-items: center;
   justify-content: center;
   gap: 1.7em;
+  margin: 0;
   padding: 4px 4px 4px 1.6em;
   border: none;
   border-radius: 100px;
   outline: none;
+  /* backdrop blur is set through the component's styles.root */
   background-color: var(--color-bg-blur-dark);
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
   color: var(--color-white);
   font-family: var(--site-font-primary);
   font-size: var(--size-body);
   font-weight: 400;
+  letter-spacing: normal;
   line-height: 1;
   text-decoration: none;
   text-wrap: nowrap;
   cursor: pointer;
   user-select: none;
   -webkit-appearance: none;
+  appearance: none;
   transition:
     background-color var(--duration-default),
     color var(--duration-default);
 }
 
-.ctaIcon:hover:active {
+.ctaIcon.ctaIcon:hover:active {
   transform: scale(0.985);
 }
 
-.iconWrapper {
+.ctaIcon.ctaIcon[disabled] {
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.iconWrapper.iconWrapper {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: 3.428em;
@@ -130,28 +157,19 @@
 
 @media (hover: hover) {
   /* The reference sets white on hover and then forces it back with !important: the pill stays dark. */
-  .ctaIcon:hover {
+  .ctaIcon.ctaIcon:hover {
     background-color: var(--color-bg-blur-dark);
     color: var(--color-white);
   }
 
-  .ctaIcon:hover .iconWrapper,
-  .media:hover .iconWrapper {
+  .ctaIcon.ctaIcon:hover .iconWrapper.iconWrapper,
+  .mediaFill:not(.noCta):hover .iconWrapper.iconWrapper {
     background-color: var(--color-white);
     color: var(--color-black);
   }
 
-  .media:hover .asset {
+  /* Card has no mediaHoverZoom yet, so the zoom stays a page-level rule on the media wrapper. */
+  .mediaFill:not(.noCta):hover .asset {
     transform: scale(1.033);
-  }
-}
-
-@media (max-width: 767px) {
-  .group {
-    padding: var(--gutter) var(--pwx);
-  }
-
-  .groupInner {
-    flex-direction: column;
   }
 }

@@ -1,9 +1,24 @@
 'use client'
 
+/**
+ * module-carousel: caption heading + swapping statement text on the left, an image carousel with a
+ * pill nav and sliding marker on the right (stacked below 768 px).
+ *
+ * Reference pages and variants:
+ * - home: heading, 2 items, nav shown. No other reference page uses module-carousel.
+ * The reference supports 2 or 3 items (3 starts on the middle one), an optional heading, a module
+ * text used when an item has none, and showNav; all are props here.
+ */
+
 import { useCallback, useEffect, useRef, useState } from 'react'
 
+import { Button, Carousel as DsCarousel, type CarouselSlide, Motion } from '@otesse/design-system'
+
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { REVEAL } from '@/components/site/MaterialsAccordionShared'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+
+import { homeCarousel } from '@/content/home/carousel'
 
 import styles from './Carousel.module.css'
 
@@ -15,95 +30,62 @@ const cx = (...names: (string | false)[]): string =>
     .map(c)
     .join(' ')
 
-type Item = { title: string; text: string; asset: string }
-
-const HEADING = 'Section name'
-
-const ITEMS: Item[] = [
-  {
-    title: 'Slide',
-    text: 'A short statement about the first product goes here in about twelve words.',
-    asset: 'Product photo portrait 4:5',
-  },
-  {
-    title: 'Detail',
-    text: 'A longer statement about the second product goes here, written to run for roughly twenty words—with a short clause at the end.',
-    asset: 'Product photo portrait 4:5',
-  },
-]
-
-/* The hidden "text-longer" block holds the longest item text so the column height never changes. */
-const LONGER_TEXT = ITEMS.reduce((a, b) => (b.text.length > a.length ? b.text : a), '')
-
-/* v-animate-in defaults (js/d66f3a0.js): from y 40, autoAlpha 0, 0.75s power4.out, once. */
-const ANIMATE_IN = {
-  y: 40,
-  duration: 0.75,
-  ease: 'power4.out',
-  force3D: true,
-  autoAlpha: 0,
-  clearProps: 'y,opacity,visibility',
+export type CarouselItem = {
+  /** Nav pill label (reference falls back to "Untitled"). */
+  title: string
+  /** Text shown while this item is active; falls back to the module text. */
+  text?: string
+  /** Placeholder label for the item's image. */
+  asset: string
 }
 
-/* fade-up: .25s leave, then .25s enter (mode out-in). */
+export type CarouselProps = {
+  /** Mono caption heading above the text. */
+  heading?: string
+  /** Fallback text for items without their own text. */
+  text?: string
+  items: CarouselItem[]
+  /** Pill nav with the sliding marker (reference carousel.showNav). Default true. */
+  showNav?: boolean
+  id?: string
+}
+
+/* fade-up text swap: .25s out, then .25s in (mode out-in). */
 const FADE_MS = 250
 
-type Phase = 'idle' | 'leave' | 'enterFrom' | 'enter'
+/* Image crossfade: the reference's 666 ms opacity transition, split into the library's out-then-in halves (seconds). */
+const IMAGE_FADE_S = 0.333
 
-export function Carousel() {
-  const headingRef = useRef<HTMLHeadingElement>(null)
-  const textRef = useRef<HTMLDivElement>(null)
+export function CarouselModule({ heading, text, items, showNav = true, id }: CarouselProps) {
   const markerRef = useRef<HTMLSpanElement>(null)
   const navItemRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   // 3 items start on the middle one in the reference; 2 items start on the first.
-  const [activeIndex, setActiveIndex] = useState(ITEMS.length === 3 ? 1 : 0)
+  const [activeIndex, setActiveIndex] = useState(items.length === 3 ? 1 : 0)
   const [shownIndex, setShownIndex] = useState(activeIndex)
-  const [phase, setPhase] = useState<Phase>('idle')
+  const [textVisible, setTextVisible] = useState(true)
+  const pendingIndex = useRef(activeIndex)
 
-  const swapTimer = useRef<number | undefined>(undefined)
-
-  /* Text swap: fade the old text up and out, then the new text up and in. */
+  /* Text swap: fade the old text out, then the new text in (design-system content-swap). */
   const goToIndex = (i: number) => {
     if (i === activeIndex) return
     setActiveIndex(i)
-    window.clearTimeout(swapTimer.current)
+    pendingIndex.current = i
     if (prefersReducedMotion()) {
       setShownIndex(i)
-      setPhase('idle')
       return
     }
-    setPhase('leave')
-    swapTimer.current = window.setTimeout(() => {
-      setShownIndex(i)
-      setPhase('enterFrom')
-    }, FADE_MS)
+    setTextVisible(false)
   }
-  const goToNext = () => goToIndex(activeIndex < ITEMS.length - 1 ? activeIndex + 1 : 0)
+  const goToNext = () => goToIndex(activeIndex < items.length - 1 ? activeIndex + 1 : 0)
 
-  useEffect(() => () => window.clearTimeout(swapTimer.current), [])
+  const onTextMotionComplete = (phase: 'enter' | 'exit') => {
+    if (phase !== 'exit') return
+    setShownIndex(pendingIndex.current)
+    setTextVisible(true)
+  }
 
-  /* Scroll-in for heading and text. */
-  useEffect(() => {
-    const heading = headingRef.current
-    const text = textRef.current
-    if (!heading || !text || prefersReducedMotion()) return
-
-    let ctx: ReturnType<typeof gsap.context> | undefined
-    const timer = window.setTimeout(() => {
-      ctx = gsap.context(() => {
-        gsap.from(heading, { ...ANIMATE_IN, scrollTrigger: { trigger: heading, once: true } })
-        gsap.from(text, { ...ANIMATE_IN, scrollTrigger: { trigger: text, once: true } })
-      })
-    }, 500)
-
-    return () => {
-      window.clearTimeout(timer)
-      ctx?.revert()
-    }
-  }, [])
-
-  /* Marker slides under the active nav item: x + width, 0.4s elastic.out(0.75, 1). */
+  /* DS gap: Tabs.pillIndicator — the nav pill's sliding marker stays GSAP: x + width, 0.4s elastic.out(0.75, 1). */
   const moveMarker = useCallback((index: number) => {
     const marker = markerRef.current
     const item = navItemRefs.current[index]
@@ -137,76 +119,92 @@ export function Carousel() {
     }
   }, [])
 
-  useEffect(() => {
-    if (phase === 'enterFrom') {
-      let raf2 = 0
-      const raf1 = window.requestAnimationFrame(() => {
-        raf2 = window.requestAnimationFrame(() => setPhase('enter'))
-      })
-      return () => {
-        window.cancelAnimationFrame(raf1)
-        window.cancelAnimationFrame(raf2)
-      }
-    }
-    if (phase === 'enter') {
-      const timer = window.setTimeout(() => setPhase('idle'), FADE_MS)
-      return () => window.clearTimeout(timer)
-    }
-    return undefined
-  }, [phase])
+  const activeText = items[shownIndex]?.text || text
+  /* The hidden "text-longer" block holds the longest item text so the column height never changes. */
+  const longerText =
+    items.reduce((a, b) => (b.text && b.text.length > a.length ? b.text : a), '') || text
 
-  const shownItem = ITEMS[shownIndex]
-  const textClass = cx(
-    (phase === 'leave' || phase === 'enter' || phase === 'enterFrom') && 'fadeActive',
-    phase === 'leave' && 'fadeLeaveTo',
-    phase === 'enterFrom' && 'fadeEnterFrom'
-  )
+  const slides: CarouselSlide[] = items.map((item, i) => ({ id: i, content: item.asset }))
 
   return (
-    <section className={c('section')}>
+    <section id={id} className={c('section')}>
       <div className={c('inner')}>
         <div className={c('content')}>
-          <h2 ref={headingRef} className={c('heading')}>
-            {HEADING}
-          </h2>
-          <div ref={textRef} className={c('text')}>
-            <p className={textClass || undefined}>{shownItem?.text}</p>
-            <div className={c('textLonger')} aria-hidden="true" tabIndex={-1}>
-              {LONGER_TEXT}
-            </div>
-          </div>
+          {heading && (
+            <Motion {...REVEAL} as="h2" className={c('heading')}>
+              {heading}
+            </Motion>
+          )}
+          {activeText && (
+            <Motion {...REVEAL} className={c('text')}>
+              <Motion
+                preset="content-swap"
+                show={textVisible}
+                motionDuration={FADE_MS}
+                onMotionComplete={onTextMotionComplete}
+                as="p"
+                className={c('swapText')}
+              >
+                {activeText}
+              </Motion>
+              {longerText && (
+                <div className={c('textLonger')} aria-hidden="true" tabIndex={-1}>
+                  {longerText}
+                </div>
+              )}
+            </Motion>
+          )}
         </div>
         <div className={c('carouselCol')}>
           <div className={c('carousel')}>
-            <div className={c('media')} onClick={goToNext}>
-              {ITEMS.map((item, i) => (
-                <div key={item.title} className={cx('item', activeIndex === i && 'itemActive')}>
-                  <AssetPlaceholder label={item.asset} className={c('asset')} />
+            <DsCarousel
+              items={slides}
+              index={activeIndex}
+              effect="fade"
+              transitionDuration={IMAGE_FADE_S}
+              navigation={false}
+              pagination={false}
+              swipeEnabled={false}
+              ariaLabel={heading ?? 'Carousel'}
+              onClick={goToNext}
+              onSlideChange={(i) => goToIndex(i)}
+              renderItem={(_slide, i) => (
+                <AssetPlaceholder label={items[i]?.asset ?? ''} className={c('asset')} />
+              )}
+              className={c('media')}
+              classNames={{ viewport: c('viewport'), track: c('track'), slide: c('slide') }}
+            />
+            {showNav && (
+              <div className={c('nav')}>
+                <div className={c('navInner')}>
+                  {items.map((item, i) => (
+                    <Button
+                      key={i}
+                      type="button"
+                      variant="ghost"
+                      focusRing="soft"
+                      ref={(el) => {
+                        navItemRefs.current[i] = el
+                      }}
+                      className={cx('navItem', activeIndex === i && 'navItemActive')}
+                      aria-pressed={activeIndex === i}
+                      onClick={() => goToIndex(i)}
+                    >
+                      {item.title || 'Untitled'}
+                    </Button>
+                  ))}
+                  <span ref={markerRef} className={c('marker')} aria-hidden="true" />
                 </div>
-              ))}
-            </div>
-            <div className={c('nav')}>
-              <div className={c('navInner')}>
-                {ITEMS.map((item, i) => (
-                  <button
-                    key={item.title}
-                    type="button"
-                    ref={(el) => {
-                      navItemRefs.current[i] = el
-                    }}
-                    className={cx('navItem', activeIndex === i && 'navItemActive')}
-                    aria-pressed={activeIndex === i}
-                    onClick={() => goToIndex(i)}
-                  >
-                    {item.title}
-                  </button>
-                ))}
-                <span ref={markerRef} className={c('marker')} aria-hidden="true" />
               </div>
-            </div>
+            )}
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+/** Homepage carousel (content/home/carousel.ts). */
+export function Carousel() {
+  return <CarouselModule {...homeCarousel} />
 }

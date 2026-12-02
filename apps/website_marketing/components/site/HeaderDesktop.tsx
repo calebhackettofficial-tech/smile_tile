@@ -5,7 +5,8 @@ import type { CSSProperties, MouseEvent as ReactMouseEvent } from 'react'
 import { Flip } from 'gsap/Flip'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
-import Link from 'next/link'
+import { Link } from '@otesse/design-system'
+import NextLink from 'next/link'
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -35,6 +36,9 @@ export function scrollToTop(event: ReactMouseEvent<HTMLAnchorElement>, duration:
  * big logo top left, floating dark pill nav top right, one shared submenu panel that drops
  * under the pill on hover, and a GSAP Flip that brings a small logo into the pill once the
  * page scrolls past one viewport height.
+ *
+ * Library components: Link (logo links and the pill CTAs). The nav itself (shared submenu panel, Flip on
+ * scroll) stays hand-built until the library Navbar has it.
  */
 export function HeaderDesktop() {
   const navRef = useRef<HTMLElement>(null)
@@ -160,12 +164,16 @@ export function HeaderDesktop() {
         <Link
           href="/"
           aria-label="Home"
+          color="inherit"
+          underline="never"
+          linkComponent={NextLink}
           className={styles.mainLogo}
           data-scrolled={scrolled}
           onClick={onLogoClick}
         >
           <AssetPlaceholder label="Logo" className={styles.mainLogoAsset} />
         </Link>
+        {/* DS gap: Navbar.submenuMode/collapseOnScroll */}
         <nav ref={navRef} className={styles.nav}>
           <div
             className={styles.navInner}
@@ -173,7 +181,15 @@ export function HeaderDesktop() {
             onMouseEnter={() => setNavHover(true)}
             onMouseLeave={() => setNavHover(false)}
           >
-            <Link href="/" aria-label="Home" className={styles.navLogo} onClick={onLogoClick}>
+            <Link
+              href="/"
+              aria-label="Home"
+              color="inherit"
+              underline="never"
+              linkComponent={NextLink}
+              className={styles.navLogo}
+              onClick={onLogoClick}
+            >
               <AssetPlaceholder label="" className={styles.navLogoAsset} />
             </Link>
             {NAV_ITEMS.map((item, index) => (
@@ -213,13 +229,16 @@ export function HeaderDesktop() {
             >
               <div ref={ctasRowRef} className={styles.ctasRow}>
                 {NAV_CTAS.map((cta, index) => (
-                  <a
+                  <Link
                     key={cta.label}
                     href={cta.href}
+                    variant="pill"
+                    color="inherit"
+                    linkComponent={NextLink}
                     className={`${styles.cta} ${styles.submenuCta} ${index === 0 ? styles.ctaWhite : styles.ctaBlackfade}`}
                   >
-                    <div className={styles.ctaText}>{cta.label}</div>
-                  </a>
+                    <span className={styles.ctaText}>{cta.label}</span>
+                  </Link>
                 ))}
               </div>
             </div>

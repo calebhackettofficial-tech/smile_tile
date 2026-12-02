@@ -5,6 +5,8 @@
  * the reference draws after target=_blank links.
  */
 
+import { CITY_SLUGS, routes, SERVICE_SLUGS } from '@/lib/routes'
+
 export type NavLink = {
   label: string
   href: string
@@ -22,35 +24,35 @@ export type NavFooterSection = {
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    label: 'Products',
-    href: '#',
+    label: 'Services',
+    href: routes.services,
     submenu: [
-      { label: 'Overview', href: '#' },
-      { label: 'Ranges', href: '#' },
-      { label: 'Samples', href: '#' },
+      { label: 'Service_One', href: routes.service(SERVICE_SLUGS.serviceOne) },
+      { label: 'Service_Two', href: routes.service(SERVICE_SLUGS.serviceTwo) },
+      { label: 'All Services', href: routes.services },
     ],
   },
   {
-    label: 'Installation',
-    href: '#',
+    label: 'Locations',
+    href: routes.locations,
     submenu: [
-      { label: 'Overview', href: '#' },
-      { label: 'Site_One', href: '#' },
-      { label: 'Site_Two', href: '#' },
+      { label: 'Overview', href: routes.locations },
+      { label: 'City_One', href: routes.location(CITY_SLUGS.cityOne) },
+      { label: 'City_Two', href: routes.location(CITY_SLUGS.cityTwo) },
     ],
   },
   {
     label: 'Company',
-    href: '#',
+    href: routes.about,
     submenu: [
-      { label: 'HQ_City', href: '#' },
-      { label: 'Team', href: '#' },
-      { label: 'Articles', href: '#' },
-      { label: 'Press', href: '#' },
+      { label: 'About', href: routes.about },
+      { label: 'Team', href: `${routes.about}#team` },
+      { label: 'Articles', href: routes.blog },
+      { label: 'Partners', href: routes.partners },
     ],
   },
   {
-    label: 'Partners',
+    label: 'Investors',
     href: '#',
     external: true,
     submenu: [
@@ -65,23 +67,23 @@ export const NAV_ITEMS: NavItem[] = [
 /** First CTA is the light one (white / grey3), second the dark one (blackfade / grey1). */
 export const NAV_CTAS: NavLink[] = [
   { label: 'Get in Touch', href: '#' },
-  { label: 'Careers', href: '#' },
+  { label: 'Careers', href: routes.careers },
 ]
 
 export const NAV_FOOTER: NavFooterSection[] = [
   {
     title: 'Brand',
     links: [
-      { label: 'Home', href: '#' },
-      { label: 'Products', href: '#' },
-      { label: 'Installation', href: '#' },
-      { label: 'Company', href: '#' },
+      { label: 'Home', href: routes.home },
+      { label: 'Services', href: routes.services },
+      { label: 'Locations', href: routes.locations },
+      { label: 'Company', href: routes.about },
     ],
   },
   {
     title: 'Partners',
     links: [
-      { label: 'Articles', href: '#' },
+      { label: 'Articles', href: routes.blog },
       { label: 'News', href: '#', external: true },
       { label: 'Governance', href: '#', external: true },
       { label: 'Contact', href: '#', external: true },
@@ -99,9 +101,9 @@ export const NAV_FOOTER: NavFooterSection[] = [
   {
     title: 'Resources',
     links: [
-      { label: 'Terms of Use', href: '#' },
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Cookies', href: '#' },
+      { label: 'Terms of Use', href: routes.terms },
+      { label: 'Privacy Policy', href: routes.privacy },
+      { label: 'Cookies', href: routes.cookies },
     ],
   },
 ]

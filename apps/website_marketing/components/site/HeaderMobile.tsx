@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MouseEvent as ReactMouseEvent } from 'react'
 
-import Link from 'next/link'
+import { Button, Link } from '@otesse/design-system'
+import NextLink from 'next/link'
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
@@ -25,6 +26,9 @@ const ENTRIES: MobileEntry[] = [
  * Mobile and tablet header (reference component HeaderMobile, js/d66f3a0.js module 502):
  * logo + "Menu" toggle; the toggle drops a full-screen black menu (max-height 0 -> viewport,
  * items fade down in a stagger), with accordion submenus behind chevrons.
+ *
+ * Library components: Link (logo and pill CTAs), Button (menu toggle and submenu chevrons). The top-drop menu
+ * panel and its item stagger stay hand-built until the library MobileMenu has them.
  */
 export function HeaderMobile() {
   const navRef = useRef<HTMLElement>(null)
@@ -156,6 +160,9 @@ export function HeaderMobile() {
         <Link
           href="/"
           aria-label="Home"
+          color="inherit"
+          underline="never"
+          linkComponent={NextLink}
           className={styles.mobileLogo}
           data-scrolled={scrolled}
           data-open={isOpen}
@@ -163,9 +170,11 @@ export function HeaderMobile() {
         >
           <AssetPlaceholder label="Logo" className={styles.mobileLogoAsset} />
         </Link>
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          focusRing="soft"
           className={styles.toggle}
+          styleOverrides={{ height: 'auto' }}
           aria-expanded={isOpen}
           onClick={() => setOpen((open) => !open)}
         >
@@ -192,9 +201,10 @@ export function HeaderMobile() {
             </svg>
           </span>
           <span>Menu</span>
-        </button>
+        </Button>
       </div>
 
+      {/* DS gap: MobileMenu.position='top'/itemStagger */}
       <nav ref={navRef} className={styles.mNav}>
         <div ref={innerRef} className={styles.mNavInner}>
           <ul ref={listRef} className={styles.mNavList}>
@@ -205,12 +215,15 @@ export function HeaderMobile() {
                     key={`cta-${entry.cta.label}`}
                     className={`${styles.mNavItem} ${styles.mNavItemCta}`}
                   >
-                    <a
+                    <Link
                       href={entry.cta.href}
+                      variant="pill"
+                      color="inherit"
+                      linkComponent={NextLink}
                       className={`${styles.cta} ${styles.mCta} ${entry.ctaIndex === 0 ? styles.mCtaGrey3 : styles.mCtaGrey1}`}
                     >
-                      <div className={styles.ctaText}>{entry.cta.label}</div>
-                    </a>
+                      <span className={styles.ctaText}>{entry.cta.label}</span>
+                    </Link>
                   </li>
                 )
               }
@@ -227,9 +240,14 @@ export function HeaderMobile() {
                     </div>
                   </a>
                   {hasSubmenu ? (
-                    <span
-                      aria-hidden="true"
+                    <Button
+                      variant="ghost"
+                      iconOnly
+                      focusRing="soft"
                       className={styles.mArrow}
+                      styleOverrides={{ height: 'auto' }}
+                      aria-label={item.label}
+                      aria-expanded={open}
                       onClick={() => toggleSubmenu(index)}
                     >
                       <svg
@@ -246,7 +264,7 @@ export function HeaderMobile() {
                           strokeLinecap="square"
                         />
                       </svg>
-                    </span>
+                    </Button>
                   ) : null}
                   {hasSubmenu ? (
                     <div

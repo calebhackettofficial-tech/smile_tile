@@ -1,0 +1,144 @@
+/* module-mediaFormFactor (css/8162ee3.css). Inside MediaGroup, margin/padding/max-width are reset. */
+
+.section {
+  position: relative;
+  width: 100%;
+  margin-bottom: var(--margin-6xl);
+  padding: 0 var(--gutter);
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Design-system Card (ghost) as the square panel. Doubled selectors beat the library's utilities. */
+.media.media {
+  position: relative;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+@media (max-width: 1179.98px) {
+  .media.media {
+    aspect-ratio: 0.6;
+  }
+}
+
+.isLight.isLight {
+  background-color: var(--color-white-off);
+  color: var(--color-black);
+}
+
+.isDark.isDark {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  outline: 1px solid var(--color-grey1);
+}
+
+/* Card media slot: fills the panel; the product image is pinned to its bottom. */
+.mediaBox.mediaBox {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* img: absolute, bottom-anchored, full width, natural height (object-position bottom center). */
+.asset {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+
+.content.content {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--margin-3xl);
+  width: 100%;
+  padding: 0 var(--margin-xl);
+  text-align: center;
+}
+
+/* Card header/title slots: no styling of their own. */
+.header.header,
+.title.title {
+  color: inherit;
+  font: inherit;
+}
+
+/* Card body: specs line and text, spaced like the content column. */
+.body.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--margin-3xl);
+}
+
+.headingRow {
+  display: flex;
+  align-items: center;
+  gap: var(--gutter);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--size-heading-md);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.headingTag.headingTag {
+  min-height: 0;
+  padding: 0.5em 0.5em 0.4em;
+  border: 1px solid;
+  border-color: currentColor;
+  border-radius: 50px;
+  background-color: transparent;
+  color: inherit;
+  font-family: var(--site-font-primary);
+  font-size: var(--size-heading-xs);
+  font-weight: 400;
+  letter-spacing: normal;
+  line-height: 1;
+}
+
+.specs {
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.text {
+  max-width: 23em;
+  font-size: var(--size-body-md);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+}
+
+.text p {
+  margin: 0;
+}

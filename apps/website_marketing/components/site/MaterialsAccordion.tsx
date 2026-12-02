@@ -1,153 +1,65 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode, TransitionEvent } from 'react'
+/**
+ * module-materialsAccordion: a square media box (one asset per item, the active one faded in) beside
+ * a caption heading and a list of dropdowns. Opening a dropdown closes the others and shows its media.
+ * An off-white background shrinks and rounds as the module scrolls out (>= 1081px).
+ *
+ * Reference pages and variants (same layout on both; only content differs):
+ * - home: short caption heading ("TECHNOLOGY"), 8 items, titles with subscripts.
+ * - technology: anchor id "design", sentence-long heading, 7 items with longer descriptions.
+ * The reference's optional per-item title tag (a pill after the title) is supported through `tag`.
+ * A FactoryAsset placed directly after this module gets the reference's 120px top margin
+ * (FactoryAsset.module.css, via data-module).
+ */
+
+import { useEffect, useRef, useState } from 'react'
+
+import { Accordion, type AccordionItem, Motion, Tag } from '@otesse/design-system'
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
-import { gsap, prefersReducedMotion, ScrollTrigger } from '@/lib/gsap'
+import {
+  type AccordionTitle,
+  DROPDOWN_EASE,
+  DROPDOWN_MS,
+  DropdownToggle,
+  nl2br,
+  REVEAL,
+  refreshScrollTriggers,
+  renderAccordionTitle,
+} from '@/components/site/MaterialsAccordionShared'
+import { materialsContent } from '@/content/home/materials'
+import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
 import styles from './MaterialsAccordion.module.css'
 
 const c = (name: string): string => styles[name] ?? ''
 
-type Layer = { title: ReactNode; description: string }
-
-/* Eight layers, as in the reference. Titles keep the subscript structure of the originals. */
-const LAYERS: Layer[] = [
-  {
-    title: 'Layer One',
-    description: 'Short layer description goes here in about twelve words of text',
-  },
-  {
-    title: (
-      <>
-        Ab<sub>X</sub>Cd<sub>Y</sub> Layer
-      </>
-    ),
-    description: 'Short layer description goes here explaining what this layer does for the panel',
-  },
-  {
-    title: (
-      <>
-        Ef<sub>X</sub>Gh<sub>Y</sub>
-      </>
-    ),
-    description: 'Short layer description goes here explaining what this layer does for the cell',
-  },
-  {
-    title: 'Layer Four',
-    description:
-      'A short layer description goes here to explain what this layer is used for in practice',
-  },
-  {
-    title: 'Layer Five',
-    description:
-      'Longer layer description goes here with a little more detail about the material. A second sentence adds more detail.',
-  },
-  {
-    title: 'Layer Six',
-    description:
-      'Short layer description goes here explaining what this layer does for the electrons',
-  },
-  {
-    title: 'Layer Seven',
-    description: 'Short layer description goes here explaining what this layer collects',
-  },
-  { title: 'Layer Eight', description: 'Short layer description goes here with about ten words' },
-]
-
-/* v-animate-in defaults (js/d66f3a0.js, directive "animate-in"): from y 40, autoAlpha 0, 0.75s power4.out, once. */
-const ANIMATE_IN = {
-  y: 40,
-  duration: 0.75,
-  ease: 'power4.out',
-  force3D: true,
-  autoAlpha: 0,
-  clearProps: 'y,opacity,visibility',
+export type MaterialsAccordionItem = {
+  title: AccordionTitle
+  /** Optional pill after the title (reference "title-tag"). */
+  tag?: string
+  /** Mono caption shown when open. `\n` becomes a line break. */
+  description: string
+  /** Placeholder label for this item's 1:1 visual. */
+  mediaLabel?: string
 }
 
-/* ModulePartsDropdown (js/e244216.js): clicks use 0.5s, the start-open item opens with 0s. */
-const TOGGLE_MS = 500
-
-function IconPlus() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={c('iconPlus')}
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M13 5V4H11V5V11H5H4V13H5H11V19V20H13V19V13H19H20V11H19H13V5ZM13 11V13H11V11H13Z"
-        fill="currentColor"
-      />
-    </svg>
-  )
+export type MaterialsAccordionProps = {
+  /** Anchor id on the section (technology uses "design"). */
+  id?: string
+  /** Caption heading above the dropdowns. Omit to hide. `\n` becomes a line break. */
+  heading?: string
+  items: readonly MaterialsAccordionItem[]
 }
 
-function IconMinus() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      className={c('iconMinus')}
-    >
-      <path d="M11 11V13H4V11H11ZM20 13H13V11H20V13Z" fill="currentColor" />
-    </svg>
-  )
-}
-
-export function MaterialsAccordion() {
+export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccordionProps) {
   const bgRef = useRef<HTMLDivElement>(null)
-  const headingRef = useRef<HTMLDivElement>(null)
-  const dropdownRefs = useRef<(HTMLDivElement | null)[]>([])
-  const innerRefs = useRef<(HTMLDivElement | null)[]>([])
-
-  // Media shown in the visual. Changes only when a dropdown opens (reference: setActiveIndex on "open").
+  // Opening a dropdown selects its media; closing keeps the current one (reference setActiveIndex on "open").
   const [activeIndex, setActiveIndex] = useState(0)
-  // Every dropdown keeps its own open flag; opening one closes the others.
-  const [openStates, setOpenStates] = useState<boolean[]>(() => LAYERS.map((_, i) => i === 0))
-  // Start-open item opens with 0 ms, every click uses 500 ms.
-  const [durationMs, setDurationMs] = useState(0)
-  const [innerHeights, setInnerHeights] = useState<number[]>(() => LAYERS.map(() => 0))
-
-  const measure = useCallback(() => {
-    setInnerHeights(innerRefs.current.map((el) => el?.scrollHeight ?? 0))
-  }, [])
-
-  useEffect(() => {
-    measure()
-    window.addEventListener('resize', measure)
-    return () => window.removeEventListener('resize', measure)
-  }, [measure])
-
-  const toggle = (index: number) => {
-    setDurationMs(TOGGLE_MS)
-    const willOpen = !openStates[index]
-    if (willOpen) {
-      setOpenStates(LAYERS.map((_, i) => i === index))
-      setActiveIndex(index)
-    } else {
-      setOpenStates((prev) => prev.map((open, i) => (i === index ? false : open)))
-    }
-  }
-
-  const onTransitionEnd = (event: TransitionEvent<HTMLDivElement>) => {
-    if (event.propertyName === 'max-height' && event.target === event.currentTarget) {
-      window.setTimeout(() => ScrollTrigger.refresh(), 10)
-    }
-  }
 
   // Background shrink + round on scroll out (js/5a7f5bc.js, initRadiusSt): >= 1081px only, scrubbed.
+  // GSAP stays for this scroll-scrubbed moment: the library has no scrub preset for it.
   useEffect(() => {
     const bg = bgRef.current
     if (!bg || prefersReducedMotion()) return
@@ -167,102 +79,107 @@ export function MaterialsAccordion() {
     return () => mm.revert()
   }, [])
 
-  // v-animate-in on the heading and on each dropdown, created 500 ms after mount like the reference directive.
-  useEffect(() => {
-    const heading = headingRef.current
-    if (!heading || prefersReducedMotion()) return
-    let ctx: ReturnType<typeof gsap.context> | undefined
-    const timer = window.setTimeout(() => {
-      ctx = gsap.context(() => {
-        const targets = [
-          heading,
-          ...dropdownRefs.current.filter((el): el is HTMLDivElement => el !== null),
-        ]
-        targets.forEach((el) => {
-          gsap.from(el, { ...ANIMATE_IN, scrollTrigger: { trigger: el, once: true } })
-        })
-      })
-    }, 500)
-    return () => {
-      window.clearTimeout(timer)
-      ctx?.revert()
-    }
-  }, [])
+  if (items.length === 0) return null
+
+  const accordionItems: AccordionItem[] = items.map((item, index) => ({
+    id: String(index),
+    title: (
+      <span className={c('title')}>
+        <span>{renderAccordionTitle(item.title)}</span>
+        {item.tag ? (
+          <Tag variant="outlined" size="sm" className={c('titleTag')}>
+            {item.tag}
+          </Tag>
+        ) : null}
+      </span>
+    ),
+    content: (
+      <Motion
+        preset="fade-down"
+        motionDistance={20}
+        motionDuration={666}
+        motionEasing={DROPDOWN_EASE}
+        className={c('bodyInner')}
+      >
+        <p>{nl2br(item.description)}</p>
+      </Motion>
+    ),
+  }))
 
   return (
-    <section className={c('section')}>
+    <section id={id} data-module="materialsAccordion" className={c('section')}>
       <div ref={bgRef} className={c('bg')} />
       <div className={c('inner')}>
         <div className={c('media')}>
-          {LAYERS.map((_, index) => (
-            <AssetPlaceholder
+          {items.map((item, index) => (
+            <Motion
               key={index}
-              label={`Layer ${index + 1} visual 1:1`}
+              preset="crossfade"
+              show={activeIndex === index}
+              motionKeepMounted
+              motionDuration={250}
               className={`${c('mediaItem')} ${activeIndex === index ? c('isActive') : ''}`}
-              style={{ position: 'absolute' }}
-            />
+            >
+              <AssetPlaceholder
+                label={item.mediaLabel ?? `Item ${index + 1} visual 1:1`}
+                className={c('mediaAsset')}
+              />
+            </Motion>
           ))}
         </div>
         <div className={c('content')}>
           <div className={c('accordions')}>
-            <div ref={headingRef} className={c('heading')}>
-              <h2>Section</h2>
-            </div>
-            {LAYERS.map((layer, index) => {
-              const isOpen = openStates[index] ?? false
-              const bodyStyle = {
-                '--inner-height': `${innerHeights[index] ?? 0}px`,
-                '--dropdown-duration': `${durationMs}ms`,
-              } as CSSProperties
-              return (
-                <div
-                  key={index}
-                  ref={(el) => {
-                    dropdownRefs.current[index] = el
-                  }}
-                  className={`${c('dropdown')} ${isOpen ? c('isOpen') : ''}`}
-                >
-                  <header className={c('header')} onClick={() => toggle(index)}>
-                    <div className={c('title')}>
-                      <span>{layer.title}</span>
-                    </div>
-                    <div
-                      role="button"
-                      tabIndex={0}
-                      aria-label="Toggle dropdown"
-                      aria-expanded={isOpen}
-                      className={`${c('toggle')} ${isOpen ? c('isOpen') : ''}`}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault()
-                          toggle(index)
-                        }
-                      }}
-                    >
-                      <IconPlus />
-                      <IconMinus />
-                    </div>
-                  </header>
-                  <div
-                    className={`${c('body')} ${isOpen ? c('isOpen') : ''}`}
-                    style={bodyStyle}
-                    onTransitionEnd={onTransitionEnd}
-                  >
-                    <div
-                      ref={(el) => {
-                        innerRefs.current[index] = el
-                      }}
-                      className={c('bodyInner')}
-                    >
-                      <p>{layer.description}</p>
-                    </div>
-                  </div>
-                </div>
-              )
-            })}
+            {heading ? (
+              <Motion {...REVEAL} className={c('heading')}>
+                <h2>{nl2br(heading)}</h2>
+              </Motion>
+            ) : null}
+            {/* DS gap: Accordion.itemMotion (no per-item reveal), so the list reveals as one block */}
+            <Motion {...REVEAL}>
+              <Accordion
+                items={accordionItems}
+                mode="single"
+                collapsible
+                defaultOpen={['0']}
+                variant="divided"
+                hoverHighlight={false}
+                motionDuration={DROPDOWN_MS}
+                motionEasing={DROPDOWN_EASE}
+                onChange={(_open, payload) => {
+                  if (payload?.action === 'open') setActiveIndex(Number(payload.itemId))
+                  refreshScrollTriggers(DROPDOWN_MS)
+                }}
+                renderIcon={({ isOpen }) => (
+                  <DropdownToggle
+                    isOpen={isOpen}
+                    classNames={{
+                      root: c('toggle'),
+                      open: c('isOpen'),
+                      plus: c('iconPlus'),
+                      minus: c('iconMinus'),
+                    }}
+                  />
+                )}
+                classNames={{
+                  root: c('list'),
+                  item: c('dropdown'),
+                  trigger: c('header'),
+                  label: c('label'),
+                  title: c('titleSlot'),
+                  icon: c('iconSlot'),
+                  panel: c('body'),
+                  content: c('bodyContent'),
+                }}
+              />
+            </Motion>
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+/** Homepage materials accordion with the homepage content. */
+export function MaterialsAccordion() {
+  return <MaterialsAccordionModule {...materialsContent} />
 }

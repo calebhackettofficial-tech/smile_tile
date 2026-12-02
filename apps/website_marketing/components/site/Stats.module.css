@@ -77,7 +77,16 @@
   margin: 0;
 }
 
+/* Outlined pill: the design-system Link `pill`, tokens as rgb channel lists (the library wraps them in rgb()). */
 .cta {
+  --link-pill-bg: 0 0 0 / 0;
+  --link-pill-hover-bg: 191 184 181;
+  --link-pill-padding-x: 1.6em;
+  --link-pill-padding-y: 1.25em;
+  --link-pill-radius: var(--radius-button);
+  --link-pill-font-size: var(--size-body);
+  --link-pill-font-weight: 400;
+  --link-pill-font-family: var(--site-font-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -85,21 +94,23 @@
   padding: 1.25em 1.6em;
   border: 1px solid var(--color-grey3);
   border-radius: var(--radius-button);
+  outline: none;
   background-color: transparent;
-  color: currentColor;
+  color: inherit;
   font-family: var(--site-font-primary);
   font-size: var(--size-body);
   font-weight: 400;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  outline: none;
   user-select: none;
-  -webkit-appearance: none;
-  appearance: none;
   transition:
     background-color var(--duration-default),
     color var(--duration-default);
+}
+
+.cta:hover {
+  color: inherit;
 }
 
 .cta:hover:active {

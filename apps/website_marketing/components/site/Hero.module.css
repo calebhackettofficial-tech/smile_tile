@@ -31,11 +31,15 @@
   pointer-events: none;
 }
 
-/* The reference video is 1920x1080 at width 100%, height auto, min-height 100vh (first module). */
+/* The reference media is width 100%, height auto (aspect ratio set inline from the mediaAspect prop). */
 .bgMedia {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+}
+
+/* First module ([data-module-index="0"]): at least the viewport height at every width. */
+.bgMediaFirst {
   min-height: 100vh;
   min-height: 100svh;
 }
@@ -63,6 +67,15 @@
   padding-bottom: var(--margin-5xl);
 }
 
+.noCorner {
+  padding-bottom: var(--margin-6xl);
+}
+
+/* :not([data-module-index="0"]):not(.no-corner) */
+.contentLaterWithCorner {
+  padding-bottom: var(--margin-3xl);
+}
+
 .left {
   display: flex;
   flex-direction: column;
@@ -81,10 +94,30 @@
   text-wrap: balance;
 }
 
+.headline strong {
+  color: var(--color-grey3);
+  font-weight: inherit;
+}
+
+/*
+ * Blurred dark pill: the design-system Link `pill` (tokens below) or, for "scroll-next", the
+ * design-system Button. The tokens are rgb channel lists because the library wraps them in rgb().
+ */
 .cta {
+  --link-pill-bg: 23 23 23 / 0.5;
+  --link-pill-fg: 255 255 255;
+  --link-pill-hover-bg: 255 255 255;
+  --link-pill-hover-fg: 15 14 18;
+  --link-pill-padding-x: 1.6em;
+  --link-pill-padding-y: 1.25em;
+  --link-pill-radius: var(--radius-button);
+  --link-pill-font-size: var(--size-body);
+  --link-pill-font-weight: 400;
+  --link-pill-font-family: var(--site-font-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: auto;
   padding: 1.25em 1.6em;
   border: none;
   border-radius: var(--radius-button);
@@ -98,6 +131,7 @@
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1;
+  text-decoration: none;
   cursor: pointer;
   user-select: none;
   -webkit-appearance: none;
@@ -117,10 +151,9 @@
   justify-content: flex-end;
 }
 
+/* The link surface around the design-system Card. */
 .corner {
-  display: flex;
-  align-items: center;
-  gap: var(--margin-xl);
+  display: block;
   margin: 0;
   padding: var(--gutter) var(--gutter) var(--gutter) var(--margin-lg);
   border: none;
@@ -134,15 +167,25 @@
   text-align: initial;
   text-decoration: none;
   cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .corner:hover:active {
   transform: scale(0.99);
 }
 
-.cornerContent {
+/* Card root (ghost, no padding, media on the right). */
+.cornerCard {
+  display: flex;
+  align-items: center;
+  gap: var(--margin-xl);
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.cornerContent,
+.cornerHeader {
   display: flex;
   flex-direction: column;
   gap: var(--gutter);
@@ -153,6 +196,7 @@
   display: flex;
   align-items: baseline;
   margin: 0;
+  color: inherit;
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
   font-weight: 400;
@@ -173,9 +217,15 @@
   background-color: currentColor;
 }
 
+.cornerHeadingText {
+  margin: 0;
+  font: inherit;
+}
+
 .cornerText {
   max-width: 14em;
   margin: 0;
+  color: inherit;
   font-size: var(--size-body);
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -184,7 +234,9 @@
 
 .cornerMedia {
   display: block;
+  flex-shrink: 0;
   width: 100px;
+  height: auto;
 }
 
 .cornerMediaFrame {
@@ -226,6 +278,7 @@
     color: var(--color-black);
   }
 
+  /* DS gap: Card.mediaHoverZoom */
   .corner:hover .cornerMediaAsset {
     transform: scale(1.1);
   }
@@ -234,6 +287,7 @@
 @media (max-width: 1179.98px) {
   .bgMedia {
     min-height: 60vh;
+    min-height: 60svh;
   }
 
   /* The first-module rule (min-height 100vh) wins over the tablet 60vh in the reference. */
@@ -264,6 +318,11 @@
     padding-bottom: 15px;
   }
 
+  .noCorner,
+  .contentLaterWithCorner {
+    padding-bottom: var(--margin-3xl);
+  }
+
   .left {
     gap: var(--margin-xl);
     width: 100%;
@@ -282,8 +341,15 @@
     width: 100%;
   }
 
-  .corner {
-    justify-content: space-between;
+  .right > * {
     width: 100%;
+  }
+
+  .corner {
+    width: 100%;
+  }
+
+  .cornerCard {
+    justify-content: space-between;
   }
 }

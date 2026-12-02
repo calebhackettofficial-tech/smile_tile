@@ -1,0 +1,299 @@
+/*
+ * Reference: css/ec5fd44.css (.module-factoryAsset), plus the sibling margins from css/386efeb.css and
+ * css/7ed9559.css. 1rem = 10px. Breakpoints: tablet <= 1179.98px, mobile <= 767px.
+ */
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--gutter);
+}
+
+/* .module-materialsAccordion + .module-factoryAsset / .module-mediaAccordion + .module-factoryAsset */
+:global([data-module='materialsAccordion']) + .section,
+:global([data-module='mediaAccordion']) + .section {
+  margin-top: var(--margin-6xl);
+}
+
+@media (max-width: 1179.98px) {
+  :global([data-module='mediaAccordion']) + .section {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  :global([data-module='materialsAccordion']) + .section {
+    margin-top: 0;
+  }
+}
+
+.inner {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+/* Design-system Link wrapping the card when it links to a location page. Doubled selectors beat the
+   library's utilities. */
+.link.link {
+  display: block;
+  width: 100%;
+  gap: 0;
+  border-radius: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Design-system Card (ghost): the photo is its media slot; headline and tiles sit over it. */
+.card.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.cardContent.cardContent,
+.cardBody.cardBody,
+.tileContent.tileContent,
+.tileBody.tileBody {
+  display: contents;
+}
+
+.media.media {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+}
+
+.mediaAsset {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.83;
+  transition: transform var(--duration-longer)
+    linear(
+      0,
+      0.1641 3.52%,
+      0.311 7.18%,
+      0.4413 10.99%,
+      0.5553 14.96%,
+      0.6539 19.12%,
+      0.738 23.5%,
+      0.8086 28.15%,
+      0.8662 33.12%,
+      0.9078 37.92%,
+      0.9405 43.12%,
+      0.965 48.84%,
+      0.9821 55.28%,
+      0.992 61.97%,
+      0.9976 70.09%,
+      1
+    );
+}
+
+/* Card has no mediaHoverZoom yet, so the zoom stays a page-level rule on the media. */
+@media (hover: hover) {
+  .link.link:hover .mediaAsset {
+    transform: scale(1.033);
+  }
+}
+
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: calc(var(--margin-6xl) - var(--gutter));
+  color: var(--color-white);
+}
+
+.headline {
+  font-size: var(--size-heading-xl);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+.modules {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--gutter);
+  height: 100%;
+  padding: var(--gutter);
+}
+
+.module.module {
+  position: relative;
+  display: block;
+  border: 0;
+  height: calc(50% - var(--gutter-half));
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: calc(var(--radius-large) - var(--gutter));
+  background-color: var(--color-bg-blur-dark);
+  color: var(--color-white);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+}
+
+.caption {
+  position: relative;
+  z-index: 10;
+}
+
+.caption > p {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.caption > p::before {
+  content: '';
+  display: block;
+  flex-shrink: 0;
+  width: 0.6667em;
+  height: 0.6667em;
+  margin-top: -0.05em;
+  margin-right: 0.6667em;
+  background-color: currentColor;
+}
+
+.isMap .caption {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+}
+
+/* Stands in for the reference's Google map (.vue-map-container, map scaled 1.1). */
+.map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.module.isStats {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px 40px 54px;
+}
+
+.isStats .caption > p::before {
+  animation: pulseOpacity 2s infinite;
+}
+
+@keyframes pulseOpacity {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.33;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.statsItem {
+  display: block;
+}
+
+.statsValue {
+  font-size: max(28px, min(3vw, 70px));
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-wrap: pretty;
+  transform-origin: center;
+}
+
+.statsCaption {
+  margin-top: 0.4em;
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  line-height: var(--line-height);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .isStats .caption > p::before {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .mediaAsset {
+    aspect-ratio: 0.475;
+  }
+
+  .content {
+    align-items: flex-start;
+    padding: 40px;
+  }
+
+  .headline {
+    font-size: var(--size-heading-lg);
+  }
+
+  .modules {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .module.module {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.87;
+  }
+
+  .isMap .caption {
+    top: 24px;
+    left: 24px;
+  }
+
+  .module.isStats {
+    padding: 24px;
+  }
+
+  .statsItem:not(:first-child) {
+    display: none;
+  }
+}

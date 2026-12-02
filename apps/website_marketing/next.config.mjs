@@ -7,6 +7,7 @@ const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 const config = {
   reactStrictMode: true,
   poweredByHeader: false,
+  trailingSlash: false,
   outputFileTracingRoot: workspaceRoot,
   turbopack: { root: workspaceRoot },
   images: { formats: ['image/avif', 'image/webp'] },

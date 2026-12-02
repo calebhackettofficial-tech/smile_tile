@@ -1,73 +1,95 @@
 'use client'
 
+/**
+ * module-hero (css/abef17b.css, js/53e9f45.js module 686).
+ *
+ * Exports: HeroModule (prop-driven, HeroProps) and Hero (homepage content, no props).
+ *
+ * Reference pages and variants:
+ * - home: first module, 16:9 video, headline, "scroll-next" CTA button, corner news card.
+ * - technology: first module, 1.44:1 video, headline, internal link CTA (to an anchor), no corner.
+ * - storage: first module, 1.6:1 image, headline, scroll-next CTA, no corner.
+ * - solutions: first module, 1.745:1 image, two-line headline, scroll-next CTA, no corner.
+ * - p4tf: first module, 16:9 video, headline only (no CTA, no corner).
+ * - company: mid-page (isFirst false), 16:9 video only: no headline, CTA or corner, so no overlay.
+ *
+ * Every hero gets the desktop scroll-out (shrink 8 px per side, round to 80 px).
+ */
+
 import { useEffect, useRef } from 'react'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
+import { Button, Card } from '@otesse/design-system'
+
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import {
+  CtaAnchor,
+  renderRich,
+  RevealIn,
+  type CtaLink,
+  type RichText,
+} from '@/components/site/HeroShared'
+import { heroContent } from '@/content/home/hero'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
 import styles from './Hero.module.css'
 
+// DS gap: Section and TextBlock are not exported from the package root (ds-v0.1.6); the section
+// and text wrappers stay page-level elements.
 const c = (name: string): string => styles[name] ?? ''
 
 gsap.registerPlugin(ScrollToPlugin)
 
-type Reveal = { el: HTMLElement; delay: number; y?: number; duration?: number }
+/** A link CTA, or the reference's "scroll-next" button that scrolls to the next module. */
+export type HeroCta = CtaLink | { label: string; action: 'scroll-next' }
 
-/*
- * v-animate-in defaults (js/d66f3a0.js): from { y: 40, autoAlpha: 0 }, 0.75 s, power4.out, ScrollTrigger once,
- * created 500 ms after bind. The hero is module 0, so revealDelay is 0.5 (js/53e9f45.js): headline 0.5,
- * CTA 0.6, corner card 0.7 with y 20, 0.66 s.
- */
-function animateIn(items: Reveal[]): () => void {
-  if (prefersReducedMotion()) return () => undefined
-  let ctx: ReturnType<typeof gsap.context> | undefined
-  // Hide at once so the content does not flash visible during the reference's 500 ms wait.
-  items.forEach(({ el, y = 40 }) => gsap.set(el, { y, autoAlpha: 0 }))
-  const timer = window.setTimeout(() => {
-    ctx = gsap.context(() => {
-      items.forEach(({ el, delay, duration = 0.75 }) => {
-        gsap.to(el, {
-          y: 0,
-          autoAlpha: 1,
-          delay,
-          duration,
-          ease: 'power4.out',
-          force3D: true,
-          clearProps: 'y,transform,opacity,visibility',
-          scrollTrigger: { trigger: el, once: true },
-        })
-      })
-    })
-  }, 500)
-  return () => {
-    window.clearTimeout(timer)
-    ctx?.revert()
-    items.forEach(({ el }) => gsap.set(el, { clearProps: 'y,transform,opacity,visibility' }))
-  }
+export type HeroCorner = {
+  /** Caption-style heading, e.g. "Announcement". */
+  heading: string
+  text: string
+  link: CtaLink
+  /** Label for the 1:1 thumbnail placeholder. */
+  mediaLabel: string
 }
 
-export function Hero() {
+export type HeroProps = {
+  /** Label for the background asset placeholder. */
+  mediaLabel: string
+  /** Background asset width / height. The reference assets are 16:9, 1.44, 1.6 and 1.745. */
+  mediaAspect?: number
+  /** Headline; `\n` breaks the line and `{ strong }` renders grey. Omit for a media-only hero. */
+  headline?: RichText
+  cta?: HeroCta
+  /** Optional corner card (home). Without it the content uses the reference's `no-corner` padding. */
+  corner?: HeroCorner
+  /**
+   * The hero is the page's first module (moduleIndex 0): full-viewport min height, 0.5 s reveal
+   * delay, first-module padding. Default true.
+   */
+  isFirst?: boolean
+  /** Anchor id. */
+  id?: string
+}
+
+export function HeroModule({
+  mediaLabel,
+  mediaAspect = 16 / 9,
+  headline,
+  cta,
+  corner,
+  isFirst = true,
+  id,
+}: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const bgRef = useRef<HTMLDivElement>(null)
-  const headlineRef = useRef<HTMLDivElement>(null)
-  const ctaRef = useRef<HTMLButtonElement>(null)
-  const cornerRef = useRef<HTMLAnchorElement>(null)
 
-  // Entrance.
-  useEffect(() => {
-    const headline = headlineRef.current
-    const cta = ctaRef.current
-    const corner = cornerRef.current
-    if (!headline || !cta || !corner) return
-    return animateIn([
-      { el: headline, delay: 0.5 },
-      { el: cta, delay: 0.6 },
-      { el: corner, delay: 0.7, y: 20, duration: 0.66 },
-    ])
-  }, [])
+  // Entrance (js/53e9f45.js): revealDelay is 0.5 on module 0, else 0. Headline +0, CTA +0.1,
+  // corner card +0.2 with y 20 and 0.66 s.
+  const delay = isFirst ? 500 : 0
+  const HeadlineTag = isFirst ? 'h1' : 'h2'
 
-  // Scroll-out: the background shrinks 8 px per side and rounds to 80 px as its bottom leaves (js/53e9f45.js initRadiusSt).
+  // Scroll-out: the background shrinks 8 px per side and rounds to 80 px as its bottom leaves
+  // (js/53e9f45.js initRadiusSt).
   useEffect(() => {
     const bg = bgRef.current
     if (!bg || prefersReducedMotion()) return
@@ -88,7 +110,7 @@ export function Hero() {
   }, [])
 
   // CTA type "scroll-next" (js/53e9f45.js module 619): scroll to the next module, 1.33 s expo.inOut.
-  const handleDiscover = () => {
+  const handleScrollNext = () => {
     const next = sectionRef.current?.nextElementSibling
     if (!next) return
     if (prefersReducedMotion()) {
@@ -98,39 +120,96 @@ export function Hero() {
     gsap.to(window, { scrollTo: { y: next }, duration: 1.33, ease: 'expo.inOut' })
   }
 
+  const hasOverlay = headline !== undefined || corner !== undefined
+  const contentClass = [
+    c('content'),
+    corner ? '' : c('noCorner'),
+    !isFirst && corner ? c('contentLaterWithCorner') : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <section ref={sectionRef} className={c('section')}>
+    <section ref={sectionRef} id={id} className={c('section')}>
+      {/* Scroll-scrubbed shrink/round stays on GSAP: the library has no scroll-scrub preset for it. */}
       <div ref={bgRef} className={c('bg')}>
         <AssetPlaceholder
-          label="Hero video 16:9"
-          className={`${c('bgMedia')} ${c('bgMediaFirst')}`}
+          label={mediaLabel}
+          className={`${c('bgMedia')} ${isFirst ? c('bgMediaFirst') : ''}`}
+          style={{ aspectRatio: String(mediaAspect) }}
         />
       </div>
-      <div className={c('inner')}>
-        <div className={c('content')}>
-          <div className={c('left')}>
-            <div ref={headlineRef} className={c('headline')}>
-              Placeholder headline for hero section
+      {hasOverlay && (
+        <div className={c('inner')}>
+          <div className={contentClass}>
+            <div className={c('left')}>
+              {headline !== undefined && (
+                <RevealIn as={HeadlineTag} motionDelay={delay} className={c('headline')}>
+                  {renderRich(headline)}
+                </RevealIn>
+              )}
+              {cta && (
+                <RevealIn motionDelay={delay + 100}>
+                  {'action' in cta ? (
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      motion="none"
+                      className={c('cta')}
+                      onClick={handleScrollNext}
+                    >
+                      {cta.label}
+                    </Button>
+                  ) : (
+                    <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
+                      {cta.label}
+                    </CtaAnchor>
+                  )}
+                </RevealIn>
+              )}
             </div>
-            <button ref={ctaRef} type="button" className={c('cta')} onClick={handleDiscover}>
-              Discover
-            </button>
-          </div>
-          <div className={c('right')}>
-            <a ref={cornerRef} href="#" className={c('corner')}>
-              <div className={c('cornerContent')}>
-                <h2 className={c('cornerHeading')}>Announcement</h2>
-                <p className={c('cornerText')}>Placeholder news title for this card</p>
+            {corner && (
+              <div className={c('right')}>
+                <RevealIn motionDelay={delay + 200} motionDistance={20} motionDuration={660}>
+                  <CtaAnchor cta={corner.link} className={c('corner')}>
+                    <Card
+                      variant="ghost"
+                      padding="none"
+                      radius="none"
+                      mediaPlacement="right"
+                      media={
+                        <div className={c('cornerMediaFrame')}>
+                          {/* DS gap: Card.mediaHoverZoom (zoom stays a page-level CSS rule) */}
+                          <AssetPlaceholder
+                            label={corner.mediaLabel}
+                            className={c('cornerMediaAsset')}
+                          />
+                        </div>
+                      }
+                      eyebrow={<h2 className={c('cornerHeadingText')}>{corner.heading}</h2>}
+                      description={corner.text}
+                      classNames={{
+                        root: c('cornerCard'),
+                        content: c('cornerContent'),
+                        header: c('cornerHeader'),
+                        eyebrow: c('cornerHeading'),
+                        description: c('cornerText'),
+                        media: c('cornerMedia'),
+                      }}
+                      styles={{ description: { marginTop: 'var(--gutter)' } }}
+                    />
+                  </CtaAnchor>
+                </RevealIn>
               </div>
-              <div className={c('cornerMedia')}>
-                <div className={c('cornerMediaFrame')}>
-                  <AssetPlaceholder label="Photo 1:1" className={c('cornerMediaAsset')} />
-                </div>
-              </div>
-            </a>
+            )}
           </div>
         </div>
-      </div>
+      )}
     </section>
   )
+}
+
+/** The homepage hero: HeroModule with the home content (app/page.tsx renders it with no props). */
+export function Hero() {
+  return <HeroModule {...heroContent} />
 }

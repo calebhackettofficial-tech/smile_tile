@@ -1,0 +1,129 @@
+/* Reference: case-study-hero (css/7f1b637.css). 1rem = 10px. */
+
+.hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: var(--margin-6xl);
+  padding-top: var(--margin-7xl);
+  color: var(--color-grey1);
+}
+
+.hero.hasImage {
+  padding-bottom: var(--margin-7xl);
+  color: var(--color-white);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7));
+}
+
+.backgroundAsset {
+  width: 100%;
+  height: 100%;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--margin-3xl);
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.left {
+  position: relative;
+  width: 66.6667%;
+}
+
+.left .back {
+  position: absolute;
+  bottom: calc(100% + 30px);
+  left: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: var(--size-caption);
+  text-decoration: none;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-heading-lg);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 33.3333%;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-grey2);
+  font-family: var(--site-font-secondary);
+  font-size: var(--size-caption);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: var(--line-height);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hasImage .meta,
+.hasImage .title {
+  color: var(--color-white);
+}
+
+@media (max-width: 1179.98px) {
+  .hero {
+    padding-left: var(--margin-3xl);
+    padding-right: var(--margin-3xl);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: var(--margin-6xl) var(--pwx);
+    padding-top: var(--margin-7xl);
+  }
+
+  .hero.hasImage {
+    padding-bottom: var(--margin-7xl);
+  }
+
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+  }
+
+  .title {
+    padding-right: 1.25em;
+    font-size: var(--size-heading-md);
+    line-height: 1.2;
+    text-wrap: pretty;
+  }
+}

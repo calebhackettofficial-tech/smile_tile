@@ -1,0 +1,81 @@
+'use client'
+
+/**
+ * Article header (reference: case-study-hero, js/4a21645.js): title on the left two thirds with a
+ * "← Back to …" link sitting 30 px above it, date · author line and tag pills on the right third.
+ * With a cover (`mediaLabel`) the cover fills the section behind a black gradient and the text turns white;
+ * without one the header is plain on the page background.
+ *
+ * Reference page: articles/{slug} (with cover). No reveal animation in the reference.
+ *
+ * Library components: Link (back link), Tag via BlogTags.
+ */
+
+import { Link } from '@otesse/design-system'
+import NextLink from 'next/link'
+
+import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
+import { routes } from '@/lib/routes'
+
+import { type BlogTag, BlogTags, formatShortDate } from './BlogIndexShared'
+import styles from './ArticleHeader.module.css'
+
+const c = (name: string): string => styles[name] ?? ''
+
+export type ArticleHeaderProps = {
+  title: string
+  /** ISO date, YYYY-MM-DD; shown as MM.DD.YY. */
+  date: string
+  authorName: string
+  tags: BlogTag[]
+  /** Label of the full-bleed cover placeholder. Omit for the plain variant. */
+  mediaLabel?: string
+  /** Default "← Back to Articles". */
+  backLabel?: string
+  /** Default routes.blog. */
+  backHref?: string
+  /** Default "Posted by". */
+  postedByLabel?: string
+}
+
+export function ArticleHeader({
+  title,
+  date,
+  authorName,
+  tags,
+  mediaLabel,
+  backLabel = '← Back to Articles',
+  backHref = routes.blog,
+  postedByLabel = 'Posted by',
+}: ArticleHeaderProps) {
+  const hasImage = mediaLabel !== undefined
+  return (
+    <section className={`${c('hero')} ${hasImage ? c('hasImage') : ''}`}>
+      {hasImage && (
+        <div className={c('background')} aria-hidden="true">
+          <AssetPlaceholder label={mediaLabel} className={c('backgroundAsset')} />
+        </div>
+      )}
+      <div className={c('inner')}>
+        <div className={c('left')}>
+          <h1 className={c('title')}>{title}</h1>
+          <Link
+            href={backHref}
+            color="inherit"
+            underline="never"
+            linkComponent={NextLink}
+            classNames={{ root: c('back') }}
+          >
+            {backLabel}
+          </Link>
+        </div>
+        <div className={c('right')}>
+          <p className={c('meta')}>
+            {formatShortDate(date)} · {postedByLabel} {authorName}
+          </p>
+          <BlogTags tags={tags} />
+        </div>
+      </div>
+    </section>
+  )
+}

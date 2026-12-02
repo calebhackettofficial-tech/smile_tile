@@ -23,9 +23,13 @@ export function AssetPlaceholder({ label, className, style }: AssetPlaceholderPr
     >
       <span
         style={{
+          // Centred so large corner radii (40-80px) never clip the label.
           position: 'absolute',
-          left: 12,
-          bottom: 10,
+          left: '50%',
+          top: '50%',
+          transform: 'translate(-50%, -50%)',
+          maxWidth: '80%',
+          textAlign: 'center',
           fontFamily: 'var(--site-font-secondary)',
           fontSize: 'var(--size-caption)',
           textTransform: 'uppercase',

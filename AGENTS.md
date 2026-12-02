@@ -12,9 +12,20 @@
 
 pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, strict `tsconfig.base.json`.
 
-## Status: foundation only
+## Status
 
-The repo is a foundation. Do not build out pages until the owner says so.
+- `apps/admin`: foundation only. Do not build out pages until the owner says so.
+- `apps/website_marketing` (owner 2026-12-01/02): every page is an exact rebuild of https://t1energy.com/
+  (layout, design, animations; Refero style e79b761d). No assets: `components/site/AssetPlaceholder` marks each
+  asset box. Never T1 Energy's words, names, logos or fonts (Inter + JetBrains Mono stand in for T1 Sans).
+  Method: the `reference-site-dissection` skill.
+
+## URLs (BINDING)
+
+Routes follow `vs_code/seo_strategy/frameworks/url-architecture.md`: lowercase, hyphenated, no trailing slash,
+single-vertical `/services/{service}`, `/locations/{city-st}`, `/blog/{slug}`, flat core pages. The one route
+map is `apps/website_marketing/lib/routes.ts`; every link reads it. Service, city and article slugs there are
+placeholders until the owner names them.
 
 ## Components (BINDING)
 

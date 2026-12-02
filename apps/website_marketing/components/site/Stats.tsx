@@ -1,99 +1,104 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+/**
+ * module-stats (css/90890c9.css, js/da0e099.js module 695).
+ *
+ * Exports: StatsModule (prop-driven, StatsProps) and Stats (homepage content, no props).
+ *
+ * Reference pages and variants:
+ * - home: eyebrow, text, internal CTA, three stats (prefix + number + suffix), 1:1 photo bottom-left.
+ * - technology: eyebrow, text, three stats, no CTA, no photo.
+ * - storage: eyebrow and three stats only (some stats have no suffix).
+ * - factory g1 / g2: eyebrow and three stats only.
+ */
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
-import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import {
+  CtaAnchor,
+  renderRich,
+  RevealIn,
+  staggerDelay,
+  type CtaLink,
+} from '@/components/site/HeroShared'
+import { statsContent } from '@/content/home/stats'
 
 import styles from './Stats.module.css'
 
 /** CSS-module class lookup (the module type is an index signature). */
+// DS gap: Section and TextBlock are not exported from the package root (ds-v0.1.6); the section
+// and text wrappers stay page-level elements.
 const c = (name: string): string => styles[name] ?? ''
 
-type Stat = { prefix?: string; number: string; suffix?: string; caption: string }
-
-const STATS: Stat[] = [
-  { prefix: '($', number: '00.0', suffix: 'M)', caption: 'Q0 0000 Stat caption' },
-  { number: '0,000', suffix: 'MW', caption: 'Q0 0000 Stat caption' },
-  { prefix: '$', number: '000.0', suffix: 'M', caption: 'Q0 0000 Stat caption' },
-]
-
-/* v-animate-in defaults (js/d66f3a0.js): from y 40, autoAlpha 0, 0.75s power4.out, once. */
-const ANIMATE_IN = {
-  y: 40,
-  duration: 0.75,
-  ease: 'power4.out',
-  force3D: true,
-  autoAlpha: 0,
-  clearProps: 'y,opacity,visibility',
+export type StatItem = {
+  prefix?: string
+  number: string
+  suffix?: string
+  caption: string
 }
 
-export function Stats() {
-  const eyebrowRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const statsRef = useRef<HTMLDivElement>(null)
+export type StatsProps = {
+  heading: string
+  /** Large statement above the stats; `\n` is a line break. */
+  text?: string
+  cta?: CtaLink
+  stats: StatItem[]
+  /** Label for the optional 1:1 photo placeholder (bottom-left on desktop). Omit for no photo. */
+  mediaLabel?: string
+  id?: string
+}
 
-  useEffect(() => {
-    const eyebrow = eyebrowRef.current
-    const content = contentRef.current
-    const statsEl = statsRef.current
-    if (!eyebrow || !content || !statsEl || prefersReducedMotion()) return
-
-    let ctx: ReturnType<typeof gsap.context> | undefined
-    // The reference directives wait 500 ms before creating their tweens.
-    const timer = window.setTimeout(() => {
-      ctx = gsap.context(() => {
-        gsap.from(eyebrow, { ...ANIMATE_IN, scrollTrigger: { trigger: eyebrow, once: true } })
-        gsap.from(content, {
-          ...ANIMATE_IN,
-          delay: 0.3,
-          scrollTrigger: { trigger: content, once: true },
-        })
-        gsap.from(statsEl.querySelectorAll('[data-ai-child]'), {
-          ...ANIMATE_IN,
-          delay: 0.1,
-          stagger: 0.25,
-          scrollTrigger: { trigger: statsEl, start: 'top bottom', once: true },
-        })
-      })
-    }, 500)
-
-    return () => {
-      window.clearTimeout(timer)
-      ctx?.revert()
-    }
-  }, [])
-
+/*
+ * js/da0e099.js: eyebrow v-animate-in (delay 0), content v-animate-in delay 0.3, stat list
+ * v-animate-in-stagger { stagger: 0.25, delay: 0.1 }.
+ * DS gap: MotionGroup.motionDistance/motionDuration/motionEasing (and its 300 ms spread cap), so
+ * the stagger is one RevealIn per stat with its own delay.
+ */
+export function StatsModule({ heading, text, cta, stats, mediaLabel, id }: StatsProps) {
   return (
-    <section className={c('section')}>
+    <section id={id} className={c('section')}>
       <div className={c('inner')}>
-        <div ref={eyebrowRef} className={c('eyebrow')}>
-          <h2>Section</h2>
-        </div>
-        <div ref={contentRef} className={c('content')}>
-          <div className={c('text')}>
-            <p>A short company statement goes here in about ten words.</p>
-          </div>
-          <a href="#" className={c('cta')}>
-            Learn More
-          </a>
-          <div ref={statsRef} className={c('stats')}>
-            {STATS.map((stat, index) => (
-              <div key={index} data-ai-child="" className={c('stat')}>
+        <RevealIn className={c('eyebrow')}>
+          <h2>{heading}</h2>
+        </RevealIn>
+        <RevealIn motionDelay={300} className={c('content')}>
+          {text && (
+            <div className={c('text')}>
+              <p>{renderRich(text)}</p>
+            </div>
+          )}
+          {cta && (
+            <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
+              {cta.label}
+            </CtaAnchor>
+          )}
+          <div className={c('stats')}>
+            {stats.map((stat, index) => (
+              <RevealIn
+                key={index}
+                motionDelay={staggerDelay(index, 0.1, 0.25)}
+                className={c('stat')}
+              >
                 <div className={c('statWrapper')}>
                   {stat.prefix ? <span>{stat.prefix}</span> : null}
                   <span>{stat.number}</span>
                   {stat.suffix ? <span>{stat.suffix}</span> : null}
                 </div>
                 <div className={c('statCaption')}>{stat.caption}</div>
-              </div>
+              </RevealIn>
             ))}
           </div>
-        </div>
-        <div className={c('media')}>
-          <AssetPlaceholder label="Company photo 1:1" className={c('mediaAsset')} />
-        </div>
+        </RevealIn>
+        {mediaLabel && (
+          <div className={c('media')}>
+            <AssetPlaceholder label={mediaLabel} className={c('mediaAsset')} />
+          </div>
+        )}
       </div>
     </section>
   )
+}
+
+/** The homepage stats module with the home content (no props). */
+export function Stats() {
+  return <StatsModule {...statsContent} />
 }

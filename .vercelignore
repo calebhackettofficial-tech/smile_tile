@@ -1,0 +1,16 @@
+node_modules
+**/node_modules
+.next
+**/.next
+.git
+.turbo
+*.tsbuildinfo
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+scripts/assets/raw
+apps/website_marketing/public/videos
+apps/admin
+.claude

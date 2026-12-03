@@ -42,6 +42,17 @@
   gap: var(--margin-3xl);
 }
 
+/* Owner 2026-12-02: stacked reading text sits in a centred column, not hard against the left edge.
+   The text stays left-aligned inside it; guides (inColumn) keep their own reading column. */
+.section:not(.inColumn) .inner.alignLeft {
+  max-width: 760px;
+}
+
+.section:not(.inColumn) .inner.alignLeft > .eyebrow,
+.section:not(.inColumn) .inner.alignLeft > .content {
+  width: 100%;
+}
+
 .inner.alignCenter {
   flex-direction: column;
   align-items: center;

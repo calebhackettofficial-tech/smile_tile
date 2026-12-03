@@ -174,6 +174,11 @@
   }
 }
 
+/* In a two-column group of five or more (MediaGroup data-many), landscape crops keep three rows short. */
+:global([data-many='true']) .asset {
+  aspect-ratio: 3 / 2;
+}
+
 /* Upright photos (case-study galleries): 2:3 instead of the square crop. */
 .asset.assetPortrait {
   aspect-ratio: 2 / 3;

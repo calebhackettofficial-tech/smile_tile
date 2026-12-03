@@ -85,6 +85,14 @@
   }
 }
 
+/* Five or more cards: two columns from tablet up (owner 2026-12-02: one row of six squeezed the pills). */
+.group[data-many='true'] .groupInner {
+  flex-wrap: wrap;
+}
+
+.group[data-many='true'] .groupInner > * {
+  width: calc(50% - var(--gutter) / 2);
+}
 @media (max-width: 767px) {
   .groupInner {
     flex-direction: column;

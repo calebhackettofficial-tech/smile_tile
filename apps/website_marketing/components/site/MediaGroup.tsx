@@ -59,6 +59,7 @@ export function groupImageSizes(layout: MediaGroupLayout, total: number, index: 
   if (layout === 'right-leading') {
     return index === 0 ? '(min-width: 768px) 33vw, 100vw' : '(min-width: 768px) 67vw, 100vw'
   }
+  if (total >= 5) return '(min-width: 768px) 50vw, 100vw'
   if (total >= 4) return '(min-width: 1180px) 25vw, (min-width: 768px) 50vw, 100vw'
   if (total === 3) return '(min-width: 768px) 33vw, 100vw'
   return '(min-width: 768px) 50vw, 100vw'
@@ -94,6 +95,8 @@ export function MediaGroup({
         paddingBottom === 'small' && 'pbSmall'
       )}
       data-total={total}
+      // Five or more cards wrap to two columns so the pills are never squeezed (owner 2026-12-02).
+      data-many={total >= 5 ? 'true' : undefined}
     >
       <div className={cx('groupInner', LAYOUT_CLASS[layout])}>
         {/* DS gap: MotionGroup.motionDistance/motionDuration/motionEasing/motionDelay (per-child Motion props), so each child gets its own Motion */}

@@ -19,7 +19,9 @@ const config = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=()' },
-          { key: 'X-Frame-Options', value: 'DENY' },
+          // Production refuses all framing. Dev allows same-origin frames so responsive checks can render
+          // the site at phone widths inside a page of its own.
+          { key: 'X-Frame-Options', value: process.env.NODE_ENV === 'production' ? 'DENY' : 'SAMEORIGIN' },
         ],
       },
     ]

@@ -385,9 +385,21 @@
   transition: all var(--duration-long) ease;
 }
 
+/* Past the hero the logo stays, on the same dark chip as the call button, mark only (owner 2026-12-02:
+   the logo never blends into the page). */
 .mobileLogo[data-scrolled='true'] {
-  opacity: 0;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-button);
+  background-color: var(--header-surface);
+  -webkit-backdrop-filter: blur(25px);
+  backdrop-filter: blur(25px);
+}
+
+.mobileLogo[data-scrolled='true'] .logoName {
+  display: none;
 }
 
 .mobileLogo[data-open='true'] {
@@ -628,7 +640,8 @@
   pointer-events: auto;
 }
 
-.callIcon {
+/* Doubled class: outranks the library Link's text-current utility so the icon stays white on the dark chip. */
+.callIcon.callIcon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -657,6 +670,20 @@
   .toggleLabel {
     display: none;
   }
+
+  /* One line on narrow phones: the arrow drops so "Start your project" never wraps. */
+  .mobileActions .ctaText {
+    white-space: nowrap;
+  }
+
+  .mobileActions .ctaText::after {
+    display: none;
+  }
+}
+
+/* The logo chip matches the call chip's corners (doubled class outranks the library Link's rounded-sm). */
+.mobileLogo.mobileLogo[data-scrolled='true'] {
+  border-radius: var(--radius-button);
 }
 
 .mFooter {

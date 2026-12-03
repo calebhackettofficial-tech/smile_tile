@@ -357,7 +357,8 @@
   left: 0;
   right: 0;
   z-index: 100;
-  padding: var(--pwy) var(--pwx) 0;
+  padding: calc(var(--pwy) + env(safe-area-inset-top)) max(var(--pwx), env(safe-area-inset-right)) 0
+    max(var(--pwx), env(safe-area-inset-left));
   pointer-events: none;
   font-size: var(--size-body);
 }
@@ -464,7 +465,9 @@
   position: absolute;
   inset: 0;
   overflow-y: scroll;
-  padding: 140px var(--pwx) var(--margin-3xl);
+  overscroll-behavior: contain;
+  padding: calc(140px + env(safe-area-inset-top)) max(var(--pwx), env(safe-area-inset-right))
+    calc(var(--margin-3xl) + env(safe-area-inset-bottom)) max(var(--pwx), env(safe-area-inset-left));
   -webkit-overflow-scrolling: touch;
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -513,10 +516,13 @@
   letter-spacing: normal;
 }
 
+/* 44px tap target centred on the 46px link row; the dot sits in its middle. */
 .mArrow {
   position: absolute;
-  top: 11px;
+  top: 1px;
   right: 0;
+  width: 44px;
+  height: 44px;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -639,7 +645,15 @@
   display: block;
 }
 
-@media (max-width: 419.98px) {
+/* Phone bar at 320 to 767px: below 520px the wordmark drops to the mark alone, below 480px the Menu label
+   drops to the icon; the quote pill wraps onto two lines at 320 instead of pushing the menu off screen. */
+@media (max-width: 519.98px) {
+  .logoName {
+    display: none;
+  }
+}
+
+@media (max-width: 479.98px) {
   .toggleLabel {
     display: none;
   }
@@ -904,4 +918,31 @@
     opacity var(--duration-long) ease,
     left var(--duration-long) cubic-bezier(0.22, 1, 0.36, 1),
     width var(--duration-long) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mobile menu and bar tap targets (tablet and phone): every row, link and pill is at least 44px. */
+@media (max-width: 1179.98px) {
+  .mobileActions .cta {
+    min-height: 44px;
+  }
+
+  .mSubmenuList {
+    gap: 0;
+  }
+
+  .mSubmenuList a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .mFooterLinks {
+    gap: 0;
+  }
+
+  .mFooterLinks a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

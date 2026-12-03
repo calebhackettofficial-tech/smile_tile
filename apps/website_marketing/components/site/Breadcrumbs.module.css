@@ -91,11 +91,28 @@
 }
 
 /* Small screens: under the mobile bar's buttons there is no room beside them; the trail drops below the bar. */
+/* Clears the mobile bar (up to two lines of quote pill at 320px, 55px) with an 8px gap. Long trails wrap
+   inside the pill instead of running past the right edge. Link hit areas reach 44px tall without
+   changing the pill. */
 @media (max-width: 1179.98px) {
   .nav {
-    top: calc(var(--pwy) + 56px);
+    top: calc(var(--pwy) + 64px);
     max-width: calc(100vw - 2 * var(--pwx));
     min-height: 36px;
+  }
+
+  .list {
+    flex-wrap: wrap;
+  }
+
+  .link {
+    position: relative;
+  }
+
+  .link::before {
+    content: '';
+    position: absolute;
+    inset: -16px -6px;
   }
 }
 

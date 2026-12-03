@@ -101,7 +101,7 @@ export function MediaAccordion({ id, scheme = 'light', heading, items }: MediaAc
               <AssetPlaceholder
                 label={item.mediaLabel ?? `Item ${index + 1} visual 1:1`}
                 image={item.image}
-                sizes="(min-width: 1081px) 50vw, 100vw"
+                sizes="(max-width: 1179.98px) calc(100vw - 24px), 50vw"
                 className={c('mediaAsset')}
               />
             </Motion>

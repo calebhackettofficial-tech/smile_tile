@@ -60,7 +60,8 @@ const FADE_MS = 250
    marker, so the picture keeps pace with the button (owner 2026-12-02: the old 0.666 s swap lagged). */
 const IMAGE_FADE_S = 0.2
 
-const ASSET_SIZES = '(min-width: 768px) 50vw, 100vw'
+/* Phones stack the carousel full width (section padding 12px each side); from 768px it sits in the right half. */
+const ASSET_SIZES = '(max-width: 767px) calc(100vw - 24px), 50vw'
 
 export function CarouselModule({ heading, text, items, showNav = true, id }: CarouselProps) {
   const markerRef = useRef<HTMLSpanElement>(null)
@@ -112,7 +113,9 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
     const marker = markerRef.current
     const item = navItemRefs.current[index]
     if (!marker || !item) return
-    const vars = { x: item.offsetLeft, width: item.getBoundingClientRect().width }
+    // Position and size from the item's own box, so the marker follows it when the nav wraps to a grid on small screens.
+    const rect = item.getBoundingClientRect()
+    const vars = { x: item.offsetLeft, y: item.offsetTop, width: rect.width, height: rect.height }
     if (prefersReducedMotion()) gsap.set(marker, vars)
     else gsap.to(marker, { ...vars, duration: 0.4, ease: 'elastic.out(0.75, 1)', overwrite: true })
   }, [])

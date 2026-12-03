@@ -125,7 +125,7 @@ export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccord
               <AssetPlaceholder
                 label={item.mediaLabel ?? `Item ${index + 1} visual 1:1`}
                 image={item.image}
-                sizes="(min-width: 1081px) 50vw, 100vw"
+                sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1179.98px) 60vw, 50vw"
                 className={c('mediaAsset')}
               />
             </Motion>

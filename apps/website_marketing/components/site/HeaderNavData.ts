@@ -51,19 +51,24 @@ export const NAV_ITEMS: NavItem[] = [
 export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
 export const NAV_QUOTE: NavLink = { label: 'Start your project', href: routes.contact }
 
+/* Same sections and labels as the main footer (components/site/Footer.tsx). */
 export const NAV_FOOTER: NavFooterSection[] = [
   {
     title: 'Services',
-    links: SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+    links: [
+      { label: 'All services', href: routes.services },
+      ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+      { label: 'Mosaic', href: routes.mosaic },
+    ],
   },
   {
     title: 'Company',
     links: [
       { label: 'About', href: routes.about },
+      { label: 'Service locations', href: routes.locations },
       { label: 'Projects', href: routes.projects },
       { label: 'Guides', href: routes.blog },
-      { label: 'Service locations', href: routes.locations },
-      { label: 'Start your project', href: routes.contact },
+      { label: 'Contact', href: routes.contact },
     ],
   },
   {

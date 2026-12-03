@@ -151,6 +151,8 @@
   display: flex;
   align-items: center;
   gap: var(--gutter);
+  min-width: 0;
+  overflow-wrap: anywhere;
   transition: color var(--duration-default);
 }
 
@@ -261,5 +263,9 @@
 @media (max-width: 767px) {
   .accordions {
     max-width: none;
+  }
+
+  .dropdown.dropdown {
+    padding: 0 var(--margin-lg);
   }
 }

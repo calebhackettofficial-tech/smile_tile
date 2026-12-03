@@ -15,7 +15,7 @@
 
 @media (max-width: 767px) {
   .footer {
-    padding: 0 var(--pwx) var(--pwx);
+    padding: 0 var(--pwx) calc(var(--pwx) + env(safe-area-inset-bottom));
   }
 }
 
@@ -185,22 +185,44 @@
   }
 }
 
+/* Phones: one column stack at 320 (2 columns from 480). Columns carry no side padding, so the text lines up
+   with the logo and copyright below. Every link row is a 44px tap target. */
 @media (max-width: 767px) {
   .nav {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: var(--margin-3xl);
     width: 100%;
   }
 
   .column {
-    width: 50%;
-    padding: 0 var(--pwx);
+    width: auto;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .list {
+    gap: 0;
+  }
+
+  .list .link,
+  .legalList .link {
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .email {
+    overflow-wrap: anywhere;
+  }
+
+  .legalList {
+    gap: 0 var(--margin-xl);
   }
 
   .bottom {
     flex-direction: column;
-    gap: 120px;
-    margin-top: 120px;
+    gap: 64px;
+    margin-top: 96px;
   }
 
   .logo {
@@ -208,8 +230,23 @@
     width: 100%;
   }
 
+  .logoLink {
+    max-width: 220px;
+  }
+
   .copyright {
     order: 0;
     width: 100%;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 767px) {
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--margin-xl);
+  }
+
+  .column:last-child {
+    grid-column: 1 / -1;
   }
 }

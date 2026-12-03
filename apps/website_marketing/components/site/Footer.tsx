@@ -119,7 +119,7 @@ export function Footer() {
                   external={false}
                   color="inherit"
                   underline="never"
-                  className={styles.link}
+                  className={`${styles.link} ${styles.email}`}
                 >
                   {site.email}
                 </Link>

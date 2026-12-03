@@ -3,6 +3,7 @@ declare const styles: {
   readonly bottom: string
   readonly column: string
   readonly copyright: string
+  readonly email: string
   readonly footer: string
   readonly inner: string
   readonly legal: string

@@ -66,7 +66,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         <AssetPlaceholder
           label={item.mediaLabel}
           image={item.image}
-          sizes="(min-width: 1080px) 25vw, (min-width: 640px) 50vw, 100vw"
+          sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1179.98px) 50vw, 25vw"
           className={c('cardAsset')}
         />
       }

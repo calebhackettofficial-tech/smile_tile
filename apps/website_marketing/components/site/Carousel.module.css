@@ -178,14 +178,13 @@
   color: var(--color-black);
 }
 
+/* Sized and moved by GSAP (x, y, width, height of the active item). */
 .marker {
   position: absolute;
-  top: var(--gutter-half);
-  bottom: var(--gutter-half);
+  top: 0;
   left: 0;
   z-index: -1;
   display: block;
-  min-width: 6.5em;
   border-radius: calc(var(--radius-button) - var(--gutter-half));
   background-color: var(--color-white);
 }
@@ -200,12 +199,21 @@
     padding: 0 10px 20px;
   }
 
+  /* Four items in two columns: a row of four cannot fit a 296px carousel at 320px. */
   .navInner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     border-radius: calc(var(--radius-button) - 4px);
     font-size: var(--size-caption);
   }
 
-  .navItem.navItem,
+  .navItem.navItem {
+    min-width: 0;
+    min-height: 44px;
+    border-radius: calc(var(--radius-button) - 4px - var(--gutter-half));
+  }
+
   .marker {
     border-radius: calc(var(--radius-button) - 4px - var(--gutter-half));
   }
@@ -234,5 +242,9 @@
   .carouselCol {
     width: 100%;
     min-width: 100%;
+  }
+
+  .carousel {
+    min-width: 0;
   }
 }

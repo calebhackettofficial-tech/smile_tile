@@ -95,7 +95,7 @@ export function StatsModule({ heading, text, cta, stats, mediaLabel, image, id }
             <AssetPlaceholder
               label={mediaLabel}
               image={image}
-              sizes="30vw"
+              sizes="(max-width: 767px) calc(100vw - 24px), 30vw"
               className={c('mediaAsset')}
             />
           </div>

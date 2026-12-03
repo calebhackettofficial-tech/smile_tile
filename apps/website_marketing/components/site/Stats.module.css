@@ -203,7 +203,16 @@
     gap: var(--margin-3xl);
   }
 
+  /* The stat words ("Calm", "Yours", "Easy") scale with the phone width: 44px at 320, 52px from 371px. */
+  .statWrapper {
+    font-size: clamp(44px, 14vw, 52px);
+  }
+
   .statCaption {
-    max-width: 25em;
+    max-width: 100%;
+  }
+
+  .cta {
+    min-height: 44px;
   }
 }

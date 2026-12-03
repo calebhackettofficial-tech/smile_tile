@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import '@otesse/design-system/styles'
@@ -14,6 +14,9 @@ import { site } from '@/lib/site'
 
 const sans = Inter({ subsets: ['latin'], weight: ['300', '400'], variable: '--font-site-sans' })
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400'], variable: '--font-site-mono' })
+
+/** Edge-to-edge on notched phones; the header and footer pad with env(safe-area-inset-*). */
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

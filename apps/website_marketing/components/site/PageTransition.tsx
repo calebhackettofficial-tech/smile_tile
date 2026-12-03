@@ -16,10 +16,10 @@ import styles from './PageTransition.module.css'
 
 /** Target tile edge in CSS px; the grid fits whole tiles to the viewport. */
 const TILE = 132
-const IN_S = 0.42
-const OUT_S = 0.5
-const WAVE_IN_S = 0.32
-const WAVE_OUT_S = 0.4
+const IN_S = 0.22
+const OUT_S = 0.26
+const WAVE_IN_S = 0.16
+const WAVE_OUT_S = 0.2
 /** Never leave the cover down if the route stalls. */
 const COVER_TIMEOUT_MS = 6000
 

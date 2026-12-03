@@ -16,15 +16,16 @@
   display: grid;
   width: 100%;
   height: 100%;
-  gap: 1px;
+  gap: 0;
   background-color: transparent;
 }
 
 .tile {
   display: block;
   background-color: var(--color-black);
-  /* Grout line: a hairline of the warm grey on each tile edge. */
-  box-shadow: inset 0 0 0 1px rgb(191 184 181 / 0.08);
+  /* Grout: each tile carries its own border, so the cover is solid tile with grout lines, no gaps (owner 2026-12-02). */
+  border: 1px solid rgb(191 184 181 / 0.22);
+  box-sizing: border-box;
   transform: scale(0);
   will-change: transform;
 }

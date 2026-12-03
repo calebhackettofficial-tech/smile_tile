@@ -1,0 +1,10 @@
+[
+  {
+    "id": "blog-hero",
+    "model": "seedream",
+    "aspect": "16:9",
+    "width": 2048,
+    "out": "site/blog/hero",
+    "prompt": "A finished walk-in tile shower seen from just outside the glass: warm-grey large-format porcelain walls, a recessed niche, a brushed nickel shower valve and rain shower head, a honed stone bench with an open tile sample book resting on it, soft overcast north window light, calm and quiet. 35mm, eye level, shallow depth. No people, no hands, no text, no lettering, no labels, no logos."
+  }
+]

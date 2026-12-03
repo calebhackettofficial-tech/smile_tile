@@ -42,6 +42,8 @@ export type BlogIndexProps = {
   featuredSlug: string
   /** Every guide, newest first. */
   guides: GuideEntry[]
+  /** The page opens on a HeroModule that carries the title (h1); the index shows only the intro. */
+  hasHero?: boolean
 }
 
 const ALL_TOPICS = 'all'
@@ -211,7 +213,7 @@ function GridGuide({ guide, index, visible }: { guide: GuideEntry; index: number
   )
 }
 
-export function BlogIndex({ title, intro, featuredSlug, guides }: BlogIndexProps) {
+export function BlogIndex({ title, intro, featuredSlug, guides, hasHero = false }: BlogIndexProps) {
   const [topic, setTopic] = useState<string>(ALL_TOPICS)
 
   const featured = guides.find((guide) => guide.slug === featuredSlug) ?? guides[0]
@@ -232,10 +234,16 @@ export function BlogIndex({ title, intro, featuredSlug, guides }: BlogIndexProps
   return (
     <section className={c('page')}>
       <div className={c('inner')}>
-        <header className={c('head')} data-hero="true">
-          <h1 className={c('title')}>{title}</h1>
-          <p className={c('lead')}>{intro}</p>
-        </header>
+        {hasHero ? (
+          <div className={c('head')}>
+            <p className={c('lead')}>{intro}</p>
+          </div>
+        ) : (
+          <header className={c('head')} data-hero="true">
+            <h1 className={c('title')}>{title}</h1>
+            <p className={c('lead')}>{intro}</p>
+          </header>
+        )}
 
         <FeaturedGuide guide={featured} visible={matchesTopic(featured, topic)} />
 

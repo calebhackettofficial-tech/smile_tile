@@ -4,6 +4,7 @@ import { BlogIndex } from '@/components/site/BlogIndex'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
 import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
+import { HeroModule } from '@/components/site/Hero'
 import { JsonLd } from '@/components/site/JsonLd'
 import { Prefooter } from '@/components/site/Prefooter'
 import { blogIndexContent } from '@/content/pages/blog'
@@ -51,7 +52,20 @@ export default function BlogPage() {
             ),
           }}
         />
+        <HeroModule
+          mediaLabel="Guides hero image"
+          image={{
+            src: '/images/site/blog/hero.webp',
+            alt: 'Walk-in tile shower with a niche, a stone bench holding an open tile sample book, and a window',
+            position: '50% 50%',
+            priority: true,
+          }}
+          mediaAspect={16 / 9}
+          headline={blogIndexContent.title}
+          isFirst
+        />
         <BlogIndex
+          hasHero
           title={blogIndexContent.title}
           intro={blogIndexContent.intro}
           featuredSlug={blogIndexContent.featuredSlug}

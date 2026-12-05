@@ -191,6 +191,8 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
     overlays,
     process: {
       heading: 'How the job runs',
+      /* Phones skip the photo box (its first photo is the tape measure; owner 2026-12-04). */
+      hideMediaOnPhone: true,
       items: copy.process.map((step, index) => ({
         title: step.title,
         description: step.text,

@@ -18,6 +18,8 @@
   --site-font-secondary: var(--font-site-mono), 'Courier New', monospace;
 
   --size-caption: 12px;
+  /* Square-marker section labels (owner 2026-12-04: larger than the 12px caption). */
+  --size-eyebrow: 15px;
   --size-body: 14px;
   --size-body-md: 16px;
   --size-heading-xs: 20px;

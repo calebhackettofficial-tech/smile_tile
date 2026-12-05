@@ -127,15 +127,24 @@
   }
 }
 
+/* The phone line is a button under the primary one, text centred (owner 2026-12-04). */
 .ctaPhone {
-  color: var(--color-grey2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1em 1.2em;
+  border-radius: var(--radius-button);
+  background-color: var(--color-grey1);
+  color: var(--color-white);
   font-size: var(--size-body);
   line-height: var(--line-height);
+  text-align: center;
   text-decoration: none;
 }
 
 .ctaPhone:hover {
-  color: var(--color-grey1);
+  background-color: var(--color-black);
+  color: var(--color-white);
 }
 
 .ctaPrimary:focus-visible,

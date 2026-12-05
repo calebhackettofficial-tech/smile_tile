@@ -358,3 +358,11 @@
     line-height: var(--line-height);
   }
 }
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .eyebrow:not(.eyebrowLarge) > .heading {
+    justify-content: center;
+    text-align: center;
+  }
+}

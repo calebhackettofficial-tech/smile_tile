@@ -329,3 +329,11 @@
     padding: 0;
   }
 }
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .heading {
+    justify-content: center;
+    text-align: center;
+  }
+}

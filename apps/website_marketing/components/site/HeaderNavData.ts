@@ -49,6 +49,8 @@ export const NAV_ITEMS: NavItem[] = [
 
 /** Right-hand contact group: the phone link (tel:) and the primary pill that starts a project. */
 export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
+/* Email button in the header (owner 2026-12-04: contractors reach out by email). */
+export const NAV_EMAIL: NavLink = { label: 'Email', href: mailHref }
 export const NAV_QUOTE: NavLink = { label: 'Start your project', href: routes.contact }
 
 /* Same sections and labels as the main footer (components/site/Footer.tsx). */

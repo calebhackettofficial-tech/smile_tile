@@ -39,7 +39,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     {
       question: 'Is a linear drain or a center drain better for a curbless shower?',
       answer:
-        'A linear drain is the best fit for a curbless entry because it allows a single-plane slope and large tiles. It costs more, and its channel needs regular cleaning. A center drain costs less and suits small mosaic tile, but water control at a curbless entry is harder.',
+        'A linear drain is the best fit for a curbless entry because it allows a single-plane slope and large tiles. It costs more, and its channel needs regular cleaning. A center drain costs less and suits small tile, but water control at a curbless entry is harder.',
     },
     {
       question: 'How does a curbless shower keep water in the bathroom?',
@@ -159,7 +159,7 @@ export const content: Omit<ArticleContent, 'related'> = {
         type: 'list',
         items: [
           'Linear drain: single-plane slope, large tiles, and the best fit for a curbless entry. It costs more than a center drain, and the price depends on the model.',
-          'Center drain: lower cost, fits many existing rough-ins, and suits small mosaic tile. Its opening is small, so it clogs more easily.',
+          'Center drain: lower cost, fits many existing rough-ins, and suits small tile. Its opening is small, so it clogs more easily.',
           'Linear drain: placement depends on the waste line. Moving the line costs more than swapping the drain.',
           'Linear drain: the channel needs regular cleaning, and installation is less forgiving than a center drain.',
           'Center drain: water control is harder at a curbless entry, so it is rarely the first choice for a zero threshold.',
@@ -168,7 +168,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'A linear drain and a mosaic floor can share one layout. Decide the drain and the mosaic layout together, because the drain line sets where the grout joints and the slope lines fall.',
+          'A linear drain and a small-tile floor can share one layout. Decide the drain and the tile layout together, because the drain line sets where the grout joints and the slope lines fall.',
       },
       { type: 'heading', level: 2, text: 'Keeping water in the room' },
       {

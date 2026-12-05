@@ -17,7 +17,7 @@ import { post as bathroomRemodelCostPost } from '@/content/articles/bathroom-rem
 import { post as bathroomRemodelPermitPost } from '@/content/articles/bathroom-remodel-permit-oregon'
 import { post as curblessShowerGuidePost } from '@/content/articles/curbless-shower-guide'
 import { post as epoxyVsCementGroutPost } from '@/content/articles/epoxy-vs-cement-grout'
-import { post as glassMosaicTileShowersPost } from '@/content/articles/glass-mosaic-tile-showers'
+import { post as stainedGlassInShowersPost } from '@/content/articles/stained-glass-in-showers'
 import { post as howLongBathroomRemodelPost } from '@/content/articles/how-long-does-a-bathroom-remodel-take'
 import { post as showerBenchIdeasPost } from '@/content/articles/shower-bench-ideas'
 import { post as showerNicheGuidePost } from '@/content/articles/shower-niche-guide'
@@ -28,7 +28,7 @@ import { service as backsplashInstallationCopy } from '@/content/services/backsp
 import { service as bathroomRemodelingCopy } from '@/content/services/bathroom-remodeling'
 import { service as customTileShowersCopy } from '@/content/services/custom-tile-showers'
 import { service as kitchenRemodelingCopy } from '@/content/services/kitchen-remodeling'
-import { service as mosaicAndGlassTileArtCopy } from '@/content/services/mosaic-and-glass-tile-art'
+import { service as stainedGlassAndTileArtCopy } from '@/content/services/stained-glass-and-tile-art'
 import { ARTICLE_SLUGS, routes } from '@/lib/routes'
 import { SERVICES, type Service } from '@/lib/site'
 
@@ -52,7 +52,7 @@ const ARTICLE_POSTS = {
   'shower-bench-ideas': showerBenchIdeasPost,
   'bathroom-remodel-permit-oregon': bathroomRemodelPermitPost,
   'epoxy-vs-cement-grout': epoxyVsCementGroutPost,
-  'glass-mosaic-tile-showers': glassMosaicTileShowersPost,
+  'stained-glass-in-showers': stainedGlassInShowersPost,
 } satisfies Record<ArticleSlug, BlogPost>
 
 function isArticleSlug(value: string): value is ArticleSlug {
@@ -68,7 +68,7 @@ function articlePost(slug: string): BlogPost {
 const SERVICE_COPY: readonly ServiceCopy[] = [
   customTileShowersCopy,
   bathroomRemodelingCopy,
-  mosaicAndGlassTileArtCopy,
+  stainedGlassAndTileArtCopy,
   backsplashInstallationCopy,
   kitchenRemodelingCopy,
 ]
@@ -92,7 +92,7 @@ const QUOTE_CTA = { label: 'Start your project', href: routes.contact }
  * the intro then renders as a formatted paragraph with that phrase linked (RichBlock spans).
  */
 const INTRO_LINKS: Partial<Record<string, { phrase: string; href: string }>> = {
-  'mosaic-and-glass-tile-art': { phrase: 'mosaic pages', href: routes.mosaic },
+  'stained-glass-and-tile-art': { phrase: 'stained glass pages', href: routes.stainedGlass },
 }
 
 /** Splits an intro into plain text and one linked phrase. Throws when the phrase is missing. */

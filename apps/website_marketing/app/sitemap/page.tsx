@@ -6,7 +6,7 @@ import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { SiteLink } from '@/components/site/SiteLink'
 import { blogIndexContent } from '@/content/pages/blog'
-import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
+import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 import { legalHeroImage } from '@/content/pages/legal'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
@@ -56,13 +56,13 @@ const GROUPS: SitemapGroup[] = [
     ],
   },
   {
-    title: 'Mosaic',
+    title: 'Stained glass',
     links: [
-      { label: 'Mosaic and glass', href: routes.mosaic },
-      { label: 'How a mosaic is made', href: routes.mosaicProcess },
-      ...mosaicDesignStudies.map((study) => ({
+      { label: 'Stained glass and tile art', href: routes.stainedGlass },
+      { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
+      ...stainedGlassDesignStudies.map((study) => ({
         label: `${study.shortName} (design study)`,
-        href: routes.mosaicDesign(study.slug),
+        href: routes.stainedGlassDesign(study.slug),
       })),
     ],
   },

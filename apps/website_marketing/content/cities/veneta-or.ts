@@ -46,8 +46,8 @@ export const city: CityCopy = {
       text: 'Curbless, zero-entry floors and shower benches framed in at the start of the job.',
     },
     {
-      title: 'Mosaic and glass art',
-      text: 'Custom mosaic floors, backsplash art and light-up stained-glass panels.',
+      title: 'Stained glass and tile art',
+      text: 'Custom tile art floors, backsplash art and light-up stained-glass panels.',
     },
   ],
   permits: {
@@ -58,7 +58,7 @@ export const city: CityCopy = {
   faqs: [
     {
       q: 'Do you serve Veneta?',
-      a: 'Yes. Veneta is one of the twelve Lane County towns in our service area, and our office in Creswell is in the same county. Bathroom remodels, tile showers, glass doors and mosaic work are all part of what we build here.',
+      a: 'Yes. Veneta is one of the twelve Lane County towns in our service area, and our office in Creswell is in the same county. Bathroom remodels, tile showers, glass doors and tile art are all part of what we build here.',
     },
     {
       q: "What is Veneta's water hardness?",

@@ -24,7 +24,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Backsplash art',
-      text: 'A glass or mosaic panel can be set as a single feature above the range. It is laid out to the outlets and hood before any tile is cut.',
+      text: 'A stained-glass or tile art panel can be set as a single feature above the range. It is laid out to the outlets and hood before any tile is cut.',
     },
     {
       title: 'Outlets and switches',
@@ -63,8 +63,8 @@ export const service: ServiceCopy = {
       text: 'The common backsplash choice. Porcelain is dense and resists staining; ceramic suits a lighter wall with a wide range of finishes.',
     },
     {
-      title: 'Glass and mosaic',
-      text: 'Glass reflects light and is cleaned easily. Mosaic sheets suit curved joints and detailed patterns, and the thinset is cleaned from between the pieces as they are set.',
+      title: 'Glass and small tile',
+      text: 'Glass reflects light and is cleaned easily. Small tile sheets suit curved joints and detailed patterns, and the thinset is cleaned from between the pieces as they are set.',
     },
     {
       title: 'Natural stone',
@@ -90,8 +90,8 @@ export const service: ServiceCopy = {
     },
     {
       q: 'Can a backsplash include glass art?',
-      a: 'Yes. Backsplash art is set as a panel or mosaic, with outlets and the range hood planned into the layout. The drawing is shown on the wall and approved before any glass is cut. The wall is checked for flatness before the art goes in.',
+      a: 'Yes. Backsplash art is set as a stained-glass or tile panel, with outlets and the range hood planned into the layout. The drawing is shown on the wall and approved before any glass is cut. The wall is checked for flatness before the art goes in.',
     },
   ],
-  relatedArticles: ['epoxy-vs-cement-grout', 'glass-mosaic-tile-showers'],
+  relatedArticles: ['epoxy-vs-cement-grout', 'stained-glass-in-showers'],
 }

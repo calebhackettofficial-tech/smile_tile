@@ -9,15 +9,15 @@ export const HOME_HERO_VIDEO_READY = false
 
 const heroStill = '/images/site/home/hero.webp'
 
-/** Homepage hero. The corner card shows the signature work (glass mosaic) instead of news. */
+/** Homepage hero. The corner card shows the signature work (glass tile) instead of news. */
 export const heroContent = {
-  mediaLabel: 'Hero: finished tile shower with glass mosaic niche, 16:9',
+  mediaLabel: 'Hero: finished tile shower with glass tile niche, 16:9',
   mediaAspect: 16 / 9,
   headline: 'Tile showers, built layer by layer in Lane County',
   cta: { label: 'See the work', action: 'scroll-next' },
   image: {
     src: heroStill,
-    alt: 'Walk-in tile shower with a glass mosaic niche, a stone ledge and a clear glass screen in daylight',
+    alt: 'Walk-in tile shower with a glass tile niche, a stone ledge and a clear glass screen in daylight',
     priority: true,
   },
   ...(HOME_HERO_VIDEO_READY
@@ -27,8 +27,8 @@ export const heroContent = {
     : {}),
   corner: {
     heading: 'Signature work',
-    text: 'Glass mosaic and light-up stained-glass art, set into the shower wall',
-    link: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
+    text: 'Light-up stained glass and tile art, set into the shower wall',
+    link: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
     mediaLabel: 'Back-lit stained glass detail 1:1',
     image: {
       src: '/images/site/services/detail-06-1200.webp',

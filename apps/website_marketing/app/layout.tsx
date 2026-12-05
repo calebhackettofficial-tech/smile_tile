@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: '%s | Smile Tile',
   },
   description:
-    'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #' + site.license.number + ') in Creswell.',
+    'Custom tile showers, bathroom and kitchen remodeling, and stained glass and tile art from Smile Tile Inc. Licensed Oregon contractor (CCB #' + site.license.number + ') in Creswell.',
   openGraph: {
     type: 'website',
     siteName: site.name,

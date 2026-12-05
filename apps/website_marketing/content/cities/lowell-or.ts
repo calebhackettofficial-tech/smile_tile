@@ -45,8 +45,8 @@ export const city: CityCopy = {
       text: 'Pony walls, curbs, benches and pocket shelves built into the shower walls.',
     },
     {
-      title: 'Glass and mosaic accents',
-      text: 'Custom mosaic tile and light-up stained-glass art in niches and backsplashes.',
+      title: 'Stained glass and tile accents',
+      text: 'Custom tile art and light-up stained glass in niches and backsplashes.',
     },
   ],
   permits: {

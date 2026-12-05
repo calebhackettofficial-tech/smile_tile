@@ -26,7 +26,7 @@ import { socialMetadata } from '@/lib/seo'
 
 const projectsTitle = 'Projects: Tile and Bathroom Work in Lane County'
 const projectsDescription =
-  'Tile showers, niches, mosaic floors and backsplashes by Smile Tile in Lane County, Oregon, with the materials and steps behind each one.'
+  'Tile showers, niches, tile floors and backsplashes by Smile Tile in Lane County, Oregon, with the materials and steps behind each one.'
 
 export const projectsMetadata: Metadata = {
   title: projectsTitle,
@@ -41,7 +41,7 @@ export const projectsHero = {
   mediaLabel: 'Projects hero image',
   image: {
     src: `${IMG}/oakridge-onyx-shower-2-1200.webp`,
-    alt: 'Shower floor of taupe hex mosaic tile with a tiled curb and onyx-look wall tile above it',
+    alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
     position: '50% 60%',
     priority: true,
   },
@@ -56,7 +56,7 @@ export const projectsIntro = {
 
 export const oakridgeText = {
   heading: 'Oakridge, OR',
-  text: 'A walk-in shower with onyx-look large-format porcelain on the walls, a taupe hex mosaic floor and a tiled curb at the front. The window sits in the back wall.',
+  text: 'A walk-in shower with onyx-look large-format porcelain on the walls, a taupe hex tile floor and a tiled curb at the front. The window sits in the back wall.',
 } satisfies TextModuleProps
 
 export const oakridgeGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
@@ -66,19 +66,19 @@ export const oakridgeGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] 
       asset: 'Oakridge shower, full height 2:3',
       image: {
         src: `${IMG}/oakridge-onyx-shower-1-1200.webp`,
-        alt: 'Walk-in shower with onyx-look porcelain wall tile, a window, a hex mosaic floor and a tiled curb',
+        alt: 'Walk-in shower with onyx-look porcelain wall tile, a window, a hex tile floor and a tiled curb',
         position: '50% 40%',
       },
-      caption: 'Onyx-look large-format porcelain, hex mosaic floor, tiled curb.',
+      caption: 'Onyx-look large-format porcelain, hex tile floor, tiled curb.',
     },
     {
       asset: 'Oakridge shower floor 1:1',
       image: {
         src: `${IMG}/oakridge-onyx-shower-2-1200.webp`,
-        alt: 'Shower floor of taupe hex mosaic tile with a tiled curb and onyx-look wall tile above it',
+        alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
         position: '50% 70%',
       },
-      caption: 'Taupe hex mosaic floor, tiled curb with onyx-look trim, square chrome drain.',
+      caption: 'Taupe hex tile floor, tiled curb with onyx-look trim, square chrome drain.',
     },
   ],
 }
@@ -107,16 +107,16 @@ export const blackBathGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
       asset: 'Black veined bath, shower 1:2',
       image: {
         src: `${IMG}/black-marble-bath-3-1200.webp`,
-        alt: 'Shower with a frameless glass sliding door, black veined wall tile and a pebble mosaic floor',
+        alt: 'Shower with a frameless glass sliding door, black veined wall tile and a pebble tile floor',
       },
-      caption: 'Frameless glass sliding door, black veined wall tile, pebble mosaic floor.',
+      caption: 'Frameless glass sliding door, black veined wall tile, pebble tile floor.',
     },
   ],
 }
 
 export const galleryText = {
   heading: 'More work',
-  text: 'Niches, benches, grab bars and mosaic floors from more jobs.',
+  text: 'Niches, benches, grab bars and patterned tile floors from more jobs.',
 } satisfies TextModuleProps
 
 /** Old-site picks. work-01, work-12 and work-03 are held back, see the file header. */
@@ -124,28 +124,28 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
   layout: 'equal',
   cards: [
     {
-      asset: 'work-02 mosaic band 1:1',
+      asset: 'work-02 tile band 1:1',
       image: {
-        src: `${IMG}/work-02-mosaic-band-pebble-floor-1200.webp`,
-        alt: 'Shower with a linear mosaic accent band, a wall niche and a pebble floor',
+        src: `${IMG}/work-02-tile-band-pebble-floor-1200.webp`,
+        alt: 'Shower with a linear tile accent band, a wall niche and a pebble floor',
       },
-      caption: 'Linear mosaic accent band with gold grout, pebble floor.',
+      caption: 'Linear tile accent band with gold grout, pebble floor.',
     },
     {
-      asset: 'work-04 stone mosaic niche 1:1',
+      asset: 'work-04 stone tile niche 1:1',
       image: {
-        src: `${IMG}/work-04-stone-mosaic-niche-1200.webp`,
-        alt: 'Tiled shower recess framed by a stone mosaic diamond border with a white lattice insert',
+        src: `${IMG}/work-04-stone-border-niche-1200.webp`,
+        alt: 'Tiled shower recess framed by a stone tile diamond border with a white lattice insert',
       },
-      caption: 'Stone mosaic diamond border and lattice insert on travertine-look tile.',
+      caption: 'Stone diamond border and lattice insert on travertine-look tile.',
     },
     {
       asset: 'work-05 black fixtures 1:1',
       image: {
         src: `${IMG}/work-05-black-fixtures-hex-floor-1200.webp`,
-        alt: 'Walk-in shower with black fixtures, a grab bar, a wall niche and a grey hex mosaic floor',
+        alt: 'Walk-in shower with black fixtures, a grab bar, a wall niche and a grey hex tile floor',
       },
-      caption: 'Black fixtures, grab bar, grey hex mosaic floor.',
+      caption: 'Black fixtures, grab bar, grey hex tile floor.',
     },
     {
       asset: 'work-06 black frame door 1:1',
@@ -159,25 +159,25 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       asset: 'work-07 bronze door 1:1',
       image: {
         src: `${IMG}/work-07-bronze-door-hex-niche-1200.webp`,
-        alt: 'Shower with a bronze-frame sliding glass door and a hex mosaic niche',
+        alt: 'Shower with a bronze-frame sliding glass door and a hex tile niche',
       },
-      caption: 'Bronze-frame sliding glass door, hex mosaic niche.',
+      caption: 'Bronze-frame sliding glass door, hex tile niche.',
     },
     {
       asset: 'work-08 hex niche grab bar 1:1',
       image: {
         src: `${IMG}/work-08-hex-niche-grab-bar-1200.webp`,
-        alt: 'Shower with a grab bar, a valve and a hex mosaic niche on marble-look tile',
+        alt: 'Shower with a grab bar, a valve and a hex tile niche on marble-look tile',
       },
-      caption: 'Brushed-nickel grab bar and valve, hex mosaic niche.',
+      caption: 'Brushed-nickel grab bar and valve, hex tile niche.',
     },
     {
       asset: 'work-09 brass fixtures 1:1',
       image: {
         src: `${IMG}/work-09-brass-fixtures-bench-1200.webp`,
-        alt: 'Shower with brass fixtures, a linear mosaic accent band and a wall niche',
+        alt: 'Shower with brass fixtures, a linear tile accent band and a wall niche',
       },
-      caption: 'Linear mosaic band with brass grout lines, brass rain head.',
+      caption: 'Linear tile band with brass grout lines, brass rain head.',
     },
     {
       asset: 'work-10 marble niche bench 1:1',
@@ -185,7 +185,7 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
         src: `${IMG}/work-10-marble-niche-bench-1200.webp`,
         alt: 'Shower with a built-in white stone bench and a recessed niche on marble-look tile',
       },
-      caption: 'White stone bench top, recessed niche, hex mosaic floor.',
+      caption: 'White stone bench top, recessed niche, hex tile floor.',
     },
     {
       asset: 'work-11 black hand shower 1:1',
@@ -215,9 +215,9 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       asset: 'work-15 hex floor niche 1:1',
       image: {
         src: `${IMG}/work-15-hex-floor-niche-1200.webp`,
-        alt: 'Shower with a grey hex mosaic floor and a recessed niche on marble-look tile',
+        alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
       },
-      caption: 'Grey hex mosaic floor, recessed niche.',
+      caption: 'Grey hex tile floor, recessed niche.',
     },
   ],
 }
@@ -245,7 +245,7 @@ export const projectsPrefooter = {
   mediaLabel: 'Oakridge shower, wide photo',
   image: {
     src: `${IMG}/oakridge-onyx-shower-3-1200.webp`,
-    alt: 'Walk-in shower with onyx-look porcelain wall tile and a hex mosaic floor',
+    alt: 'Walk-in shower with onyx-look porcelain wall tile and a hex tile floor',
   },
   ...quoteActions,
 } satisfies PrefooterProps

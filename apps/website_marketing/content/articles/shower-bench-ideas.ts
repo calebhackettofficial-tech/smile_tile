@@ -120,7 +120,7 @@ const blocks: RichBlock[] = [
     ]
   ),
   P([
-    'Mosaic and glass tile suit a bench well. Small pieces follow curves and make the seat edge look deliberate. A large-format tile needs a flatter base and a tighter layout to avoid lippage at the edge. Smile Tile works in custom mosaic and glass tile, so a bench can carry the wall pattern across the seat. See the ', { text: 'mosaic and glass tile art service', href: routes.service('mosaic-and-glass-tile-art') }, '.']
+    'Small tile suits a bench well. Small pieces follow curves and make the seat edge look deliberate. A large-format tile needs a flatter base and a tighter layout to avoid lippage at the edge. Smile Tile works in custom tile art and stained glass, so a bench can carry the wall pattern across the seat. See the ', { text: 'stained glass and tile art service', href: routes.service('stained-glass-and-tile-art') }, '.']
   ),
   P(
     'Cost follows the work. A built-in bench adds the most framing and waterproofing. A floating bench adds blocking. Plumbing or wiring moves add more. A site visit gives the real number for a shower.'
@@ -158,7 +158,7 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: 'Smile Tile' },
   tags: TAGS,
-  mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
+  mediaLabel: 'Built-in shower bench with a tiled front beside a window',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -212,7 +212,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: 'Smile Tile',
     tags: TAGS,
-    mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
+    mediaLabel: 'Built-in shower bench with a tiled front beside a window',
   },
   summary: {
     heading:

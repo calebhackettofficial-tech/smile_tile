@@ -39,12 +39,12 @@ export const newsContent = {
     },
     {
       date: 'Design',
-      title: 'Glass mosaic tile showers',
-      mediaLabel: 'Glass mosaic shower wall 1:1',
-      link: { href: routes.article('glass-mosaic-tile-showers') },
+      title: 'Stained glass in showers',
+      mediaLabel: 'Stained-glass shower window 1:1',
+      link: { href: routes.article('stained-glass-in-showers') },
       image: {
-        src: '/images/site/articles/glass-mosaic-tile-showers-1200.webp',
-        alt: 'Shower wall of glass mosaic tile with pale grout',
+        src: '/images/site/articles/stained-glass-in-showers-1200.webp',
+        alt: 'Design study: a stained-glass shower window beside a shower bench',
       },
     },
   ],

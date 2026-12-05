@@ -14,7 +14,7 @@ const SERVICES_CRUMB: Crumb = { name: 'Services', path: routes.services }
 const AREAS_CRUMB: Crumb = { name: 'Service areas', path: routes.locations }
 const GUIDES_CRUMB: Crumb = { name: 'Guides', path: routes.blog }
 const PROJECTS_CRUMB: Crumb = { name: 'Projects', path: routes.projects }
-const MOSAIC_CRUMB: Crumb = { name: 'Mosaic', path: routes.mosaic }
+const STAINED_GLASS_CRUMB: Crumb = { name: 'Stained glass', path: routes.stainedGlass }
 
 function trail(...crumbs: Crumb[]): Crumb[] {
   return [HOME, ...crumbs]
@@ -39,14 +39,14 @@ export const breadcrumbs = {
   /** `/projects/{slug}`: Home, Projects, then the case study title. */
   project: (title: string, slug: string): Crumb[] =>
     trail(PROJECTS_CRUMB, { name: title, path: routes.project(slug) }),
-  /** `/mosaic` */
-  mosaic: (): Crumb[] => trail(MOSAIC_CRUMB),
-  /** `/mosaic/process` */
-  mosaicProcess: (): Crumb[] =>
-    trail(MOSAIC_CRUMB, { name: 'How it is made', path: routes.mosaicProcess }),
-  /** `/mosaic/{slug}`: Home, Mosaic, then the design study title. */
-  mosaicDesign: (title: string, slug: string): Crumb[] =>
-    trail(MOSAIC_CRUMB, { name: title, path: routes.mosaicDesign(slug) }),
+  /** `/stained-glass` */
+  stainedGlass: (): Crumb[] => trail(STAINED_GLASS_CRUMB),
+  /** `/stained-glass/process` */
+  stainedGlassProcess: (): Crumb[] =>
+    trail(STAINED_GLASS_CRUMB, { name: 'How it is made', path: routes.stainedGlassProcess }),
+  /** `/stained-glass/{slug}`: Home, Stained glass, then the design study title. */
+  stainedGlassDesign: (title: string, slug: string): Crumb[] =>
+    trail(STAINED_GLASS_CRUMB, { name: title, path: routes.stainedGlassDesign(slug) }),
   /** A top-level page, e.g. `/about`, `/privacy`. */
   page: (name: string, path: string): Crumb[] => trail({ name, path }),
 }

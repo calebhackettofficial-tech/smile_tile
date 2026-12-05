@@ -18,11 +18,11 @@ export default function NotFound() {
       <Header />
       <main id="main-content">
         <HeroModule
-          mediaLabel="404: tiled shower wall with mosaic 404 inlay, 16:9"
+          mediaLabel="404: tiled shower wall with a tile 404 inlay, 16:9"
           mediaAspect={16 / 9}
           image={{
             src: '/images/site/not-found/hero.webp',
-            alt: 'Tiled shower wall with darker mosaic tiles set into the pattern to spell 404',
+            alt: 'Tiled shower wall with darker tiles set into the pattern to spell 404',
             priority: true,
           }}
           headline="This page has moved or never existed"

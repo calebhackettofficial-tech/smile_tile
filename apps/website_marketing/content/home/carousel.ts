@@ -8,10 +8,10 @@ export const homeCarousel: CarouselProps = {
     {
       title: 'Niches',
       text: 'Recessed shelves framed between the studs, waterproofed, and sloped so water runs back out.',
-      asset: 'Tiled shower niche with mosaic back 4:5',
+      asset: 'Tiled shower niche with glass tile back 4:5',
       image: {
         src: '/images/site/home/carousel-1-1200.webp',
-        alt: 'Tiled shower niche with a small glass mosaic back panel in a room of large porcelain tile',
+        alt: 'Tiled shower niche with a small glass glass tile back panel in a room of large porcelain tile',
       },
     },
     {
@@ -20,7 +20,7 @@ export const homeCarousel: CarouselProps = {
       asset: 'Built-in tiled shower bench 4:5',
       image: {
         src: '/images/site/home/carousel-2-1200.webp',
-        alt: 'Built-in tile bench in a walk-in shower with a mosaic front edge beside a window',
+        alt: 'Built-in tile bench in a walk-in shower with a tiled front edge beside a window',
       },
     },
     {

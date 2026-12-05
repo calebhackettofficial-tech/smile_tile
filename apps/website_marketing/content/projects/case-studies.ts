@@ -50,14 +50,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'A walk-in shower around a window in Oakridge',
     metaTitle: 'Walk-In Tile Shower with a Window, Oakridge',
     metaDescription:
-      'Case study: an onyx-look walk-in shower with a window in the wet wall, a hex mosaic floor and a tiled curb, by Smile Tile in Oakridge, Oregon.',
+      'Case study: an onyx-look walk-in shower with a window in the wet wall, a hex tile floor and a tiled curb, by Smile Tile in Oakridge, Oregon.',
     citySlug: 'oakridge-or',
     place: 'Oakridge, Oregon',
     summary:
-      'Large-format onyx-look porcelain, a taupe hex mosaic floor and a tiled curb, with the window kept in the back wall.',
+      'Large-format onyx-look porcelain, a taupe hex tile floor and a tiled curb, with the window kept in the back wall.',
     hero: {
       src: `${P}/oakridge-onyx-shower-2.webp`,
-      alt: 'Shower floor of taupe hex mosaic tile with a tiled curb and onyx-look wall tile above it',
+      alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
       position: '50% 60%',
       priority: true,
     },
@@ -65,7 +65,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       heading: 'The issue',
       paragraphs: [
         'A window in a shower wall is the wettest point in a bathroom. Water lands on the sill, sits there, and finds the framing below if the sill is flat or the seams are open.',
-        'This shower keeps its window in the back wall. The work was to build a walk-in with large tile on the walls and a small mosaic on the floor, and to make the window opening as watertight as the rest of the shower.',
+        'This shower keeps its window in the back wall. The work was to build a walk-in with large tile on the walls and a small tile on the floor, and to make the window opening as watertight as the rest of the shower.',
       ],
     },
     process: {
@@ -116,9 +116,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Floor, curb and grout',
           image: {
             src: '/images/projects/illustrations/oakridge-step-6-floor-curb-and-grout.webp',
-            alt: 'Illustration: taupe hex mosaic on a pitched shower floor running to a square chrome grate, with a tiled curb in wall tile',
+            alt: 'Illustration: taupe hex tile on a pitched shower floor running to a square chrome grate, with a tiled curb in wall tile',
           },
-          text: 'Hex mosaic goes down on the pitched floor, the curb is wrapped in the wall tile, and the joints are grouted and cleaned.',
+          text: 'Hex tile goes down on the pitched floor, the curb is wrapped in the wall tile, and the joints are grouted and cleaned.',
         },
       ],
     },
@@ -131,29 +131,29 @@ export const CASE_STUDIES: CaseStudy[] = [
       gallery: [
         {
           src: `${P}/oakridge-onyx-shower-1.webp`,
-          alt: 'Walk-in shower with onyx-look porcelain wall tile, a window, a hex mosaic floor and a tiled curb',
+          alt: 'Walk-in shower with onyx-look porcelain wall tile, a window, a hex tile floor and a tiled curb',
         },
         {
           src: `${P}/oakridge-onyx-shower-3.webp`,
-          alt: 'Shower with onyx-look porcelain walls, a small window and a mosaic hex floor',
+          alt: 'Shower with onyx-look porcelain walls, a small window and a hex tile floor',
         },
         {
           src: `${P}/oakridge-onyx-shower-2.webp`,
-          alt: 'Shower floor of taupe hex mosaic tile with a tiled curb and onyx-look wall tile above it',
+          alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
         },
       ],
     },
     look: {
       heading: 'The look',
-      text: 'Onyx-look large-format porcelain runs from the curb to the window head, with a taupe hex mosaic on the floor. The curb is trimmed in the same wall tile, and a square chrome grate sits at the drain.',
+      text: 'Onyx-look large-format porcelain runs from the curb to the window head, with a taupe hex tile on the floor. The curb is trimmed in the same wall tile, and a square chrome grate sits at the drain.',
       palette: {
         src: '/images/projects/illustrations/oakridge-material-palette.webp',
-        alt: 'Illustration: flat-lay of onyx-look porcelain, a taupe hex mosaic sheet, a square chrome grate and a curb trim sample on plaster',
+        alt: 'Illustration: flat-lay of onyx-look porcelain, a taupe hex tile sheet, a square chrome grate and a curb trim sample on plaster',
       },
     },
     spec: [
       { label: 'Walls', value: 'Onyx-look large-format porcelain' },
-      { label: 'Floor', value: 'Taupe hex mosaic' },
+      { label: 'Floor', value: 'Taupe hex tile' },
       { label: 'Entry', value: 'Tiled curb, trimmed in the wall tile' },
       { label: 'Drain', value: 'Square chrome grate' },
       { label: 'Feature', value: 'Window kept in the back wall' },
@@ -166,10 +166,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: 'A black-veined bathroom with a pebble shower floor',
     metaTitle: 'Black-Veined Tile Bathroom, Lane County',
     metaDescription:
-      'A bathroom in black-veined tile with a pebble mosaic shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile.',
+      'A bathroom in black-veined tile with a pebble tile shower floor, a sliding glass door and twin glass vessel sinks, by Smile Tile.',
     place: 'Lane County, Oregon',
     summary:
-      'One dark tile carried across the floor and the shower walls, with a pebble mosaic shower floor and twin glass vessel sinks.',
+      'One dark tile carried across the floor and the shower walls, with a pebble tile shower floor and twin glass vessel sinks.',
     hero: {
       src: `${P}/black-marble-bath-2.webp`,
       alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
@@ -223,9 +223,9 @@ export const CASE_STUDIES: CaseStudy[] = [
           title: 'Pebble floor',
           image: {
             src: '/images/projects/illustrations/black-veined-step-5-pebble-floor.webp',
-            alt: 'Illustration: a pebble mosaic floor in a pitched shower pan, with the drain at the centre',
+            alt: 'Illustration: a pebble tile floor in a pitched shower pan, with the drain at the centre',
           },
-          text: 'Pebble mosaic goes down in the shower, where the many grout joints give grip and follow the slope to the drain.',
+          text: 'Pebble tile goes down in the shower, where the many grout joints give grip and follow the slope to the drain.',
         },
         {
           title: 'Fixtures and glass',
@@ -246,7 +246,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       gallery: [
         {
           src: `${P}/black-marble-bath-3.webp`,
-          alt: 'Shower with a glass sliding door, black veined wall tile and a pebble mosaic floor',
+          alt: 'Shower with a glass sliding door, black veined wall tile and a pebble tile floor',
         },
         {
           src: `${P}/black-marble-bath-1.webp`,
@@ -256,15 +256,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     look: {
       heading: 'The look',
-      text: 'Black-veined tile covers the floor and the shower walls, with a pebble mosaic in the shower floor. The wood slat wainscot, the black vanity with twin glass vessel sinks and the sliding glass door finish the room.',
+      text: 'Black-veined tile covers the floor and the shower walls, with a pebble tile in the shower floor. The wood slat wainscot, the black vanity with twin glass vessel sinks and the sliding glass door finish the room.',
       palette: {
         src: '/images/projects/illustrations/black-veined-material-palette.webp',
-        alt: 'Illustration: flat-lay of black-veined tile, a pebble mosaic sheet, a glass panel edge, a wood slat and a black vanity front on plaster',
+        alt: 'Illustration: flat-lay of black-veined tile, a pebble tile sheet, a glass panel edge, a wood slat and a black vanity front on plaster',
       },
     },
     spec: [
       { label: 'Floor and shower walls', value: 'Black-veined tile' },
-      { label: 'Shower floor', value: 'Pebble mosaic' },
+      { label: 'Shower floor', value: 'Pebble tile' },
       { label: 'Shower door', value: 'Sliding glass' },
       { label: 'Vanity', value: 'Black, twin glass vessel sinks' },
       { label: 'Wall finish', value: 'Wood slat wainscot' },

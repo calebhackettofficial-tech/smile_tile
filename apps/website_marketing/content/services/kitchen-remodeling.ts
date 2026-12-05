@@ -20,7 +20,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Backsplash art',
-      text: 'One panel of glass or mosaic can sit above the range as the room’s focal point.',
+      text: 'One panel of stained glass or tile art can sit above the range as the room’s focal point.',
     },
     {
       title: 'Demolition',
@@ -64,7 +64,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Backsplash tile and glass',
-      text: 'Ceramic, porcelain, glass and mosaic are all used on backsplashes, chosen for the wall and the cleaning the owner will accept.',
+      text: 'Ceramic, porcelain, glass and small tile are all used on backsplashes, chosen for the wall and the cleaning the owner will accept.',
     },
     {
       title: 'Natural stone',

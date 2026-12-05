@@ -126,10 +126,10 @@ export default async function ArticlePage({ params }: Props) {
         <BlogRelatedPosts {...content.related} />
         <Prefooter
           heading="Tell us about the room you want to change."
-          mediaLabel="Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees"
+          mediaLabel="Tiled shower with a glass screen, a teal tile niche and a window onto fir trees"
           image={{
             src: '/images/site/prefooter/w1.webp',
-            alt: 'Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees',
+            alt: 'Tiled shower with a glass screen, a teal tile niche and a window onto fir trees',
           }}
           {...quoteActions}
         />

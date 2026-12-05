@@ -43,7 +43,7 @@ export const aboutHero = {
 
 export const aboutMission = {
   heading: 'Who we are',
-  text: 'Smile Tile Inc. is a tile and bathroom remodeling contractor based in Creswell, Oregon. We build showers, bathrooms and kitchens, and we make custom mosaic and light-up stained-glass tile art to go with them. We work across Lane County.',
+  text: 'Smile Tile Inc. is a tile and bathroom remodeling contractor based in Creswell, Oregon. We build showers, bathrooms and kitchens, and we make custom tile art and light-up stained glass to go with them. We work across Lane County.',
 } satisfies TextModuleProps
 
 /*
@@ -59,7 +59,7 @@ export const aboutHowWeWork = {
         'Demolition, framing, tile and grout are planned as one job, starting from the first visit.',
       image: {
         src: '/images/projects/work-05-black-fixtures-hex-floor-1200.webp',
-        alt: 'Walk-in shower with black fixtures, a grab bar, a wall niche and a grey hex mosaic floor',
+        alt: 'Walk-in shower with black fixtures, a grab bar, a wall niche and a grey hex tile floor',
       },
     },
     {
@@ -68,7 +68,7 @@ export const aboutHowWeWork = {
         'Old showers and backsplashes are demolished down to the framing. Water damage in the wood is repaired before anything new goes in.',
       image: {
         src: '/images/projects/work-08-hex-niche-grab-bar-1200.webp',
-        alt: 'Shower with a grab bar, a valve and a hex mosaic niche on marble-look tile',
+        alt: 'Shower with a grab bar, a valve and a hex tile niche on marble-look tile',
       },
     },
     {
@@ -86,16 +86,16 @@ export const aboutHowWeWork = {
         'Prep and waterproofing are finished and checked right before any tile is set.',
       image: {
         src: '/images/projects/work-15-hex-floor-niche-1200.webp',
-        alt: 'Shower with a grey hex mosaic floor and a recessed niche on marble-look tile',
+        alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
       },
     },
     {
-      title: 'Mosaic and glass art',
+      title: 'Stained glass and tile art',
       description:
-        'Custom mosaic tile and light-up stained-glass art, set into niches, walls and backsplashes.',
+        'Custom tile art and light-up stained glass, set into niches, walls and backsplashes.',
       image: {
-        src: '/images/projects/work-04-stone-mosaic-niche-1200.webp',
-        alt: 'Tiled shower recess framed by a stone mosaic diamond border with a white lattice insert',
+        src: '/images/projects/work-04-stone-border-niche-1200.webp',
+        alt: 'Tiled shower recess framed by a stone tile diamond border with a white lattice insert',
       },
     },
   ],
@@ -153,7 +153,7 @@ export const aboutPrefooter = {
   mediaLabel: 'Finished shower, wide photo',
   image: {
     src: '/images/projects/work-15-hex-floor-niche-1200.webp',
-    alt: 'Shower with a grey hex mosaic floor and a recessed niche on marble-look tile',
+    alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
   },
   ...quoteActions,
 } satisfies PrefooterProps

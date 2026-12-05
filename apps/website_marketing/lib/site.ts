@@ -50,7 +50,7 @@ export type Service = { slug: string; name: string; short: string }
 export const SERVICES: readonly Service[] = [
   { slug: 'custom-tile-showers', name: 'Custom tile showers', short: 'Showers' },
   { slug: 'bathroom-remodeling', name: 'Bathroom remodeling', short: 'Bathrooms' },
-  { slug: 'mosaic-and-glass-tile-art', name: 'Mosaic and glass tile art', short: 'Mosaic art' },
+  { slug: 'stained-glass-and-tile-art', name: 'Stained glass and tile art', short: 'Glass art' },
   { slug: 'backsplash-installation', name: 'Backsplash installation', short: 'Backsplashes' },
   { slug: 'kitchen-remodeling', name: 'Kitchen remodeling', short: 'Kitchens' },
 ]

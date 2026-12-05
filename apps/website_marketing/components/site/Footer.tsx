@@ -20,7 +20,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: 'All services', href: routes.services },
       ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-      { label: 'Mosaic', href: routes.mosaic },
+      { label: 'Stained glass', href: routes.stainedGlass },
     ],
   },
   {

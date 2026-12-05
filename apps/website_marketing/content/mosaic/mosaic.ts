@@ -48,7 +48,7 @@ export const mosaicHub = {
     'Design study: a glass wave mosaic across a shower wall'
   ),
   intro:
-    'Smile Tile makes custom mosaic and glass art for showers, niches, floors and kitchen walls. Each piece is drawn for one wall and set one piece at a time.',
+    'Smile Tile makes custom mosaic and glass art for showers, niches, floors and kitchen walls. Each piece is drawn for one wall and set one piece at a time.\n\nEvery installation is built to Oregon code: the wall behind the art is waterproofed and flood tested like the rest of the shower, and any lighting is wired by a licensed electrician.',
   /** Design-study hub note: the studies show what is possible; installed work is on /projects. */
   studiesNote:
     'These are design studies, made to show what is possible in glass and stone. They are not installed jobs. Installed work is on the projects page.',

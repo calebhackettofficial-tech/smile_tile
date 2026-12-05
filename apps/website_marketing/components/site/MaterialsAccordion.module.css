@@ -337,3 +337,10 @@
     text-align: center;
   }
 }
+
+/* Home on phones: the shower-build dropdowns are left out (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .hideOnPhone {
+    display: none;
+  }
+}

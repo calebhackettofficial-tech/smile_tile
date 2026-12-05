@@ -33,12 +33,12 @@ export const homeCarousel: CarouselProps = {
       },
     },
     {
-      title: 'Glow grout',
-      text: 'Photoluminescent grout that holds a soft light after dark. A night light built into the joints.',
-      asset: 'Glow-in-the-dark grout at dusk 4:5',
+      title: 'Stained glass',
+      text: 'Light-up stained-glass art set into the shower wall or niche, framed and wired before the tile goes on.',
+      asset: 'Back-lit stained glass panel 4:5',
       image: {
-        src: '/images/site/home/carousel-4-1200.webp',
-        alt: 'Dark tiled shower wall at dusk with pale grout lines that glow faintly green and blue',
+        src: '/images/site/services/detail-06-1200.webp',
+        alt: 'Back-lit stained glass river panel with blue and grey ribbons of glass',
       },
     },
   ],

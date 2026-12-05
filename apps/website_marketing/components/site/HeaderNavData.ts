@@ -20,10 +20,11 @@ export type NavFooterSection = {
   links: NavLink[]
 }
 
-const SERVICE_LINKS: NavLink[] = [
-  ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-  { label: 'All services', href: routes.services },
-]
+/* No "All services" item in the dropdown (owner 2026-12-04); the Services label itself links to the overview. */
+const SERVICE_LINKS: NavLink[] = SERVICES.map((service) => ({
+  label: service.name,
+  href: routes.service(service.slug),
+}))
 
 const MOSAIC_LINKS: NavLink[] = [
   { label: 'Mosaic and glass art', href: routes.mosaic },

@@ -57,7 +57,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'stained-glass-and-tile-art': {
-    hero: full('services/hero-glass-tile-art', 'Lit glass tile art niche of amber and green leaves in a tiled shower, beside a chrome shower valve and shower head'),
+    hero: { src: '/images/stained-glass/process/step-8-light.webp', alt: 'Design study: a lit stained-glass panel above a tiled shower bench' },
     'feature-1': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: a leaded panel in amber and blue, lit from behind' },
     'feature-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-2-1200.webp', alt: 'Design study: a stained-glass shower window beside a shower bench' },
     'feature-3': { src: '/images/stained-glass/process/step-8-light-1200.webp', alt: 'A lit stained-glass panel glowing from behind in a tiled shower niche' },
@@ -118,7 +118,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     hero: full('services/hero', 'Bathroom with pale large-format wall tile, a glass tile band across the shower wall and a wide window onto fir trees'),
     'card-custom-tile-showers': card('services/hero-custom-tile-showers', 'Walk-in tile shower with large porcelain walls and a recessed niche'),
     'card-bathroom-remodeling': card('services/hero-bathroom-remodeling', 'Bathroom with a wood vanity and sink under an arched window, large-format tile floor'),
-    'card-stained-glass-and-tile-art': card('services/hero-glass-tile-art', 'Lit glass tile art niche of amber and green leaves in a tiled shower'),
+    'card-stained-glass-and-tile-art': { src: '/images/stained-glass/process/step-8-light-1200.webp', alt: 'Design study: a lit stained-glass panel above a tiled shower bench' },
     'card-backsplash-installation': card('services/hero-backsplash-installation', 'Subway-tile backsplash behind a sink and faucet, a window beside it'),
     'card-kitchen-remodeling': card('services/hero-kitchen-remodeling', 'Kitchen with a zellige tile backsplash under a window'),
     prefooter: full('prefooter/w1', 'Wide view of a tiled shower with a teal tile niche and a glass screen beside a timber window'),

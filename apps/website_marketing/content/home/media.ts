@@ -17,8 +17,8 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
     {
       asset: 'Stained glass and tile art 1:1',
       image: {
-        src: '/images/site/services/hero-glass-tile-art-1200.webp',
-        alt: 'Stained glass panel of amber and green leaves, lit from behind, set in a tiled shower wall',
+        src: '/images/stained-glass/process/step-8-light-1200.webp',
+        alt: 'Design study: a lit stained-glass panel above a tiled shower bench',
       },
       cta: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
     },

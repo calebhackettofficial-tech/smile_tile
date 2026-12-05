@@ -51,7 +51,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaTitle: 'Walk-In Tile Shower with a Window, Oakridge',
     metaDescription:
       'Case study: an onyx-look walk-in shower with a window in the wet wall, a hex tile floor and a tiled curb, by Smile Tile in Oakridge, Oregon.',
-    citySlug: 'oakridge-or',
     place: 'Oakridge, Oregon',
     summary:
       'Large-format onyx-look porcelain, a taupe hex tile floor and a tiled curb, with the window kept in the back wall.',

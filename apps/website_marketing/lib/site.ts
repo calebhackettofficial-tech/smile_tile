@@ -30,15 +30,11 @@ export const CITIES: readonly City[] = [
   { slug: 'coburg-or', name: 'Coburg' },
   { slug: 'cottage-grove-or', name: 'Cottage Grove' },
   { slug: 'creswell-or', name: 'Creswell' },
-  { slug: 'dunes-city-or', name: 'Dunes City' },
   { slug: 'eugene-or', name: 'Eugene' },
-  { slug: 'florence-or', name: 'Florence' },
   { slug: 'junction-city-or', name: 'Junction City' },
   { slug: 'lowell-or', name: 'Lowell' },
-  { slug: 'oakridge-or', name: 'Oakridge' },
   { slug: 'springfield-or', name: 'Springfield' },
   { slug: 'veneta-or', name: 'Veneta' },
-  { slug: 'westfir-or', name: 'Westfir' },
 ]
 
 export type Service = { slug: string; name: string; short: string }

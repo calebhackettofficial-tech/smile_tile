@@ -27,6 +27,11 @@ const config = {
       ...STAINED_GLASS_DROPPED_STUDIES.map((slug) => ({ source: `/mosaic/${slug}`, destination: '/stained-glass', permanent: true })),
       { source: '/services/mosaic-and-glass-tile-art', destination: '/services/stained-glass-and-tile-art', permanent: true },
       { source: '/blog/glass-mosaic-tile-showers', destination: '/blog/stained-glass-in-showers', permanent: true },
+      ...['oakridge-or', 'florence-or', 'westfir-or', 'dunes-city-or'].map((slug) => ({
+        source: `/locations/${slug}`,
+        destination: '/locations',
+        permanent: true,
+      })),
     ]
   },
   async headers() {

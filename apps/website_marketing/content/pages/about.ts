@@ -101,9 +101,7 @@ export const aboutHowWeWork = {
   ],
 } satisfies MaterialsAccordionProps
 
-/* Towns the client listed by mistake (owner 2026-12-04); left off the About page. */
-const NOT_ON_ABOUT = new Set(['oakridge-or', 'florence-or', 'westfir-or', 'dunes-city-or'])
-const aboutCities = CITIES.filter((city) => !NOT_ON_ABOUT.has(city.slug))
+const aboutCities = CITIES
 
 /** Lane County towns in the owner's order, each linked to its city page. */
 const areaBlocks: RichBlock[] = [

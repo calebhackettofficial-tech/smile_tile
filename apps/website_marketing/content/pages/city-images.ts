@@ -15,15 +15,11 @@ const CITY_SLUGS = [
   'coburg-or',
   'cottage-grove-or',
   'creswell-or',
-  'dunes-city-or',
   'eugene-or',
-  'florence-or',
   'junction-city-or',
   'lowell-or',
-  'oakridge-or',
   'springfield-or',
   'veneta-or',
-  'westfir-or',
 ] as const
 
 type CitySlug = (typeof CITY_SLUGS)[number]
@@ -59,15 +55,11 @@ const WORK_PICKS: Record<CitySlug, [WorkKey, WorkKey, WorkKey, WorkKey]> = {
   'coburg-or': ['preSlope', 'curbless', 'rot', 'niche'],
   'cottage-grove-or': ['flood', 'framing', 'valve', 'bench'],
   'creswell-or': ['preSlope', 'rot', 'pocketNiche', 'curbless'],
-  'dunes-city-or': ['valve', 'curb', 'framing', 'fernGlass'],
   'eugene-or': ['preSlope', 'pennyRound', 'zellige', 'riverGlass'],
-  'florence-or': ['membrane', 'framing', 'valve', 'hexFloor'],
   'junction-city-or': ['flood', 'rot', 'pocketNiche', 'pennyRound'],
   'lowell-or': ['preSlope', 'curbless', 'bench', 'niche'],
-  'oakridge-or': ['membrane', 'curb', 'rot', 'hexFloor'],
   'springfield-or': ['hexFloor', 'rot', 'curbless', 'valve'],
   'veneta-or': ['valve', 'niche', 'curbless', 'riverGlass'],
-  'westfir-or': ['preSlope', 'rot', 'curb', 'pennyRound'],
 }
 
 /** Hero image per city: one generated 16:9 bathroom photo each, rendered as the page's first module. */
@@ -75,15 +67,11 @@ const CITY_HEROES: Record<CitySlug, SiteImage> = {
   'coburg-or': { src: '/images/site/cities/hero-coburg-or.webp', alt: 'Tiled shower with a checkered border, a glass tile niche and a tall window', priority: true },
   'cottage-grove-or': { src: '/images/site/cities/hero-cottage-grove-or.webp', alt: 'Tub-shower with a glass door beside a window over green pasture and conifers', priority: true },
   'creswell-or': { src: '/images/site/cities/hero-creswell-or.webp', alt: 'Curbless porcelain-tile shower with a linear drain in a bright bathroom with a window', priority: true },
-  'dunes-city-or': { src: '/images/site/cities/hero-dunes-city-or.webp', alt: 'Tub-shower with green and white subway tile and a glass screen, beside a window onto conifers and water', priority: true },
   'eugene-or': { src: '/images/site/cities/hero-eugene-or.webp', alt: 'Bathroom with sage and white checkered tile, a glass tile niche and a window over wooded hills', priority: true },
-  'florence-or': { src: '/images/site/cities/hero-florence-or.webp', alt: 'Tiled shower with a lit amber glass niche and a built-in ledge, beside a window over treetops', priority: true },
   'junction-city-or': { src: '/images/site/cities/hero-junction-city-or.webp', alt: 'Walk-in tile shower with a linear drain beside a window over valley farmland', priority: true },
   'lowell-or': { src: '/images/site/cities/hero-lowell-or.webp', alt: 'Tiled shower with a glass screen and a wood-look panel wall, beside a window over conifers and mist', priority: true },
-  'oakridge-or': { src: '/images/site/cities/hero-oakridge-or.webp', alt: 'Corner shower with a green glass tile band and a wood ceiling, with a window onto fir forest', priority: true },
   'springfield-or': { src: '/images/site/cities/hero-springfield-or.webp', alt: 'Built-in tub with a tiled surround and a pebble-pattern floor, beside a tall window', priority: true },
   'veneta-or': { src: '/images/site/cities/hero-veneta-or.webp', alt: 'Glass-walled shower beside a wood vanity and a window over trees and hills', priority: true },
-  'westfir-or': { src: '/images/site/cities/hero-westfir-or.webp', alt: 'Bathroom with a copper-toned glass tile wall, a recessed niche and a tub beside a window', priority: true },
 }
 
 const PREFOOTERS: readonly SiteImage[] = [

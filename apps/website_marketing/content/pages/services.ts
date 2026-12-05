@@ -36,7 +36,7 @@ export const servicesCards: MediaCardProps[] = SERVICES.map((service) => {
 })
 
 export const servicesArea = {
-  text: `We work across ${CITIES.length} towns in ${site.county}, Oregon, from Creswell to Florence and Eugene.`,
+  text: `We work across ${CITIES.length} towns in ${site.county}, Oregon, from Creswell to Eugene and Springfield.`,
   cta: { label: 'Service areas', href: routes.locations },
 } satisfies TextModuleProps
 

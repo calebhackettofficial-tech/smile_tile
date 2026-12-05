@@ -73,7 +73,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Is Springfield in the Smile Tile service area?',
-      a: 'Yes. Springfield is one of the twelve Lane County towns we serve. It sits directly east of Eugene and had 61,851 residents at the 2020 Census, making it the ninth largest city in Oregon. Our office is in Creswell, about 13.5 road miles from Eugene.',
+      a: 'Yes. Springfield is one of the eight Lane County towns we serve. It sits directly east of Eugene and had 61,851 residents at the 2020 Census, making it the ninth largest city in Oregon. Our office is in Creswell, about 13.5 road miles from Eugene.',
     },
     {
       q: 'Can you build stained glass or tile art into a Springfield shower?',

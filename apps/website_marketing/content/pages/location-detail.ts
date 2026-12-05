@@ -8,15 +8,11 @@ import type { CityCopy, Source } from '@/content/copy-types'
 import { city as coburg } from '@/content/cities/coburg-or'
 import { city as cottageGrove } from '@/content/cities/cottage-grove-or'
 import { city as creswell } from '@/content/cities/creswell-or'
-import { city as dunesCity } from '@/content/cities/dunes-city-or'
 import { city as eugene } from '@/content/cities/eugene-or'
-import { city as florence } from '@/content/cities/florence-or'
 import { city as junctionCity } from '@/content/cities/junction-city-or'
 import { city as lowell } from '@/content/cities/lowell-or'
-import { city as oakridge } from '@/content/cities/oakridge-or'
 import { city as springfield } from '@/content/cities/springfield-or'
 import { city as veneta } from '@/content/cities/veneta-or'
-import { city as westfir } from '@/content/cities/westfir-or'
 import { cityImages } from '@/content/pages/city-images'
 import { quoteActions } from '@/content/pages/cta'
 import { breadcrumbs, type Crumb } from '@/lib/breadcrumbs'
@@ -29,15 +25,11 @@ const COPY = {
   'coburg-or': coburg,
   'cottage-grove-or': cottageGrove,
   'creswell-or': creswell,
-  'dunes-city-or': dunesCity,
   'eugene-or': eugene,
-  'florence-or': florence,
   'junction-city-or': junctionCity,
   'lowell-or': lowell,
-  'oakridge-or': oakridge,
   'springfield-or': springfield,
   'veneta-or': veneta,
-  'westfir-or': westfir,
 } satisfies Record<string, CityCopy>
 
 export type CitySlug = keyof typeof COPY

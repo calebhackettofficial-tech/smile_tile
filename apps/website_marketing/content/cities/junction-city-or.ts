@@ -74,7 +74,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Is Junction City inside the Smile Tile service area?',
-      a: 'Yes. Junction City is one of the twelve Lane County towns we serve, with the office in Creswell.',
+      a: 'Yes. Junction City is one of the eight Lane County towns we serve, with the office in Creswell.',
     },
   ],
   nearby: ['coburg-or', 'eugene-or', 'springfield-or'],

@@ -101,15 +101,19 @@ export const aboutHowWeWork = {
   ],
 } satisfies MaterialsAccordionProps
 
+/* Towns the client listed by mistake (owner 2026-12-04); left off the About page. */
+const NOT_ON_ABOUT = new Set(['oakridge-or', 'florence-or', 'westfir-or', 'dunes-city-or'])
+const aboutCities = CITIES.filter((city) => !NOT_ON_ABOUT.has(city.slug))
+
 /** Lane County towns in the owner's order, each linked to its city page. */
 const areaBlocks: RichBlock[] = [
   {
     type: 'paragraph',
-    content: `We serve ${CITIES.length} towns in ${site.county}, Oregon, from our base in Creswell.`,
+    content: `We serve ${aboutCities.length} towns in ${site.county}, Oregon, from our base in Creswell.`,
   },
   {
     type: 'list',
-    items: CITIES.map((city) => [{ text: city.name, href: routes.location(city.slug) }]),
+    items: aboutCities.map((city) => [{ text: city.name, href: routes.location(city.slug) }]),
   },
 ]
 

@@ -136,12 +136,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--gutter);
-  font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  /* Questions read bold and dark (owner 2026-12-04), not as small mono captions. */
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body-md);
+  font-weight: 600;
   line-height: var(--line-height);
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
-  color: var(--color-grey1);
+  letter-spacing: normal;
+  color: var(--color-black);
+}
+
+/* Library Input, Select and Textarea labels: the same bold question style. */
+.form label[for^='brief-']:not([for*='-option-']) {
+  color: var(--color-black);
+  font-size: var(--size-body-md);
+  font-weight: 600;
 }
 
 .optionalField {

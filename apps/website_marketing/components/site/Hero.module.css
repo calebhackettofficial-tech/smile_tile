@@ -370,6 +370,15 @@
   .cornerCard {
     justify-content: space-between;
   }
+
+  /* Phone: the corner card ("Signature work") is left out (owner 2026-12-04). */
+  .right {
+    display: none;
+  }
+
+  .content {
+    padding-bottom: var(--margin-3xl);
+  }
 }
 
 /* A soft shade from the top-left corner behind the white logo, so it reads on any photo (owner 2026-12-02).

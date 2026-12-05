@@ -29,10 +29,10 @@ export const heroContent = {
     heading: 'Signature work',
     text: 'Glass mosaic and light-up stained-glass art, set into the shower wall',
     link: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
-    mediaLabel: 'Glass mosaic detail 1:1',
+    mediaLabel: 'Back-lit stained glass detail 1:1',
     image: {
-      src: '/images/site/home/corner-mosaic-1200.webp',
-      alt: 'Close view of hand-cut glass mosaic tiles in blue and sea-glass green with pale grout joints',
+      src: '/images/site/services/detail-06-1200.webp',
+      alt: 'Back-lit stained glass river panel with blue and grey ribbons of glass',
     },
   },
 } satisfies HeroProps

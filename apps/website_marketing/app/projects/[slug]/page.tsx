@@ -7,9 +7,8 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { JsonLd } from '@/components/site/JsonLd'
-import { MediaCard } from '@/components/site/MediaCard'
-import { MediaGroup } from '@/components/site/MediaGroup'
 import { type NewsItem, NewsModule } from '@/components/site/News'
+import { PhotoCarousel } from '@/components/site/PhotoCarousel'
 import { Prefooter } from '@/components/site/Prefooter'
 import { SiteLink } from '@/components/site/SiteLink'
 import { type RichBlock, TextFormatted } from '@/components/site/TextFormatted'
@@ -187,11 +186,7 @@ export default async function ProjectPage({ params }: Params) {
           heading={study.outcome.heading}
           blocks={paragraphBlocks(study.outcome.paragraphs)}
         />
-        <MediaGroup layout="equal">
-          {study.outcome.gallery.map((photo) => (
-            <MediaCard key={photo.src} asset={photo.alt} image={photo} shape="portrait" />
-          ))}
-        </MediaGroup>
+        <PhotoCarousel photos={study.outcome.gallery} label={`${study.title}: photos`} />
 
         {guides.length > 0 && (
           <NewsModule

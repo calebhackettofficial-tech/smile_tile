@@ -313,3 +313,15 @@
     text-align: center;
   }
 }
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .text {
+    padding-right: 0;
+  }
+}

@@ -398,3 +398,17 @@
   );
   pointer-events: none;
 }
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content,
+  .left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .headline {
+    padding-right: 0;
+    text-align: center;
+  }
+}

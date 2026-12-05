@@ -226,3 +226,20 @@
     text-align: center;
   }
 }
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content,
+  .stat {
+    align-items: center;
+    text-align: center;
+  }
+
+  .statWrapper {
+    justify-content: center;
+  }
+
+  .text {
+    padding-right: 0;
+  }
+}

@@ -12,6 +12,7 @@ import {
 import {
   choiceLabel,
   isHoneypotFilled,
+  isLikelySpam,
   roomLabel,
   townLabel,
   validateQuote,
@@ -21,7 +22,7 @@ import {
 /**
  * POST /api/quote: validates a quote request and emails it through the Resend REST API.
  *
- * Order of checks: body size, JSON, honeypot (silent 200), field validation (400), configuration
+ * Order of checks: body size, JSON, honeypot and spam filter (silent 200), field validation (400), configuration
  * (503), rate limit (429), send (502 on upstream failure).
  *
  * Env (all server-side, never NEXT_PUBLIC):
@@ -170,6 +171,10 @@ export async function POST(request: Request) {
 
   // Honeypot first: bots get the same success reply and nothing is validated, sent or logged.
   if (isHoneypotFilled(body)) {
+    return json({ ok: true }, 200)
+  }
+  // Same silent reply for sends faster than a person can fill the form, or stuffed with links.
+  if (isLikelySpam(body)) {
     return json({ ok: true }, 200)
   }
 

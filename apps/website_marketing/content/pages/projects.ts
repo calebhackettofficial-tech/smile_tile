@@ -4,6 +4,7 @@ import type { HeroProps } from '@/components/site/Hero'
 import type { MediaCardProps } from '@/components/site/MediaCard'
 import type { MediaGroupLayout } from '@/components/site/MediaGroup'
 import type { PrefooterProps } from '@/components/site/Prefooter'
+import type { HeadlineProps } from '@/components/site/Headline'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
@@ -222,9 +223,10 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
 }
 
 /** Case studies, above the photo gallery. Titles, places and summaries come from case-studies.ts. */
-export const caseStudiesText = {
-  heading: 'Case studies',
-} satisfies TextModuleProps
+/* A big section title (owner 2026-12-04), not the small square label. */
+export const caseStudiesHeadline = {
+  headline: 'Case studies',
+} satisfies HeadlineProps
 
 /** One MediaCard per case study; the caption carries the title, place and summary. */
 export const caseStudiesGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {

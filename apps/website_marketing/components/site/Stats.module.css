@@ -150,7 +150,8 @@
 
 .statCaption {
   max-width: 36.6em;
-  margin-top: 0.4em;
+  /* Clears the descender of the big word above ("Easy", owner 2026-12-04). */
+  margin-top: 1.5em;
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
   font-weight: 400;

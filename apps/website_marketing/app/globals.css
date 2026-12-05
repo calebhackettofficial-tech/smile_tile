@@ -13,6 +13,11 @@
   --color-white-off: #f0efe9;
   --color-bg-blur-dark: hsla(0, 0%, 9%, 0.5);
   --color-bg-blur-light: hsla(0, 0%, 100%, 0.2);
+  /* Liquid-glass buttons over photos (owner 2026-12-04): frosted, a bright rim, a soft lift. */
+  --glass-bg: linear-gradient(135deg, hsla(0, 0%, 100%, 0.26), hsla(0, 0%, 100%, 0.06)), hsla(0, 0%, 9%, 0.42);
+  --glass-border: 1px solid hsla(0, 0%, 100%, 0.32);
+  --glass-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.4), 0 8px 24px hsla(0, 0%, 0%, 0.18);
+  --glass-filter: blur(24px) saturate(180%);
 
   --site-font-primary: var(--font-site-sans), 'Helvetica', 'Arial', sans-serif;
   --site-font-secondary: var(--font-site-mono), 'Courier New', monospace;

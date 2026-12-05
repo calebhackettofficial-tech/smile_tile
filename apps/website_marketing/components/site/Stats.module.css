@@ -21,13 +21,14 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 30%;
+  width: 36%;
 }
 
+/* Medium corners: the large radius made the small square read as a rounded blob (owner 2026-12-04). */
 .mediaAsset {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-medium);
 }
 
 .eyebrow {

@@ -250,3 +250,10 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Phone and email stand out in the footer (owner 2026-12-04). Doubled class outranks `.list .link { font: inherit }`. */
+.list .contactLink.contactLink {
+  color: var(--color-white);
+  font-size: 18px;
+  letter-spacing: 0;
+}

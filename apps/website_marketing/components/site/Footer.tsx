@@ -51,8 +51,8 @@ const revealDelay = (index: number): number => 200 + index * REVEAL_STAGGER
 /**
  * Site footer. Keeps the reference footer's layout and motion: a black panel, numbered link
  * columns that rise in on view (Motion `in-view-up`, staggered), a logo box and a copyright line.
- * Columns: Services, Company (with one Service locations link to the overview page), and Contact (tel, mailto, the
- * registered address and the CCB licence). The bottom row carries the legal pages and sitemap.xml.
+ * Columns: Services, Company (with one Service locations link to the overview page), and Contact (tel and mailto
+ * in larger type, and the CCB licence; no street address, owner 2026-12-04). The bottom row carries the legal pages and sitemap.xml.
  */
 export function Footer() {
   const year = new Date().getFullYear()
@@ -108,7 +108,7 @@ export function Footer() {
                   external={false}
                   color="inherit"
                   underline="never"
-                  className={styles.link}
+                  className={`${styles.link} ${styles.contactLink}`}
                 >
                   {site.phone.display}
                 </Link>
@@ -119,15 +119,10 @@ export function Footer() {
                   external={false}
                   color="inherit"
                   underline="never"
-                  className={`${styles.link} ${styles.email}`}
+                  className={`${styles.link} ${styles.contactLink} ${styles.email}`}
                 >
                   {site.email}
                 </Link>
-              </li>
-              <li className={styles.plain}>
-                {site.address.street}
-                <br />
-                {site.address.city}, {site.address.region} {site.address.postalCode}
               </li>
               <li className={styles.plain}>
                 {site.license.label} #{site.license.number}

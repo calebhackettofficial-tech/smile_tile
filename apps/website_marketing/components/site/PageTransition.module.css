@@ -1,4 +1,4 @@
-/* Page-change cover (PageTransition.tsx): a full-screen grid of dark tiles with thin grout lines. */
+/* Page-change cover (PageTransition.tsx): a full-screen grid of honed stone tiles in grout. */
 .root {
   position: fixed;
   inset: 0;
@@ -23,40 +23,9 @@
 
 .tile {
   display: block;
-  background-color: var(--color-black);
-  /* Grout: each tile carries its own border, so the cover is solid tile with grout lines, no gaps (owner 2026-12-02). */
-  border: 1px solid rgb(191 184 181 / 0.22);
   box-sizing: border-box;
-  transform: scale(0);
-  will-change: transform;
-}
-
-/* ---- Look: glazed ceramic (owner 2026-12-04 preview). White glazed tile, bevelled edge, grey grout. */
-.root[data-look='ceramic'] .grid {
-  padding: 0;
-}
-
-.root[data-look='ceramic'] .tile {
-  /* Each tile carries half the grout joint on every side, so neighbours make one 6px joint. */
-  border: 3px solid #b9b2a8;
-  border-radius: 0;
-  background:
-    /* glaze sheen across the upper left */
-    linear-gradient(135deg, rgb(255 255 255 / 0.75) 0%, rgb(255 255 255 / 0) 42%),
-    /* slight shade difference tile to tile, as in a real batch */
-    linear-gradient(
-      0deg,
-      hsl(40 22% calc(90% + var(--shade, 0.5) * 6%)),
-      hsl(40 22% calc(90% + var(--shade, 0.5) * 6%))
-    );
-  box-shadow:
-    inset 2px 2px 0 rgb(255 255 255 / 0.9),
-    inset -2px -2px 0 rgb(120 110 96 / 0.28),
-    inset 0 0 14px rgb(120 110 96 / 0.12);
-}
-
-/* ---- Look: honed stone. Travertine-look grain from SVG noise; each tile shows a different patch. */
-.root[data-look='stone'] .tile {
+  will-change: transform, opacity;
+  opacity: 0;
   border: 2px solid #8f857a;
   background-color: hsl(36 26% calc(74% + var(--shade, 0.5) * 8%));
   background-image:
@@ -67,20 +36,4 @@
   box-shadow:
     inset 1px 1px 0 rgb(255 255 255 / 0.35),
     inset -1px -1px 0 rgb(60 50 40 / 0.25);
-}
-
-/* Small label so it is clear which look a tab is previewing. Shown only while a preview is on. */
-.previewBadge {
-  position: fixed;
-  right: 12px;
-  bottom: 12px;
-  z-index: 1001;
-  margin: 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: var(--color-black);
-  color: var(--color-white);
-  font-size: 12px;
-  line-height: 1.2;
-  pointer-events: none;
 }

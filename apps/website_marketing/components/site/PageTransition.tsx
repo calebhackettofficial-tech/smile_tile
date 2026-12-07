@@ -13,24 +13,9 @@ import styles from './PageTransition.module.css'
  * caught in the capture phase (before next/link), so the cover is down before the route changes.
  * Back/forward, modified clicks, new tabs, hash links and reduced motion navigate normally.
  *
- * Looks (owner 2026-12-04, to compare before one is picked): `classic` is the dark tile cover;
- * `ceramic` is glazed white tile set in grey grout; `stone` is honed travertine-look stone.
- * Open any page with `?tiles=ceramic` or `?tiles=stone` to preview a look in that browser tab;
- * `?tiles=classic` goes back. The choice lasts for the tab (sessionStorage).
+ * Look (owner 2026-12-07): honed travertine-look stone tiles in grout, each tile showing its own
+ * patch of grain. Tiles stay square; the bottom row runs past the screen edge.
  */
-
-type Look = 'classic' | 'ceramic' | 'stone'
-const LOOKS: readonly Look[] = ['classic', 'ceramic', 'stone']
-const LOOK_KEY = 'smile-tile-transition-look'
-const LOOK_LABEL: Record<Look, string> = {
-  classic: 'Dark tiles',
-  ceramic: 'Glazed ceramic with grout',
-  stone: 'Stone texture',
-}
-
-function isLook(value: string | null): value is Look {
-  return value !== null && (LOOKS as readonly string[]).includes(value)
-}
 
 /** Stable 0..1 value per tile, so shade and stone grain differ tile to tile but not render to render. */
 function noise(i: number, salt: number): number {
@@ -47,12 +32,11 @@ const WAVE_OUT_S = 0.2
 /** Never leave the cover down if the route stalls. */
 const COVER_TIMEOUT_MS = 6000
 
-/** `cell` is set for square tiles (ceramic, stone): rows of that height run past the bottom edge. */
-type Grid = { cols: number; rows: number; cell?: number }
+/** Square tiles of edge `cell`: rows of that height run past the bottom edge. */
+type Grid = { cols: number; rows: number; cell: number }
 
-function gridFor(width: number, height: number, square: boolean): Grid {
+function gridFor(width: number, height: number): Grid {
   const cols = Math.max(4, Math.round(width / TILE))
-  if (!square) return { cols, rows: Math.max(3, Math.round(height / TILE)) }
   const cell = width / cols
   return { cols, rows: Math.ceil(height / cell), cell }
 }
@@ -80,23 +64,6 @@ export function PageTransition() {
   const gridRef = useRef<Grid | null>(null)
   const coveringRef = useRef(false)
   const timeoutRef = useRef(0)
-  const lookRef = useRef<Look>('classic')
-  const badgeRef = useRef<HTMLParagraphElement>(null)
-
-  // Preview switch: ?tiles=<look> on any page, remembered for this tab.
-  useEffect(() => {
-    const fromQuery = new URLSearchParams(window.location.search).get('tiles')
-    if (isLook(fromQuery)) window.sessionStorage.setItem(LOOK_KEY, fromQuery)
-    const stored = window.sessionStorage.getItem(LOOK_KEY)
-    const next: Look = isLook(stored) ? stored : 'classic'
-    lookRef.current = next
-    if (rootRef.current) rootRef.current.dataset['look'] = next
-    const badge = badgeRef.current
-    if (badge) {
-      badge.hidden = next === 'classic'
-      badge.textContent = `Transition preview: ${LOOK_LABEL[next]}`
-    }
-  }, [pathname])
 
   const tiles = () => rootRef.current?.querySelectorAll<HTMLElement>(`.${styles.tile}`) ?? []
 
@@ -108,9 +75,10 @@ export function PageTransition() {
       const root = rootRef.current
       const grid = gridRef.current
       if (!root || !grid) return
-      const lift = lookRef.current === 'classic' ? { scale: 0 } : { scale: 0.86, opacity: 0, y: 10 }
       gsap.to(tiles(), {
-        ...lift,
+        scale: 0.86,
+        opacity: 0,
+        y: 10,
         duration: OUT_S,
         ease: 'power3.inOut',
         stagger: { grid: [grid.rows, grid.cols], from: 'start', amount: WAVE_OUT_S },
@@ -132,7 +100,7 @@ export function PageTransition() {
       if (coveringRef.current) return
       coveringRef.current = true
       router.prefetch(href)
-      const next = gridFor(window.innerWidth, window.innerHeight, lookRef.current !== 'classic')
+      const next = gridFor(window.innerWidth, window.innerHeight)
       gridRef.current = next
       setGrid(next)
       window.requestAnimationFrame(() => {
@@ -144,22 +112,26 @@ export function PageTransition() {
         }
         root.dataset['active'] = 'true'
         gsap.killTweensOf(tiles())
-        const placed = lookRef.current !== 'classic'
-        gsap.fromTo(tiles(), placed ? { scale: 1.18, opacity: 0, y: -12 } : { scale: 0 }, {
-          scale: 1,
-          ...(placed ? { opacity: 1, y: 0 } : {}),
-          duration: placed ? IN_S + 0.06 : IN_S,
-          ease: 'power3.out',
-          stagger: { grid: [next.rows, next.cols], from: 'start', amount: WAVE_IN_S },
-          onComplete: () => {
-            router.push(href)
-            timeoutRef.current = window.setTimeout(() => {
-              gsap.to(tiles(), { scale: 0, opacity: 0, duration: OUT_S, ease: 'power3.inOut' })
-              coveringRef.current = false
-              root.dataset['active'] = 'false'
-            }, COVER_TIMEOUT_MS)
-          },
-        })
+        gsap.fromTo(
+          tiles(),
+          { scale: 1.18, opacity: 0, y: -12 },
+          {
+            scale: 1,
+            opacity: 1,
+            y: 0,
+            duration: IN_S + 0.06,
+            ease: 'power3.out',
+            stagger: { grid: [next.rows, next.cols], from: 'start', amount: WAVE_IN_S },
+            onComplete: () => {
+              router.push(href)
+              timeoutRef.current = window.setTimeout(() => {
+                gsap.to(tiles(), { scale: 0, opacity: 0, duration: OUT_S, ease: 'power3.inOut' })
+                coveringRef.current = false
+                root.dataset['active'] = 'false'
+              }, COVER_TIMEOUT_MS)
+            },
+          }
+        )
       })
     }
     document.addEventListener('click', onClick, true)
@@ -171,19 +143,13 @@ export function PageTransition() {
 
   return (
     <>
-      <div
-        ref={rootRef}
-        className={styles.root}
-        data-active="false"
-        data-look="classic"
-        aria-hidden="true"
-      >
+      <div ref={rootRef} className={styles.root} data-active="false" aria-hidden="true">
         {grid && (
           <div
             className={styles.grid}
             style={{
               gridTemplateColumns: `repeat(${grid.cols}, 1fr)`,
-              gridTemplateRows: `repeat(${grid.rows}, ${grid.cell ? `${grid.cell}px` : '1fr'})`,
+              gridTemplateRows: `repeat(${grid.rows}, ${grid.cell}px)`,
             }}
           >
             {Array.from({ length: grid.cols * grid.rows }, (_, i) => (
@@ -200,7 +166,6 @@ export function PageTransition() {
           </div>
         )}
       </div>
-      <p ref={badgeRef} className={styles.previewBadge} hidden />
     </>
   )
 }

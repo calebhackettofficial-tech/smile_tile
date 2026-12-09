@@ -29,6 +29,16 @@ import { service as bathroomRemodelingCopy } from '@/content/services/bathroom-r
 import { service as customTileShowersCopy } from '@/content/services/custom-tile-showers'
 import { service as kitchenRemodelingCopy } from '@/content/services/kitchen-remodeling'
 import { service as mosaicAndGlassTileArtCopy } from '@/content/services/mosaic-and-glass-tile-art'
+import {
+  getServicePage,
+  hasQuestionAndAnswer,
+  hasTitleAndText,
+  image,
+  list,
+  text,
+  type CmsServicePage,
+  type CmsTitledText,
+} from '@/lib/cms'
 import { ARTICLE_SLUGS, routes } from '@/lib/routes'
 import { SERVICES, type Service } from '@/lib/site'
 
@@ -95,6 +105,11 @@ const INTRO_LINKS: Partial<Record<string, { phrase: string; href: string }>> = {
   'mosaic-and-glass-tile-art': { phrase: 'mosaic pages', href: routes.mosaic },
 }
 
+function appearsOnce(text: string, phrase: string): boolean {
+  const at = text.indexOf(phrase)
+  return at >= 0 && text.indexOf(phrase, at + 1) < 0
+}
+
 /** Splits an intro into plain text and one linked phrase. Throws when the phrase is missing. */
 function linkedIntro(text: string, link: { phrase: string; href: string }): RichInline {
   const at = text.indexOf(link.phrase)
@@ -127,9 +142,45 @@ export type ServiceDetailContent = {
   prefooter: PrefooterProps
 }
 
-export function buildServiceDetail(service: Service): ServiceDetailContent {
-  const copy = serviceCopy(service)
+/** A CMS list of title + text items, or the code list when the CMS has none complete. */
+function titledText(
+  items: CmsTitledText[] | null | undefined,
+  fallback: ServiceCopy['features']
+): ServiceCopy['features'] {
+  const edited = list(items, hasTitleAndText, []).map((item) => ({
+    title: item.title ?? '',
+    text: item.text ?? '',
+  }))
+  return edited.length > 0 ? edited : fallback
+}
+
+/** The code copy with any fields edited in Sanity laid over it (lib/cms.ts). */
+export function mergeServiceCopy(copy: ServiceCopy, cms: CmsServicePage | null): ServiceCopy {
+  if (!cms) return copy
+  const faqs = list(cms.faqs, hasQuestionAndAnswer, []).map((faq) => ({
+    q: faq.q ?? '',
+    a: faq.a ?? '',
+  }))
+  return {
+    ...copy,
+    metaTitle: text(cms.seo?.title, copy.metaTitle),
+    metaDescription: text(cms.seo?.description, copy.metaDescription),
+    headline: text(cms.headline, copy.headline),
+    intro: text(cms.intro, copy.intro),
+    features: titledText(cms.features, copy.features),
+    process: titledText(cms.process, copy.process),
+    materials: titledText(cms.materials, copy.materials),
+    faqs: faqs.length > 0 ? faqs : copy.faqs,
+  }
+}
+
+export function buildServiceDetail(
+  service: Service,
+  cms: CmsServicePage | null = null
+): ServiceDetailContent {
+  const copy = mergeServiceCopy(serviceCopy(service), cms)
   const images = serviceImages[service.slug]
+  const heroImage = image(cms?.heroImage, images?.['hero'])
   const introLink = INTRO_LINKS[service.slug]
 
   const overlays: ProductOverlayItem[] = copy.features.map((feature, index) => ({
@@ -170,16 +221,18 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
       headline: copy.headline,
       cta: QUOTE_CTA,
       isFirst: true,
-      ...withImage(images?.['hero']),
+      ...withImage(heroImage),
     },
     intro: { text: copy.intro, cta: QUOTE_CTA },
-    ...(introLink && {
-      introLinked: {
-        align: 'left',
-        blocks: [{ type: 'paragraph', content: linkedIntro(copy.intro, introLink) }],
-        cta: QUOTE_CTA,
-      },
-    }),
+    // An intro edited in Sanity may drop the linked phrase; it then renders as plain text.
+    ...(introLink &&
+      appearsOnce(copy.intro, introLink.phrase) && {
+        introLinked: {
+          align: 'left',
+          blocks: [{ type: 'paragraph', content: linkedIntro(copy.intro, introLink) }],
+          cta: QUOTE_CTA,
+        },
+      }),
     featureGroup: {
       layout: 'equal',
       cards: overlays.map((item) => ({
@@ -226,8 +279,8 @@ export function buildServiceDetail(service: Service): ServiceDetailContent {
   }
 }
 
-/** Content for a service slug, or undefined when the slug is not a service. */
-export function getServiceDetail(slug: string): ServiceDetailContent | undefined {
+/** Content for a service slug (with Sanity edits applied), or undefined when the slug is not a service. */
+export async function getServiceDetail(slug: string): Promise<ServiceDetailContent | undefined> {
   const service = SERVICES.find((entry) => entry.slug === slug)
-  return service ? buildServiceDetail(service) : undefined
+  return service ? buildServiceDetail(service, await getServicePage(slug)) : undefined
 }

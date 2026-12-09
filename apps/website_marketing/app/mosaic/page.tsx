@@ -15,15 +15,22 @@ import { TextModule } from '@/components/site/TextModule'
 import { mosaicHub, mosaicHubMeta, mosaicDesignStudies, DESIGN_STUDY_LABEL } from '@/content/mosaic/mosaic'
 import { quoteActions } from '@/content/pages/cta'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { getMosaicPage, hasQuestionAndAnswer, hasTitleAndText, headline, image, list, text } from '@/lib/cms'
 import { routes } from '@/lib/routes'
 import { faqPageSchema, type JsonLdNode } from '@/lib/schema'
 import { absoluteUrl, socialMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
-  title: mosaicHubMeta.title,
-  description: mosaicHubMeta.description,
-  alternates: { canonical: routes.mosaic },
-  ...socialMetadata(mosaicHubMeta.title, mosaicHubMeta.description, routes.mosaic, mosaicHub.heroImage.src),
+export async function generateMetadata(): Promise<Metadata> {
+  const cms = await getMosaicPage()
+  const title = text(cms?.seo?.title, mosaicHubMeta.title)
+  const description = text(cms?.seo?.description, mosaicHubMeta.description)
+  return {
+    title,
+    description,
+    alternates: { canonical: routes.mosaic },
+    // Share images must be local files; a Sanity hero does not replace the share image.
+    ...socialMetadata(title, description, routes.mosaic, mosaicHub.heroImage.src),
+  }
 }
 
 /** Each design study is a CreativeWork; the hub's WebPage names the studies as its parts. */
@@ -42,32 +49,41 @@ const webPage: JsonLdNode = {
   })),
 }
 
-export default function MosaicHubPage() {
+export default async function MosaicHubPage() {
+  const cms = await getMosaicPage()
+  const heroImage = image(cms?.heroImage, mosaicHub.heroImage)
+  const faqs = list(cms?.faqs, hasQuestionAndAnswer, mosaicHub.faqs).map((faq) => ({ q: faq.q ?? '', a: faq.a ?? '' }))
+  const whatWeMake = list(cms?.whatWeMake, hasTitleAndText, []).map((item) => ({
+    title: item.title ?? '',
+    description: item.text ?? '',
+  }))
+  const steps = list(cms?.howItIsMade, (step) => step.trim() !== '', mosaicHub.howItIsMade.steps)
   return (
     <>
       <JsonLd data={webPage} />
-      <JsonLd data={faqPageSchema(mosaicHub.faqs.map((faq) => ({ question: faq.q, answer: faq.a })))} />
+      <JsonLd data={faqPageSchema(faqs.map((faq) => ({ question: faq.q, answer: faq.a })))} />
       <Header />
       <main id="main-content">
         <Breadcrumbs crumbs={breadcrumbs.mosaic()} />
         <HeroModule
           isFirst
-          headline={mosaicHub.headline}
-          mediaLabel={mosaicHub.heroImage.alt}
-          image={{ ...mosaicHub.heroImage, priority: true }}
+          headline={headline(cms?.headline, mosaicHub.headline)}
+          mediaLabel={heroImage.alt}
+          image={{ ...heroImage, priority: true }}
         />
-        <TextModule text={mosaicHub.intro} />
+        <TextModule text={text(cms?.intro, mosaicHub.intro)} />
 
         <Headline headline={mosaicHub.whatWeMake.heading} />
         <MaterialsAccordionModule
-          items={mosaicHub.whatWeMake.items.map((item) => ({
-            title: item.title,
-            description: item.description,
-          }))}
+          items={
+            whatWeMake.length > 0
+              ? whatWeMake
+              : mosaicHub.whatWeMake.items.map((item) => ({ title: item.title, description: item.description }))
+          }
         />
 
         <Headline headline={mosaicHub.studiesHeading} />
-        <TextModule text={mosaicHub.studiesNote} />
+        <TextModule text={text(cms?.studiesNote, mosaicHub.studiesNote)} />
         <MediaGroup>
           {mosaicDesignStudies.slice(0, 3).map((study) => (
             <MediaCard
@@ -93,7 +109,7 @@ export default function MosaicHubPage() {
 
         <Headline headline={mosaicHub.howItIsMade.heading} />
         <TextFormatted
-          blocks={[{ type: 'list', ordered: true, items: [...mosaicHub.howItIsMade.steps] }]}
+          blocks={[{ type: 'list', ordered: true, items: steps }]}
           cta={mosaicHub.howItIsMade.cta}
         />
 
@@ -103,11 +119,11 @@ export default function MosaicHubPage() {
             <MediaCard key={photo.src} asset={photo.alt} image={photo} caption={photo.alt} />
           ))}
         </MediaGroup>
-        <TextModule text={mosaicHub.installedText} cta={mosaicHub.installedCta} />
+        <TextModule text={text(cms?.installedText, mosaicHub.installedText)} cta={mosaicHub.installedCta} />
 
         <Headline headline={mosaicHub.faqHeading} />
         <TextFormatted
-          blocks={mosaicHub.faqs.flatMap((faq) => [
+          blocks={faqs.flatMap((faq) => [
             { type: 'heading' as const, level: 2 as const, text: faq.q },
             { type: 'paragraph' as const, content: faq.a },
           ])}

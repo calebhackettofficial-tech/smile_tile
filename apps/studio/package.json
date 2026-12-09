@@ -1,0 +1,26 @@
+{
+  "name": "@smile_tile/studio",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Sanity Studio: where Smile Tile page copy and photos are edited without code. Port 3333.",
+  "scripts": {
+    "dev": "sanity dev --port 3333",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "type-check": "tsc --noEmit",
+    "seed": "sanity dataset import seed/pages.ndjson production --missing",
+    "seed:export": "tsx --tsconfig ../website_marketing/tsconfig.json ../website_marketing/scripts/cms/export-seed.ts"
+  },
+  "dependencies": {
+    "@sanity/vision": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.3",
+    "tsx": "^4.20.0"
+  }
+}

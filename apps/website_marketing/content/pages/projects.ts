@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 
 import type { HeroProps } from '@/components/site/Hero'
 import type { MediaCardProps } from '@/components/site/MediaCard'
@@ -8,7 +7,6 @@ import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
 import { routes } from '@/lib/routes'
-import { socialMetadata } from '@/lib/seo'
 
 /**
  * Projects page (/projects): real Smile Tile jobs only, from docs/assets/projects.md.
@@ -23,16 +21,9 @@ import { socialMetadata } from '@/lib/seo'
  * - Captions state materials and what is visible, nothing about clients.
  */
 
-const projectsTitle = 'Projects: Tile and Bathroom Work in Lane County'
-const projectsDescription =
+export const projectsTitle = 'Projects: Tile and Bathroom Work in Lane County'
+export const projectsDescription =
   'Tile showers, niches, mosaic floors and backsplashes by Smile Tile in Lane County, Oregon, with the materials and steps behind each one.'
-
-export const projectsMetadata: Metadata = {
-  title: projectsTitle,
-  description: projectsDescription,
-  alternates: { canonical: routes.projects },
-  ...socialMetadata(projectsTitle, projectsDescription, routes.projects),
-}
 
 const IMG = '/images/projects'
 

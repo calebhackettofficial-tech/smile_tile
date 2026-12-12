@@ -8,7 +8,7 @@ import { termsContent, termsHero } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
-const termsTitle = 'Terms of Use for Smile Tile Estimates and Website'
+const termsTitle = 'Terms of Use for Estimates and This Site'
 const termsDescription =
   'Terms of Use for the Smile Tile website, including estimates, licence information and Oregon law.'
 

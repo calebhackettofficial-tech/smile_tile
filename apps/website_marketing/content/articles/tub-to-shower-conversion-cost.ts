@@ -5,7 +5,7 @@ import { site } from '@/lib/site'
 
 export const post: BlogPost = {
   slug: 'tub-to-shower-conversion-cost',
-  title: 'Tub to Shower Conversion Cost: Ranges and Drivers',
+  title: 'Tub to Shower Conversion Cost and Price Drivers',
   date: '2026-10-06',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Costs and permits' }, { label: 'Showers' }],

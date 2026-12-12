@@ -11,6 +11,12 @@ import { site } from '@/lib/site'
 /** Single switch for crawling. Any value other than the string true keeps the site closed. */
 export const SITE_INDEXABLE: boolean = process.env['SITE_INDEXABLE'] === 'true'
 
+/**
+ * Google Search Console's HTML-tag verification token (the content value of its meta tag). Leave it
+ * unset when the domain is verified by DNS record, which needs no tag.
+ */
+export const GOOGLE_SITE_VERIFICATION: string = process.env['GOOGLE_SITE_VERIFICATION'] ?? ''
+
 /** The canonical origin with no trailing slash, e.g. https://smiletile541.com. */
 export const ORIGIN: string = site.url.replace(/\/$/, '')
 

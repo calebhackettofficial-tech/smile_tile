@@ -4,7 +4,7 @@
  * years in business.
  */
 
-import { ORIGIN, absoluteUrl } from '@/lib/seo'
+import { DEFAULT_SHARE_IMAGE, ORIGIN, absoluteUrl } from '@/lib/seo'
 import { CITIES, site, type Service } from '@/lib/site'
 
 export type JsonLdValue =
@@ -21,6 +21,7 @@ const serviceAreas = (): JsonLdNode[] =>
 
 /** HomeAndConstructionBusiness: the one business entity for the whole site. */
 export function businessSchema(): JsonLdNode {
+  const profiles = [...site.profiles]
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
@@ -28,6 +29,8 @@ export function businessSchema(): JsonLdNode {
     name: site.name,
     legalName: site.legalName,
     url: ORIGIN,
+    logo: absoluteUrl('/brand/smile-tile-logo.svg'),
+    image: absoluteUrl(DEFAULT_SHARE_IMAGE),
     telephone: site.phone.e164,
     email: site.email,
     address: {
@@ -54,7 +57,7 @@ export function businessSchema(): JsonLdNode {
         name: 'Oregon Construction Contractors Board',
       },
     },
-    sameAs: [],
+    ...(profiles.length > 0 ? { sameAs: profiles } : {}),
   }
 }
 

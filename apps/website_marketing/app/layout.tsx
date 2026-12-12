@@ -8,7 +8,12 @@ import { PageTransition } from '@/components/site/PageTransition'
 import { SmoothScroll } from '@/components/site/scroll/SmoothScroll'
 import { ScrollbarHover } from '@/components/site/scroll/ScrollbarHover'
 import { SkipLink } from '@/components/site/SkipLink'
-import { absoluteUrl, DEFAULT_SHARE_IMAGE, SITE_INDEXABLE } from '@/lib/seo'
+import {
+  absoluteUrl,
+  DEFAULT_SHARE_IMAGE,
+  GOOGLE_SITE_VERIFICATION,
+  SITE_INDEXABLE,
+} from '@/lib/seo'
 import { businessSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
 
@@ -33,6 +38,7 @@ export const metadata: Metadata = {
     images: [{ url: absoluteUrl(DEFAULT_SHARE_IMAGE), width: 1200, height: 630 }],
   },
   robots: { index: SITE_INDEXABLE, follow: SITE_INDEXABLE },
+  ...(GOOGLE_SITE_VERIFICATION ? { verification: { google: GOOGLE_SITE_VERIFICATION } } : {}),
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

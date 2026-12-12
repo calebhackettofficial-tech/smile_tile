@@ -21,6 +21,11 @@ export const site = {
   county: 'Lane County',
   /** Oregon only. The owner's expansion order after Lane County: Portland, Bend, the coast. */
   expansion: ['Portland', 'Bend', 'Oregon Coast'],
+  /**
+   * Public profile URLs for the JSON-LD sameAs list: the Google Business Profile first, then
+   * Facebook, Yelp, BBB and the like. Owner-supplied only; empty until the owner sends them.
+   */
+  profiles: [] as readonly string[],
 } as const
 
 export type City = { slug: string; name: string }

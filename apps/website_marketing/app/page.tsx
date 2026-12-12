@@ -13,7 +13,7 @@ import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
-const homeTitle = 'Smile Tile | Tile and bathroom remodels, Lane County'
+const homeTitle = 'Tile Showers & Bathroom Remodels in Eugene, OR | Smile Tile'
 const homeDescription =
   'Custom tile showers, bathroom and kitchen remodels, and mosaic and glass tile art from Smile Tile. Licensed Oregon contractor, CCB #' + site.license.number + ', in Creswell.'
 

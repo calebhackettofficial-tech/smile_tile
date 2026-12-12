@@ -8,7 +8,7 @@ import { privacyContent, privacyHero } from '@/content/pages/legal'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 
-const privacyTitle = 'Privacy Policy for Project Requests and Site Visits'
+const privacyTitle = 'Privacy Policy for Project Requests'
 const privacyDescription =
   'How Smile Tile collects, uses and keeps the information you send through this site, including project requests and Oregon privacy rights.'
 

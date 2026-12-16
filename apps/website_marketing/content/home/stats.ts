@@ -11,9 +11,9 @@ export const statsContent = {
   text: 'Showers, bathrooms and tile art built around how you live.\nFrom tear-out to the last grout line, across Lane County.',
   cta: { label: 'About us', href: routes.about },
   stats: [
+    { number: 'Easy', caption: 'One team from tear-out to the last grout line' },
     { number: 'Calm', caption: 'A shower you look forward to, morning and night' },
     { number: 'Yours', caption: 'Stained glass and tile art made for your wall, never from a catalog' },
-    { number: 'Easy', caption: 'One team from tear-out to the last grout line' },
   ],
   mediaLabel: 'Tile setter tools on site 1:1',
   image: {

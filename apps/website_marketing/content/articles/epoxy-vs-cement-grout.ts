@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'epoxy-vs-cement-grout',
   title: 'Epoxy Grout vs Cementitious Grout for Showers',
   date: '2026-09-16',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Materials' }, { label: 'Showers' }],
   mediaLabel: 'Shower wall tiles with light grout lines beside a glass enclosure',
 }

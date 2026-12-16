@@ -18,9 +18,28 @@ export const site = {
     postalCode: '97426',
     country: 'US',
   },
+  /**
+   * The Google Business Profile is a service-area business with no public address (checked
+   * 2026-12-16), so JSON-LD and llms.txt name the town only, never the street or ZIP.
+   */
+  publicStreetAddress: false,
+  /** Google Business Profile hours (checked 2026-12-16): Monday to Friday 8 AM to 6 PM, closed weekends. */
+  hours: {
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+    opens: '08:00',
+    closes: '18:00',
+    display: 'Monday to Friday, 8 AM to 6 PM',
+  },
+  /** Named author of the guides (owner 2026-12-16). */
+  guideAuthor: { name: 'Jared Cumberland' },
   county: 'Lane County',
   /** Oregon only. The owner's expansion order after Lane County: Portland, Bend, the coast. */
   expansion: ['Portland', 'Bend', 'Oregon Coast'],
+  /**
+   * Public profile URLs for the JSON-LD sameAs list: the Google Business Profile first, then
+   * Facebook, Yelp, BBB and the like. Owner-supplied only; empty until the owner sends them.
+   */
+  profiles: ['https://share.google/Kze3iGBdWizey6TdU'] as readonly string[],
 } as const
 
 export type City = { slug: string; name: string }

@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'glass-mosaic-tile-showers',
   title: 'Glass Mosaic Tile Showers: Design, Install and Care',
   date: '2026-10-21',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Mosaic and glass' }, { label: 'Materials' }],
   mediaLabel: 'Blue-grey glass mosaic shower walls around a recessed niche, with a tile floor',
 }

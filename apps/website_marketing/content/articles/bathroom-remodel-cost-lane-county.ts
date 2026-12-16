@@ -9,7 +9,7 @@ export const post: BlogPost = {
   slug,
   title: 'Bathroom Remodel Cost in Lane County, Oregon',
   date: '2026-10-14',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Costs and permits' }],
   mediaLabel: 'Empty bathroom with a tiled tub surround under a window and a pale tile floor',
 }

@@ -4,7 +4,7 @@
  * years in business.
  */
 
-import { ORIGIN, absoluteUrl } from '@/lib/seo'
+import { DEFAULT_SHARE_IMAGE, ORIGIN, absoluteUrl } from '@/lib/seo'
 import { CITIES, site, type Service } from '@/lib/site'
 
 export type JsonLdValue =
@@ -21,6 +21,7 @@ const serviceAreas = (): JsonLdNode[] =>
 
 /** HomeAndConstructionBusiness: the one business entity for the whole site. */
 export function businessSchema(): JsonLdNode {
+  const profiles = [...site.profiles]
   return {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
@@ -28,17 +29,27 @@ export function businessSchema(): JsonLdNode {
     name: site.name,
     legalName: site.legalName,
     url: ORIGIN,
+    logo: absoluteUrl('/brand/smile-tile-logo.svg'),
+    image: absoluteUrl(DEFAULT_SHARE_IMAGE),
     telephone: site.phone.e164,
     email: site.email,
+    // Service-area business: town, state and country only unless the street is public.
     address: {
       '@type': 'PostalAddress',
-      streetAddress: site.address.street,
+      ...(site.publicStreetAddress
+        ? { streetAddress: site.address.street, postalCode: site.address.postalCode }
+        : {}),
       addressLocality: site.address.city,
       addressRegion: site.address.region,
-      postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     },
     areaServed: serviceAreas(),
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [...site.hours.days],
+      opens: site.hours.opens,
+      closes: site.hours.closes,
+    },
     identifier: {
       '@type': 'PropertyValue',
       propertyID: site.license.label,
@@ -54,7 +65,7 @@ export function businessSchema(): JsonLdNode {
         name: 'Oregon Construction Contractors Board',
       },
     },
-    sameAs: [],
+    ...(profiles.length > 0 ? { sameAs: profiles } : {}),
   }
 }
 
@@ -102,12 +113,12 @@ export type ArticleInput = {
   speakable?: readonly string[] | undefined
 }
 
-/** Article for a guide. Author and publisher are the company; no individual is named. */
+/** Article for a guide. The author is the named guide author, who works for the business (the publisher). */
 export function articleSchema(input: ArticleInput): JsonLdNode {
-  const company: JsonLdNode = {
-    '@type': 'Organization',
-    name: site.name,
-    url: ORIGIN,
+  const author: JsonLdNode = {
+    '@type': 'Person',
+    name: site.guideAuthor.name,
+    worksFor: { '@id': BUSINESS_ID },
   }
   return {
     '@context': 'https://schema.org',
@@ -119,7 +130,7 @@ export function articleSchema(input: ArticleInput): JsonLdNode {
     dateModified: input.dateModified ?? input.datePublished,
     ...(input.imagePath ? { image: absoluteUrl(input.imagePath) } : {}),
     ...(input.keywords ? { keywords: input.keywords } : {}),
-    author: company,
+    author,
     publisher: {
       '@type': 'Organization',
       '@id': BUSINESS_ID,

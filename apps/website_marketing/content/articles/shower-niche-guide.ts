@@ -9,7 +9,7 @@ export const post: BlogPost = {
   slug,
   title: 'Shower Niche Guide: Sizes and Placement',
   date: '2026-08-19',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Showers' }],
   mediaLabel: 'Recessed shower niche with a shelf in large-format grey tile beside a window',
 }

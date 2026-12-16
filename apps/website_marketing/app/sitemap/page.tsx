@@ -16,7 +16,7 @@ import { CITIES, SERVICES } from '@/lib/site'
 
 import styles from './sitemap.module.css'
 
-const sitemapTitle = 'Sitemap of Every Smile Tile Page and Service Area'
+const sitemapTitle = 'Sitemap: Every Page and Service Area'
 const sitemapDescription =
   'Every page on the Smile Tile website, grouped by services, service areas, guides, company and legal pages.'
 

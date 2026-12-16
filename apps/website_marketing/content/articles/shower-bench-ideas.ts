@@ -156,7 +156,7 @@ export const post: BlogPost = {
   slug: SLUG,
   title: TITLE,
   date: DATE,
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: TAGS,
   mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
 }
@@ -210,7 +210,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   header: {
     title: TITLE,
     date: DATE,
-    authorName: 'Smile Tile',
+    authorName: post.author.name,
     tags: TAGS,
     mediaLabel: 'Built-in shower bench with a mosaic-tiled front beside a window',
   },

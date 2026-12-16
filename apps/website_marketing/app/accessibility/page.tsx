@@ -9,7 +9,7 @@ import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
-const accessibilityTitle = 'Accessibility Statement and Contact for Smile Tile'
+const accessibilityTitle = 'Accessibility Statement'
 const accessibilityDescription =
   'How the Smile Tile website is built for access, what has not been checked yet, and how to tell us about a problem.'
 

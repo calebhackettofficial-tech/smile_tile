@@ -167,7 +167,7 @@ export const post: BlogPost = {
   slug: SLUG,
   title: TITLE,
   date: DATE,
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: TAGS,
   mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
 }
@@ -220,7 +220,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   header: {
     title: TITLE,
     date: DATE,
-    authorName: 'Smile Tile',
+    authorName: post.author.name,
     tags: TAGS,
     mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
   },

@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'tub-to-shower-conversion-cost',
   title: 'Tub to Shower Conversion Cost and Price Drivers',
   date: '2026-10-06',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Costs and permits' }, { label: 'Showers' }],
   mediaLabel: 'Tiled shower with a glass door, a window and a wall-mounted shower head',
 }

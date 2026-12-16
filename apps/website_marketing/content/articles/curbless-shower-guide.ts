@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'curbless-shower-guide',
   title: 'Curbless Shower Guide: Drains, Slope and Floors',
   date: '2026-08-18',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Showers' }, { label: 'Planning' }],
   mediaLabel: 'Level shower floor with a linear drain at a glass entry and large-format tile',
 }

@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import '@otesse/design-system/styles'
 import './globals.css'
+import { Analytics } from '@/components/site/Analytics'
 import { JsonLd } from '@/components/site/JsonLd'
 import { PageTransition } from '@/components/site/PageTransition'
 import { SmoothScroll } from '@/components/site/scroll/SmoothScroll'
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SkipLink />
         <JsonLd data={businessSchema()} />
         {children}
+        <Analytics />
       </body>
     </html>
   )

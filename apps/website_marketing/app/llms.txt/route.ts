@@ -16,7 +16,10 @@ function buildLlmsTxt(): string {
     '## Business facts',
     '',
     `- Legal name: ${site.legalName}`,
-    `- Address: ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`,
+    site.publicStreetAddress
+      ? `- Address: ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
+      : `- Based in: ${site.address.city}, ${site.address.region} (service-area business)`,
+    `- Hours: ${site.hours.display}`,
     `- Phone: ${site.phone.display}`,
     `- Email: ${site.email}`,
     `- Licence: ${site.license.label} #${site.license.number}`,

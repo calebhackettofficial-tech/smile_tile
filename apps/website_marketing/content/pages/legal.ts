@@ -28,7 +28,7 @@ export const termsHero = legalHero('Terms of use', 'Terms of Use')
 export const cookiesHero = legalHero('Cookies policy', 'Cookies Policy')
 export const accessibilityHero = legalHero('Accessibility', 'Accessibility')
 
-const EFFECTIVE = 'Effective Date: December 2, 2026'
+const EFFECTIVE = 'Effective Date: December 16, 2026'
 const OREGON_DOJ_PRIVACY = 'https://www.doj.state.or.us/consumer-protection/id-theft-data-breaches/privacy/'
 const CCB_CONSUMER = 'https://www.oregon.gov/ccb'
 
@@ -62,11 +62,14 @@ export const privacyContent = {
     P('We also use a hidden field that real visitors never fill in. It stops automated form spam.'),
     H3('2. Visiting the site'),
     P(
-      'The site does not use analytics or advertising trackers. Our hosting provider keeps standard server records, such as the address a request came from and the page requested, to keep the site running and secure.'
+      'We use PostHog, a web analytics service, to count visits and see which pages and buttons people use. When you visit, PostHog records the pages you view, the links and buttons you click, the page that sent you here, your browser and device type, and an approximate location (city or region) worked out from your IP address. It does not record what you type into the project form, and we do not record your screen or sessions. PostHog gives your browser a random ID so a return visit is counted as the same visitor; that ID does not carry your name or contact details.'
+    ),
+    P(
+      'Our hosting provider also keeps standard server records, such as the address a request came from and the page requested, to keep the site running and secure. We do not use advertising trackers.'
     ),
     H2('Why We Use It'),
     P(
-      'We use project request details to answer you, write your estimate, and arrange the work. We use server records to keep the site running and to find and stop abuse.'
+      'We use project request details to answer you, write your estimate, and arrange the work. We use analytics to understand which pages help people and to improve the site. We use server records to keep the site running and to find and stop abuse.'
     ),
     H2('How Project Requests Are Sent'),
     P(
@@ -78,11 +81,11 @@ export const privacyContent = {
     ),
     H2('Selling and Sharing'),
     P(
-      'We do not sell personal information. We do not share it with anyone except the service providers that carry our messages and host the site, and when the law requires it.'
+      'We do not sell personal information. We do not share it with anyone except the service providers that carry our messages, host the site and run our analytics (PostHog), and when the law requires it.'
     ),
     H2('Cookies'),
     P(
-      'We do not set tracking, analytics or advertising cookies. See the Cookies Policy for details.'
+      'We use one analytics cookie, set by PostHog, and no advertising cookies. See the Cookies Policy for details.'
     ),
     H2('Oregon Privacy Rights'),
     P(
@@ -166,15 +169,15 @@ export const cookiesContent = {
     H2('What We Use'),
     H3('1. Cookies'),
     P(
-      'The site does not set tracking, analytics, or advertising cookies. The site code does not set any cookies of its own.'
+      'The site uses one analytics cookie, set by PostHog (its name starts with ph_). It holds a random visitor ID and your current session, so we can count visits and return visits. It does not hold your name or contact details. The site sets no advertising cookies.'
     ),
     H3('2. Browser storage'),
     P(
-      'The site does not save anything in your browser’s local or session storage. Your browser may keep its own cache of the pages and images you view, as browsers do for every site. That cache is not sent to us.'
+      'PostHog keeps a copy of the same visitor ID and its settings in your browser’s local storage. The site saves nothing else there. Your browser may keep its own cache of the pages and images you view, as browsers do for every site. That cache is not sent to us.'
     ),
     H2('Managing It'),
     P(
-      'You can block or delete cookies and clear your browser cache in your browser settings. Blocking cookies will not affect the project form or the pages on this site.'
+      'You can block or delete cookies, clear site storage and clear your browser cache in your browser settings. Content blockers and your browser’s tracking protection can also stop the analytics. Blocking cookies or analytics will not affect the project form or the pages on this site.'
     ),
     H2('Contact Us'),
     P(`Questions about this policy: ${site.email}, or ${site.phone.display}.`),

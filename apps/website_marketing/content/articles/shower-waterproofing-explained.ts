@@ -7,7 +7,7 @@ export const post: BlogPost = {
   slug: 'shower-waterproofing-explained',
   title: 'Shower Waterproofing: Membranes and Flood Tests',
   date: '2026-07-14',
-  author: { name: 'Smile Tile' },
+  author: { name: site.guideAuthor.name },
   tags: [{ label: 'Showers' }, { label: 'Materials' }],
   mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
 }
@@ -61,7 +61,7 @@ export const content: Omit<ArticleContent, 'related'> = {
   header: {
     title: 'Shower Waterproofing: Membranes and Flood Tests',
     date: '2026-07-14',
-    authorName: 'Smile Tile',
+    authorName: post.author.name,
     tags: [{ label: 'Showers' }, { label: 'Materials' }],
     mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
   },

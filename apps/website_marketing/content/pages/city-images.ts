@@ -27,15 +27,14 @@ type CitySlug = (typeof CITY_SLUGS)[number]
 /** Work-card images, named by what they show. Every one is a bathroom detail or a bathroom build stage. */
 const WORK = {
   hexFloor: { src: '/images/site/services/detail-01-1200.webp', alt: 'Bathroom with a grey hex tile floor, a wood vanity and a window' },
-  pennyRound: { src: '/images/site/services/detail-02-1200.webp', alt: 'White and grey penny round tile floor around a brass drain cover' },
   zellige: { src: '/images/site/services/detail-03-1200.webp', alt: 'Sage-green handmade zellige tile with uneven edges and pale grout' },
-  niche: { src: '/images/site/services/detail-04-1200.webp', alt: 'Recessed shower niche with a glass glass tile back and a stone ledge' },
+  niche: { src: '/images/site/articles/shower-niche-guide-1200.webp', alt: 'Recessed shower niche with a shelf in large-format grey tile' },
   fernGlass: { src: '/images/site/services/detail-05-1200.webp', alt: 'Back-lit stained glass fern panel in amber and green' },
   riverGlass: { src: '/images/site/services/detail-06-1200.webp', alt: 'Back-lit stained glass panel with blue and grey ribbons of glass' },
   curbless: { src: '/images/site/services/detail-07-1200.webp', alt: 'Brushed brass linear drain set into a curbless porcelain shower floor' },
   valve: { src: '/images/site/services/detail-08-1200.webp', alt: 'Matte black shower valve trim on a porcelain wall' },
   bench: { src: '/images/site/services/detail-10-1200.webp', alt: 'Tiled shower bench edge with a bullnose porcelain edge beside a glass screen' },
-  pocketNiche: { src: '/images/site/services/detail-11-1200.webp', alt: 'Tiled pocket niche in a shower wall with a small tile border' },
+  pocketNiche: { src: '/images/site/services/shower-skylight-1200.webp', alt: 'Tile shower under a skylight with a tall recessed niche' },
   curb: { src: '/images/site/services/detail-12-1200.webp', alt: 'Tiled shower curb with a mitred porcelain edge in soft light' },
   framing: { src: '/images/site/process/framing-1200.webp', alt: 'Bathroom framing with fir studs and a window, and a drain set in the floor' },
   rot: { src: '/images/site/process/rot-repair-1200.webp', alt: 'Bathroom subfloor opened around a drain pipe, with a moisture meter on the floor' },
@@ -52,31 +51,31 @@ type WorkKey = keyof typeof WORK
  * glass get a niche or glass panel, curbless entries get the linear drain.
  */
 const WORK_PICKS: Record<CitySlug, [WorkKey, WorkKey, WorkKey, WorkKey]> = {
-  'coburg-or': ['preSlope', 'curbless', 'rot', 'niche'],
+  'coburg-or': ['preSlope', 'curbless', 'rot', 'fernGlass'],
   'cottage-grove-or': ['flood', 'framing', 'valve', 'bench'],
   'creswell-or': ['preSlope', 'rot', 'pocketNiche', 'curbless'],
-  'eugene-or': ['preSlope', 'pennyRound', 'zellige', 'riverGlass'],
-  'junction-city-or': ['flood', 'rot', 'pocketNiche', 'pennyRound'],
-  'lowell-or': ['preSlope', 'curbless', 'bench', 'niche'],
+  'eugene-or': ['preSlope', 'hexFloor', 'zellige', 'riverGlass'],
+  'junction-city-or': ['flood', 'rot', 'pocketNiche', 'fernGlass'],
+  'lowell-or': ['preSlope', 'curbless', 'bench', 'riverGlass'],
   'springfield-or': ['hexFloor', 'rot', 'curbless', 'valve'],
   'veneta-or': ['valve', 'niche', 'curbless', 'riverGlass'],
 }
 
 /** Hero image per city: one generated 16:9 bathroom photo each, rendered as the page's first module. */
 const CITY_HEROES: Record<CitySlug, SiteImage> = {
-  'coburg-or': { src: '/images/site/cities/hero-coburg-or.webp', alt: 'Tiled shower with a checkered border, a glass tile niche and a tall window', priority: true },
+  'coburg-or': { src: '/images/site/cities/hero-04.webp', alt: 'Bathroom with a floating wood vanity, a round mirror and a glass-screened tile shower', priority: true },
   'cottage-grove-or': { src: '/images/site/cities/hero-cottage-grove-or.webp', alt: 'Tub-shower with a glass door beside a window over green pasture and conifers', priority: true },
   'creswell-or': { src: '/images/site/cities/hero-creswell-or.webp', alt: 'Curbless porcelain-tile shower with a linear drain in a bright bathroom with a window', priority: true },
-  'eugene-or': { src: '/images/site/cities/hero-eugene-or.webp', alt: 'Bathroom with sage and white checkered tile, a glass tile niche and a window over wooded hills', priority: true },
+  'eugene-or': { src: '/images/site/cities/hero-06.webp', alt: 'Tile shower with a half-height tiled wall and a glass screen beside a wood-framed window', priority: true },
   'junction-city-or': { src: '/images/site/cities/hero-junction-city-or.webp', alt: 'Walk-in tile shower with a linear drain beside a window over valley farmland', priority: true },
-  'lowell-or': { src: '/images/site/cities/hero-lowell-or.webp', alt: 'Tiled shower with a glass screen and a wood-look panel wall, beside a window over conifers and mist', priority: true },
-  'springfield-or': { src: '/images/site/cities/hero-springfield-or.webp', alt: 'Built-in tub with a tiled surround and a pebble-pattern floor, beside a tall window', priority: true },
+  'lowell-or': { src: '/images/site/services/pair-06-wide.webp', alt: 'Large-format tile shower with a half-height wall, a glass screen and two windows', priority: true },
+  'springfield-or': { src: '/images/site/cities/hero-springfield-or.webp', alt: 'Warm stone-look tile shower with a small back-lit stained-glass panel beside a window', priority: true },
   'veneta-or': { src: '/images/site/cities/hero-veneta-or.webp', alt: 'Glass-walled shower beside a wood vanity and a window over trees and hills', priority: true },
 }
 
 const PREFOOTERS: readonly SiteImage[] = [
-  { src: '/images/site/prefooter/w1.webp', alt: 'Wide view of a tiled shower with a glass tile wall under overcast light' },
-  { src: '/images/site/prefooter/w2.webp', alt: 'Wide view of a shower with a back-lit stained glass panel in the niche' },
+  { src: '/images/site/services/pair-05-wide.webp', alt: 'Wide view of a curbless tile shower with a long niche, a linear drain and a glass door' },
+  { src: '/images/site/prefooter/w2.webp', alt: 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside' },
 ]
 
 const cityEntries = CITY_SLUGS.map((slug, cityIndex): [string, Partial<Record<string, SiteImage>>] => {
@@ -92,8 +91,8 @@ const cityEntries = CITY_SLUGS.map((slug, cityIndex): [string, Partial<Record<st
 
 /** Hub cards: each town's own hero photo, so no two cards show the same bathroom. */
 const hubSlots: Partial<Record<string, SiteImage>> = {
-  hero: { src: '/images/site/cities/hero-02.webp', alt: 'Bathroom with a tiled built-in tub and a white pebble tile floor beside a tall window' },
-  prefooter: { src: '/images/site/prefooter/w1.webp', alt: 'Wide view of a tiled shower with a glass tile wall under overcast light' },
+  hero: { src: '/images/site/cities/hero-02.webp', alt: 'Square white tile shower with a wood-framed window onto conifers' },
+  prefooter: { src: '/images/site/services/pair-05-wide.webp', alt: 'Wide view of a curbless tile shower with a long niche, a linear drain and a glass door' },
 }
 CITY_SLUGS.forEach((slug) => {
   hubSlots[`card-${slug}`] = CITY_HEROES[slug]

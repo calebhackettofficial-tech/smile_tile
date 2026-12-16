@@ -7,17 +7,17 @@ import { routes } from '@/lib/routes'
  */
 export const HOME_HERO_VIDEO_READY = false
 
-const heroStill = '/images/site/home/hero.webp'
+const heroStill = '/images/site/services/pair-01-wide.webp'
 
-/** Homepage hero. The corner card shows the signature work (glass tile) instead of news. */
+/** Homepage hero. The corner card shows the signature work (stained glass) instead of news. */
 export const heroContent = {
-  mediaLabel: 'Hero: finished tile shower with glass tile niche, 16:9',
+  mediaLabel: 'Hero: tile shower with a stained-glass fern panel, 16:9',
   mediaAspect: 16 / 9,
   headline: 'Tile showers, built layer by layer in Lane County',
   cta: { label: 'See the work', action: 'scroll-next' },
   image: {
     src: heroStill,
-    alt: 'Walk-in tile shower with a glass tile niche, a stone ledge and a clear glass screen in daylight',
+    alt: 'Walk-in shower in large grey tile with a stained-glass fern panel set into the back wall',
     priority: true,
   },
   ...(HOME_HERO_VIDEO_READY

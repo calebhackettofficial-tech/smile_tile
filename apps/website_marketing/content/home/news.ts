@@ -44,7 +44,7 @@ export const newsContent = {
       link: { href: routes.article('stained-glass-in-showers') },
       image: {
         src: '/images/site/articles/stained-glass-in-showers-1200.webp',
-        alt: 'Design study: a stained-glass shower window beside a shower bench',
+        alt: 'Design study: a stained-glass window in amber, blue and clear glass in a tiled shower wall',
       },
     },
   ],

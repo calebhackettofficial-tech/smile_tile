@@ -63,8 +63,8 @@ export const service: ServiceCopy = {
       text: 'The common backsplash choice. Porcelain is dense and resists staining; ceramic suits a lighter wall with a wide range of finishes.',
     },
     {
-      title: 'Glass and small tile',
-      text: 'Glass reflects light and is cleaned easily. Small tile sheets suit curved joints and detailed patterns, and the thinset is cleaned from between the pieces as they are set.',
+      title: 'Glass',
+      text: 'Glass reflects light and is cleaned easily. A stained-glass panel brings color to one part of the wall, with plain tile set around it.',
     },
     {
       title: 'Natural stone',

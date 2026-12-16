@@ -73,10 +73,10 @@ export default function BlogPage() {
         />
         <Prefooter
           heading="Start with the shower you want to change."
-          mediaLabel="Tiled shower with a glass screen, a teal tile niche and a window onto fir trees"
+          mediaLabel="Curbless tile shower with a long niche, a linear drain and a glass door"
           image={{
-            src: '/images/site/prefooter/w1.webp',
-            alt: 'Tiled shower with a glass screen, a teal tile niche and a window onto fir trees',
+            src: '/images/site/services/pair-05-wide.webp',
+            alt: 'Curbless tile shower with a long niche, a linear drain and a glass door',
           }}
           {...quoteActions}
         />

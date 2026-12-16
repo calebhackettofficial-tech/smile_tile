@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-10-21',
   author: { name: 'Smile Tile' },
   tags: [{ label: 'Stained glass and tile art' }, { label: 'Materials' }],
-  mediaLabel: 'A stained-glass shower window beside a tiled shower bench',
+  mediaLabel: 'A stained-glass window in amber, blue and clear glass set in a tiled shower wall',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -57,7 +57,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'A stained-glass shower window beside a tiled shower bench',
+    mediaLabel: 'A stained-glass window in amber, blue and clear glass set in a tiled shower wall',
   },
   summary: {
     heading:

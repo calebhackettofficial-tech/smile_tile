@@ -22,8 +22,8 @@ export const contactMetadata: Metadata = {
 export const contactHero = {
   mediaLabel: 'Contact hero image',
   image: {
-    src: '/images/site/contact/hero.webp',
-    alt: 'Bathroom with a walk-in glass shower and a tile sample board on an oak vanity',
+    src: '/images/site/articles/tub-to-shower-conversion-cost.webp',
+    alt: 'Large-format tile shower with a frameless glass screen beside a window',
     position: '50% 50%',
     priority: true,
   },

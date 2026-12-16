@@ -14,11 +14,11 @@ const MAX_BYTES = 300 * 1024
 const TAGLINE = 'Tile showers and bathrooms \u00b7 Lane County, Oregon'
 const TEXT_COLOR = '#f0efe9'
 const MARGIN = 80
-const LOGO_WIDTH = 360
+const LOGO_WIDTH = 280
 const LOGO_GAP = 36
 const FONT_SIZE = 28
 
-const heroPath = path.join(siteDir, 'public/images/site/home/hero.webp')
+const heroPath = path.join(siteDir, 'public/images/site/services/pair-01-wide.webp')
 const logoPath = path.join(siteDir, 'public/brand/smile-tile-logo-light.svg')
 const outputs = [
   // Served at /og/default.png; lib/seo.ts socialMetadata() points every page at it.

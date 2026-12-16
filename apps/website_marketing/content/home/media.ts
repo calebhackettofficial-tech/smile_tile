@@ -9,8 +9,8 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
     {
       asset: 'Custom tile shower 1:1',
       image: {
-        src: '/images/site/services/hero-custom-tile-showers-1200.webp',
-        alt: 'Walk-in tile shower with large porcelain walls and a recessed niche',
+        src: '/images/site/articles/tub-to-shower-conversion-cost-body-1200.webp',
+        alt: 'Tile shower with a window, a chrome hand shower and a clear glass enclosure',
       },
       cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
     },

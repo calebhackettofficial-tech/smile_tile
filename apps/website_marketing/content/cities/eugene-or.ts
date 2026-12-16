@@ -29,7 +29,7 @@ export const city: CityCopy = {
       text: 'The tub comes out and a tiled shower goes in on a sloped pan. The framing is checked first, and the drain moves only where the existing plumbing allows.',
     },
     {
-      title: 'Glass tile walls and floors',
+      title: 'Tile walls and floors',
       text: 'Glass and patterned tile go on the walls and floor over a waterproof membrane. Tile art and stained glass are the signature finish of Smile Tile showers.',
     },
     {

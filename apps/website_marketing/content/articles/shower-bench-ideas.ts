@@ -158,7 +158,7 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: 'Smile Tile' },
   tags: TAGS,
-  mediaLabel: 'Built-in shower bench with a tiled front beside a window',
+  mediaLabel: 'Built-in tiled shower bench beside a stained-glass window',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -212,7 +212,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: 'Smile Tile',
     tags: TAGS,
-    mediaLabel: 'Built-in shower bench with a tiled front beside a window',
+    mediaLabel: 'Built-in tiled shower bench beside a stained-glass window',
   },
   summary: {
     heading:

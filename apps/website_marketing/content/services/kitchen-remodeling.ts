@@ -64,7 +64,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Backsplash tile and glass',
-      text: 'Ceramic, porcelain, glass and small tile are all used on backsplashes, chosen for the wall and the cleaning the owner will accept.',
+      text: 'Ceramic, porcelain, stone and glass are all used on backsplashes, chosen for the wall and the cleaning the owner will accept.',
     },
     {
       title: 'Natural stone',

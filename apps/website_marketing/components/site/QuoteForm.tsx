@@ -51,7 +51,7 @@ import {
   type QuoteField,
 } from '@/lib/quote'
 import { routes } from '@/lib/routes'
-import { CITIES, mailHref, site, telHref } from '@/lib/site'
+import { CITIES, mailHref, publicAddress, site, telHref } from '@/lib/site'
 
 import styles from './QuoteForm.module.css'
 
@@ -799,9 +799,7 @@ export function ContactDetails() {
         <div className={styles.detailRow}>
           <dt className={styles.detailLabel}>{contactDetails.addressLabel}</dt>
           <dd className={styles.detailValue}>
-            {site.address.street}
-            <br />
-            {site.address.city}, {site.address.region} {site.address.postalCode}
+            {publicAddress}
           </dd>
         </div>
         <div className={styles.detailRow}>

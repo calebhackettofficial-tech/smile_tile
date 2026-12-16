@@ -8,7 +8,7 @@ import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
-import { CITIES, site } from '@/lib/site'
+import { CITIES, publicAddress, site } from '@/lib/site'
 
 /**
  * About page (/about): facts only, from brand/company_info.txt, lib/site.ts and docs/brand/research.md.
@@ -138,7 +138,7 @@ export const aboutCredentials = {
     },
     {
       type: 'paragraph',
-      content: `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}. ${site.phone.display}.`,
+      content: `${publicAddress}. ${site.phone.display}.`,
     },
   ],
 } satisfies TextFormattedProps

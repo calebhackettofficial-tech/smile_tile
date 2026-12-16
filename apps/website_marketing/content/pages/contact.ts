@@ -40,7 +40,7 @@ export const contactIntro = {
 export const contactDetails = {
   phoneLabel: 'Phone',
   emailLabel: 'Email',
-  addressLabel: 'Address',
+  addressLabel: 'Based in',
   licenseLabel: site.license.label,
   licenseText: `#${site.license.number}`,
   areaLabel: 'Service area',

@@ -5,7 +5,7 @@ import NextLink from 'next/link'
 
 import { Logo } from '@/components/site/Logo'
 import { routes } from '@/lib/routes'
-import { mailHref, SERVICES, site, telHref } from '@/lib/site'
+import { mailHref, publicAddress, SERVICES, site, telHref } from '@/lib/site'
 
 import styles from './Footer.module.css'
 import { REVEAL, REVEAL_STAGGER } from './TextFormattedAnimate'
@@ -125,9 +125,7 @@ export function Footer() {
                 </Link>
               </li>
               <li className={styles.plain}>
-                {site.address.street}
-                <br />
-                {site.address.city}, {site.address.region} {site.address.postalCode}
+                {publicAddress}
               </li>
               <li className={styles.plain}>
                 {site.license.label} #{site.license.number}

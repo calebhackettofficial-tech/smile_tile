@@ -1,7 +1,7 @@
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { HeroProps } from '@/components/site/Hero'
 import type { RichBlock, TextFormattedProps } from '@/components/site/TextFormatted'
-import { site } from '@/lib/site'
+import { publicAddress, site } from '@/lib/site'
 
 /*
  * Legal pages: a hero with the page title, then one centred textFormatted with the body. Facts come
@@ -38,7 +38,7 @@ const H3 = (text: string): RichBlock => ({ type: 'heading', level: 3, text })
 const UL = (...items: string[]): RichBlock => ({ type: 'list', items })
 
 const CONTACT_LINE: RichBlock = P(
-  `${site.legalName}, ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}. ${site.phone.display}. ${site.email}.`
+  `${site.legalName}, ${publicAddress}. ${site.phone.display}. ${site.email}.`
 )
 
 export const privacyContent = {

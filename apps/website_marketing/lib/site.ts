@@ -74,5 +74,13 @@ export const SERVICES: readonly Service[] = [
   { slug: 'kitchen-remodeling', name: 'Kitchen remodeling', short: 'Kitchens' },
 ]
 
+/**
+ * The address shown on pages: the town only while the street is private (publicStreetAddress),
+ * matching the Google Business Profile. Footer, contact panel, About and legal pages read this.
+ */
+export const publicAddress: string = site.publicStreetAddress
+  ? `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
+  : `${site.address.city}, ${site.address.region}`
+
 export const telHref = `tel:${site.phone.e164}`
 export const mailHref = `mailto:${site.email}`

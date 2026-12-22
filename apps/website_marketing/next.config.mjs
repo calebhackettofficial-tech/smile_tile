@@ -10,7 +10,11 @@ const config = {
   trailingSlash: false,
   outputFileTracingRoot: workspaceRoot,
   turbopack: { root: workspaceRoot },
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    // Photos uploaded in the Sanity Studio (lib/cms.ts).
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
+  },
   /* Old URLs kept alive after a rename or removal (owner 2026-12-04: no mosaic pages; four town pages taken down). */
   async redirects() {
     const STAINED_GLASS_DROPPED_STUDIES = [

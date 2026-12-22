@@ -1,22 +1,11 @@
-import type { Metadata } from 'next'
-
 import type { HeroProps } from '@/components/site/Hero'
 import type { TextModuleProps } from '@/components/site/TextModule'
-import { routes } from '@/lib/routes'
-import { socialMetadata } from '@/lib/seo'
 import { site } from '@/lib/site'
 
 /** Contact page (/contact): metadata, first headline, intro text. Business facts come from lib/site.ts. */
 
-const contactTitle = 'Start a Tile or Bathroom Project'
-const contactDescription = `Start a tile or bathroom project with Smile Tile in Creswell, Oregon. Tell us about the room and the work, or call ${site.phone.display}.`
-
-export const contactMetadata: Metadata = {
-  title: contactTitle,
-  description: contactDescription,
-  alternates: { canonical: routes.contact },
-  ...socialMetadata(contactTitle, contactDescription, routes.contact),
-}
+export const contactTitle = 'Start a Tile or Bathroom Project'
+export const contactDescription = `Start a tile or bathroom project with Smile Tile in Creswell, Oregon. Tell us about the room and the work, or call ${site.phone.display}.`
 
 /** Contact hero (owner 2026-12-02: every page opens on a hero). Generated scene, a bathroom being planned. */
 export const contactHero = {

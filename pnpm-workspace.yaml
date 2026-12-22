@@ -1,6 +1,9 @@
 packages:
   - 'apps/*'
   - 'packages/*'
+  # The Sanity Studio installs on its own with npm (apps/studio/package-lock.json) and deploys to
+  # sanity.studio, so its packages never enter the site's install or lockfile.
+  - '!apps/studio'
 
 onlyBuiltDependencies:
   - sharp

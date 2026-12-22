@@ -31,7 +31,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const content = getServiceDetail((await params).service)
+  const content = await getServiceDetail((await params).service)
   if (!content) return {}
   const path = routes.service(content.service.slug)
   return {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function ServicePage({ params }: Params) {
-  const content = getServiceDetail((await params).service)
+  const content = await getServiceDetail((await params).service)
   if (!content) notFound()
 
   return (

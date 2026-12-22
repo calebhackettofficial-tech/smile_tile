@@ -11,6 +11,7 @@
 
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { RichText } from '@/components/site/HeroShared'
+import { headingSlug } from '@/lib/article'
 
 const API_VERSION = '2025-02-19'
 export const CMS_REVALIDATE_SECONDS = 60
@@ -62,6 +63,41 @@ export type CmsTitledText = { title?: string | null; text?: string | null }
 export type CmsFaq = { q?: string | null; a?: string | null }
 
 const IMAGE_PROJECTION = '{ "url": asset->url, alt, hotspot }'
+
+/** A finished job added in the Studio ("Projects"). Only photos, job type, town and description are asked for. */
+export type CmsProject = {
+  id: string
+  createdAt: string
+  updatedAt: string
+  title?: string | null
+  /** Service slug from lib/site.ts. */
+  jobType?: string | null
+  /** Town slug from lib/site.ts, or "lane-county". */
+  town?: string | null
+  description?: string | null
+  photos?: CmsImage[] | null
+  seo?: CmsSeo
+}
+
+export type CmsBlock = {
+  _type: string
+  style?: string | null
+  listItem?: string | null
+  children?: { text?: string | null; marks?: string[] | null }[] | null
+  markDefs?: { _key: string; _type: string; href?: string | null }[] | null
+}
+
+/** A blog post added in the Studio ("Blog posts"). Only title, photo and text are asked for. */
+export type CmsPost = {
+  id: string
+  createdAt: string
+  updatedAt: string
+  title?: string | null
+  photo?: CmsImage
+  body?: CmsBlock[] | null
+  topic?: string | null
+  seo?: CmsSeo
+}
 
 export type CmsHomePage = {
   seo?: CmsSeo
@@ -149,6 +185,86 @@ export function getContactPage() {
   return cmsQuery<CmsContactPage>(
     `*[_id == "contactPage"][0]{ ${SEO}, headline, ${HERO_IMAGE}, intro }`
   )
+}
+
+const ENTRY = '"id": _id, "createdAt": _createdAt, "updatedAt": _updatedAt'
+
+/**
+ * Projects and posts exist only in Sanity, so there is no code copy to fall back to. If Sanity is down
+ * while a page regenerates, this throws and Next.js keeps serving the last good page rather than
+ * dropping the entry. During a build (or in dev) the list is empty and fills in on the next regeneration.
+ */
+async function cmsEntries<T>(query: string): Promise<T[]> {
+  const entries = await cmsQuery<T[]>(query)
+  if (entries) return entries
+  const isServing =
+    process.env.NODE_ENV === 'production' && process.env['NEXT_PHASE'] !== 'phase-production-build'
+  if (cmsEnabled && isServing) throw new Error('[cms] Sanity is unavailable; keeping the last page')
+  return []
+}
+
+/** Every published project, newest first. */
+export function getCmsProjects() {
+  return cmsEntries<CmsProject>(
+    `*[_type == "project" && count(photos[defined(asset)]) > 0] | order(_createdAt desc){ ${ENTRY}, title, jobType, town, description, photos[defined(asset)]${IMAGE_PROJECTION}, ${SEO} }`
+  )
+}
+
+/** Every published blog post, newest first. */
+export function getCmsPosts() {
+  return cmsEntries<CmsPost>(
+    `*[_type == "blogPost" && defined(title)] | order(_createdAt desc){ ${ENTRY}, title, photo${IMAGE_PROJECTION}, body[]{ _type, style, listItem, children[]{ text, marks }, markDefs[]{ _key, _type, href } }, topic, ${SEO} }`
+  )
+}
+
+/* ------------------------------------------------------------------ entry helpers */
+
+/**
+ * A web address built from the title plus the end of the document id: "tile-shower-in-eugene-3f9a1c".
+ * Nobody has to type it, two jobs with the same title never clash, and an entry is found by its id, so
+ * links keep working after the title is edited.
+ */
+export function entrySlug(title: string, id: string): string {
+  return `${headingSlug(title).slice(0, 70).replace(/-+$/, '')}-${entryKey(id)}`
+}
+
+function entryKey(id: string): string {
+  return id.toLowerCase().replace(/[^a-z0-9]/g, '').slice(-6)
+}
+
+/** The entry a slug points to, by the id at its end. */
+export function findEntry<T extends { id: string }>(
+  entries: readonly T[],
+  slug: string
+): T | undefined {
+  const key = slug.split('-').at(-1)
+  return entries.find((entry) => entryKey(entry.id) === key)
+}
+
+/** Text cut to `max` characters at a word boundary. */
+export function excerpt(value: string, max = 155): string {
+  const flat = value.replace(/\s+/g, ' ').trim()
+  if (flat.length <= max) return flat
+  const cut = flat.slice(0, max - 1)
+  const space = cut.lastIndexOf(' ')
+  return `${cut.slice(0, space > 0 ? space : cut.length).replace(/[,;:.]$/, '')}…`
+}
+
+/** An uploaded photo at a web size. Phone photos arrive huge and may be HEIC, so Sanity resizes and converts them. */
+export function cmsPhoto(photo: CmsImage | undefined, alt: string): SiteImage | undefined {
+  if (!photo?.url) return undefined
+  return {
+    src: `${photo.url}?w=2000&fit=max&fm=jpg&q=80`,
+    alt: text(photo.alt, alt),
+    ...(photo.hotspot
+      ? { position: `${Math.round(photo.hotspot.x * 100)}% ${Math.round(photo.hotspot.y * 100)}%` }
+      : {}),
+  }
+}
+
+/** The 1200x630 share image for a photo from cmsPhoto(). */
+export function cmsShareImage(photo: SiteImage): string {
+  return `${photo.src.split('?')[0]}?w=1200&h=630&fit=crop&fm=jpg&q=80`
 }
 
 /* ------------------------------------------------------------------ merge helpers */

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 import { AssetPlaceholder } from '@/components/site/AssetPlaceholder'
 import { Breadcrumbs } from '@/components/site/Breadcrumbs'
@@ -15,7 +15,13 @@ import { type RichBlock, TextFormatted } from '@/components/site/TextFormatted'
 import { blogIndexContent } from '@/content/pages/blog'
 import { projectsPrefooter } from '@/content/pages/projects'
 import { CASE_STUDY_SLUGS, getCaseStudy } from '@/content/projects/case-studies'
+import {
+  getProjectEntries,
+  getProjectEntry,
+  type ProjectEntry,
+} from '@/content/projects/cms-projects'
 import { breadcrumbs } from '@/lib/breadcrumbs'
+import { cmsShareImage } from '@/lib/cms'
 import { routes } from '@/lib/routes'
 import { caseStudySchema } from '@/lib/schema'
 import { socialMetadata } from '@/lib/seo'
@@ -27,18 +33,36 @@ const c = (name: string): string => styles[name] ?? ''
 
 type Params = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+/** Case studies are built up front; a project added in the Studio is rendered on its first visit. */
+export const dynamicParams = true
 
 /** Closing call to action: the shared projects prefooter (photo and quote links) with this page's question. */
 const PREFOOTER_HEADING = 'Planning something like this? Tell us about the room.'
 
-export function generateStaticParams() {
-  return CASE_STUDY_SLUGS.map((slug) => ({ slug }))
+export async function generateStaticParams() {
+  const added = await getProjectEntries()
+  return [...CASE_STUDY_SLUGS, ...added.map((entry) => entry.slug)].map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const study = getCaseStudy((await params).slug)
-  if (!study) return {}
+  const { slug } = await params
+  const study = getCaseStudy(slug)
+  if (!study) {
+    const entry = await getProjectEntry(slug)
+    if (!entry) return {}
+    const path = routes.project(entry.slug)
+    return {
+      title: entry.metaTitle,
+      description: entry.metaDescription,
+      alternates: { canonical: path },
+      ...socialMetadata(
+        entry.metaTitle,
+        entry.metaDescription,
+        path,
+        cmsShareImage(entry.photos[0])
+      ),
+    }
+  }
   const path = routes.project(study.slug)
   return {
     title: study.metaTitle,
@@ -52,9 +76,78 @@ function paragraphBlocks(paragraphs: readonly string[]): RichBlock[] {
   return paragraphs.map((content) => ({ type: 'paragraph', content }))
 }
 
+/** A project added in the Studio: the photos, the place and job, and what the crew wrote. */
+function AddedProject({ entry }: { entry: ProjectEntry }) {
+  const [main] = entry.photos
+  return (
+    <>
+      <JsonLd
+        data={caseStudySchema({
+          name: entry.title,
+          description: entry.metaDescription,
+          path: routes.project(entry.slug),
+          imagePath: main.src,
+          place: entry.place,
+        })}
+      />
+      <Header />
+      <main id="main-content">
+        <Breadcrumbs crumbs={breadcrumbs.project(entry.title, entry.slug)} />
+        <HeroModule
+          mediaLabel={main.alt}
+          image={{ ...main, priority: true }}
+          headline={entry.title}
+        />
+        <section className={c('facts')} aria-label="Job details">
+          <dl className={c('factList')}>
+            <div className={c('fact')}>
+              <dt className={c('factTerm')}>Place</dt>
+              <dd className={c('factValue')}>
+                {entry.city ? (
+                  <SiteLink href={routes.location(entry.city.slug)} color="inherit" underline="hover">
+                    {entry.place}
+                  </SiteLink>
+                ) : (
+                  entry.place
+                )}
+              </dd>
+            </div>
+            {entry.service && (
+              <div className={c('fact')}>
+                <dt className={c('factTerm')}>Service</dt>
+                <dd className={c('factValue')}>
+                  <SiteLink href={routes.service(entry.service.slug)} color="inherit" underline="hover">
+                    {entry.service.name}
+                  </SiteLink>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+        <TextFormatted heading="The job" blocks={paragraphBlocks(entry.paragraphs)} />
+        <PhotoCarousel photos={entry.photos} label={`${entry.title}: photos`} />
+        <Prefooter {...projectsPrefooter} heading={PREFOOTER_HEADING} />
+        <nav className={c('back')} aria-label="Projects">
+          <SiteLink href={routes.projects} color="inherit" underline="hover">
+            Back to all projects
+          </SiteLink>
+        </nav>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
 export default async function ProjectPage({ params }: Params) {
-  const study = getCaseStudy((await params).slug)
-  if (!study) notFound()
+  const { slug } = await params
+  const study = getCaseStudy(slug)
+  if (!study) {
+    const entry = await getProjectEntry(slug)
+    if (!entry) notFound()
+    // The title was edited since this link was made. Temporary, so it can be edited back.
+    if (entry.slug !== slug) redirect(routes.project(entry.slug))
+    return <AddedProject entry={entry} />
+  }
 
   const path = routes.project(study.slug)
   const services = study.services.flatMap((slug) => {

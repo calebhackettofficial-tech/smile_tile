@@ -24,6 +24,7 @@ import {
   projectsPrefooter,
   projectsTitle,
 } from '@/content/pages/projects'
+import { getProjectEntries, projectCard } from '@/content/projects/cms-projects'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { getProjectsPage, headline, image, text } from '@/lib/cms'
 import { routes } from '@/lib/routes'
@@ -50,7 +51,9 @@ function section(
 }
 
 export default async function ProjectsPage() {
-  const cms = await getProjectsPage()
+  const [cms, added] = await Promise.all([getProjectsPage(), getProjectEntries()])
+  // Projects added in the Studio come first, newest first, then the written case studies.
+  const cards = [...added.map(projectCard), ...caseStudiesGroup.cards]
   return (
     <>
       <Header />
@@ -64,8 +67,8 @@ export default async function ProjectsPage() {
         <TextModule {...projectsIntro} text={text(cms?.intro, projectsIntro.text)} />
         <Headline {...caseStudiesHeadline} />
         <MediaGroup layout={caseStudiesGroup.layout}>
-          {caseStudiesGroup.cards.map((card) => (
-            <MediaCard key={card.asset} {...card} />
+          {cards.map((card) => (
+            <MediaCard key={card.cta && 'href' in card.cta ? card.cta.href : card.asset} {...card} />
           ))}
         </MediaGroup>
         <TextModule {...section(cms?.oakridge, oakridgeText)} />

@@ -35,6 +35,12 @@ every CMS field is an optional override of the code copy in `content/`, which st
 (`npm run seed:export` in apps/studio). A new editable field needs the schema, the query in `lib/cms.ts`, the
 merge in the page, and the seed export, in one commit.
 
+Projects and blog posts are added in the Studio with two short forms (`apps/studio/schemaTypes/posts.ts`), made for a
+contractor on a phone (owner 2026-12-22). Keep them short: only photos, job type, town and a sentence for a project;
+only title, photo and text for a post. Anything else goes under "Extras" and gets a default in
+`content/projects/cms-projects.ts` or `content/pages/cms-posts.ts`. They have no code copy and no seed; the case studies
+and guides in `content/` stay in code and are listed beside them. Town and job lists repeat `lib/site.ts`: change both.
+
 ## URLs (BINDING)
 
 Routes follow `vs_code/seo_strategy/frameworks/url-architecture.md`: lowercase, hyphenated, no trailing slash,

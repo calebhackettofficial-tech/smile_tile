@@ -8,6 +8,15 @@ Per page: big headline (`*asterisks*` = grey words), top photo, intro and sectio
 (features, steps, materials, FAQs) and the Google title/description. Project photos, captions and
 design studies stay in code (owner caveats on what each photo may claim).
 
+## Adding a project or a blog post
+
+- **Projects** → the pen/plus button → add photos, pick the kind of job and the town, write a sentence or two → Publish.
+- **Blog posts** → the pen/plus button → title, photo, text → Publish.
+
+The site writes the title (projects), web address, photo descriptions and Google listing by itself; "Extras" overrides
+them. New entries show on `/projects` and `/blog` within about a minute. Deleting or unpublishing one takes it off the
+site. Photos are resized for the web.
+
 ## One-time setup
 
 The Sanity project is `jnj7nnn4` (public dataset `production`), already set as the default in the

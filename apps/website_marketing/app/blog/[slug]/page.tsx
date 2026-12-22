@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 import { ArticleHeader } from '@/components/site/ArticleHeader'
 import { ArticleLayout } from '@/components/site/article/ArticleLayout'
@@ -16,7 +16,8 @@ import { Header } from '@/components/site/Header'
 import { JsonLd } from '@/components/site/JsonLd'
 import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
-import { articleContentBySlug, type ArticleContent } from '@/content/pages/blog'
+import type { ArticleContent } from '@/content/pages/blog'
+import { getArticlePage, getBlogGuides } from '@/content/pages/cms-posts'
 import { quoteActions } from '@/content/pages/cta'
 import {
   articleHeadings,
@@ -25,13 +26,15 @@ import {
   readingMinutes,
 } from '@/lib/article'
 import { breadcrumbs } from '@/lib/breadcrumbs'
-import { ARTICLE_SLUGS, routes } from '@/lib/routes'
+import { cmsShareImage } from '@/lib/cms'
+import { routes } from '@/lib/routes'
 import { articleSchema, faqPageSchema } from '@/lib/schema'
 import { socialMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
-export const dynamicParams = false
+/** Guides are built up front; a post added in the Studio is rendered on its first visit. */
+export const dynamicParams = true
 
 const DESCRIPTION_MAX = 155
 
@@ -45,21 +48,25 @@ function articleDescription(content: ArticleContent): string {
   return `${cut.slice(0, space > 0 ? space : cut.length).replace(/[,;:]$/, '')}…`
 }
 
-export function generateStaticParams() {
-  return ARTICLE_SLUGS.map((slug) => ({ slug }))
+export async function generateStaticParams() {
+  return (await getBlogGuides()).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const content = articleContentBySlug.get(slug)
-  if (!content) return {}
-  const title = content.header.title
+  const article = await getArticlePage(slug)
+  if (!article) return {}
+  const { content, metaTitle: title } = article
   const description = articleDescription(content)
+  const path = routes.article(article.slug)
+  const cover = content.header.image
+  // A Studio post shares its own photo; the written guides keep the site's share image.
+  const share = cover?.src.startsWith('https://') ? cmsShareImage(cover) : undefined
   return {
     title,
     description,
-    alternates: { canonical: routes.article(slug) },
-    ...socialMetadata(title, description, routes.article(slug)),
+    alternates: { canonical: path },
+    ...socialMetadata(title, description, path, share),
   }
 }
 
@@ -70,8 +77,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  */
 export default async function ArticlePage({ params }: Props) {
   const { slug } = await params
-  const content = articleContentBySlug.get(slug)
-  if (!content) notFound()
+  const article = await getArticlePage(slug)
+  if (!article) notFound()
+  // The title was edited since this link was made. Temporary, so it can be edited back.
+  if (article.slug !== slug) redirect(routes.article(article.slug))
+  const { content } = article
 
   const takeaways = content.takeaways ?? []
   const faq = content.faq ?? []
@@ -117,10 +127,16 @@ export default async function ArticlePage({ params }: Props) {
         />
         <ArticleLayout toc={toc}>
           {takeaways.length > 0 ? <ArticleTakeaways items={takeaways} /> : null}
-          <TextFormatted {...content.summary} align="left" inColumn />
-          <ArticlePullQuote text={content.quote.text ?? ''} footer={content.quote.footer} />
+          {content.summary.heading || content.summary.blocks.length > 0 ? (
+            <TextFormatted {...content.summary} align="left" inColumn />
+          ) : null}
+          {content.quote.text ? (
+            <ArticlePullQuote text={content.quote.text} footer={content.quote.footer} />
+          ) : null}
           <TextFormatted {...content.body} align="left" inColumn headingIds />
-          <TextFormatted {...content.note} align="left" inColumn />
+          {content.note.blocks.length > 0 ? (
+            <TextFormatted {...content.note} align="left" inColumn />
+          ) : null}
           {faq.length > 0 ? <ArticleFaq items={faq} /> : null}
         </ArticleLayout>
         <BlogRelatedPosts {...content.related} />

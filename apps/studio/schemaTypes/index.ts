@@ -1,4 +1,5 @@
 import { contactPage, homePage, stainedGlassPage, projectsPage, servicePage } from './pages'
+import { blogPost, project } from './posts'
 import { faq, seo, titledText } from './shared'
 
 /** Pages that exist exactly once; their document id is the type name. */
@@ -10,6 +11,8 @@ export const SINGLETONS = [
 ] as const
 
 export const schemaTypes = [
+  project,
+  blogPost,
   homePage,
   servicePage,
   stainedGlassPage,

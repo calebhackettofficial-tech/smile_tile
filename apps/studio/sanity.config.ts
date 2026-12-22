@@ -15,7 +15,7 @@ export default defineConfig({
   plugins: [structureTool({ structure }), visionTool()],
   schema: {
     types: schemaTypes,
-    // Pages come from the seed and the site's routes: nothing new to create from the menu.
+    // Pages come from the seed and the site's routes: only projects and blog posts are created here.
     templates: (templates) =>
       templates.filter(
         ({ schemaType }) => !singletonIds.has(schemaType) && schemaType !== 'servicePage'

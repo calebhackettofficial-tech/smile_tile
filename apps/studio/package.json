@@ -12,6 +12,7 @@
     "seed:export": "tsx --tsconfig ../website_marketing/tsconfig.json ../website_marketing/scripts/cms/export-seed.ts"
   },
   "dependencies": {
+    "@sanity/ui": "^4.4.16",
     "@sanity/vision": "^7.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

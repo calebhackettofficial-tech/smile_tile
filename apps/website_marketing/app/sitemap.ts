@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 
 import { articleContentBySlug } from '@/content/pages/blog'
+import { getBlogGuides } from '@/content/pages/cms-posts'
+import { getProjectEntries } from '@/content/projects/cms-projects'
 import { routes, allRoutes } from '@/lib/routes'
 import { absoluteUrl } from '@/lib/seo'
 
@@ -45,11 +47,19 @@ function freshnessFor(route: string): Freshness {
   return { changeFrequency: 'monthly', priority: 0.7 }
 }
 
-/** Every canonical route from lib/routes.ts, with its absolute URL and freshness. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return allRoutes.map((route) => ({
+/** Every canonical route from lib/routes.ts, then the projects and posts added in the Studio. */
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [guides, projects] = await Promise.all([getBlogGuides(), getProjectEntries()])
+  const added = [
+    ...projects.map(({ slug, updated }) => ({ route: routes.project(slug), updated })),
+    ...guides.map(({ slug, updated }) => ({ route: routes.article(slug), updated })),
+  ].filter(({ route }) => !allRoutes.includes(route))
+  return [
+    ...allRoutes.map((route) => ({ route, lastModified: lastModifiedFor(route) })),
+    ...added.map(({ route, updated }) => ({ route, lastModified: new Date(updated) })),
+  ].map(({ route, lastModified }) => ({
     url: absoluteUrl(route),
-    lastModified: lastModifiedFor(route),
+    lastModified,
     ...freshnessFor(route),
   }))
 }

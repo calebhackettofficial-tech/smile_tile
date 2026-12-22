@@ -7,4 +7,6 @@ export default defineCliConfig({
   },
   // `pnpm deploy` publishes the Studio at https://smiletile.sanity.studio (pick another name if taken).
   studioHost: 'smiletile',
+  // The published Studio app, so `sanity deploy` updates it without asking.
+  deployment: { appId: 'yebrlzyxh20ffvhw6k0c21aa' },
 })

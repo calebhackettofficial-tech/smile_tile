@@ -20,8 +20,9 @@
     "styled-components": "^6.7.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "@types/react": "^19.0.0",
-    "typescript": "^5.9.3",
-    "tsx": "^4.20.0"
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
   }
 }

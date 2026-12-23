@@ -57,6 +57,8 @@ export const routes = {
   terms: '/terms',
   cookies: '/cookies',
   accessibility: '/accessibility',
+  /** The crew's private posting page. Not in allRoutes: never linked or listed. */
+  post: '/post',
 } as const
 
 /** The design-study slugs, from content/stained-glass/stained-glass.ts. */

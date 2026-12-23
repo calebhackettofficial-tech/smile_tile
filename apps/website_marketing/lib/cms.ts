@@ -13,12 +13,14 @@ import type { SiteImage } from '@/components/site/AssetPlaceholder'
 import type { RichText } from '@/components/site/HeroShared'
 import { headingSlug } from '@/lib/article'
 
-const API_VERSION = '2025-02-19'
+export const API_VERSION = '2025-02-19'
 export const CMS_REVALIDATE_SECONDS = 60
+/** Cache tag on every CMS read. The posting page (lib/post/) clears it, so a new post shows at once. */
+export const CMS_TAG = 'sanity'
 
 /** Not a secret: the dataset is public. Set SANITY_PROJECT_ID to an empty string to turn the CMS off. */
-const projectId = process.env['SANITY_PROJECT_ID'] ?? 'jnj7nnn4'
-const dataset = process.env['SANITY_DATASET'] ?? 'production'
+export const projectId = process.env['SANITY_PROJECT_ID'] ?? 'jnj7nnn4'
+export const dataset = process.env['SANITY_DATASET'] ?? 'production'
 /** Only needed when the dataset is private. Server-side only. */
 const readToken = process.env['SANITY_API_READ_TOKEN']
 
@@ -27,15 +29,15 @@ export const cmsEnabled = Boolean(projectId)
 /** Runs a GROQ query. Returns null when the CMS is off or the request fails. */
 async function cmsQuery<T>(query: string, params: Record<string, string> = {}): Promise<T | null> {
   if (!projectId) return null
-  const host = readToken ? 'api.sanity.io' : 'apicdn.sanity.io'
-  const url = new URL(`https://${projectId}.${host}/v${API_VERSION}/data/query/${dataset}`)
+  // The live API, not Sanity's CDN, which can lag behind a post made a moment ago. Next caches the answer.
+  const url = new URL(`https://${projectId}.api.sanity.io/v${API_VERSION}/data/query/${dataset}`)
   url.searchParams.set('query', query)
   for (const [key, value] of Object.entries(params))
     url.searchParams.set(`$${key}`, JSON.stringify(value))
   try {
     const response = await fetch(url, {
       headers: readToken ? { Authorization: `Bearer ${readToken}` } : {},
-      next: { revalidate: CMS_REVALIDATE_SECONDS, tags: ['sanity'] },
+      next: { revalidate: CMS_REVALIDATE_SECONDS, tags: [CMS_TAG] },
     })
     if (!response.ok) {
       console.warn(`[cms] ${response.status} from Sanity; using code copy`)

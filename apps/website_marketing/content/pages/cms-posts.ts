@@ -17,7 +17,7 @@ import { ORIGIN } from '@/lib/seo'
 import { site } from '@/lib/site'
 
 /**
- * Blog posts added in the Studio (title, photo, text), in the same shape as the guides in
+ * Blog posts added on the posting page (/post) or in the Studio (title, photo, text), in the same shape as the guides in
  * content/articles/ so both use one page and one list.
  */
 

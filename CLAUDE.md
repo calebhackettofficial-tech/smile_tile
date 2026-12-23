@@ -41,6 +41,16 @@ only title, photo and text for a post. Anything else goes under "Extras" and get
 `content/projects/cms-projects.ts` or `content/pages/cms-posts.ts`. They have no code copy and no seed; the case studies
 and guides in `content/` stay in code and are listed beside them. Town and job lists repeat `lib/site.ts`: change both.
 
+## Posting page for the crew
+
+`/post` on the website (owner 2026-12-23: the Studio is too hard for the crew on a phone). They pick blog post or
+finished job, fill in a few boxes and tap Post; it is live at once and can be taken down. Sanity is only the storage:
+the page writes the same `project` and `blogPost` documents, so pages show both the same way. Keep it to plain words
+and few boxes; new options belong in the Studio. UI in `components/post/`, rules and server code in `lib/post/`, routes in
+`app/api/post/`. It is private: never link it, list it in `allRoutes` or index it. It stays off until the host has
+`POST_PASSCODE` (one team passcode, 12 or more letters and numbers) and `SANITY_API_WRITE_TOKEN` (Sanity token, Editor).
+Both are server-only: never `NEXT_PUBLIC_`, never in the repo. Changing the passcode signs every phone out.
+
 ## URLs (BINDING)
 
 Routes follow `vs_code/seo_strategy/frameworks/url-architecture.md`: lowercase, hyphenated, no trailing slash,

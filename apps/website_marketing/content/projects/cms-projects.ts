@@ -9,23 +9,15 @@ import {
   text,
   type CmsProject,
 } from '@/lib/cms'
+import { projectTitle } from '@/lib/post/entry'
 import { routes } from '@/lib/routes'
 import { CITIES, SERVICES, type City, type Service, site } from '@/lib/site'
 
 /**
- * Projects added in the Studio. The crew gives photos, the kind of job, the town and a sentence or two;
+ * Projects added on the posting page (/post) or in the Studio. The crew gives photos, the kind of job, the town and a sentence or two;
  * the title, photo descriptions, web address and Google listing are written here when left empty.
  * The two long case studies stay in case-studies.ts.
  */
-
-/** One job, by service slug, as it reads in a title. Keep in step with JOB_TYPES in apps/studio/schemaTypes/posts.ts. */
-const JOB_NAMES: Partial<Record<string, string>> = {
-  'custom-tile-showers': 'Tile shower',
-  'bathroom-remodeling': 'Bathroom remodel',
-  'stained-glass-and-tile-art': 'Stained glass and tile art',
-  'backsplash-installation': 'Tile backsplash',
-  'kitchen-remodeling': 'Kitchen remodel',
-}
 
 export type ProjectEntry = {
   slug: string
@@ -46,8 +38,7 @@ export type ProjectEntry = {
 function toEntry(project: CmsProject): ProjectEntry | undefined {
   const city = CITIES.find((entry) => entry.slug === project.town)
   const service = SERVICES.find((entry) => entry.slug === project.jobType)
-  const job = JOB_NAMES[project.jobType ?? ''] ?? 'Tile project'
-  const autoTitle = `${job} in ${city?.name ?? site.county}`
+  const autoTitle = projectTitle(project.jobType, project.town)
   const [main, ...rest] = (project.photos ?? []).flatMap((photo, index) => {
     const image = cmsPhoto(photo, `${autoTitle} by ${site.name}, photo ${index + 1}`)
     return image ? [image] : []

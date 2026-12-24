@@ -8,6 +8,7 @@ import { HeroModule } from '@/components/site/Hero'
 import { JsonLd } from '@/components/site/JsonLd'
 import { Prefooter } from '@/components/site/Prefooter'
 import { blogIndexContent } from '@/content/pages/blog'
+import { getBlogGuides } from '@/content/pages/cms-posts'
 import { quoteActions } from '@/content/pages/cta'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
@@ -30,7 +31,8 @@ export const metadata: Metadata = {
 }
 
 /** Guides overview: the title and featured guide, the topic filter and every guide, then the quote prefooter. */
-export default function BlogPage() {
+export default async function BlogPage() {
+  const guides = await getBlogGuides()
   return (
     <>
       <Header />
@@ -45,7 +47,7 @@ export default function BlogPage() {
             url: absoluteUrl(routes.blog),
             mainEntity: itemListSchema(
               blogTitle,
-              blogIndexContent.guides.map((guide) => ({
+              guides.map((guide) => ({
                 name: guide.title,
                 path: routes.article(guide.slug),
               }))
@@ -68,15 +70,15 @@ export default function BlogPage() {
           hasHero
           title={blogIndexContent.title}
           intro={blogIndexContent.intro}
-          featuredSlug={blogIndexContent.featuredSlug}
-          guides={blogIndexContent.guides}
+          featuredSlug={guides[0]?.slug ?? ''}
+          guides={guides}
         />
         <Prefooter
           heading="Start with the shower you want to change."
-          mediaLabel="Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees"
+          mediaLabel="Curbless tile shower with a long niche, a linear drain and a glass door"
           image={{
-            src: '/images/site/prefooter/w1.webp',
-            alt: 'Tiled shower with a glass screen, a teal mosaic niche and a window onto fir trees',
+            src: '/images/site/services/pair-05-wide.webp',
+            alt: 'Curbless tile shower with a long niche, a linear drain and a glass door',
           }}
           {...quoteActions}
         />

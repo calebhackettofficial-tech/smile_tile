@@ -9,7 +9,7 @@ export const ARTICLE_IMAGE_READY: Readonly<Partial<Record<string, true>>> = {
   'bathroom-remodel-permit-oregon': true,
   'curbless-shower-guide': true,
   'epoxy-vs-cement-grout': true,
-  'glass-mosaic-tile-showers': true,
+  'stained-glass-in-showers': true,
   'how-long-does-a-bathroom-remodel-take': true,
   'shower-bench-ideas': true,
   'shower-niche-guide': true,

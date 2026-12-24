@@ -6,10 +6,10 @@ export const city: CityCopy = {
   name: 'Springfield',
   metaTitle: 'Bathroom Remodeling & Tile in Springfield, OR',
   metaDescription:
-    'Bathroom remodels, tile showers and mosaic glass work in Springfield, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
+    'Bathroom remodels, tile showers and stained glass and tile art in Springfield, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Bathroom remodels and tile showers in Springfield',
   intro:
-    'Springfield is the ninth-largest city in Oregon, with 61,851 residents in the 2020 census, and it sits directly east of Eugene. Smile Tile takes full bathroom remodels, tile showers, curbless floors and custom mosaic and glass tile here.',
+    'Springfield is the ninth-largest city in Oregon, with 61,851 residents in the 2020 census, and it sits directly east of Eugene. Smile Tile takes full bathroom remodels, tile showers, curbless floors and custom tile art and stained glass here.',
   localContext: {
     heading: 'Houses from the 1970s',
     paragraphs: [
@@ -73,11 +73,11 @@ export const city: CityCopy = {
     },
     {
       q: 'Is Springfield in the Smile Tile service area?',
-      a: 'Yes. Springfield is one of the twelve Lane County towns we serve. It sits directly east of Eugene and had 61,851 residents at the 2020 Census, making it the ninth largest city in Oregon. Our office is in Creswell, about 13.5 road miles from Eugene.',
+      a: 'Yes. Springfield is one of the eight Lane County towns we serve. It sits directly east of Eugene and had 61,851 residents at the 2020 Census, making it the ninth largest city in Oregon. Our office is in Creswell, about 13.5 road miles from Eugene.',
     },
     {
-      q: 'Can you build a mosaic shower in a Springfield bathroom?',
-      a: 'Yes. Custom mosaic and glass tile is a signature part of our work. A mosaic shower floor, a backsplash of mosaic, or a light-up stained-glass panel set into a niche can all be planned into a remodel. Tell us the look and the size of the room, and we will talk through the options.',
+      q: 'Can you build stained glass or tile art into a Springfield shower?',
+      a: 'Yes. Custom tile art and stained glass are a signature part of our work. A tile art shower wall, a backsplash panel, or a light-up stained-glass panel set into a niche can all be planned into a remodel. Tell us the look and the size of the room, and we will talk through the options.',
     },
   ],
   nearby: ['eugene-or', 'coburg-or', 'junction-city-or'],

@@ -6,10 +6,10 @@ export const city: CityCopy = {
   name: 'Eugene',
   metaTitle: 'Bathroom Remodeling & Tile in Eugene, OR',
   metaDescription:
-    'Custom tile showers, glass mosaic and bathroom remodels in Eugene, Oregon. Smile Tile works from Creswell, just south of town. Oregon CCB #' + site.license.number + '.',
+    'Custom tile showers, glass tile and bathroom remodels in Eugene, Oregon. Smile Tile works from Creswell, just south of town. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Eugene',
   intro:
-    'Eugene is the largest city in our service area, with 176,654 residents in the 2020 census. Smile Tile is in Creswell, just south of town, and we build tile showers, curbless entries, glass mosaic and kitchen remodels across the city.',
+    'Eugene is the largest city in our service area, with 176,654 residents in the 2020 census. Smile Tile is in Creswell, just south of town, and we build tile showers, curbless entries, glass tile and kitchen remodels across the city.',
   localContext: {
     heading: 'Older Eugene houses and McKenzie River water',
     paragraphs: [
@@ -29,8 +29,8 @@ export const city: CityCopy = {
       text: 'The tub comes out and a tiled shower goes in on a sloped pan. The framing is checked first, and the drain moves only where the existing plumbing allows.',
     },
     {
-      title: 'Glass mosaic walls and floors',
-      text: 'Glass and mosaic tile go on the walls and floor over a waterproof membrane. Mosaic is the signature finish of Smile Tile showers.',
+      title: 'Tile walls and floors',
+      text: 'Glass and patterned tile go on the walls and floor over a waterproof membrane. Tile art and stained glass are the signature finish of Smile Tile showers.',
     },
     {
       title: 'Kitchen remodels and backsplashes',

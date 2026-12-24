@@ -20,15 +20,16 @@ export type NavFooterSection = {
   links: NavLink[]
 }
 
-const SERVICE_LINKS: NavLink[] = [
-  ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-  { label: 'All services', href: routes.services },
-]
+/* No "All services" item in the dropdown (owner 2026-12-04); the Services label itself links to the overview. */
+const SERVICE_LINKS: NavLink[] = SERVICES.map((service) => ({
+  label: service.name,
+  href: routes.service(service.slug),
+}))
 
-const MOSAIC_LINKS: NavLink[] = [
-  { label: 'Mosaic and glass art', href: routes.mosaic },
-  { label: 'How a mosaic is made', href: routes.mosaicProcess },
-  { label: 'Mosaic tile installation', href: routes.service('mosaic-and-glass-tile-art') },
+const STAINED_GLASS_LINKS: NavLink[] = [
+  { label: 'Stained glass and tile art', href: routes.stainedGlass },
+  { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
+  { label: 'Stained glass and tile art service', href: routes.service('stained-glass-and-tile-art') },
 ]
 
 /** First item on every page except home (owner 2026-12-02); the logo stays leftmost. */
@@ -42,13 +43,15 @@ export function navItemsFor(pathname: string): NavItem[] {
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: routes.services, submenu: SERVICE_LINKS },
   { label: 'Projects', href: routes.projects },
-  { label: 'Mosaic', href: routes.mosaic, submenu: MOSAIC_LINKS },
+  { label: 'Stained glass', href: routes.stainedGlass, submenu: STAINED_GLASS_LINKS },
   { label: 'About', href: routes.about },
   { label: 'Guides', href: routes.blog },
 ]
 
 /** Right-hand contact group: the phone link (tel:) and the primary pill that starts a project. */
 export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
+/* Email button in the header (owner 2026-12-04: contractors reach out by email). */
+export const NAV_EMAIL: NavLink = { label: 'Email', href: mailHref }
 export const NAV_QUOTE: NavLink = { label: 'Start your project', href: routes.contact }
 
 /* Same sections and labels as the main footer (components/site/Footer.tsx). */
@@ -58,7 +61,7 @@ export const NAV_FOOTER: NavFooterSection[] = [
     links: [
       { label: 'All services', href: routes.services },
       ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-      { label: 'Mosaic', href: routes.mosaic },
+      { label: 'Stained glass', href: routes.stainedGlass },
     ],
   },
   {

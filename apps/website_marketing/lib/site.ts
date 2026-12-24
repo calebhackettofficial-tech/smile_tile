@@ -30,15 +30,11 @@ export const CITIES: readonly City[] = [
   { slug: 'coburg-or', name: 'Coburg' },
   { slug: 'cottage-grove-or', name: 'Cottage Grove' },
   { slug: 'creswell-or', name: 'Creswell' },
-  { slug: 'dunes-city-or', name: 'Dunes City' },
   { slug: 'eugene-or', name: 'Eugene' },
-  { slug: 'florence-or', name: 'Florence' },
   { slug: 'junction-city-or', name: 'Junction City' },
   { slug: 'lowell-or', name: 'Lowell' },
-  { slug: 'oakridge-or', name: 'Oakridge' },
   { slug: 'springfield-or', name: 'Springfield' },
   { slug: 'veneta-or', name: 'Veneta' },
-  { slug: 'westfir-or', name: 'Westfir' },
 ]
 
 export type Service = { slug: string; name: string; short: string }
@@ -50,7 +46,7 @@ export type Service = { slug: string; name: string; short: string }
 export const SERVICES: readonly Service[] = [
   { slug: 'custom-tile-showers', name: 'Custom tile showers', short: 'Showers' },
   { slug: 'bathroom-remodeling', name: 'Bathroom remodeling', short: 'Bathrooms' },
-  { slug: 'mosaic-and-glass-tile-art', name: 'Mosaic and glass tile art', short: 'Mosaic art' },
+  { slug: 'stained-glass-and-tile-art', name: 'Stained glass and tile art', short: 'Glass art' },
   { slug: 'backsplash-installation', name: 'Backsplash installation', short: 'Backsplashes' },
   { slug: 'kitchen-remodeling', name: 'Kitchen remodeling', short: 'Kitchens' },
 ]

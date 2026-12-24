@@ -21,13 +21,14 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 30%;
+  width: 36%;
 }
 
+/* Medium corners: the large radius made the small square read as a rounded blob (owner 2026-12-04). */
 .mediaAsset {
   width: 100%;
   aspect-ratio: 1;
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-medium);
 }
 
 .eyebrow {
@@ -40,7 +41,7 @@
   align-items: baseline;
   margin: 0;
   font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  font-size: var(--size-eyebrow);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
@@ -150,7 +151,8 @@
 
 .statCaption {
   max-width: 36.6em;
-  margin-top: 0.4em;
+  /* Clears the descender of the big word above ("Easy", owner 2026-12-04). */
+  margin-top: 1.5em;
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
   font-weight: 400;
@@ -214,5 +216,30 @@
 
   .cta {
     min-height: 44px;
+  }
+}
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .eyebrow > h2 {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content,
+  .stat {
+    align-items: center;
+    text-align: center;
+  }
+
+  .statWrapper {
+    justify-content: center;
+  }
+
+  .text {
+    padding-right: 0;
   }
 }

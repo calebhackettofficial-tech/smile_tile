@@ -33,7 +33,7 @@
   align-items: baseline;
   margin: 0;
   font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  font-size: var(--size-eyebrow);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
@@ -141,9 +141,11 @@
   gap: var(--gutter-half);
   padding: var(--gutter-half);
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
-  -webkit-backdrop-filter: blur(25px);
-  backdrop-filter: blur(25px);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   font-size: var(--size-body);
   font-weight: 400;
   letter-spacing: 0.01em;
@@ -246,5 +248,13 @@
 
   .carousel {
     min-width: 0;
+  }
+}
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .heading {
+    justify-content: center;
+    text-align: center;
   }
 }

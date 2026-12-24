@@ -20,7 +20,7 @@ const RESERVED_IDS: readonly string[] = [
   'questions',
 ]
 
-/** URL-safe slug from heading text: "Glass & Mosaic Tile" -> "glass-mosaic-tile". */
+/** URL-safe slug from heading text: "Glass & Stone Tile" -> "glass-stone-tile". */
 export function headingSlug(text: string): string {
   const slug = text
     .normalize('NFKD')

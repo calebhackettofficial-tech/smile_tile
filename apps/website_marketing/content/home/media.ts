@@ -9,18 +9,18 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
     {
       asset: 'Custom tile shower 1:1',
       image: {
-        src: '/images/site/services/hero-custom-tile-showers-1200.webp',
-        alt: 'Walk-in tile shower with large porcelain walls and a recessed niche',
+        src: '/images/site/articles/tub-to-shower-conversion-cost-body-1200.webp',
+        alt: 'Tile shower with a window, a chrome hand shower and a clear glass enclosure',
       },
       cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
     },
     {
-      asset: 'Mosaic and glass tile art 1:1',
+      asset: 'Stained glass and tile art 1:1',
       image: {
-        src: '/images/site/services/hero-mosaic-glass-art-1200.webp',
-        alt: 'Stained glass panel of amber and green leaves, lit from behind, set in a tiled shower wall',
+        src: '/images/stained-glass/process/step-8-light-1200.webp',
+        alt: 'Design study: a lit stained-glass panel above a tiled shower bench',
       },
-      cta: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
+      cta: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
     },
   ],
 }

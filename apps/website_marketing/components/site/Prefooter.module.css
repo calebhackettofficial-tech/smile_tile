@@ -90,9 +90,11 @@
   padding: var(--margin-xs);
   overflow: hidden;
   border-radius: var(--radius-button);
-  background-color: var(--color-bg-blur-dark);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   color: var(--color-white);
   font-size: var(--size-body);
   font-weight: 400;
@@ -240,8 +242,8 @@
 .actions {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--margin-md, 16px);
+  align-items: stretch;
+  gap: var(--margin-sm);
 }
 
 .cta.cta {
@@ -252,10 +254,43 @@
   font-size: var(--size-body-md);
 }
 
+/* The phone line is a glass button the same width as the CTA, text centred (owner 2026-12-04). */
+.cta.cta,
 .secondary.secondary {
-  color: var(--color-white-off);
-  font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  justify-content: center;
+  text-align: center;
+}
+
+.secondary.secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px;
+  border: var(--glass-border);
+  border-radius: var(--radius-button);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  color: var(--color-white);
+  font-family: var(--site-font-primary);
+  font-size: var(--size-body-md);
+  line-height: 1;
+  text-decoration: none;
+}
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
 }

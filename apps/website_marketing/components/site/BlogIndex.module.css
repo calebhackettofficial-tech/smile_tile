@@ -71,7 +71,8 @@
 .cardContent {
   display: flex;
   flex-direction: column;
-  gap: var(--margin-md);
+  /* --margin-md is not a site token (it resolved to 0, so date, title and excerpt touched). */
+  gap: var(--margin-sm);
   margin-top: var(--margin-xl);
 }
 
@@ -80,6 +81,11 @@
 .descSlot,
 .footerSlot {
   margin: 0;
+}
+
+/* The library title slot is pure black (text-foreground); the site's text colour reads softer. */
+.cardTitleSlot.cardTitleSlot {
+  color: var(--color-grey1);
 }
 
 .cover {
@@ -196,6 +202,9 @@
 }
 
 .tab {
+  /* The library's active-tab fill is absolutely positioned: without this it covered the whole page in black. */
+  position: relative;
+  isolation: isolate;
   color: var(--color-grey2);
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
@@ -222,7 +231,8 @@
   text-transform: inherit;
 }
 
-.tabIndicator {
+.tabIndicator,
+.tab [data-part='tab-active-background'] {
   background-color: var(--color-grey1);
 }
 
@@ -291,8 +301,13 @@
     margin: var(--margin-4xl) 0 var(--margin-2xl);
   }
 
+  /* Phone guides list (owner 2026-12-04: looked off): smaller titles, tighter rows. */
   .cardTitle {
-    font-size: var(--size-heading-md);
+    font-size: var(--size-heading-sm);
+  }
+
+  .grid {
+    row-gap: var(--margin-3xl);
   }
 
   /* Topic tabs: 44px tap height. */

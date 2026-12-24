@@ -7,7 +7,7 @@
  */
 
 import { CASE_STUDY_SLUGS } from '@/content/projects/case-studies'
-import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
+import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 
 import { CITIES, SERVICES } from './site'
 
@@ -34,7 +34,7 @@ export const ARTICLE_SLUGS = [
   'shower-bench-ideas',
   'bathroom-remodel-permit-oregon',
   'epoxy-vs-cement-grout',
-  'glass-mosaic-tile-showers',
+  'stained-glass-in-showers',
 ] as const
 
 export const routes = {
@@ -46,9 +46,9 @@ export const routes = {
   about: '/about',
   projects: '/projects',
   project: (slug: string) => `/projects/${slug}`,
-  mosaic: '/mosaic',
-  mosaicProcess: '/mosaic/process',
-  mosaicDesign: (slug: string) => `/mosaic/${slug}`,
+  stainedGlass: '/stained-glass',
+  stainedGlassProcess: '/stained-glass/process',
+  stainedGlassDesign: (slug: string) => `/stained-glass/${slug}`,
   contact: '/contact',
   sitemapPage: '/sitemap',
   blog: '/blog',
@@ -57,10 +57,12 @@ export const routes = {
   terms: '/terms',
   cookies: '/cookies',
   accessibility: '/accessibility',
+  /** The crew's private posting page. Not in allRoutes: never linked or listed. */
+  post: '/post',
 } as const
 
-/** The six mosaic design-study slugs, from content/mosaic/mosaic.ts. */
-const MOSAIC_DESIGN_SLUGS = mosaicDesignStudies.map((study) => study.slug)
+/** The design-study slugs, from content/stained-glass/stained-glass.ts. */
+const DESIGN_STUDY_SLUGS = stainedGlassDesignStudies.map((study) => study.slug)
 
 /** Every canonical page, for the sitemap and link checks. */
 export const allRoutes: string[] = [
@@ -72,9 +74,9 @@ export const allRoutes: string[] = [
   routes.about,
   routes.projects,
   ...CASE_STUDY_SLUGS.map(routes.project),
-  routes.mosaic,
-  routes.mosaicProcess,
-  ...MOSAIC_DESIGN_SLUGS.map(routes.mosaicDesign),
+  routes.stainedGlass,
+  routes.stainedGlassProcess,
+  ...DESIGN_STUDY_SLUGS.map(routes.stainedGlassDesign),
   routes.contact,
   routes.sitemapPage,
   routes.blog,

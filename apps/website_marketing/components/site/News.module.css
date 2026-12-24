@@ -27,7 +27,7 @@
   align-items: baseline;
   margin: 0;
   font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  font-size: var(--size-eyebrow);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
@@ -276,21 +276,52 @@
     padding-right: 1em;
   }
 
+  /* Two small cards per row on phones (owner 2026-12-04: a compact layout like the desktop row). */
   .list {
-    flex-direction: column;
-    gap: var(--margin-6xl);
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--margin-xl) var(--gutter);
     width: 100%;
     min-width: auto;
-    margin-top: var(--margin-6xl);
+    margin-top: var(--margin-3xl);
     margin-left: 0;
     padding: 0;
   }
 
   .item {
-    width: 100% !important;
+    width: calc(50% - var(--gutter) * 0.5) !important;
+  }
+
+  .card {
+    gap: var(--margin-sm);
+  }
+
+  .cardTitle {
+    padding-right: 0;
+    font-size: var(--size-body-md);
   }
 
   .cta {
     min-height: 44px;
+  }
+}
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .eyebrow > h2 {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .text {
+    padding-right: 0;
   }
 }

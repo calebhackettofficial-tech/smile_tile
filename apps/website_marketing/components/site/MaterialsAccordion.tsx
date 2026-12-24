@@ -53,9 +53,19 @@ export type MaterialsAccordionProps = {
   /** Caption heading above the dropdowns. Omit to hide. `\n` becomes a line break. */
   heading?: string
   items: readonly MaterialsAccordionItem[]
+  /** Leave the module out on phones (<= 767px). The home page uses this to keep the phone layout short. */
+  hideOnPhone?: boolean
+  /** Leave the photo box out on phones; the dropdowns stay. */
+  hideMediaOnPhone?: boolean
 }
 
-export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccordionProps) {
+export function MaterialsAccordionModule({
+  id,
+  heading,
+  items,
+  hideOnPhone,
+  hideMediaOnPhone,
+}: MaterialsAccordionProps) {
   const bgRef = useRef<HTMLDivElement>(null)
   // Opening a dropdown selects its media; closing keeps the current one (reference setActiveIndex on "open").
   const [activeIndex, setActiveIndex] = useState(0)
@@ -109,10 +119,14 @@ export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccord
   }))
 
   return (
-    <section id={id} data-module="materialsAccordion" className={c('section')}>
+    <section
+      id={id}
+      data-module="materialsAccordion"
+      className={hideOnPhone ? `${c('section')} ${c('hideOnPhone')}` : c('section')}
+    >
       <div ref={bgRef} className={c('bg')} />
       <div className={c('inner')}>
-        <div className={c('media')}>
+        <div className={hideMediaOnPhone ? `${c('media')} ${c('hideOnPhone')}` : c('media')}>
           {items.map((item, index) => (
             <Motion
               key={index}
@@ -185,5 +199,5 @@ export function MaterialsAccordionModule({ id, heading, items }: MaterialsAccord
 
 /** Homepage materials accordion with the homepage content. */
 export function MaterialsAccordion() {
-  return <MaterialsAccordionModule {...materialsContent} />
+  return <MaterialsAccordionModule {...materialsContent} hideOnPhone />
 }

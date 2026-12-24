@@ -56,7 +56,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     {
       question: 'Can a shower niche hold art or a light?',
       answer:
-        'Yes. Smile Tile builds niche art as part of its shower work, next to custom mosaic tile and light-up stained glass art. Plan it before framing, because the size, the sill, the wiring path for any light, and the mosaic or glass module all decide where the blocking goes.',
+        'Yes. Smile Tile builds niche art as part of its shower work, next to custom tile art and light-up stained glass. Plan it before framing, because the size, the sill, the wiring path for any light, and the tile or glass panel all decide where the blocking goes.',
     },
   ],
   header: {
@@ -277,10 +277,10 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Smile Tile builds niche art as part of its shower work, next to custom mosaic tile and light-up stained glass art. A niche that holds art is planned before framing. The size, the sill, the wiring path for any light, and the mosaic or glass module all decide where the blocking goes. Start with the ',
+          'Smile Tile builds niche art as part of its shower work, next to custom tile art and light-up stained glass. A niche that holds art is planned before framing. The size, the sill, the wiring path for any light, and the tile or glass panel all decide where the blocking goes. Start with the ',
           {
-            text: 'mosaic and glass tile art service',
-            href: routes.service('mosaic-and-glass-tile-art'),
+            text: 'stained glass and tile art service',
+            href: routes.service('stained-glass-and-tile-art'),
           },
           ', and see the ',
           { text: 'custom tile showers service', href: routes.service('custom-tile-showers') },

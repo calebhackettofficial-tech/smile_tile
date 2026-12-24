@@ -2,6 +2,7 @@
 declare const styles: {
   readonly bottom: string
   readonly column: string
+  readonly contactLink: string
   readonly copyright: string
   readonly email: string
   readonly footer: string

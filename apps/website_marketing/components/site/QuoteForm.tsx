@@ -187,6 +187,11 @@ export function QuoteModule() {
   const compact = useCompact()
 
   const headingRef = useRef<HTMLHeadingElement>(null)
+  // When the form first rendered; the send carries the time taken so the API can drop bot-speed sends.
+  const startedAt = useRef<number>(0)
+  useEffect(() => {
+    startedAt.current = Date.now()
+  }, [])
   const doneRef = useRef<HTMLHeadingElement>(null)
   const moveFocusToHeading = useRef(false)
 
@@ -333,7 +338,7 @@ export function QuoteModule() {
       const response = await fetch('/api/quote', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(checked.data),
+        body: JSON.stringify({ ...checked.data, elapsedMs: Date.now() - startedAt.current }),
       })
       if (response.status === 503) {
         setStatus('unavailable')

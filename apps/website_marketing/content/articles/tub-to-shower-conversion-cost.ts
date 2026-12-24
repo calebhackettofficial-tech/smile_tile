@@ -179,13 +179,13 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Glass and mosaic tile often arrive together in a custom shower. A wide niche or a glass wall adds framing and cutting, so ask for the enclosure as its own line in the quote.',
+          'Glass and small tile often arrive together in a custom shower. A wide niche or a glass wall adds framing and cutting, so ask for the enclosure as its own line in the quote.',
       },
       { type: 'heading', level: 2, text: 'Tile and waterproofing' },
       {
         type: 'paragraph',
         content: [
-          'Tile material cost ranges widely, from simple ceramic to natural stone or custom mosaic. This Old House puts ceramic or porcelain tile at $12 to $30 per square foot, and natural stone at $20 to $50 (',
+          'Tile material cost ranges widely, from simple ceramic to natural stone or custom tile art. This Old House puts ceramic or porcelain tile at $12 to $30 per square foot, and natural stone at $20 to $50 (',
           {
             text: 'This Old House',
             href: 'https://www.thisoldhouse.com/bathrooms/walk-in-shower-cost',

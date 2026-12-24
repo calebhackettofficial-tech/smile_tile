@@ -1,10 +1,11 @@
-/* Page-change cover (PageTransition.tsx): a full-screen grid of dark tiles with thin grout lines. */
+/* Page-change cover (PageTransition.tsx): a full-screen grid of honed stone tiles in grout. */
 .root {
   position: fixed;
   inset: 0;
   z-index: 1000;
   pointer-events: none;
   visibility: hidden;
+  overflow: hidden;
 }
 
 .root[data-active='true'] {
@@ -22,10 +23,17 @@
 
 .tile {
   display: block;
-  background-color: var(--color-black);
-  /* Grout: each tile carries its own border, so the cover is solid tile with grout lines, no gaps (owner 2026-12-02). */
-  border: 1px solid rgb(191 184 181 / 0.22);
   box-sizing: border-box;
-  transform: scale(0);
-  will-change: transform;
+  will-change: transform, opacity;
+  opacity: 0;
+  border: 2px solid #8f857a;
+  background-color: hsl(36 26% calc(74% + var(--shade, 0.5) * 8%));
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.05' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.3 0 0 0 -2.2 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 -3 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  background-size: 520px 520px, 220px 220px;
+  background-position: var(--grain-x, 0) var(--grain-y, 0), var(--grain-y, 0) var(--grain-x, 0);
+  box-shadow:
+    inset 1px 1px 0 rgb(255 255 255 / 0.35),
+    inset -1px -1px 0 rgb(60 50 40 / 0.25);
 }

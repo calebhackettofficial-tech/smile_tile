@@ -9,7 +9,7 @@ export const city: CityCopy = {
     'Tile showers, curbless floors and bathroom remodels in Junction City, Oregon, from Smile Tile in Creswell. Oregon CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Junction City',
   intro:
-    'Junction City lies north of Eugene, on the route from our Creswell office. Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom mosaic and glass work.',
+    'Junction City lies north of Eugene, on the route from our Creswell office. Smile Tile builds tile showers, curbless floors and bathroom remodels here, along with custom tile art and stained glass.',
   localContext: {
     heading: 'Homes from 1980 in the valley',
     paragraphs: [
@@ -50,8 +50,8 @@ export const city: CityCopy = {
       text: 'Pony walls, curbs, benches, pocket shelves and niche art built into the new shower.',
     },
     {
-      title: 'Mosaic and glass tile',
-      text: 'Custom mosaic floors and backsplashes, and light-up stained-glass panels set into the wall.',
+      title: 'Stained glass and tile art',
+      text: 'Custom tile floors and backsplashes, and light-up stained-glass panels set into the wall.',
     },
   ],
   permits: {
@@ -69,12 +69,12 @@ export const city: CityCopy = {
       a: 'Yes. The median home here dates to 1980. When a shower leaks, the damage can sit in the framing behind the tile rather than in the tile itself. We open the wall, repair any wood that has taken water, and rebuild the shower on sound framing.',
     },
     {
-      q: 'Can you build a mosaic or glass shower in Junction City?',
-      a: 'Yes. Custom mosaic and glass tile is a signature part of our work. A mosaic floor, a glass art panel in a niche, or a full mosaic shower wall can be planned as part of a remodel. Tell us the look you want.',
+      q: 'Can you build stained glass or tile art into a Junction City shower?',
+      a: 'Yes. Custom tile art and stained glass are a signature part of our work. A tile art floor, a stained-glass panel in a niche, or a full tile art shower wall can be planned as part of a remodel. Tell us the look you want.',
     },
     {
       q: 'Is Junction City inside the Smile Tile service area?',
-      a: 'Yes. Junction City is one of the twelve Lane County towns we serve, with the office in Creswell.',
+      a: 'Yes. Junction City is one of the eight Lane County towns we serve, with the office in Creswell.',
     },
   ],
   nearby: ['coburg-or', 'eugene-or', 'springfield-or'],

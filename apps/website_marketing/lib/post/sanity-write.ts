@@ -8,7 +8,7 @@ import { API_VERSION, CMS_TAG, dataset, entrySlug, projectId } from '@/lib/cms'
 import { routes } from '@/lib/routes'
 
 import type { PostConfig } from './auth'
-import { projectTitle, type PostedEntry, type PostEntry, type PostKind } from './entry'
+import { OTHER_JOB, projectTitle, type PostedEntry, type PostEntry, type PostKind } from './entry'
 
 /**
  * Writes the crew's posts to Sanity, as the same `project` and `blogPost` documents the Studio edits, so the
@@ -72,6 +72,8 @@ function toDocument(entry: PostEntry): Doc {
       _id: entry.id,
       _type: 'project',
       jobType: entry.jobType,
+      // The listed kinds get their title from the site, so it follows later edits to the job or town.
+      ...(entry.jobType === OTHER_JOB ? { title: projectTitle(entry.jobType, entry.town, entry.title) } : {}),
       town: entry.town,
       description: entry.text,
       photos: entry.photos.map((id, index) => ({ ...image(id), _key: itemKey(entry.id, id, index) })),
@@ -120,7 +122,9 @@ function toPosted({ id, kind, title, jobType, town }: Listed): PostedEntry {
 /** Publishes an entry. The id comes from the phone, so sending it again changes nothing. */
 export async function publish(config: PostConfig, entry: PostEntry): Promise<PostedEntry> {
   await mutate(config, [{ createIfNotExists: toDocument(entry) }])
-  return toPosted({ ...entry })
+  return toPosted(
+    entry.kind === 'project' ? { ...entry, title: projectTitle(entry.jobType, entry.town, entry.title) } : entry
+  )
 }
 
 /** The newest posts and jobs on the site, from this page or the Studio. */

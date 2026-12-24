@@ -10,8 +10,10 @@ import { siteApi, type Failure, type PostApi } from '@/lib/post/client'
 import {
   checkDraft,
   JOBS,
+  MAX_JOB_NAME,
   MAX_PHOTOS,
   MAX_TITLE,
+  OTHER_JOB,
   TOWNS,
   type PostedEntry,
   type PostEntry,
@@ -36,7 +38,11 @@ type Words = { title: string; text: string; jobType: string; town: string }
 type Photo = { key: string; preview: string; blob: Blob; sentId?: string }
 
 const NO_WORDS: Words = { title: '', text: '', jobType: '', town: '' }
-const FIELD_ORDER: readonly PostField[] = ['title', 'photos', 'jobType', 'town', 'text']
+/** Top to bottom, to scroll to the first box that needs fixing. */
+const FIELD_ORDER: Record<PostKind, readonly PostField[]> = {
+  blogPost: ['title', 'photos', 'text'],
+  project: ['photos', 'jobType', 'title', 'town', 'text'],
+}
 
 const COPY = {
   blogPost: {
@@ -217,7 +223,7 @@ export function PostTool({ api = siteApi }: { api?: PostApi }) {
     event.preventDefault()
     const found = checkDraft({ kind, ...words, photoCount: photos.length })
     setErrors(found)
-    const first = FIELD_ORDER.find((field) => found[field])
+    const first = FIELD_ORDER[kind].find((field) => found[field])
     if (first) {
       document.getElementById(`post-${first}-area`)?.scrollIntoView({ block: 'center' })
       return
@@ -243,7 +249,7 @@ export function PostTool({ api = siteApi }: { api?: PostApi }) {
     const entry: PostEntry =
       kind === 'blogPost'
         ? { kind, id: entryId, title, text, photos: sent }
-        : { kind, id: entryId, jobType, town, text, photos: sent }
+        : { kind, id: entryId, jobType, title, town, text, photos: sent }
     const result = await api.publish(entry)
     if (!result.ok) return fail(result.reason)
 
@@ -419,12 +425,27 @@ export function PostTool({ api = siteApi }: { api?: PostApi }) {
                 <RadioGroup
                   id="post-jobType"
                   name="jobType"
-                  options={JOBS.map((job) => ({ ...job }))}
+                  options={[...JOBS, { value: OTHER_JOB, label: 'Other' }]}
                   value={words.jobType}
                   onChange={(value) => setWord('jobType', value)}
                   {...(errors.jobType ? { error: errors.jobType } : {})}
                 />
               </fieldset>
+              {words.jobType === OTHER_JOB ? (
+                <div id="post-title-area">
+                  <Input
+                    id="post-title"
+                    name="title"
+                    label="What was it?"
+                    helperText="A few words, for example: Fireplace surround"
+                    maxLength={MAX_JOB_NAME}
+                    value={words.title}
+                    onChange={(event) => setWord('title', event.target.value)}
+                    {...(errors.title ? { error: errors.title } : {})}
+                    className={styles.field}
+                  />
+                </div>
+              ) : null}
               <div id="post-town-area">
                 <Select
                   id="post-town"
@@ -459,7 +480,7 @@ export function PostTool({ api = siteApi }: { api?: PostApi }) {
           <Button type="submit" size="xl" fullWidth loading={busy !== ''} loadingLabel={busy} disabled={busy !== ''}>
             Post
           </Button>
-          <p className={styles.hint}>It goes on the website right away. You can take it down any time.</p>
+          <p className={styles.hint}>It goes on the website right away. To take it down later, open this page and tap Take down next to it.</p>
         </form>
       ) : null}
 
@@ -473,6 +494,9 @@ export function PostTool({ api = siteApi }: { api?: PostApi }) {
           <Button size="xl" fullWidth onClick={() => show('home')}>
             Done
           </Button>
+          <p className={styles.hint}>
+            Changed your mind? Tap Done, then Take down next to its name.
+          </p>
         </section>
       ) : null}
     </main>

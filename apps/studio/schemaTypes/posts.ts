@@ -15,6 +15,8 @@ const JOB_TYPES = [
   { title: 'Stained glass or tile art', value: 'stained-glass-and-tile-art' },
   { title: 'Backsplash', value: 'backsplash-installation' },
   { title: 'Kitchen remodel', value: 'kitchen-remodeling' },
+  // Not a service. The posting page (/post) asks what the job was and fills in the title.
+  { title: 'Other (give it a title under Extras)', value: 'other' },
 ]
 
 /** Values are the town slugs in apps/website_marketing/lib/site.ts CITIES. */
@@ -108,7 +110,7 @@ export const project = defineType({
       const job = titleOf(JOB_TYPES, jobType)
       const place = town === 'lane-county' ? 'Lane County' : titleOf(TOWNS, town)
       return {
-        title: title || [job, place].filter(Boolean).join(' in ') || 'New project',
+        title: title || [jobType === 'other' ? 'Tile project' : job, place].filter(Boolean).join(' in ') || 'New project',
         media,
       }
     },

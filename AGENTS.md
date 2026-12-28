@@ -21,8 +21,8 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   system in `components/site/`; content, nav and assets are Smile Tile's. Business facts live only in
   `lib/site.ts` (source: `brand/company_info.txt`). Voice and research: `docs/brand/`, `docs/seo/`.
 - Images: real job photos (graded) are proof; everything else is generated with fal (stills; the home hero
-  video and still are Caleb's own edit of real job footage, 2026-12-28; phones get an upright 9:16 cut of the same rooms.
-  None of them is regraded, so each still stays its video's exact first frame)
+  videos, wide and 9:16 for phones, and their stills are Caleb's own edits of real job footage, 2026-12-28. Use them as
+  delivered, never recut or regraded, so each still stays its video's exact first frame)
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
   Generated images never pose as a specific real job. Every generated scene must read as a bathroom at a glance (owner 2026-12-02):
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,

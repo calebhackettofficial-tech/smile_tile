@@ -21,7 +21,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
 
 import { Button, Card } from '@otesse/design-system'
 
-import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
+import { AssetPlaceholder, PHONE_QUERY, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   CtaAnchor,
   renderRich,
@@ -61,10 +61,12 @@ export type HeroCorner = {
  */
 export type HeroVideo = {
   src: string
-  /** Smaller file for phones. Without it phones show the still only. */
+  /** Upright (9:16) cut for phones held upright. Without it they show the still only. */
   phoneSrc?: string
   /** Shown while the video loads; the still should be the same frame. */
   poster: string
+  /** The same for `phoneSrc`. */
+  phonePoster?: string
   /** MIME type of `src`. Defaults to video/mp4. */
   type?: string
 }
@@ -100,21 +102,20 @@ export type HeroProps = {
 type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean } }
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-const SMALL_SCREEN_QUERY = '(max-width: 767px)'
 
 type VideoCut = 'wide' | 'phone' | 'none'
 
 /** Which cut to play. None until the page has loaded, so the video never competes with the still. */
 function currentVideoCut(): VideoCut {
   const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches
-  const small = window.matchMedia(SMALL_SCREEN_QUERY).matches
+  const phone = window.matchMedia(PHONE_QUERY).matches
   const saveData = (navigator as NavigatorWithConnection).connection?.saveData === true
   if (document.readyState !== 'complete' || reduced || saveData) return 'none'
-  return small ? 'phone' : 'wide'
+  return phone ? 'phone' : 'wide'
 }
 
 function subscribeVideoCut(onChange: () => void): () => void {
-  const queries = [REDUCED_MOTION_QUERY, SMALL_SCREEN_QUERY].map((q) => window.matchMedia(q))
+  const queries = [REDUCED_MOTION_QUERY, PHONE_QUERY].map((q) => window.matchMedia(q))
   queries.forEach((mq) => mq.addEventListener('change', onChange))
   window.addEventListener('load', onChange)
   return () => {
@@ -235,7 +236,7 @@ export function HeroModule({
             ref={videoRef}
             aria-hidden="true"
             className={`${c('bgVideo')} ${readySrc === videoSrc ? c('bgVideoReady') : ''}`}
-            poster={video.poster}
+            poster={videoCut === 'phone' ? (video.phonePoster ?? video.poster) : video.poster}
             muted
             loop
             autoPlay

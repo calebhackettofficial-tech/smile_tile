@@ -35,9 +35,12 @@ const STAINED_GLASS_LINKS: NavLink[] = [
 /** First item on every page except home (owner 2026-12-02); the logo stays leftmost. */
 export const NAV_HOME: NavItem = { label: 'Home', href: routes.home }
 
+/** What the server calls the home page when Vercel refreshes it after a deploy. The browser says "/". */
+const HOME_ON_SERVER = '/index'
+
 /** The header items for a path: Home leads everywhere but on the home page. */
 export function navItemsFor(pathname: string): NavItem[] {
-  return pathname === routes.home ? NAV_ITEMS : [NAV_HOME, ...NAV_ITEMS]
+  return pathname === routes.home || pathname === HOME_ON_SERVER ? NAV_ITEMS : [NAV_HOME, ...NAV_ITEMS]
 }
 
 export const NAV_ITEMS: NavItem[] = [

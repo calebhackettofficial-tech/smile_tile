@@ -56,11 +56,13 @@ export type HeroCorner = {
 
 /**
  * Optional background video, played over the still. Decorative: muted, looping, autoplaying,
- * inline. Only plays on wide screens without reduced motion or Save-Data; everywhere else the
- * still (the LCP image) is the whole background.
+ * inline, with a pause button. It loads only after the page has loaded, and never with reduced
+ * motion or Save-Data. Phones play `phoneSrc`, or keep the still when it is unset.
  */
 export type HeroVideo = {
   src: string
+  /** Smaller file for phones. Without it phones show the still only. */
+  phoneSrc?: string
   /** Shown while the video loads; the still should be the same frame. */
   poster: string
   /** MIME type of `src`. Defaults to video/mp4. */
@@ -76,7 +78,9 @@ export type HeroProps = {
    */
   image?: SiteImage
   /** Optional background video over the still (see HeroVideo). */
-  video?: HeroVideo
+  video?: HeroVideo | undefined
+  /** Even dark layer over the media, for bright photos or video behind the white text. */
+  shade?: boolean
   /** Background asset width / height. The reference assets are 16:9, 1.44, 1.6 and 1.745. */
   mediaAspect?: number
   /** Headline; `\n` breaks the line and `{ strong }` renders grey. Omit for a media-only hero. */
@@ -98,24 +102,32 @@ type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean }
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 const SMALL_SCREEN_QUERY = '(max-width: 767px)'
 
-/** Video only on wide screens, without reduced motion or Save-Data. */
-function videoMediaAllowed(): boolean {
+type VideoCut = 'wide' | 'phone' | 'none'
+
+/** Which cut to play. None until the page has loaded, so the video never competes with the still. */
+function currentVideoCut(): VideoCut {
   const reduced = window.matchMedia(REDUCED_MOTION_QUERY).matches
   const small = window.matchMedia(SMALL_SCREEN_QUERY).matches
   const saveData = (navigator as NavigatorWithConnection).connection?.saveData === true
-  return !reduced && !small && !saveData
+  if (document.readyState !== 'complete' || reduced || saveData) return 'none'
+  return small ? 'phone' : 'wide'
 }
 
-function subscribeVideoMedia(onChange: () => void): () => void {
+function subscribeVideoCut(onChange: () => void): () => void {
   const queries = [REDUCED_MOTION_QUERY, SMALL_SCREEN_QUERY].map((q) => window.matchMedia(q))
   queries.forEach((mq) => mq.addEventListener('change', onChange))
-  return () => queries.forEach((mq) => mq.removeEventListener('change', onChange))
+  window.addEventListener('load', onChange)
+  return () => {
+    queries.forEach((mq) => mq.removeEventListener('change', onChange))
+    window.removeEventListener('load', onChange)
+  }
 }
 
 export function HeroModule({
   mediaLabel,
   image,
   video,
+  shade = false,
   mediaAspect = 16 / 9,
   headline,
   cta,
@@ -127,14 +139,28 @@ export function HeroModule({
   const bgRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   // Server render and first client render show the still only; the video mounts only when the media
-  // checks pass, so reduced-motion, Save-Data and small-screen visitors never download it.
-  const videoAllowed = useSyncExternalStore(subscribeVideoMedia, videoMediaAllowed, () => false)
-  const [videoReady, setVideoReady] = useState(false)
+  // checks pass, so reduced-motion and Save-Data visitors never download it.
+  const videoCut = useSyncExternalStore<VideoCut>(
+    subscribeVideoCut,
+    currentVideoCut,
+    () => 'none'
+  )
+  const videoSrcs = { wide: video?.src, phone: video?.phoneSrc, none: undefined }
+  const videoSrc = videoSrcs[videoCut]
+  const [readySrc, setReadySrc] = useState<string>()
+  const [paused, setPaused] = useState(false)
 
   // React does not reflect `muted` to the DOM attribute; set the property so autoplay is allowed.
   useEffect(() => {
-    if (videoAllowed && videoRef.current) videoRef.current.muted = true
-  }, [videoAllowed])
+    if (videoSrc && videoRef.current) videoRef.current.muted = true
+  }, [videoSrc])
+
+  const handleToggleVideo = () => {
+    const el = videoRef.current
+    if (!el) return
+    if (el.paused) void el.play().catch(() => undefined)
+    else el.pause()
+  }
 
   // Entrance (js/53e9f45.js): revealDelay is 0.5 on module 0, else 0. Headline +0, CTA +0.1,
   // corner card +0.2 with y 20 and 0.66 s.
@@ -191,7 +217,7 @@ export function HeroModule({
       data-hero={isFirst ? 'true' : undefined}
     >
       {/* Scroll-scrubbed shrink/round stays on GSAP: the library has no scroll-scrub preset for it. */}
-      <div ref={bgRef} className={c('bg')}>
+      <div ref={bgRef} className={`${c('bg')} ${shade ? c('bgShade') : ''}`}>
         <AssetPlaceholder
           label={mediaLabel}
           image={image && { ...image, priority: image.priority ?? isFirst }}
@@ -201,25 +227,42 @@ export function HeroModule({
           className={`${c('bgMedia')} ${isFirst ? c('bgMediaFirst') : ''}`}
           style={{ aspectRatio: String(mediaAspect) }}
         />
-        {video && videoAllowed && (
+        {video && videoSrc && (
           // Sits over the still and under the ::after gradient and the ::before logo shade (both
           // later in the stacking order). Decorative, so hidden from assistive tech.
           <video
+            key={videoSrc}
             ref={videoRef}
             aria-hidden="true"
-            className={`${c('bgVideo')} ${videoReady ? c('bgVideoReady') : ''}`}
+            className={`${c('bgVideo')} ${readySrc === videoSrc ? c('bgVideoReady') : ''}`}
             poster={video.poster}
             muted
             loop
             autoPlay
             playsInline
             preload="metadata"
-            onCanPlayThrough={() => setVideoReady(true)}
+            onCanPlayThrough={() => setReadySrc(videoSrc)}
+            onPlay={() => setPaused(false)}
+            onPause={() => setPaused(true)}
           >
-            <source src={video.src} type={video.type ?? 'video/mp4'} />
+            <source src={videoSrc} type={video.type ?? 'video/mp4'} />
           </video>
         )}
       </div>
+      {videoSrc && readySrc === videoSrc && (
+        <Button
+          type="button"
+          variant="ghost"
+          motion="none"
+          className={c('videoToggle')}
+          aria-label={paused ? 'Play background video' : 'Pause background video'}
+          onClick={handleToggleVideo}
+        >
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+            <path d={paused ? 'M3 1v12l10-6z' : 'M2 1h3.5v12H2zM8.5 1H12v12H8.5z'} />
+          </svg>
+        </Button>
+      )}
       {hasOverlay && (
         <div className={c('inner')}>
           <div className={contentClass}>

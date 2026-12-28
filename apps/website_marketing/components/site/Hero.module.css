@@ -31,6 +31,13 @@
   pointer-events: none;
 }
 
+/* Even shade under the same gradient, for bright media. */
+.bgShade::after {
+  background:
+    linear-gradient(0deg, #000, transparent 70%),
+    rgb(0 0 0 / 0.5);
+}
+
 /* The reference media is width 100%, height auto (aspect ratio set inline from the mediaAspect prop). */
 .bgMedia {
   display: block;
@@ -54,6 +61,28 @@
 
 .bgVideoReady {
   opacity: 1;
+}
+
+/* Pause or play the background video: a small glass button in the bottom-left corner. */
+.videoToggle {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  color: var(--color-white);
+  cursor: pointer;
 }
 
 /* First module ([data-module-index="0"]): at least the viewport height at every width. */
@@ -294,6 +323,11 @@
 @media (hover: hover) {
   .cta:hover {
     background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .videoToggle:hover {
+    background: var(--color-white);
     color: var(--color-black);
   }
 

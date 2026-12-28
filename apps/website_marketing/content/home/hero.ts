@@ -1,30 +1,27 @@
 import type { HeroProps } from '@/components/site/Hero'
 import { routes } from '@/lib/routes'
 
-/**
- * Flip to true only once public/videos/home-hero.mp4 exists. While false, no video is passed and the
- * hero renders the still alone, so a missing file can never render a broken video.
- */
-export const HOME_HERO_VIDEO_READY = false
-
-const heroStill = '/images/site/services/pair-01-wide.webp'
+/** The video's exact first frame, so the switch from still to video does not jump. */
+const heroStill = '/images/site/home/tile-hero-poster.jpg'
 
 /** Homepage hero. The corner card shows the signature work (stained glass) instead of news. */
 export const heroContent = {
-  mediaLabel: 'Hero: tile shower with a stained-glass fern panel, 16:9',
+  mediaLabel: 'Hero: finished kitchen and bathroom tile work, 16:9',
   mediaAspect: 16 / 9,
   headline: 'Tile showers, built layer by layer in Lane County',
   cta: { label: 'See the work', action: 'scroll-next' },
   image: {
     src: heroStill,
-    alt: 'Walk-in shower in large grey tile with a stained-glass fern panel set into the back wall',
+    alt: 'White kitchen with a tiled backsplash, wood island and three round-back stools',
     priority: true,
   },
-  ...(HOME_HERO_VIDEO_READY
-    ? {
-        video: { src: '/videos/home-hero.mp4', poster: heroStill, type: 'video/mp4' },
-      }
-    : {}),
+  /** Caleb's edit of real finished jobs: 18 s silent loop, 1080p for computers and 720p for phones. */
+  video: {
+    src: '/videos/tile-hero-1080p.mp4',
+    phoneSrc: '/videos/tile-hero-mobile-720p.mp4',
+    poster: heroStill,
+  },
+  shade: true,
   corner: {
     heading: 'Signature work',
     text: 'Light-up stained glass and tile art, set into the shower wall',

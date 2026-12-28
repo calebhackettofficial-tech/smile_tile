@@ -1,12 +1,6 @@
 import type { HeroProps } from '@/components/site/Hero'
 import { routes } from '@/lib/routes'
 
-/**
- * Flip to true only once public/videos/home-hero.mp4 exists. While false, no video is passed and the
- * hero renders the still alone, so a missing file can never render a broken video.
- */
-export const HOME_HERO_VIDEO_READY = false
-
 const heroStill = '/images/site/services/pair-01-wide.webp'
 
 /** Homepage hero. The corner card shows the signature work (stained glass) instead of news. */
@@ -20,11 +14,15 @@ export const heroContent = {
     alt: 'Walk-in shower in large grey tile with a stained-glass fern panel set into the back wall',
     priority: true,
   },
-  ...(HOME_HERO_VIDEO_READY
-    ? {
-        video: { src: '/videos/home-hero.mp4', poster: heroStill, type: 'video/mp4' },
-      }
-    : {}),
+  /**
+   * 13 s silent loop: opens and ends on the still above, with four real job shots between (from the
+   * client's "The Reveal" reel). Rebuild with scripts/assets/hero-video.sh.
+   */
+  video: {
+    src: '/videos/home-hero.mp4',
+    phoneSrc: '/videos/home-hero-phone.mp4',
+    poster: heroStill,
+  },
   corner: {
     heading: 'Signature work',
     text: 'Light-up stained glass and tile art, set into the shower wall',

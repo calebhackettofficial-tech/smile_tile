@@ -56,6 +56,28 @@
   opacity: 1;
 }
 
+/* Pause or play the background video: a small glass button in the bottom-left corner. */
+.videoToggle {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: var(--glass-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  color: var(--color-white);
+  cursor: pointer;
+}
+
 /* First module ([data-module-index="0"]): at least the viewport height at every width. */
 .bgMediaFirst {
   min-height: 100vh;
@@ -294,6 +316,11 @@
 @media (hover: hover) {
   .cta:hover {
     background-color: var(--color-white);
+    color: var(--color-black);
+  }
+
+  .videoToggle:hover {
+    background: var(--color-white);
     color: var(--color-black);
   }
 

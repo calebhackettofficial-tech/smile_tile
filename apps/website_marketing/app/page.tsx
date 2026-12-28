@@ -39,6 +39,8 @@ export default async function Home() {
           {...heroContent}
           headline={headline(cms?.heroHeadline, heroContent.headline)}
           image={image(cms?.heroImage, heroContent.image)}
+          // The video opens on the code still; a top photo set in the Studio replaces both.
+          video={cms?.heroImage ? undefined : heroContent.video}
         />
         <TextModule
           {...missionTextContent}

@@ -65,17 +65,18 @@ Source: the client's old WordPress image set (200 files, reviewed on contact she
 
 Excluded from this batch (reasons): GoldFox Artistry and Leadbitter Glass panels (signed by other makers); Oregon mascot and cartoon-duck panels (trademark or character); crew and customer photos (faces); phone screenshots (img_4238, img_4273); in-progress or cluttered job frames (img_6058, img_8318, img_5871, img_5894, vaulted-room in-progress set img_4270-4286); Hebrew-script lit panel (img_4232, img_4236, meaning and rights unconfirmed); tub-only and vanity frames without tile art.
 
-## white-oak (Dec 2026 job photos from the owner, 13 used)
+## white-oak (Dec 2026 job photos from the owner, 14 used)
 
-Source: Drive folder "Final Shots" (owner, 2026-12-24). One job: white kitchen with a wood island, white handmade
-(zellige-look) tile, brass fixtures, marble basketweave and hex floors. Drive copies are Apple Photos previews
-(about 480x360), so these are used only in card and gallery slots (owner 2026-12-28: use these photos). The service
-heroes, contact hero and bottom banners wait for full-size exports. Already level (checked by vertical-edge angle,
-0.0 degrees each), graded with `scripts/assets/grade.mjs`, not upscaled, so `-1200` equals the base file. Crops
-are object-position values in the content files. Previews are kept in the project files (photo-swap/previews).
+Source: the owner's full-size exports (IMG_5944-5962, 1920px wide, AirDropped 2026-12-28; the Drive "Final Shots"
+copies are 480px previews of the same frames). One job: white kitchen with a wood island, white handmade
+(zellige-look) tile, brass fixtures, marble basketweave and hex floors. Already level (vertical-edge check),
+graded with `scripts/assets/grade.mjs`, base file 1920px (not upscaled) and a 1200px card file. Crops are
+object-position values in the content files.
 
-Used in: projects gallery (powder-room-wallpaper, tub-shower-zellige, double-vanity-arched-mirrors,
-bath-black-wall-shower, pantry-hex-floor, laundry-sink); services hub cards and home card (shower-double-brass-heads,
-primary-bath-freestanding-tub, kitchen-sink-window-view, kitchen-island-stools); custom tile showers feature 7
-(shower-glass-door-double); kitchen and backsplash steps 2 and 5 (kitchen-island-wide-shelves,
-kitchen-sink-zellige-window), replacing the off-brand green tile card.
+Used in: service heroes for custom tile showers (shower-double-brass-heads), bathroom remodeling
+(primary-bath-freestanding-tub), kitchen remodeling (kitchen-island-stools), backsplash (kitchen-sink-window-view);
+contact hero (bath-black-wall-shower); kitchen and backsplash bottom banner (kitchen-long-view, replaces the
+off-brand terracotta kitchen); projects gallery (powder-room-wallpaper, tub-shower-zellige,
+double-vanity-arched-mirrors, bath-black-wall-shower, pantry-hex-floor, laundry-sink); services hub cards and the
+home custom showers card; custom tile showers feature 7 (shower-glass-door-double); kitchen and backsplash steps 2
+and 5 (kitchen-island-wide-shelves, kitchen-sink-zellige-window). Only frames that match the Final Shots folder are used (owner 2026-12-28: those are the ones the client wants). IMG_5945, 5952 and 5953 are not in Final Shots; 5950 and 5958 are but have no slot yet. Three Final Shots frames are wider crops with no full-size file and are not used.

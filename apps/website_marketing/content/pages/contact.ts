@@ -7,12 +7,12 @@ import { site } from '@/lib/site'
 export const contactTitle = 'Start a Tile or Bathroom Project'
 export const contactDescription = `Start a tile or bathroom project with Smile Tile in Creswell, Oregon. Tell us about the room and the work, or call ${site.phone.display}.`
 
-/** Contact hero (owner 2026-12-02: every page opens on a hero). Generated scene, a bathroom being planned. */
+/** Contact hero (owner 2026-12-02: every page opens on a hero). Real job photo (white-oak, Dec 2026). */
 export const contactHero = {
   mediaLabel: 'Contact hero image',
   image: {
-    src: '/images/site/articles/tub-to-shower-conversion-cost.webp',
-    alt: 'Large-format tile shower with a frameless glass screen beside a window',
+    src: '/images/projects/white-oak-bath-black-wall-shower.webp',
+    alt: 'Bathroom with a glass walk-in shower in white handmade tile, a black wall, a wood vanity and a marble basketweave floor',
     position: '50% 50%',
     priority: true,
   },

@@ -16,7 +16,7 @@ const card = (path: string, alt: string): SiteImage => ({ src: `/images/site/${p
 
 export const serviceImages: Partial<Record<string, Partial<Record<string, SiteImage>>>> = {
   'custom-tile-showers': {
-    hero: full('articles/tub-to-shower-conversion-cost-body', 'Tile shower with a window, a chrome hand shower and a clear glass enclosure'),
+    hero: { src: '/images/projects/white-oak-shower-double-brass-heads.webp', alt: 'Walk-in shower with two brass rain heads, white handmade wall tile, a recessed niche and a basketweave marble floor', position: '50% 25%' },
     'feature-1': card('process/framing', 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb'),
     'feature-2': card('process/rot-repair', 'Bathroom subfloor opened where an old shower came out, a new fir joist beside the drain, a moisture meter on the floor'),
     'feature-3': card('services/detail-07', 'Linear drain with a brushed brass grate in a curbless porcelain floor'),
@@ -37,7 +37,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'bathroom-remodeling': {
-    hero: full('services/hero-bathroom-remodeling', 'Bathroom with a wood vanity and sink under an arched window, large-format tile floor'),
+    hero: { src: '/images/projects/white-oak-primary-bath-freestanding-tub.webp', alt: 'Bathroom with a freestanding tub under a window, a wood double vanity and a marble hex tile floor', position: '50% 55%' },
     'feature-1': card('process/step-1', 'Old shower stripped to studs with cut framing, a demolition bar and a debris bucket'),
     'feature-2': card('process/framing', 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb'),
     'feature-3': card('process/rot-repair', 'Bathroom subfloor opened where an old shower came out, a new fir joist beside the drain, a moisture meter on the floor'),
@@ -77,7 +77,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'backsplash-installation': {
-    hero: full('services/hero-backsplash-installation', 'Subway-tile backsplash behind a sink and faucet, a window beside it'),
+    hero: { src: '/images/projects/white-oak-kitchen-sink-window-view.webp', alt: 'Kitchen sink under a window with a white handmade tile backsplash and quartz counters', position: '40% 50%' },
     'feature-1': card('services/kitchen-backsplash-demo', 'Old ceramic backsplash pried off above a covered countertop, a pry bar and a bucket of broken tile'),
     'feature-2': card('services/kitchen-sink-wall-repair', 'Water-stained drywall cut out behind a kitchen sink and replaced with cement backer board'),
     'feature-3': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
@@ -93,10 +93,10 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: leaded stained glass in amber and blue, lit from behind' },
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout color swatches on a tile sample board in pale, grey and charcoal'),
-    prefooter: full('services/pair-04-wide', 'Kitchen with a terracotta glazed tile wall behind the range and a window to the trees'),
+    prefooter: { src: '/images/projects/white-oak-kitchen-long-view.webp', alt: 'Long view of a white kitchen with a wood island, a white handmade tile wall, open shelves and pendant lights', position: '50% 50%' },
   },
   'kitchen-remodeling': {
-    hero: full('services/hero-kitchen-remodeling', 'Kitchen with a zellige tile backsplash under a window'),
+    hero: { src: '/images/projects/white-oak-kitchen-island-stools.webp', alt: 'Kitchen with a wood island, three upholstered stools, a white tile backsplash and open shelves', position: '50% 50%' },
     'feature-1': card('services/kitchen-floor', 'Large-format porcelain floor tile running under a wood kitchen island'),
     'feature-2': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
     'feature-3': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
@@ -112,7 +112,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'material-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: leaded stained glass in amber and blue, lit from behind' },
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout color swatches on a tile sample board in pale, grey and charcoal'),
-    prefooter: full('services/pair-04-wide', 'Kitchen with a terracotta glazed tile wall behind the range and a window to the trees'),
+    prefooter: { src: '/images/projects/white-oak-kitchen-long-view.webp', alt: 'Long view of a white kitchen with a wood island, a white handmade tile wall, open shelves and pendant lights', position: '50% 50%' },
   },
   services: {
     hero: full('articles/bathroom-remodel-cost-lane-county', 'Tiled bathtub alcove under a window onto fir trees'),

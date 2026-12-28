@@ -1,0 +1,25 @@
+# Checks the blog posts in a pull request against autoblog/writing-rules.md, including edits made during review.
+name: Blog posts, checks
+
+on:
+  pull_request:
+    paths:
+      - 'autoblog/**'
+      - 'scripts/autoblog/**'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: scripts/autoblog
+        run: npm ci
+      - run: node scripts/autoblog/check.mjs

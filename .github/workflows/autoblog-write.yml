@@ -1,0 +1,73 @@
+# Weekly batch of blog posts for review (autoblog/README.md).
+# Writes the next posts with the Claude API and opens one pull request. Nothing goes live from here:
+# merging the pull request approves the posts, and autoblog-publish.yml puts them out one a day.
+# Off until the repository variable AUTOBLOG_ENABLED is "true". Run it by hand from the Actions tab to test.
+name: Blog posts, weekly batch
+
+on:
+  schedule:
+    # Wednesdays at 9 AM Pacific standard time (10 AM in summer), so the batch can be read before the weekend.
+    - cron: '0 17 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: autoblog-write
+  cancel-in-progress: false
+
+jobs:
+  write:
+    if: vars.AUTOBLOG_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: scripts/autoblog
+        run: npm ci
+
+      - name: Wait while a batch is still in review
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh pr list --label autoblog --state open --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          if [ "$count" != "0" ]; then echo "::notice::A batch is still open for review, so no new batch this week."; fi
+
+      - name: Write the batch
+        if: steps.open.outputs.count == '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AUTOBLOG_SUMMARY: ${{ runner.temp }}/autoblog-summary.md
+        run: node scripts/autoblog/write-week.mjs
+
+      - name: Check the batch
+        if: steps.open.outputs.count == '0'
+        run: node scripts/autoblog/check.mjs
+
+      - name: Open the pull request
+        if: steps.open.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SUMMARY: ${{ runner.temp }}/autoblog-summary.md
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain autoblog)" ]; then echo "Nothing new to review."; exit 0; fi
+          branch="autoblog/batch-$(date -u +%Y-%m-%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add autoblog
+          git commit -m "autoblog: blog posts for review, $(date -u +%Y-%m-%d)"
+          git push -u origin "$branch"
+          gh label create autoblog --color 0E8A16 --description "Weekly blog batch" --force
+          gh pr create --base "$BASE" --head "$branch" --label autoblog \
+            --title "Blog posts for review, week of $(date -u +%b\ %d)" --body-file "$SUMMARY"

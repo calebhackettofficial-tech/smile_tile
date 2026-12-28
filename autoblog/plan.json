@@ -1,0 +1,341 @@
+{
+  "note": "Topic plan for the weekly writer. Each id is used once. Edit, reorder or add rows freely; the writer takes unused rows from the top and proposes more when fewer than a week's worth are left.",
+  "topics": [
+    {
+      "id": "walk-in-shower-vs-tub",
+      "title": "Walk-in shower or tub: how to decide",
+      "keyword": "walk in shower vs tub",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "large-format-tile-shower-walls",
+      "title": "Large-format tile on shower walls: pros and limits",
+      "keyword": "large format tile shower",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "shower-floor-tile-slip-resistance",
+      "title": "Shower floor tile that will not get slippery",
+      "keyword": "non slip shower floor tile",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "linear-drain-vs-center-drain",
+      "title": "Linear drain or center drain for a tile shower",
+      "keyword": "linear drain vs center drain",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "shower-glass-door-vs-curtain",
+      "title": "Glass door, panel or curtain for a tile shower",
+      "keyword": "shower glass door vs curtain",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "grout-color-guide",
+      "title": "How to choose a grout color for tile",
+      "keyword": "how to choose grout color",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "zellige-tile-in-showers",
+      "title": "Zellige tile in a shower: what to expect",
+      "keyword": "zellige tile shower",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "porcelain-vs-ceramic-tile",
+      "title": "Porcelain vs ceramic tile for bathrooms",
+      "keyword": "porcelain vs ceramic tile",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "natural-stone-shower-care",
+      "title": "Marble and natural stone in showers: care and sealing",
+      "keyword": "marble shower care",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "signs-your-shower-is-leaking",
+      "title": "Signs a tile shower is leaking behind the wall",
+      "keyword": "signs of shower leak",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "regrout-or-retile-shower",
+      "title": "Regrout or retile: what an old shower needs",
+      "keyword": "regrout or retile shower",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "soft-floor-near-shower",
+      "title": "A soft floor by the shower: causes and repair",
+      "keyword": "soft floor near shower",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "bathroom-ventilation-fan-sizing",
+      "title": "Bathroom fans: sizing and why they matter for tile",
+      "keyword": "bathroom exhaust fan size",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "aging-in-place-bathroom",
+      "title": "Aging-in-place bathroom: features worth planning",
+      "keyword": "aging in place bathroom",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "small-bathroom-layout-ideas",
+      "title": "Small bathroom layouts that fit a walk-in shower",
+      "keyword": "small bathroom with walk in shower",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "heated-bathroom-floors",
+      "title": "Heated tile floors in a bathroom: how they work",
+      "keyword": "heated bathroom floor",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "shower-valve-placement",
+      "title": "Where to put the shower valve and controls",
+      "keyword": "shower valve placement",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "rain-shower-head-planning",
+      "title": "Rain shower heads: planning the ceiling and drain",
+      "keyword": "rain shower head",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "steam-shower-basics",
+      "title": "Steam showers: what the build needs",
+      "keyword": "steam shower tile",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "shower-tile-patterns",
+      "title": "Tile patterns for showers: herringbone, stack and more",
+      "keyword": "shower tile patterns",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "mosaic-shower-floor",
+      "title": "Mosaic shower floors: grip, slope and grout",
+      "keyword": "mosaic shower floor",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "glass-tile-installation-tips",
+      "title": "Glass tile: why installation is different",
+      "keyword": "glass tile installation",
+      "service": "stained-glass-and-tile-art",
+      "town": null,
+      "topic": "Stained glass and tile art"
+    },
+    {
+      "id": "stained-glass-window-in-bathroom",
+      "title": "A stained glass window in the bathroom: privacy and light",
+      "keyword": "stained glass bathroom window",
+      "service": "stained-glass-and-tile-art",
+      "town": null,
+      "topic": "Stained glass and tile art"
+    },
+    {
+      "id": "lit-shower-niche-art",
+      "title": "Lit niche art in a shower: planning the light",
+      "keyword": "lighted shower niche",
+      "service": "stained-glass-and-tile-art",
+      "town": null,
+      "topic": "Stained glass and tile art"
+    },
+    {
+      "id": "tile-art-feature-wall",
+      "title": "A tile art feature wall: where it works",
+      "keyword": "tile feature wall",
+      "service": "stained-glass-and-tile-art",
+      "town": null,
+      "topic": "Stained glass and tile art"
+    },
+    {
+      "id": "backsplash-height-and-layout",
+      "title": "Backsplash height and layout: where to stop the tile",
+      "keyword": "how high should backsplash go",
+      "service": "backsplash-installation",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "backsplash-tile-materials",
+      "title": "Backsplash tile materials compared",
+      "keyword": "best backsplash tile",
+      "service": "backsplash-installation",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "backsplash-outlets-and-edges",
+      "title": "Backsplash outlets, edges and trim",
+      "keyword": "backsplash edge trim",
+      "service": "backsplash-installation",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "kitchen-floor-tile-choices",
+      "title": "Kitchen floor tile that holds up",
+      "keyword": "best tile for kitchen floor",
+      "service": "kitchen-remodeling",
+      "town": null,
+      "topic": "Materials"
+    },
+    {
+      "id": "kitchen-remodel-order-of-work",
+      "title": "Kitchen remodel order: what comes first",
+      "keyword": "kitchen remodel order of operations",
+      "service": "kitchen-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "choosing-a-tile-contractor",
+      "title": "How to choose a tile contractor in Oregon",
+      "keyword": "how to choose a tile contractor",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "questions-before-bathroom-remodel",
+      "title": "Questions to ask before a bathroom remodel",
+      "keyword": "questions to ask bathroom remodeler",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "living-through-a-bathroom-remodel",
+      "title": "Living at home during a bathroom remodel",
+      "keyword": "living through bathroom remodel",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "older-homes-eugene-bathroom",
+      "title": "Remodeling a bathroom in an older Eugene home",
+      "keyword": "older home bathroom remodel eugene",
+      "service": "bathroom-remodeling",
+      "town": "eugene-or",
+      "topic": "Planning"
+    },
+    {
+      "id": "springfield-bathroom-remodel-planning",
+      "title": "Planning a bathroom remodel in Springfield, Oregon",
+      "keyword": "bathroom remodel springfield oregon",
+      "service": "bathroom-remodeling",
+      "town": "springfield-or",
+      "topic": "Planning"
+    },
+    {
+      "id": "cottage-grove-shower-remodel",
+      "title": "Shower remodels in Cottage Grove homes",
+      "keyword": "shower remodel cottage grove",
+      "service": "custom-tile-showers",
+      "town": "cottage-grove-or",
+      "topic": "Showers"
+    },
+    {
+      "id": "creswell-tile-shower",
+      "title": "Custom tile showers in Creswell, Oregon",
+      "keyword": "tile shower creswell oregon",
+      "service": "custom-tile-showers",
+      "town": "creswell-or",
+      "topic": "Showers"
+    },
+    {
+      "id": "junction-city-bathroom-remodel",
+      "title": "Bathroom remodeling in Junction City, Oregon",
+      "keyword": "bathroom remodel junction city",
+      "service": "bathroom-remodeling",
+      "town": "junction-city-or",
+      "topic": "Planning"
+    },
+    {
+      "id": "veneta-tile-backsplash",
+      "title": "Tile backsplashes in Veneta and the west county",
+      "keyword": "backsplash installation veneta",
+      "service": "backsplash-installation",
+      "town": "veneta-or",
+      "topic": "Planning"
+    },
+    {
+      "id": "damp-climate-bathroom-moisture",
+      "title": "Western Oregon damp winters and bathroom moisture",
+      "keyword": "bathroom moisture oregon",
+      "service": "bathroom-remodeling",
+      "town": null,
+      "topic": "Planning"
+    },
+    {
+      "id": "shower-bench-vs-niche-storage",
+      "title": "Shower storage: niche, shelf or bench",
+      "keyword": "shower storage ideas",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Showers"
+    },
+    {
+      "id": "tile-care-cleaning-routine",
+      "title": "A simple cleaning routine for a tile shower",
+      "keyword": "how to clean tile shower",
+      "service": "custom-tile-showers",
+      "town": null,
+      "topic": "Materials"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@smile_tile/autoblog",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Daily blog pipeline for the Smile Tile site (autoblog/README.md). Installs on its own with npm, outside the pnpm workspace.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "check": "node check.mjs",
+    "write": "node write-week.mjs",
+    "plan": "node write-week.mjs --plan",
+    "publish:dry": "node publish-today.mjs --dry-run",
+    "publish": "node publish-today.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

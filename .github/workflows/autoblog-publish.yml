@@ -1,0 +1,43 @@
+# Publishes the next approved blog post (autoblog/README.md). One a day at most, on the days in
+# autoblog/config.json, oldest first. Only posts merged into the default branch go out.
+# Off until the repository variable AUTOBLOG_ENABLED is "true". A hand run is a dry run unless you untick it.
+name: Blog posts, daily release
+
+on:
+  schedule:
+    # 7 AM Pacific standard time (8 AM in summer).
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only say which post would go out'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autoblog-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: vars.AUTOBLOG_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: scripts/autoblog
+        run: npm ci
+      - name: Publish today's post
+        env:
+          SANITY_API_WRITE_TOKEN: ${{ secrets.SANITY_API_WRITE_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then node scripts/autoblog/publish-today.mjs --dry-run
+          else node scripts/autoblog/publish-today.mjs; fi

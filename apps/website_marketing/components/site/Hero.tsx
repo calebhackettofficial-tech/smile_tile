@@ -195,7 +195,9 @@ export function HeroModule({
         <AssetPlaceholder
           label={mediaLabel}
           image={image && { ...image, priority: image.priority ?? isFirst }}
-          sizes="100vw"
+          // On a portrait screen the full-height first hero is cropped from a much wider render (a 4:3
+          // or 16:9 photo drawn at screen height), so ask for a file that wide, not one screen wide.
+          sizes={isFirst ? '(orientation: portrait) 160vh, 100vw' : '100vw'}
           className={`${c('bgMedia')} ${isFirst ? c('bgMediaFirst') : ''}`}
           style={{ aspectRatio: String(mediaAspect) }}
         />

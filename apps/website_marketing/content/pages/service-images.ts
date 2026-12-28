@@ -16,7 +16,7 @@ const card = (path: string, alt: string): SiteImage => ({ src: `/images/site/${p
 
 export const serviceImages: Partial<Record<string, Partial<Record<string, SiteImage>>>> = {
   'custom-tile-showers': {
-    hero: { src: '/images/projects/white-oak-shower-double-brass-heads.webp', alt: 'Walk-in shower with two brass rain heads, white handmade wall tile, a recessed niche and a basketweave marble floor', position: '50% 25%' },
+    hero: { src: '/images/projects/white-oak-shower-double-brass-heads.webp', alt: 'Walk-in shower with two brass rain heads, white handmade wall tile, a recessed niche and a basketweave marble floor', position: '47% 25%' },
     'feature-1': card('process/framing', 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb'),
     'feature-2': card('process/rot-repair', 'Bathroom subfloor opened where an old shower came out, a new fir joist beside the drain, a moisture meter on the floor'),
     'feature-3': card('services/detail-07', 'Linear drain with a brushed brass grate in a curbless porcelain floor'),
@@ -37,7 +37,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'bathroom-remodeling': {
-    hero: { src: '/images/projects/white-oak-primary-bath-freestanding-tub.webp', alt: 'Bathroom with a freestanding tub under a window, a wood double vanity and a marble hex tile floor', position: '50% 55%' },
+    hero: { src: '/images/projects/white-oak-primary-bath-freestanding-tub.webp', alt: 'Bathroom with a freestanding tub under a window, a wood double vanity and a marble hex tile floor', position: '66% 55%' },
     'feature-1': card('process/step-1', 'Old shower stripped to studs with cut framing, a demolition bar and a debris bucket'),
     'feature-2': card('process/framing', 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb'),
     'feature-3': card('process/rot-repair', 'Bathroom subfloor opened where an old shower came out, a new fir joist beside the drain, a moisture meter on the floor'),

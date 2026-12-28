@@ -13,7 +13,7 @@ export const contactHero = {
   image: {
     src: '/images/projects/white-oak-bath-black-wall-shower.webp',
     alt: 'Bathroom with a glass walk-in shower in white handmade tile, a black wall, a wood vanity and a marble basketweave floor',
-    position: '50% 50%',
+    position: '75% 50%',
     priority: true,
   },
   mediaAspect: 16 / 9,

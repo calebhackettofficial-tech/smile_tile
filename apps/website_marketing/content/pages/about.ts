@@ -31,9 +31,9 @@ export const aboutMetadata: Metadata = {
 export const aboutHero = {
   mediaLabel: 'About hero image',
   image: {
-    src: '/images/projects/work-09-brass-fixtures-bench-1200.webp',
-    alt: 'Shower with marble-look wall tile, nickel fixtures and a tiled bench',
-    position: '50% 45%',
+    src: '/images/projects/oakridge-onyx-shower-2.webp',
+    alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
+    position: '50% 60%',
     priority: true,
   },
   mediaAspect: 16 / 9,

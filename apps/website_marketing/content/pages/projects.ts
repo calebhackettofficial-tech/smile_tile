@@ -31,9 +31,9 @@ const IMG = '/images/projects'
 export const projectsHero = {
   mediaLabel: 'Projects hero image',
   image: {
-    src: `${IMG}/oakridge-onyx-shower-2-1200.webp`,
-    alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
-    position: '50% 60%',
+    src: `${IMG}/white-oak-double-vanity-arched-mirrors.webp`,
+    alt: 'Bathroom with a wood double vanity, two arched mirrors, brass lights and a marble hex tile floor',
+    position: '50% 55%',
     priority: true,
   },
   mediaAspect: 16 / 9,
@@ -122,6 +122,24 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
         position: '50% 60%',
       },
       caption: 'Marble basketweave floor in a powder room with white wainscot.',
+    },
+    {
+      asset: 'white-oak walk-in shower 1:1',
+      image: {
+        src: `${IMG}/white-oak-shower-black-door-toilet-1200.webp`,
+        alt: 'Walk-in shower with white handmade wall tile, a black sliding glass door, a long niche and a marble basketweave floor',
+        position: '50% 30%',
+      },
+      caption: 'Walk-in shower in white handmade tile with a long niche and a basketweave floor.',
+    },
+    {
+      asset: 'white-oak vanity 1:1',
+      image: {
+        src: `${IMG}/white-oak-vanity-wood-gold-1200.webp`,
+        alt: 'Wood double vanity on brass legs under two arched mirrors, on a marble hex tile floor',
+        position: '45% 50%',
+      },
+      caption: 'Marble hex floor under a wood and brass double vanity.',
     },
     {
       asset: 'white-oak tub shower 1:1',

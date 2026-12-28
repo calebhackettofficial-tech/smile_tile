@@ -97,10 +97,14 @@ export default async function StainedGlassHubPage() {
         <MaterialsAccordionModule
           items={
             whatWeMake.length > 0
-              ? whatWeMake
+              ? whatWeMake.map((item, i) => {
+                  const image = stainedGlassHub.whatWeMake.items[i]?.image
+                  return image ? { ...item, image } : item
+                })
               : stainedGlassHub.whatWeMake.items.map((item) => ({
                   title: item.title,
                   description: item.description,
+                  image: item.image,
                 }))
           }
         />

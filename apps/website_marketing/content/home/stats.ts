@@ -15,9 +15,10 @@ export const statsContent = {
     { number: 'Calm', caption: 'A shower you look forward to, morning and night' },
     { number: 'Yours', caption: 'Stained glass and tile art made for your wall, never from a catalog' },
   ],
-  mediaLabel: 'Tile setter tools on site 1:1',
+  mediaLabel: 'Finished walk-in shower 1:1',
   image: {
-    src: '/images/site/home/stats-tools-1200.webp',
-    alt: 'Tile setter tools on a bathroom floor mid-job: a notched trowel, a level, spacers, a float and a bag of grout',
+    src: '/images/projects/white-oak-shower-black-door-toilet.webp',
+    alt: 'Walk-in shower with white handmade wall tile, a black sliding glass door, a long niche and a marble basketweave floor',
+    position: '50% 30%',
   },
 } satisfies StatsProps

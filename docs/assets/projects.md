@@ -63,7 +63,7 @@ Source: the client's old WordPress image set (200 files, reviewed on contact she
 | `work-14-kitchen-subway-backsplash` | 2400x3200 / 1200x1600 | img_6110.jpeg | Kitchen with white subway tile backsplash | White subway tile backsplash with dark grout, dark green cabinets, butcher-block counter, black floor tile | Kitchen with a white subway tile backsplash, dark green cabinets and a butcher-block counter | Backsplash card; gallery tile (portrait) | Finished kitchen. Only the finished frame was used. The in-progress backsplash photo (img_6058) was excluded. |
 | `work-15-hex-floor-niche` | 1125x1396 both | img_4247.jpeg | Shower with hex mosaic floor and niche | Marble-look wall tile, grey hex mosaic floor, niche, black rain-style hand shower | Shower with a grey hex mosaic floor and a recessed niche on marble-look tile | Gallery tile | Native width. Plain wall, no props. |
 
-Excluded from this batch (reasons): GoldFox Artistry and Leadbitter Glass panels (signed by other makers); Oregon mascot and cartoon-duck panels (trademark or character); crew and customer photos (faces); phone screenshots (img_4238, img_4273); in-progress or cluttered job frames (img_6058, img_8318, img_5871, img_5894, vaulted-room in-progress set img_4270-4286); Hebrew-script lit panel (img_4232, img_4236, meaning and rights unconfirmed); tub-only and vanity frames without tile art.
+Excluded from this batch (reasons): GoldFox Artistry and Leadbitter Glass panels (signed by other makers); Oregon mascot and cartoon-duck panels (trademark or character); crew and customer photos (faces); phone screenshots (img_4238, img_4273); in-progress or cluttered job frames (img_6058, img_8318, img_5871, img_5894, vaulted-room in-progress set img_4270-4286); Hebrew-script lit panel img_4236 (darker duplicate; img_4232 is used, see below); tub-only and vanity frames without tile art.
 
 ## white-oak (Dec 2026 job photos from the owner, 14 used)
 
@@ -80,3 +80,12 @@ off-brand terracotta kitchen); projects gallery (powder-room-wallpaper, tub-show
 double-vanity-arched-mirrors, bath-black-wall-shower, pantry-hex-floor, laundry-sink); services hub cards and the
 home custom showers card; custom tile showers feature 7 (shower-glass-door-double); kitchen and backsplash steps 2
 and 5 (kitchen-island-wide-shelves, kitchen-sink-zellige-window). Only frames that match the Final Shots folder are used (owner 2026-12-28: those are the ones the client wants). IMG_5945, 5952 and 5953 are not in Final Shots; 5950 and 5958 are but have no slot yet. Three Final Shots frames are wider crops with no full-size file and are not used.
+
+## work-16-hebrew-lit-panel (owner 2026-12-28)
+
+From the old site (`brand/oldsite-picks/img_4232.jpeg`, 1125x1395), cropped square around the panel and graded; native width,
+not upscaled. The owner asked for it on /stained-glass as the "Light-up stained-glass panels" visual. White-oak frames 5950
+(walk-in shower, black door) and 5958 (wood and brass vanity) are now used too: home stats image (replaced the AI tools
+image) and the projects gallery. Projects hero is white-oak-double-vanity-arched-mirrors; the about hero is
+oakridge-onyx-shower-2 at full size; stained glass heroes use the full-size files.
+

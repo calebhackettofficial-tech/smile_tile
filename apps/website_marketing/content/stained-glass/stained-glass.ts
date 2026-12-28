@@ -17,8 +17,9 @@ const processImg = (name: string, alt: string): SiteImage => ({
   src: `/images/stained-glass/process/${name}-1200.webp`,
   alt,
 })
+// Heroes fill the screen, so they use the full-size file.
 const designHero = (slug: string, alt: string): SiteImage => ({
-  src: `/images/stained-glass/designs/${slug}-hero-1200.webp`,
+  src: `/images/stained-glass/designs/${slug}-hero.webp`,
   alt,
 })
 const designDetail = (slug: string, n: 1 | 2, alt: string): SiteImage => ({
@@ -51,31 +52,40 @@ export const stainedGlassHub = {
     items: [
       {
         title: 'Light-up stained-glass panels',
+        image: {
+          src: '/images/projects/work-16-hebrew-lit-panel-1200.webp',
+          alt: 'Lit stained-glass panel with blue Hebrew letters set in a tiled shower niche',
+        },
         description:
           'Leaded or fused glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes. A licensed electrician makes any connection to household wiring.',
       },
       {
         title: 'Stained-glass shower windows',
+        image: designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
         description:
           'A leaded panel set into a framed opening in the shower wall, backed or laminated with safety glass so it meets code beside the water.',
       },
       {
         title: 'Niche art',
+        image: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
         description:
           'A niche framed and waterproofed to hold a stained-glass or tile panel, so it reads as part of the wall.',
       },
       {
         title: 'Tile art feature walls',
+        image: siteImg('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
         description:
           'Handmade and patterned tile laid out as one picture across a shower wall, a bath surround or a fireplace.',
       },
       {
         title: 'Backsplash art',
+        image: siteImg('services/detail-05', 'Back-lit stained glass fern panel in amber and green'),
         description:
           'A stained-glass or tile art panel over a range or sink, planned around the outlets and hood and grouted to match the countertop.',
       },
       {
         title: 'Glow-in-the-dark grout',
+        image: siteImg('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
         description:
           'Grout that stores light from a lamp or daylight and releases it slowly in the dark. It is an accent in the design, not a night light.',
       },
@@ -139,7 +149,10 @@ export const stainedGlassProcess: {
   prefooterHeading: string
 } = {
   headline: 'How a Smile Tile stained-glass panel is made',
-  heroImage: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
+  heroImage: {
+    src: '/images/stained-glass/process/step-8-light.webp',
+    alt: 'Design study: a lit stained-glass panel in a dark shower niche',
+  },
   intro:
     'A stained-glass panel is drawn, cut and planned into the wall before anything is set. Each step is checked before the next one starts. The steps below are the same for a shower window, a niche or a backsplash. The images on this page illustrate each step; they are not photos of a Smile Tile job.',
   steps: [

@@ -85,6 +85,13 @@
   cursor: pointer;
 }
 
+/* A tap leaves :hover on until the next tap elsewhere; keep the glass look so the icon stays visible. */
+.videoToggle:hover,
+.videoToggle:active {
+  background: var(--glass-bg);
+  color: var(--color-white);
+}
+
 /* First module ([data-module-index="0"]): at least the viewport height at every width. */
 .bgMediaFirst {
   min-height: 100vh;

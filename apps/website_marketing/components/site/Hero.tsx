@@ -241,7 +241,11 @@ export function HeroModule({
             autoPlay
             playsInline
             preload="metadata"
-            onCanPlayThrough={() => setReadySrc(videoSrc)}
+            onCanPlayThrough={(event) => {
+              setReadySrc(videoSrc)
+              // A phone can refuse autoplay (Low Power Mode); then the button must offer Play.
+              setPaused(event.currentTarget.paused)
+            }}
             onPlay={() => setPaused(false)}
             onPause={() => setPaused(true)}
           >

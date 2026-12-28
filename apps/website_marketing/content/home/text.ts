@@ -1,4 +1,5 @@
 import type { TextModuleProps } from '@/components/site/TextModule'
+import { quoteCta } from '@/content/pages/cta'
 import { routes } from '@/lib/routes'
 
 /** Homepage intro: who Smile Tile is and what sets the work apart. */
@@ -7,7 +8,9 @@ export const missionTextContent = {
   text:
     'We are a tile and bathroom contractor in Creswell, building showers, bathrooms and backsplashes across Lane County.\n\n' +
     'We give the parts you never see the same care as the parts you do: framing, rot repair, waterproofing and slope. Then the tile.',
-  cta: { label: 'About us', href: routes.about },
+  // A call to action, not a link to About (owner 2026-12-28).
+  cta: quoteCta,
+  ctaPrimary: true,
 } satisfies TextModuleProps
 
 /** Homepage materials intro, ahead of the shower layers. */

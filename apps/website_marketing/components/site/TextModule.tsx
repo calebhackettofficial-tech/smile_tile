@@ -34,6 +34,8 @@ export type TextModuleProps = {
   /** Caption line under the text, e.g. a quote attribution. */
   footer?: string
   cta?: CtaLink
+  /** Solid button, like the header's quote button. Default: outlined. */
+  ctaPrimary?: boolean
   /** Default 'right': eyebrow left half, content right half. 'left' and 'center' stack them. */
   alignment?: 'left' | 'center' | 'right'
   /**
@@ -55,6 +57,7 @@ export function TextModule({
   text,
   footer,
   cta,
+  ctaPrimary = false,
   alignment = 'right',
   isFirst = false,
   afterHeadline = false,
@@ -86,7 +89,11 @@ export function TextModule({
             </div>
           )}
           {cta && (
-            <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
+            <CtaAnchor
+              cta={cta}
+              variant="pill"
+              className={`${c('cta')} ${ctaPrimary ? c('ctaPrimary') : ''}`}
+            >
               {cta.label}
             </CtaAnchor>
           )}

@@ -131,6 +131,13 @@
   color: inherit;
 }
 
+/* Same fill as the header's quote button. */
+.cta.ctaPrimary {
+  border-color: var(--color-black);
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
 .cta:hover:active {
   transform: scale(0.985);
 }
@@ -138,6 +145,11 @@
 @media (hover: hover) {
   .cta:hover {
     background-color: var(--color-grey3);
+  }
+
+  .cta.ctaPrimary:hover {
+    border-color: var(--color-grey1);
+    background-color: var(--color-grey1);
   }
 }
 

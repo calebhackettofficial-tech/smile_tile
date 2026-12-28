@@ -64,3 +64,18 @@ Source: the client's old WordPress image set (200 files, reviewed on contact she
 | `work-15-hex-floor-niche` | 1125x1396 both | img_4247.jpeg | Shower with hex mosaic floor and niche | Marble-look wall tile, grey hex mosaic floor, niche, black rain-style hand shower | Shower with a grey hex mosaic floor and a recessed niche on marble-look tile | Gallery tile | Native width. Plain wall, no props. |
 
 Excluded from this batch (reasons): GoldFox Artistry and Leadbitter Glass panels (signed by other makers); Oregon mascot and cartoon-duck panels (trademark or character); crew and customer photos (faces); phone screenshots (img_4238, img_4273); in-progress or cluttered job frames (img_6058, img_8318, img_5871, img_5894, vaulted-room in-progress set img_4270-4286); Hebrew-script lit panel (img_4232, img_4236, meaning and rights unconfirmed); tub-only and vanity frames without tile art.
+
+## white-oak (Dec 2026 job photos from the owner, 13 used)
+
+Source: Drive folder "Final Shots" (owner, 2026-12-24). One job: white kitchen with a wood island, white handmade
+(zellige-look) tile, brass fixtures, marble basketweave and hex floors. Drive copies are Apple Photos previews
+(about 480x360), so these are used only in card and gallery slots (owner 2026-12-28: use these photos). The service
+heroes, contact hero and bottom banners wait for full-size exports. Already level (checked by vertical-edge angle,
+0.0 degrees each), graded with `scripts/assets/grade.mjs`, not upscaled, so `-1200` equals the base file. Crops
+are object-position values in the content files. Previews are kept in the project files (photo-swap/previews).
+
+Used in: projects gallery (powder-room-wallpaper, tub-shower-zellige, double-vanity-arched-mirrors,
+bath-black-wall-shower, pantry-hex-floor, laundry-sink); services hub cards and home card (shower-double-brass-heads,
+primary-bath-freestanding-tub, kitchen-sink-window-view, kitchen-island-stools); custom tile showers feature 7
+(shower-glass-door-double); kitchen and backsplash steps 2 and 5 (kitchen-island-wide-shelves,
+kitchen-sink-zellige-window), replacing the off-brand green tile card.

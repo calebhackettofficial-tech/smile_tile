@@ -9,8 +9,8 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
     {
       asset: 'Custom tile shower 1:1',
       image: {
-        src: '/images/site/articles/tub-to-shower-conversion-cost-body-1200.webp',
-        alt: 'Tile shower with a window, a chrome hand shower and a clear glass enclosure',
+        src: '/images/projects/white-oak-shower-double-brass-heads-1200.webp',
+        alt: 'Walk-in shower with two brass rain heads, white handmade wall tile, a recessed niche and a basketweave marble floor',
       },
       cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
     },

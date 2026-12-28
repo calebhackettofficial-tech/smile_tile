@@ -110,10 +110,64 @@ export const galleryText = {
   text: 'Niches, benches, grab bars and patterned tile floors from more jobs.',
 } satisfies TextModuleProps
 
-/** Old-site picks. work-01, work-12 and work-03 are held back, see the file header. */
+/** New job photos (white-oak-*, Dec 2026) first, then old-site picks. work-01, work-12 and work-03 are held back, see the file header. */
 export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
   layout: 'equal',
   cards: [
+    {
+      asset: 'white-oak powder room 1:1',
+      image: {
+        src: `${IMG}/white-oak-powder-room-wallpaper-1200.webp`,
+        alt: 'Powder room with green patterned wallpaper over white wainscot, a pedestal sink and a marble basketweave floor',
+        position: '50% 60%',
+      },
+      caption: 'Marble basketweave floor in a powder room with white wainscot.',
+    },
+    {
+      asset: 'white-oak tub shower 1:1',
+      image: {
+        src: `${IMG}/white-oak-tub-shower-zellige-1200.webp`,
+        alt: 'Tub shower with white handmade wall tile, a recessed niche, a brass shower set and a marble hex floor',
+        position: '50% 45%',
+      },
+      caption: 'White handmade tile tub surround with a niche, marble hex floor.',
+    },
+    {
+      asset: 'white-oak double vanity 1:1',
+      image: {
+        src: `${IMG}/white-oak-double-vanity-arched-mirrors-1200.webp`,
+        alt: 'Wood double vanity under arched mirrors and brass sconces, with a white tile wall and a marble hex floor',
+        position: '50% 50%',
+      },
+      caption: 'Tiled wall behind a wood double vanity, marble hex floor.',
+    },
+    {
+      asset: 'white-oak black wall bath 1:1',
+      image: {
+        src: `${IMG}/white-oak-bath-black-wall-shower-1200.webp`,
+        alt: 'Bathroom with a glass walk-in shower in white handmade tile, a black wall, a wood vanity and a marble basketweave floor',
+        position: '35% 50%',
+      },
+      caption: 'Walk-in shower in white handmade tile, marble basketweave floor.',
+    },
+    {
+      asset: 'white-oak pantry floor 1:1',
+      image: {
+        src: `${IMG}/white-oak-pantry-hex-floor-1200.webp`,
+        alt: 'Walk-in pantry with white shelving and a marble hex mosaic floor',
+        position: '50% 60%',
+      },
+      caption: 'Marble hex mosaic floor through a walk-in pantry.',
+    },
+    {
+      asset: 'white-oak laundry room 1:1',
+      image: {
+        src: `${IMG}/white-oak-laundry-sink-1200.webp`,
+        alt: 'Laundry room with a white farmhouse sink, brass faucet and a marble basketweave floor',
+        position: '50% 55%',
+      },
+      caption: 'Marble basketweave floor in a laundry room.',
+    },
     {
       asset: 'work-02 tile band 1:1',
       image: {

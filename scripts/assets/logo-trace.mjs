@@ -1,16 +1,16 @@
-// Traces the Smile Tile logo from the client artwork (brand/IMG_2278.PNG) into the four layers the site draws:
-//   ink   the black SM and the dark left edges of ILE (currentColor on the site)
-//   eyes  the two eye arcs (same ink colour, kept apart for the markOnly variant)
-//   T     the pale T silhouette, drawn with a 70-unit aqua outline
-//   aqua  the aqua I, L and E
-// The artwork is read at 2x (7212 x 3594; one unit = one 2x pixel). Each layer is smoothed with a small blur and a
-// re-threshold so pixel jaggies disappear, traced with potrace (turdSize 50, alphaMax 1, optTolerance 0.8), and
-// written as integer relative path data. The T is found as one connected pale region (the white gaps separate it
-// from the ILE), and its path is eroded by half the outline so the 70-unit stroke lands on the artwork edge.
+// Traces the Smile Tile logo from the client artwork (brand/IMG_2278.PNG) into the shapes and gradients the site draws:
+//   sm       the black S and M (currentColor on the site)
+//   eyes     the two eye arcs (same ink colour, kept apart for the markOnly variant)
+//   i, l, e  one shape per letter, each with its own ink-to-aqua linear gradient
+//   tee      the T, fading in from clear through white to aqua, and teeRim, the brighter line just inside its edge
+// The PNG has real transparency, so nothing here is judged by eye. Shapes are traced with potrace from the alpha
+// channel at 2x (7212 x 3594; one unit = half a source pixel). Every gradient is a least-squares plane fitted to the
+// artwork's own pixels: green / 252 for I, L and E (black to #00fcff), alpha for the T. The script stops if a fit is off
+// by more than 2%, which would mean the artwork is not the linear gradient assumed here.
 // Writes brand/logo/smile-tile-{logo,logo-light,mark,mark-light}.svg, the same four into
-// apps/website_marketing/public/brand/, and the path constants in apps/website_marketing/components/site/Logo.tsx.
-// Run from the repo root: node scripts/assets/logo-trace.mjs
-import { readFile, writeFile } from 'node:fs/promises'
+// apps/website_marketing/public/brand/, and apps/website_marketing/components/site/logo-artwork.ts for Logo.tsx.
+// Run from the repo root: node scripts/assets/logo-trace.mjs, then icons.mjs and og.mjs.
+import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import sharp from 'sharp'
@@ -18,138 +18,76 @@ import potraceLib from 'potrace'
 
 const { Potrace } = potraceLib
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const SOURCE = path.join(root, 'brand/IMG_2278.PNG')
-// Working density: pixels of the work bitmap per source pixel. The output is always in 2x units (the viewBox frame),
-// so each work pixel is FACTOR units. 1 keeps the trace at source resolution; 2 is the full 2x bitmap.
-const DENSITY = Number(process.env.LOGO_DENSITY ?? 1)
-const FACTOR = 2 / DENSITY
-const W = Math.round(3606 * DENSITY) // the 3606 x 1797 source
-const H = Math.round(1797 * DENSITY)
-const N = W * H
-const EYE_CUTOFF_Y = 440 * DENSITY // ink above this source row is an eye arc; SM and ILE start below ~475
-const OUTLINE_HALF = 35 / FACTOR // half of the 70-unit T outline stroke, in work pixels
-const BLUR_SIGMA = Number(process.env.LOGO_BLUR ?? 2.5)
-const OPT_TOLERANCE = Number(process.env.LOGO_TOL ?? 1.0)
-const ALPHA_MAX = Number(process.env.LOGO_ALPHA ?? 1.0)
-const T_SEED = Math.round(1200 * DENSITY) * W + Math.round(1700 * DENSITY) // source (1700, 1200): inside the T stem
-const INK = '#0f0e12'
-const AQUA = '#12c6cf'
-const TEE = '#9ff2f5'
+const siteDir = path.join(root, 'apps/website_marketing')
+const SCALE = 2 // output units per source pixel
+const INK = '#000000'
+const AQUA = '#00fcff'
+const AQUA_GREEN = 252 // the green channel of AQUA
+const MAX_FIT_ERROR = 0.02
 const MARK_TRANSFORM = 'translate(500 388) scale(0.14) translate(-3570 -346)'
-const MARK_SMILE = '<path d="M250 560 Q500 720 750 560" fill="none" stroke="#12c6cf" stroke-width="60" stroke-linecap="round"/>'
 
-const { data } = await sharp(SOURCE)
-  .flatten({ background: '#ffffff' })
-  .resize(W, H, { kernel: 'lanczos3' })
-  .raw()
-  .toBuffer({ resolveWithObject: true })
+// The T has straight edges and its left end fades to nothing, so it cannot be traced. These corners come from straight
+// lines fitted to the half-strength points of each edge: the whole letter, and the centre line of its inner rim, where
+// the artwork's outline overlaps the fill and doubles the aqua.
+const TEE_PATH = 'M2822 1688L4297 1690L4313 2138L3765 2144L3833 3589L3384 3589L3338 2145L2835 2146z'
+const TEE_RIM_PATH = 'M2862 1727L4259 1729L4272 2100L3724 2105L3792 3550L3422 3550L3376 2106L2873 2107z'
+const TEE_RIM_WIDTH = 26
+// The artwork's T is see-through aqua, seen on white as white running into aqua. Drawn that way it goes murky on photos
+// and the black footer, so the letter is drawn as the colour it has on white: it fades in over the first part of the
+// gradient and is solid after that. On white the result is identical to the artwork.
+const TEE_SOLID_AT = 0.25
+const TEE_PALE = '#bffeff' // 25% aqua over white
 
-// --- colour masks (1 = in the layer) ---
-const ink = new Uint8Array(N)
-const cyan = new Uint8Array(N)
-const palish = new Uint8Array(N) // T candidate: pale fill (with its white fade) or the cyan outline
-for (let i = 0; i < N; i++) {
-  const o = i * 3
-  const r = data[o], g = data[o + 1], b = data[o + 2]
-  if (Math.max(r, g, b) < 110) ink[i] = 1
-  else if (r < 128 && g >= 110 && b >= 110) cyan[i] = 1
-  if ((g >= 235 && b >= 235 && r < 250) || (r < 60 && g > 200 && b > 200)) palish[i] = 1
-}
+const { data, info } = await sharp(path.join(root, 'brand/IMG_2278.PNG')).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+const { width: W, height: H } = info
+const N = W * H
+const green = (i) => data[i * 4 + 1]
+const alpha = (i) => data[i * 4 + 3]
 
-// Flood fill over 8-connected pixels of mask, starting at seed.
-function connected(mask, seed) {
-  const out = new Uint8Array(N)
+// The connected letter (8 neighbours, any visible pixel) that contains the source pixel x, y.
+function letterAt(x0, y0) {
+  const seed = y0 * W + x0
+  if (alpha(seed) < 250) throw new Error(`no solid artwork at ${x0}, ${y0}`)
+  const mask = new Uint8Array(N)
   const stack = [seed]
-  out[seed] = 1
+  mask[seed] = 1
   while (stack.length) {
     const i = stack.pop()
     const x = i % W, y = (i - x) / W
-    for (let dy = -1; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        const nx = x + dx, ny = y + dy
-        if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue
+    for (let ny = Math.max(0, y - 1); ny <= Math.min(H - 1, y + 1); ny++) {
+      for (let nx = Math.max(0, x - 1); nx <= Math.min(W - 1, x + 1); nx++) {
         const j = ny * W + nx
-        if (mask[j] && !out[j]) { out[j] = 1; stack.push(j) }
+        if (!mask[j] && alpha(j) > 8) { mask[j] = 1; stack.push(j) }
       }
     }
   }
-  return out
+  return mask
 }
 
-if (!palish[T_SEED]) throw new Error('T seed is not on the pale fill')
-const tRegion = connected(palish, T_SEED)
-
-// Silhouette = the region plus any holes: whatever the border cannot reach without crossing the region.
-const silhouette = new Uint8Array(N)
-{
-  const reach = new Uint8Array(N)
-  const stack = []
-  const push = (j) => { if (!tRegion[j] && !reach[j]) { reach[j] = 1; stack.push(j) } }
-  for (let x = 0; x < W; x++) { push(x); push((H - 1) * W + x) }
-  for (let y = 0; y < H; y++) { push(y * W); push(y * W + W - 1) }
-  while (stack.length) {
-    const i = stack.pop()
-    const x = i % W
-    if (x > 0) push(i - 1)
-    if (x < W - 1) push(i + 1)
-    if (i >= W) push(i - W)
-    if (i < N - W) push(i + W)
-  }
-  for (let i = 0; i < N; i++) silhouette[i] = reach[i] ? 0 : 1
-}
-
-// Erode the silhouette by half the outline: chamfer distance (1, sqrt 2) to the outside, then threshold.
-const dist = new Float32Array(N)
-for (let i = 0; i < N; i++) dist[i] = silhouette[i] ? 1e9 : 0
-const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : dist[y * W + x])
-for (let y = 0; y < H; y++) {
-  for (let x = 0; x < W; x++) {
-    const i = y * W + x
-    if (!silhouette[i]) continue
-    dist[i] = Math.min(dist[i], at(x - 1, y) + 1, at(x, y - 1) + 1, at(x - 1, y - 1) + Math.SQRT2, at(x + 1, y - 1) + Math.SQRT2)
-  }
-}
-for (let y = H - 1; y >= 0; y--) {
-  for (let x = W - 1; x >= 0; x--) {
-    const i = y * W + x
-    if (!silhouette[i]) continue
-    dist[i] = Math.min(dist[i], at(x + 1, y) + 1, at(x, y + 1) + 1, at(x + 1, y + 1) + Math.SQRT2, at(x - 1, y + 1) + Math.SQRT2)
-  }
-}
-
-// --- layers ---
-const eyes = new Uint8Array(N)
-const inkBody = new Uint8Array(N)
-const aqua = new Uint8Array(N)
-const tPath = new Uint8Array(N)
-for (let i = 0; i < N; i++) {
-  if (ink[i]) {
-    if (Math.floor(i / W) < EYE_CUTOFF_Y) eyes[i] = 1
-    else inkBody[i] = 1
-  }
-  if (cyan[i] && !silhouette[i]) aqua[i] = 1
-  if (dist[i] >= OUTLINE_HALF) tPath[i] = 1
-}
-
-// Blur the mask, re-threshold it, and trace the result.
-async function traceMask(mask) {
-  const raw = Buffer.alloc(N)
-  for (let i = 0; i < N; i++) raw[i] = mask[i] ? 0 : 255
-  const png = await sharp(raw, { raw: { width: W, height: H, channels: 1 } })
-    .blur(BLUR_SIGMA)
-    .threshold(128)
+// Traces the alpha edge of the given letters. The padding keeps shapes that touch the image border closed.
+async function trace(masks) {
+  const PAD = 8
+  const grey = Buffer.alloc(N, 255)
+  for (const mask of masks) for (let i = 0; i < N; i++) if (mask[i]) grey[i] = 255 - alpha(i)
+  const padded = await sharp(grey, { raw: { width: W, height: H, channels: 1 } })
+    .extend({ top: PAD, bottom: PAD, left: PAD, right: PAD, background: '#ffffff' })
     .png()
     .toBuffer()
-  const p = new Potrace({ turdSize: 50, alphaMax: ALPHA_MAX, optCurve: true, optTolerance: OPT_TOLERANCE, threshold: 128, blackOnWhite: true })
+  const png = await sharp(padded)
+    .resize((W + 2 * PAD) * SCALE, (H + 2 * PAD) * SCALE, { kernel: 'cubic' })
+    .blur(4)
+    .png()
+    .toBuffer()
+  const p = new Potrace({ turdSize: 50, alphaMax: 1, optCurve: true, optTolerance: 2, threshold: 128, blackOnWhite: true })
   await new Promise((resolve, reject) => p.loadImage(png, (err) => (err ? reject(err) : resolve())))
   const match = /d="([^"]*)"/.exec(p.getPathTag(''))
   if (!match) throw new Error('potrace produced no path')
-  return compactPath(match[1])
+  return compactPath(match[1], PAD * SCALE)
 }
 
 // Potrace emits absolute M, C, L and Z. Points are rounded to integers first, and the relative deltas are taken
 // between the rounded points, so rounding never drifts.
-function compactPath(d) {
+function compactPath(d, pad) {
   const tokens = d.match(/[MCLZ]|-?\d+(?:\.\d+)?/g)
   const out = []
   let cx = 0, cy = 0, sx = 0, sy = 0
@@ -164,19 +102,19 @@ function compactPath(d) {
       continue
     }
     if (cmd === 'M') {
-      cx = sx = Math.round(+tokens[i] * FACTOR); cy = sy = Math.round(+tokens[i + 1] * FACTOR)
+      cx = sx = Math.round(+tokens[i] - pad); cy = sy = Math.round(+tokens[i + 1] - pad)
       out.push(`M${cx} ${cy}`)
       i += 2
       cmd = null
     } else if (cmd === 'C') {
       const v = []
-      for (let k = 0; k < 6; k++) v.push(Math.round(+tokens[i + k] * FACTOR))
+      for (let k = 0; k < 6; k++) v.push(Math.round(+tokens[i + k] - pad))
       const rel = [v[0] - cx, v[1] - cy, v[2] - cx, v[3] - cy, v[4] - cx, v[5] - cy]
       out.push(`c${rel.join(' ').replace(/ -/g, '-')}`)
       cx = v[4]; cy = v[5]
       i += 6
     } else if (cmd === 'L') {
-      const x = Math.round(+tokens[i] * FACTOR), y = Math.round(+tokens[i + 1] * FACTOR)
+      const x = Math.round(+tokens[i] - pad), y = Math.round(+tokens[i + 1] - pad)
       out.push(`l${(x - cx)} ${(y - cy)}`.replace(/ -/g, '-'))
       cx = x; cy = y
       i += 2
@@ -187,31 +125,86 @@ function compactPath(d) {
   return out.join('')
 }
 
-const ids = {
-  ink: await traceMask(inkBody),
-  eyes: await traceMask(eyes),
-  tee: await traceMask(tPath),
-  aqua: await traceMask(aqua),
+// Fits value = a x + b y + c over the chosen pixels and returns the matching SVG gradient vector (0 to 1), in output
+// units, passing through the middle of those pixels.
+function fitGradient(name, use, value) {
+  let n = 0, sx = 0, sy = 0, sv = 0
+  const points = []
+  for (let i = 0; i < N; i++) {
+    if (!use(i)) continue
+    const x = i % W, y = (i - x) / W, v = value(i)
+    points.push([x, y, v])
+    n++; sx += x; sy += y; sv += v
+  }
+  if (n < 5000) throw new Error(`${name}: too few gradient pixels (${n})`)
+  const mx = sx / n, my = sy / n, mv = sv / n
+  let xx = 0, xy = 0, yy = 0, xv = 0, yv = 0
+  for (const [x, y, v] of points) {
+    const dx = x - mx, dy = y - my, dv = v - mv
+    xx += dx * dx; xy += dx * dy; yy += dy * dy; xv += dx * dv; yv += dy * dv
+  }
+  const det = xx * yy - xy * xy
+  const a = (xv * yy - yv * xy) / det
+  const b = (yv * xx - xv * xy) / det
+  let worst = 0
+  for (const [x, y, v] of points) worst = Math.max(worst, Math.abs(mv + a * (x - mx) + b * (y - my) - v))
+  console.log(`${name}: gradient over ${n} px, worst error ${(worst * 100).toFixed(2)}%`)
+  if (worst > MAX_FIT_ERROR) throw new Error(`${name}: not a linear gradient`)
+  const g = a * a + b * b
+  const at = (t) => [Math.round((mx + (a * (t - mv)) / g) * SCALE), Math.round((my + (b * (t - mv)) / g) * SCALE)]
+  const [x1, y1] = at(0)
+  const [x2, y2] = at(1)
+  return { x1, y1, x2, y2 }
 }
-for (const [name, value] of Object.entries(ids)) console.log(`${name}: ${value.length} chars`)
+
+const letters = { i: letterAt(2170, 1400), l: letterAt(2500, 1650), e: letterAt(3100, 1000) }
+const shapes = {
+  sm: await trace([letterAt(100, 960), letterAt(1500, 1500)]),
+  eyes: await trace([letterAt(930, 60), letterAt(2700, 60)]),
+  i: await trace([letters.i]),
+  l: await trace([letters.l]),
+  e: await trace([letters.e]),
+  tee: TEE_PATH,
+  teeRim: TEE_RIM_PATH,
+}
+const inkToAqua = (name) =>
+  fitGradient(name, (i) => letters[name][i] && alpha(i) === 255 && green(i) > 12 && green(i) < 240, (i) => green(i) / AQUA_GREEN)
+// The plain fill inside the T, clear of its outline: the crossbar and the stem.
+const teeFill = (i) => {
+  const x = i % W, y = (i - x) / W
+  return (x >= 1480 && x < 2100 && y >= 890 && y < 1035) || (x >= 1730 && x < 1850 && y >= 1100 && y < 1740)
+}
+const gradients = {
+  tee: fitGradient('tee', teeFill, (i) => alpha(i) / 255),
+  i: inkToAqua('i'),
+  l: inkToAqua('l'),
+  e: inkToAqua('e'),
+}
 
 // --- writers ---
-const logoSvg = (inkColour) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 7332 3714" role="img" aria-label="Smile Tile">
+const vector = ({ x1, y1, x2, y2 }) => `gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`
+const logoSvg = (ink) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -60 7332 3714" role="img" aria-label="Smile Tile">
   <title>Smile Tile</title>
+  <defs>
+    <linearGradient id="tee" ${vector(gradients.tee)}><stop stop-color="${TEE_PALE}" stop-opacity="0"/><stop offset="${TEE_SOLID_AT}" stop-color="${TEE_PALE}"/><stop offset="1" stop-color="${AQUA}"/></linearGradient>
+    <linearGradient id="rim" ${vector(gradients.tee)}><stop stop-color="${AQUA}" stop-opacity="0"/><stop offset="1" stop-color="${AQUA}"/></linearGradient>
+${['i', 'l', 'e'].map((k) => `    <linearGradient id="${k}" ${vector(gradients[k])}><stop stop-color="${ink}"/><stop offset="1" stop-color="${AQUA}"/></linearGradient>`).join('\n')}
+  </defs>
   <g fill-rule="evenodd">
-    <path fill="${inkColour}" d="${ids.ink}"/>
-    <path fill="${inkColour}" d="${ids.eyes}"/>
-    <path fill="${TEE}" stroke="${AQUA}" stroke-width="70" stroke-linejoin="round" d="${ids.tee}"/>
-    <path fill="${AQUA}" d="${ids.aqua}"/>
+    <path fill="${ink}" d="${shapes.sm}"/>
+    <path fill="${ink}" d="${shapes.eyes}"/>
+    <path fill="url(#tee)" d="${shapes.tee}"/>
+    <path fill="none" stroke="url(#rim)" stroke-width="${TEE_RIM_WIDTH}" d="${shapes.teeRim}"/>
+${['i', 'l', 'e'].map((k) => `    <path fill="url(#${k})" d="${shapes[k]}"/>`).join('\n')}
   </g>
 </svg>
 `
-const markSvg = (inkColour) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Smile Tile mark">
+const markSvg = (ink) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Smile Tile mark">
   <title>Smile Tile mark</title>
-  <g fill="${inkColour}" fill-rule="evenodd" transform="${MARK_TRANSFORM}">
-    <path d="${ids.eyes}"/>
+  <g fill="${ink}" fill-rule="evenodd" transform="${MARK_TRANSFORM}">
+    <path d="${shapes.eyes}"/>
   </g>
-  ${MARK_SMILE}
+  <path d="M250 560 Q500 720 750 560" fill="none" stroke="${AQUA}" stroke-width="60" stroke-linecap="round"/>
 </svg>
 `
 const outputs = {
@@ -220,20 +213,30 @@ const outputs = {
   'smile-tile-mark.svg': markSvg(INK),
   'smile-tile-mark-light.svg': markSvg('#ffffff'),
 }
-const siteDir = path.join(root, 'apps/website_marketing')
 for (const [name, svg] of Object.entries(outputs)) {
   await writeFile(path.join(root, 'brand/logo', name), svg)
   await writeFile(path.join(siteDir, 'public/brand', name), svg)
   console.log(`wrote ${name} ${Buffer.byteLength(svg)} bytes`)
 }
 
-// Path constants in Logo.tsx
-const logoTsx = path.join(siteDir, 'components/site/Logo.tsx')
-let source = await readFile(logoTsx, 'utf8')
-for (const [name, key] of [['ink', 'INK_D'], ['eyes', 'EYES_D'], ['tee', 'TEE_D'], ['aqua', 'AQUA_D']]) {
-  const re = new RegExp(`const ${key} =\\n  "[^"]*"`)
-  if (!re.test(source)) throw new Error(`constant ${key} not found in Logo.tsx`)
-  source = source.replace(re, () => `const ${key} =\n  "${ids[name]}"`)
+const entries = (o, f) => Object.entries(o).map(([k, v]) => `  ${k}: ${f(v)},`).join('\n')
+await writeFile(
+  path.join(siteDir, 'components/site/logo-artwork.ts'),
+  `// Generated by scripts/assets/logo-trace.mjs from the client artwork (brand/IMG_2278.PNG). Do not edit by hand.
+
+export const LOGO_AQUA = '${AQUA}'
+export const LOGO_TEE_PALE = '${TEE_PALE}'
+export const LOGO_TEE_SOLID_AT = ${TEE_SOLID_AT}
+export const LOGO_TEE_RIM_WIDTH = ${TEE_RIM_WIDTH}
+
+export const LOGO_SHAPES = {
+${entries(shapes, (d) => `'${d}'`)}
 }
-await writeFile(logoTsx, source)
-console.log('updated Logo.tsx path constants')
+
+/** Gradient vectors in viewBox units: clear to aqua for the T, ink to aqua for I, L and E. */
+export const LOGO_GRADIENTS = {
+${entries(gradients, (g) => `{ x1: ${g.x1}, y1: ${g.y1}, x2: ${g.x2}, y2: ${g.y2} }`)}
+}
+`,
+)
+console.log('wrote components/site/logo-artwork.ts')

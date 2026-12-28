@@ -5,7 +5,7 @@
 - Client artwork (the owner's logo, supplied by the client): `brand/IMG_2278.PNG` (3606 x 1797, the larger render) and `brand/IMG_2277.PNG`.
 - The logo is the client's design: two black closed-eye arcs above the word SMTILE set along a smile-shaped downward curve. SM is black, T is a pale aqua letter with an aqua outline, ILE runs from black on the left edge of each letter into aqua. SMILE + TILE share the T.
 - Traced files (repo root `brand/logo/`):
-  - `smile-tile-logo.svg`: original colours, dark ink `#0f0e12` and aqua, for light backgrounds.
+  - `smile-tile-logo.svg`: original colours, for light backgrounds.
   - `smile-tile-logo-light.svg`: white ink, for photos and dark backgrounds.
   - `smile-tile-mark.svg`: square mark for favicon and app icon. Dark eye arcs over a short aqua smile curve.
   - `smile-tile-mark-light.svg`: the mark for dark backgrounds.
@@ -18,32 +18,31 @@
 ## What was refined and why
 
 - An AI image-edit pass (fal `fal-ai/nano-banana/edit`) was run on the client PNG as a reference. Five candidates were rendered and reviewed. None was faithful enough to use: the first three dropped the T letter, and the one that kept all six letters added a stray smile stroke and oversized eyes. The client artwork was therefore traced directly, so the composition, letter order, curve and eye arcs are exactly the client's.
-- Tracing is reproducible: `node scripts/assets/logo-trace.mjs` (repo root). It reads `brand/IMG_2278.PNG` at source resolution, blurs each colour layer slightly and re-thresholds it to remove pixel jaggies, traces it with `potrace`, and writes integer relative path data in the 2x coordinate space (about 19 KB for the wordmark, 4 KB for the mark). It also writes the site copies and the `Logo.tsx` path constants. Layers:
-  - Ink layer: eye arcs, SM, and the dark left edge of I, L and E. Filled with `currentColor` in the site component.
-  - Aqua layer: the aqua of I, L and E. Fixed colour.
-  - T layer: one flat light-aqua letter `#9ff2f5` with a 70-unit aqua outline. The original fades from white to aqua across the T. A flat fill keeps the letter even.
-- Anti-aliasing halos around the letters were removed. Coordinates are whole numbers in the 2x coordinate space, which is invisible at this viewBox size.
-- Aqua was refined from the harsh `#00ffff` in the client art to `#12c6cf`, a confident aqua that stays recognisably theirs.
+- Tracing is reproducible: `node scripts/assets/logo-trace.mjs` (repo root), then `icons.mjs` and `og.mjs`. It traces each letter from the PNG's own transparency with `potrace` in the 2x coordinate space, and writes the SVGs, the site copies and `components/site/logo-artwork.ts`, which `Logo.tsx` draws.
+- Gradients (Caleb 2026-12-28: match the client's files, gradient included) are measured from the artwork's pixels, not matched by eye:
+  - I, L and E: one gradient per letter, ink on the left edge into aqua.
+  - T: clear at the left end, through white, into aqua, with a brighter rim just inside the edge. In the PNG the T is see-through aqua. The site draws the colour it has on white, so it stays pale on photos and the black footer.
+- Aqua is the client's own `#00fcff`. The site's accent colour elsewhere is still `#12c6cf`.
+- On dark backgrounds the black parts turn white, so I, L and E run from white into aqua there.
 - The original artwork touches the frame edge at the S and the top of the eye arcs, so the viewBox is the full artwork with a 60-unit margin.
 
 ## Colours
 
 | Role | Hex | Where |
 | --- | --- | --- |
-| Ink (eyes, SM, dark edges of ILE) | `#0f0e12` (site black) | `smile-tile-logo.svg`, `smile-tile-mark.svg`; `currentColor` in the component |
+| Ink (eyes, SM, dark side of ILE) | `#000000` | `smile-tile-logo.svg`, `smile-tile-mark.svg`; `currentColor` in the component |
 | Ink on dark | `#ffffff` | `smile-tile-logo-light.svg`, `smile-tile-mark-light.svg` |
-| Aqua (ILE, smile curve) | `#12c6cf` | all variants |
-| Pale aqua (T fill) | `#9ff2f5` with `#12c6cf` outline | all wordmarks |
+| Aqua (ILE, T, smile curve) | `#00fcff` | all variants |
 
 ## Usage
 
 - Light backgrounds (off-white, white): `smile-tile-logo.svg`, or the `Logo` component with the parent colour set dark.
 - Photos and dark backgrounds (black panel, footer, OG image): `smile-tile-logo-light.svg`. The header colours the component white over photos.
 - Favicon, app icon, touch icon: `smile-tile-mark.svg` (dark, transparent). On a dark UI use `smile-tile-mark-light.svg`.
-- Minimum size: the wordmark should stay at least 88 px wide. Below that the T outline and the black edges of ILE start to fill in.
+- Minimum size: the wordmark should stay at least 88 px wide. Below that the rim of the T starts to fill in.
 
 ## Component
 
-- `components/site/Logo.tsx` renders the wordmark inline. The ink takes `currentColor`. The aqua and T keep fixed colours. `markOnly` renders the mark.
+- `components/site/Logo.tsx` renders the wordmark inline. The ink takes `currentColor`. The aqua keeps its fixed colour. `markOnly` renders the mark.
 - Header sizes (`Header.module.css`) are height-driven at the logo ratio of 1.974:1: main 44 px tall, nav pill 1.6em, mobile 30 px.
 - Footer uses `/brand/smile-tile-logo-light.svg` at a maximum width of 300 px.

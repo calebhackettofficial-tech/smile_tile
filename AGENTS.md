@@ -26,7 +26,8 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
   Generated images never pose as a specific real job. Every generated scene must read as a bathroom at a glance (owner 2026-12-02):
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,
-  shower head). Kitchen services and the Sunrise design are the only kitchen scenes. Logo: the client's own artwork (`brand/IMG_2277.PNG`), traced to `brand/logo/smile-tile-*.svg` (site copies in `public/brand`); never redesign it.
+  shower head). Kitchen services and the Sunrise design are the only kitchen scenes. Logo: the client's own artwork (`brand/IMG_2278.PNG`), traced with its
+  exact gradients and aqua to `brand/logo/smile-tile-*.svg` (site copies in `public/brand`); never redesign, flatten or recolour it.
 
 ## CMS (Sanity)
 

@@ -11,6 +11,5 @@ node_modules
 **/.env.*
 !.env.example
 scripts/assets/raw
-apps/website_marketing/public/videos
 apps/admin
 .claude

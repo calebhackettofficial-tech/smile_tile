@@ -70,7 +70,7 @@
   align-items: baseline;
   margin: 0;
   font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  font-size: var(--size-eyebrow);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
@@ -356,5 +356,13 @@
     font-size: var(--size-heading-xs);
     font-weight: 400;
     line-height: var(--line-height);
+  }
+}
+
+/* Phone: square-marker labels sit centred (owner 2026-12-04). */
+@media (max-width: 767px) {
+  .eyebrow:not(.eyebrowLarge) > .heading {
+    justify-content: center;
+    text-align: center;
   }
 }

@@ -8,10 +8,10 @@ export const homeCarousel: CarouselProps = {
     {
       title: 'Niches',
       text: 'Recessed shelves framed between the studs, waterproofed, and sloped so water runs back out.',
-      asset: 'Tiled shower niche with mosaic back 4:5',
+      asset: 'Tiled shower niche beside a stained-glass panel 4:5',
       image: {
-        src: '/images/site/home/carousel-1-1200.webp',
-        alt: 'Tiled shower niche with a small glass mosaic back panel in a room of large porcelain tile',
+        src: '/images/site/services/pair-01-tall-1200.webp',
+        alt: 'Recessed shower niche in dark tile beside a tall back-lit stained-glass fern panel',
       },
     },
     {
@@ -19,8 +19,8 @@ export const homeCarousel: CarouselProps = {
       text: 'Built-in and corner benches, blocked into the framing and pitched toward the drain.',
       asset: 'Built-in tiled shower bench 4:5',
       image: {
-        src: '/images/site/home/carousel-2-1200.webp',
-        alt: 'Built-in tile bench in a walk-in shower with a mosaic front edge beside a window',
+        src: '/images/site/services/detail-10-1200.webp',
+        alt: 'Tiled shower bench with a rounded front edge beside a glass screen',
       },
     },
     {
@@ -33,12 +33,12 @@ export const homeCarousel: CarouselProps = {
       },
     },
     {
-      title: 'Glow grout',
-      text: 'Photoluminescent grout that holds a soft light after dark. A night light built into the joints.',
-      asset: 'Glow-in-the-dark grout at dusk 4:5',
+      title: 'Stained glass',
+      text: 'Light-up stained-glass art set into the shower wall or niche, framed and wired before the tile goes on.',
+      asset: 'Back-lit stained glass panel 4:5',
       image: {
-        src: '/images/site/home/carousel-4-1200.webp',
-        alt: 'Dark tiled shower wall at dusk with pale grout lines that glow faintly green and blue',
+        src: '/images/site/services/detail-06-1200.webp',
+        alt: 'Back-lit stained glass river panel with blue and grey ribbons of glass',
       },
     },
   ],

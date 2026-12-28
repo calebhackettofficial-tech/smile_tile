@@ -13,6 +13,6 @@ export const missionTextContent = {
 /** Homepage materials intro, ahead of the shower layers. */
 export const supplyChainTextContent = {
   heading: 'Materials',
-  text: 'Porcelain, natural stone, glass mosaic and hand-cut stained glass, set on a waterproof system rated for daily water in a damp Oregon house.',
+  text: 'Porcelain, natural stone, handmade tile and hand-cut stained glass, set on a waterproof system rated for daily water in a damp Oregon house.',
   cta: { label: 'Custom tile showers', href: routes.service('custom-tile-showers') },
 } satisfies TextModuleProps

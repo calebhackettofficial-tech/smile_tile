@@ -5,13 +5,14 @@ import { Footer } from '@/components/site/Footer'
 import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { SiteLink } from '@/components/site/SiteLink'
-import { blogIndexContent } from '@/content/pages/blog'
-import { mosaicDesignStudies } from '@/content/mosaic/mosaic'
+import { getBlogGuides } from '@/content/pages/cms-posts'
+import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 import { legalHeroImage } from '@/content/pages/legal'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
 import { socialMetadata } from '@/lib/seo'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
+import { getProjectEntries } from '@/content/projects/cms-projects'
 import { CITIES, SERVICES } from '@/lib/site'
 
 import styles from './sitemap.module.css'
@@ -30,7 +31,10 @@ export const metadata: Metadata = {
 type SitemapLink = { label: string; href: string }
 type SitemapGroup = { title: string; links: SitemapLink[] }
 
-const GROUPS: SitemapGroup[] = [
+const sitemapGroups = (
+  guides: readonly { slug: string; title: string }[],
+  projects: readonly { slug: string; title: string }[]
+): SitemapGroup[] => [
   {
     title: 'Services',
     links: [
@@ -49,20 +53,20 @@ const GROUPS: SitemapGroup[] = [
     title: 'Guides',
     links: [
       { label: 'All guides', href: routes.blog },
-      ...blogIndexContent.posts.map((post) => ({
+      ...guides.map((post) => ({
         label: post.title,
         href: routes.article(post.slug),
       })),
     ],
   },
   {
-    title: 'Mosaic',
+    title: 'Stained glass',
     links: [
-      { label: 'Mosaic and glass', href: routes.mosaic },
-      { label: 'How a mosaic is made', href: routes.mosaicProcess },
-      ...mosaicDesignStudies.map((study) => ({
+      { label: 'Stained glass and tile art', href: routes.stainedGlass },
+      { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
+      ...stainedGlassDesignStudies.map((study) => ({
         label: `${study.shortName} (design study)`,
-        href: routes.mosaicDesign(study.slug),
+        href: routes.stainedGlassDesign(study.slug),
       })),
     ],
   },
@@ -70,7 +74,10 @@ const GROUPS: SitemapGroup[] = [
     title: 'Projects',
     links: [
       { label: 'All projects', href: routes.projects },
-      ...CASE_STUDIES.map((study) => ({ label: study.title, href: routes.project(study.slug) })),
+      ...[...projects, ...CASE_STUDIES].map((project) => ({
+        label: project.title,
+        href: routes.project(project.slug),
+      })),
     ],
   },
   {
@@ -95,7 +102,9 @@ const GROUPS: SitemapGroup[] = [
 ]
 
 /** HTML sitemap: every canonical page, grouped. Lists the same routes as sitemap.xml. */
-export default function SitemapPage() {
+export default async function SitemapPage() {
+  const [guides, projects] = await Promise.all([getBlogGuides(), getProjectEntries()])
+  const groups = sitemapGroups(guides, projects)
   return (
     <>
       <Header />
@@ -103,7 +112,7 @@ export default function SitemapPage() {
         <Breadcrumbs crumbs={breadcrumbs.page('Sitemap', routes.sitemapPage)} />
         <HeroModule mediaLabel="Sitemap hero image" image={legalHeroImage} headline="Sitemap" />
         <div className={styles.inner}>
-          {GROUPS.map((group) => (
+          {groups.map((group) => (
             <section
               key={group.title}
               className={styles.group}

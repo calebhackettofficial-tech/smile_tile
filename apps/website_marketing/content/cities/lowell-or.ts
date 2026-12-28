@@ -45,8 +45,8 @@ export const city: CityCopy = {
       text: 'Pony walls, curbs, benches and pocket shelves built into the shower walls.',
     },
     {
-      title: 'Glass and mosaic accents',
-      text: 'Custom mosaic tile and light-up stained-glass art in niches and backsplashes.',
+      title: 'Stained glass and tile accents',
+      text: 'Custom tile art and light-up stained glass in niches and backsplashes.',
     },
   ],
   permits: {
@@ -57,7 +57,7 @@ export const city: CityCopy = {
   faqs: [
     {
       q: 'Do you work in Lowell?',
-      a: 'Lowell is one of the twelve Lane County towns in our service area. Our office is in Creswell, and Lowell sits on OR 58 east of Eugene, on Dexter Reservoir.',
+      a: 'Lowell is one of the eight Lane County towns in our service area. Our office is in Creswell, and Lowell sits on OR 58 east of Eugene, on Dexter Reservoir.',
     },
     {
       q: 'Do you need a permit for a shower remodel in Lowell?',
@@ -72,5 +72,5 @@ export const city: CityCopy = {
       a: 'Start at Lowell City Hall, 107 E. Third St., which Lane County lists as the building authority for addresses inside city limits. Tell us the scope of work, such as a moved drain or a changed wall, and we will explain which permit it falls under so the schedule matches the inspections.',
     },
   ],
-  nearby: ['creswell-or', 'eugene-or', 'oakridge-or'],
+  nearby: ['creswell-or', 'eugene-or', 'cottage-grove-or'],
 }

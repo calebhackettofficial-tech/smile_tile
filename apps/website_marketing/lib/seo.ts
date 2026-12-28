@@ -20,8 +20,12 @@ export const GOOGLE_SITE_VERIFICATION: string = process.env['GOOGLE_SITE_VERIFIC
 /** The canonical origin with no trailing slash, e.g. https://smiletile541.com. */
 export const ORIGIN: string = site.url.replace(/\/$/, '')
 
-/** Absolute canonical URL for a route from lib/routes.ts. The home route is the bare origin. */
+/**
+ * Absolute canonical URL for a route from lib/routes.ts. The home route is the bare origin.
+ * A full URL (a photo from the CMS) is returned as it is.
+ */
 export function absoluteUrl(path: string): string {
+  if (path.startsWith('https://')) return path
   return path === '/' ? ORIGIN : `${ORIGIN}${path}`
 }
 
@@ -36,7 +40,7 @@ export function socialMetadata(
   title: string,
   description: string,
   path: string,
-  /** A page-specific share image under /public; defaults to the site image. */
+  /** A page-specific share image: a path under /public or a full URL; defaults to the site image. */
   image: string = DEFAULT_SHARE_IMAGE
 ): Pick<Metadata, 'openGraph' | 'twitter'> {
   const images = [{ url: absoluteUrl(image), alt: title }]

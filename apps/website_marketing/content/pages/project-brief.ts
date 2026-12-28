@@ -9,12 +9,12 @@
 
 export type BriefChoice = { value: string; label: string; hint?: string }
 
-export type RoomValue = 'shower' | 'bathroom' | 'mosaic' | 'backsplash' | 'kitchen' | 'other'
+export type RoomValue = 'shower' | 'bathroom' | 'art' | 'backsplash' | 'kitchen' | 'other'
 
 export const ROOMS: readonly (BriefChoice & { value: RoomValue })[] = [
   { value: 'shower', label: 'A shower', hint: 'New, rebuilt or converted from a tub' },
   { value: 'bathroom', label: 'A full bathroom', hint: 'Floor, walls, shower or tub, vanity' },
-  { value: 'mosaic', label: 'Mosaic or glass art', hint: 'Niche art, a feature wall, a lit panel' },
+  { value: 'art', label: 'Stained glass or tile art', hint: 'Niche art, a feature wall, a lit panel' },
   { value: 'backsplash', label: 'A backsplash', hint: 'Kitchen, bar or laundry' },
   { value: 'kitchen', label: 'A kitchen', hint: 'Tile as part of a larger remodel' },
   { value: 'other', label: 'Something else', hint: 'Tell us in your own words' },
@@ -35,7 +35,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
     { value: 'bench', label: 'A bench' },
     { value: 'niche', label: 'Niches or pocket shelves' },
     { value: 'glass', label: 'Glass door or panel' },
-    { value: 'mosaic-accent', label: 'A mosaic accent' },
+    { value: 'tile-art-accent', label: 'A tile art accent' },
     { value: 'glow-grout', label: 'Glow-in-the-dark grout' },
     { value: 'grab-bars', label: 'Grab bars' },
     { value: 'fixtures', label: 'New fixtures' },
@@ -50,7 +50,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
     { value: 'skylight', label: 'A skylight' },
     { value: 'grab-bars', label: 'Grab bars' },
   ],
-  mosaic: [
+  art: [
     { value: 'shower-wall', label: 'A shower feature wall' },
     { value: 'niche-art', label: 'Art in a niche' },
     { value: 'lit-panel', label: 'A light-up stained-glass panel' },
@@ -61,7 +61,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
   backsplash: [
     { value: 'full-height', label: 'Counter to ceiling' },
     { value: 'range-feature', label: 'A feature behind the range' },
-    { value: 'mosaic-accent', label: 'A mosaic accent' },
+    { value: 'tile-art-accent', label: 'A tile art accent' },
     { value: 'remove-old', label: 'Remove an old backsplash' },
   ],
   kitchen: [

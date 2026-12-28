@@ -95,6 +95,26 @@ export function isHoneypotFilled(raw: unknown): boolean {
   return typeof value === 'string' && value.trim().length > 0
 }
 
+/** Quickest a person can fill the four-step brief; faster sends are treated as bots. */
+export const MIN_FILL_MS = 4000
+/** Most links a real project description is likely to carry. */
+const MAX_LINKS = 2
+
+/**
+ * Spam filter (owner 2026-12-04), checked after the honeypot. True when the brief was sent faster than a
+ * person could fill it (or without the timing the form always adds, i.e. posted straight at the API), or
+ * when the description is stuffed with links. The route answers these with the normal success reply.
+ */
+export function isLikelySpam(raw: unknown): boolean {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return false
+  const input = raw as Record<string, unknown>
+  const elapsed = input['elapsedMs']
+  if (typeof elapsed !== 'number' || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return true
+  const vision = input['vision']
+  const links = typeof vision === 'string' ? (vision.match(/https?:\/\/|www\./gi) ?? []).length : 0
+  return links > MAX_LINKS
+}
+
 function text(input: Record<string, unknown>, key: string): string {
   const value = input[key]
   return typeof value === 'string' ? value.trim() : ''

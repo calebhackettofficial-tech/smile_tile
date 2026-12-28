@@ -10,7 +10,34 @@ const config = {
   trailingSlash: false,
   outputFileTracingRoot: workspaceRoot,
   turbopack: { root: workspaceRoot },
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    // Photos uploaded in the Sanity Studio (lib/cms.ts).
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
+  },
+  /* Old URLs kept alive after a rename or removal (owner 2026-12-04: no mosaic pages; four town pages taken down). */
+  async redirects() {
+    const STAINED_GLASS_DROPPED_STUDIES = [
+      'pacific-tide-shower-wall',
+      'forest-canopy-niche',
+      'night-garden-floor',
+      'river-stone-medallion',
+      'sunrise-backsplash',
+    ]
+    return [
+      { source: '/mosaic', destination: '/stained-glass', permanent: true },
+      { source: '/mosaic/process', destination: '/stained-glass/process', permanent: true },
+      { source: '/mosaic/leaded-light-panel', destination: '/stained-glass/leaded-light-panel', permanent: true },
+      ...STAINED_GLASS_DROPPED_STUDIES.map((slug) => ({ source: `/mosaic/${slug}`, destination: '/stained-glass', permanent: true })),
+      { source: '/services/mosaic-and-glass-tile-art', destination: '/services/stained-glass-and-tile-art', permanent: true },
+      { source: '/blog/glass-mosaic-tile-showers', destination: '/blog/stained-glass-in-showers', permanent: true },
+      ...['oakridge-or', 'florence-or', 'westfir-or', 'dunes-city-or'].map((slug) => ({
+        source: `/locations/${slug}`,
+        destination: '/locations',
+        permanent: true,
+      })),
+    ]
+  },
   async headers() {
     return [
       {

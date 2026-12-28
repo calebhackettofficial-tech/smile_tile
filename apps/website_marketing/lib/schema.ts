@@ -15,7 +15,7 @@ export type JsonLdNode = { [key: string]: JsonLdValue }
 /** The business node's @id. Service nodes point here as their provider. */
 const BUSINESS_ID = `${ORIGIN}/#business`
 
-/** The twelve Lane County cities, as schema.org City places. */
+/** The Lane County cities in the service area, as schema.org City places. */
 const serviceAreas = (): JsonLdNode[] =>
   CITIES.map((city) => ({ '@type': 'City', name: `${city.name}, Oregon` }))
 

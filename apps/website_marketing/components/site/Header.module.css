@@ -679,6 +679,33 @@
   .mobileActions .ctaText::after {
     display: none;
   }
+
+  /* Email and call chips (owner 2026-12-04 added email) fit beside the quote pill: slimmer chips and pill. */
+  .mobileActions .callIcon.callIcon {
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .mobileActions .cta.cta {
+    padding-right: 0.75em;
+    padding-left: 0.75em;
+  }
+
+  .mobileActions .toggle.toggle {
+    width: 44px;
+  }
+}
+
+/* Under 360px the quote pill takes two lines so the menu stays on screen. */
+@media (max-width: 359.98px) {
+  .mobileActions .ctaText {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mobileActions .cta.cta {
+    min-width: 0;
+  }
 }
 
 /* The logo chip matches the call chip's corners (doubled class outranks the library Link's rounded-sm). */

@@ -100,8 +100,8 @@ const cases = [
     check: (body) => typeof body?.fields?.room === 'string',
   },
   {
-    name: 'unknown detail for room (grab-bars is not a mosaic detail) -> 400 fields.details',
-    run: () => post(JSON.stringify({ ...validPayload, room: 'mosaic', details: ['grab-bars'] })),
+    name: 'unknown detail for room (grab-bars is not an art detail) -> 400 fields.details',
+    run: () => post(JSON.stringify({ ...validPayload, room: 'art', details: ['grab-bars'] })),
     status: 400,
     check: (body) => typeof body?.fields?.details === 'string',
   },

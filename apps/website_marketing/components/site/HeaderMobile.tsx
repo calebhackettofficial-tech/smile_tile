@@ -10,7 +10,7 @@ import { Button, Link } from '@otesse/design-system'
 import { handoffScrollY } from '@/components/site/headerHandoff'
 import { Logo } from '@/components/site/Logo'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
-import { site, telHref } from '@/lib/site'
+import { mailHref, site, telHref } from '@/lib/site'
 
 import styles from './Header.module.css'
 import { scrollToTop } from './HeaderDesktop'
@@ -216,6 +216,29 @@ export function HeaderMobile() {
           <span className={styles.logoName}>Smile Tile</span>
         </Link>
         <div className={styles.mobileActions}>
+          <Link
+            href={mailHref}
+            aria-label={`Email ${site.email}`}
+            color="inherit"
+            underline="never"
+            external={false}
+            className={styles.callIcon}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-10 6L2 7" />
+            </svg>
+          </Link>
           <Link
             href={telHref}
             aria-label={`Call ${site.phone.display}`}

@@ -246,7 +246,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'The additive works only with the grouts the maker approves, and Litokol recommends Night Vision for specific Starlike EVO colors only. A sealer that blocks ultraviolet light can also stop the additive from charging, so check the sealer data sheet. Plan on a soft glow that lasts a few hours after dark, and treat it as an accent for a night walk to the shower. See ', { text: 'glass mosaic tile showers', href: routes.article('glass-mosaic-tile-showers') }, ' for glow grout in a mosaic.',
+          'The additive works only with the grouts the maker approves, and Litokol recommends Night Vision for specific Starlike EVO colors only. A sealer that blocks ultraviolet light can also stop the additive from charging, so check the sealer data sheet. Plan on a soft glow that lasts a few hours after dark, and treat it as an accent for a night walk to the shower. See ', { text: 'stained glass in showers', href: routes.article('stained-glass-in-showers') }, ' for glow grout in tile art.',
         ],
       },
       {

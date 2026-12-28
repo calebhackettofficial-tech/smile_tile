@@ -36,8 +36,8 @@ const cx = (...names: (string | false | undefined)[]): string =>
     .map(c)
     .join(' ')
 
-/** The pill's blurred dark backdrop (reference .cta-icon). */
-const PILL_BLUR = { backdropFilter: 'blur(50px)', WebkitBackdropFilter: 'blur(50px)' }
+/** The pill's see-through glass backdrop (owner 2026-12-04: the photo shows through). */
+const PILL_BLUR = { backdropFilter: 'var(--glass-filter)', WebkitBackdropFilter: 'var(--glass-filter)' }
 
 /** Event the overlay-button CTA dispatches on window (reference: $nuxt.$emit('overlay:open', { slug })). */
 export const OVERLAY_OPEN_EVENT = 'overlay:open'

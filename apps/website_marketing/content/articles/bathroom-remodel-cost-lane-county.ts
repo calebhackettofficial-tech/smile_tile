@@ -159,7 +159,7 @@ export const content: Omit<ArticleContent, 'related'> = {
           'Shower pan or sloped mortar bed, with the drain',
           'Waterproofing membrane over the walls, the curb, and any niche',
           'Cement backer board, or a foam or bonded board system',
-          'Tile, grout, and trim, including any mosaic or glass accent',
+          'Tile, grout, and trim, including any tile art or glass accent',
           'Glass door or separator, shower valve, and fixtures',
         ],
       },
@@ -260,7 +260,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Tile choice changes the labor more than the square footage suggests. Small mosaic pieces need more grout joints and more time per square foot than large-format porcelain. Porous natural stone also needs sealing before the shower is used, and that sealing is a line on the bid.',
+          'Tile choice changes the labor more than the square footage suggests. Small tile pieces need more grout joints and more time per square foot than large-format porcelain. Porous natural stone also needs sealing before the shower is used, and that sealing is a line on the bid.',
       },
       {
         type: 'paragraph',
@@ -302,7 +302,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Glass mosaic, glow in the dark grout, and light-up stained glass art are labor-heavy. Each piece is set by hand, and glass needs a cleaner grout joint than a standard field tile. Smile Tile builds custom mosaic and glass tile in showers, along with niche art and light-up stained glass art. Settle the art before framing starts, so the blocking, the wiring path, and the niche size go where the art needs them. See the ',
+          'Tile art, glow in the dark grout, and light-up stained glass art are labor-heavy. Each piece is set by hand, and glass needs a cleaner grout joint than a standard field tile. Smile Tile builds custom tile art and stained glass in showers, along with niche art and light-up stained glass art. Settle the art before framing starts, so the blocking, the wiring path, and the niche size go where the art needs them. See the ',
           { text: 'custom tile showers service', href: routes.service('custom-tile-showers') },
           ' for how that work is scoped.',
         ],

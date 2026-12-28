@@ -15,9 +15,10 @@ import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { site } from '@/lib/site'
 
 import styles from './Header.module.css'
-import { NAV_PHONE, NAV_QUOTE, navItemsFor } from './HeaderNavData'
+import { NAV_EMAIL, NAV_PHONE, NAV_QUOTE, navItemsFor } from './HeaderNavData'
 
 gsap.registerPlugin(Flip, ScrollToPlugin)
 
@@ -290,6 +291,16 @@ export function HeaderDesktop() {
             />
           </div>
           <div className={styles.contactPill}>
+            <Link
+              href={NAV_EMAIL.href}
+              external={false}
+              color="inherit"
+              underline="never"
+              aria-label={`Email ${site.email}`}
+              className={styles.phone}
+            >
+              {NAV_EMAIL.label}
+            </Link>
             <Link
               href={NAV_PHONE.href}
               external={false}

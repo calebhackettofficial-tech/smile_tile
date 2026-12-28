@@ -6,10 +6,10 @@ export const city: CityCopy = {
   name: 'Creswell',
   metaTitle: 'Bathroom Remodeling & Tile in Creswell, OR',
   metaDescription:
-    'Smile Tile is based in Creswell at 945 Evergreen Dr. Custom tile showers, curbless floors and bathroom remodels for Creswell homes. CCB #' + site.license.number + '.',
+    'Smile Tile is based in Creswell. Custom tile showers, curbless floors and bathroom remodels for Creswell homes. CCB #' + site.license.number + '.',
   headline: 'Tile showers and bathroom remodels in Creswell',
   intro:
-    "Our office is at 945 Evergreen Dr. in Creswell, so this is the shortest drive we make. We build custom tile showers, curbless floors and bathroom and kitchen remodels for Creswell homes, and the same crew works across the other Lane County towns.",
+    "We're based in Creswell, so this is the shortest drive we make. We build custom tile showers, curbless floors and bathroom and kitchen remodels for Creswell homes, and the same crew works across the other Lane County towns.",
   localContext: {
     heading: "Creswell's surface water and older wood",
     paragraphs: [
@@ -65,7 +65,7 @@ export const city: CityCopy = {
     },
     {
       q: 'Where is Smile Tile located?',
-      a: 'Our office is at 945 Evergreen Dr., Creswell, OR 97426, and Creswell is the home base for all of our work in Lane County. Our Oregon CCB license number is ' + site.license.number + '. Call ' + site.phone.display + ' to talk through a bathroom, shower or kitchen remodel.',
+      a: 'We are based in Creswell, OR, and Creswell is the home base for all of our work in Lane County. Our Oregon CCB license number is ' + site.license.number + '. Call ' + site.phone.display + ' to talk through a bathroom, shower or kitchen remodel.',
     },
   ],
   nearby: ['eugene-or', 'cottage-grove-or', 'junction-city-or'],

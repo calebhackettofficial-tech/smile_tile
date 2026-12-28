@@ -1,0 +1,16 @@
+/* One portrait photo at a time, kept to a readable width on desktop. */
+.section {
+  width: 100%;
+  max-width: 720px;
+  margin: var(--margin-3xl) auto 0;
+  padding: 0 var(--gutter);
+}
+
+.slide img {
+  border-radius: var(--radius-medium);
+  object-fit: cover;
+}
+
+.thumbnails {
+  justify-content: center;
+}

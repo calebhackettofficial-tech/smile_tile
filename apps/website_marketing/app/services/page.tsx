@@ -22,7 +22,7 @@ import { site } from '@/lib/site'
 
 const servicesTitle = 'Tile Showers, Bathrooms and Kitchens'
 const servicesDescription =
-  'Custom tile showers, bathroom and kitchen remodeling, and mosaic and glass tile art from Smile Tile in Lane County, Oregon. Oregon CCB #' + site.license.number + '.'
+  'Custom tile showers, bathroom and kitchen remodeling, and stained glass and tile art from Smile Tile in Lane County, Oregon. Oregon CCB #' + site.license.number + '.'
 
 export const metadata: Metadata = {
   title: servicesTitle,

@@ -7,17 +7,17 @@ import { routes } from '@/lib/routes'
  */
 export const HOME_HERO_VIDEO_READY = false
 
-const heroStill = '/images/site/home/hero.webp'
+const heroStill = '/images/site/services/pair-01-wide.webp'
 
-/** Homepage hero. The corner card shows the signature work (glass mosaic) instead of news. */
+/** Homepage hero. The corner card shows the signature work (stained glass) instead of news. */
 export const heroContent = {
-  mediaLabel: 'Hero: finished tile shower with glass mosaic niche, 16:9',
+  mediaLabel: 'Hero: tile shower with a stained-glass fern panel, 16:9',
   mediaAspect: 16 / 9,
   headline: 'Tile showers, built layer by layer in Lane County',
   cta: { label: 'See the work', action: 'scroll-next' },
   image: {
     src: heroStill,
-    alt: 'Walk-in tile shower with a glass mosaic niche, a stone ledge and a clear glass screen in daylight',
+    alt: 'Walk-in shower in large grey tile with a stained-glass fern panel set into the back wall',
     priority: true,
   },
   ...(HOME_HERO_VIDEO_READY
@@ -27,12 +27,12 @@ export const heroContent = {
     : {}),
   corner: {
     heading: 'Signature work',
-    text: 'Glass mosaic and light-up stained-glass art, set into the shower wall',
-    link: { label: 'Mosaic and glass tile art', href: routes.service('mosaic-and-glass-tile-art') },
-    mediaLabel: 'Glass mosaic detail 1:1',
+    text: 'Light-up stained glass and tile art, set into the shower wall',
+    link: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
+    mediaLabel: 'Back-lit stained glass detail 1:1',
     image: {
-      src: '/images/site/home/corner-mosaic-1200.webp',
-      alt: 'Close view of hand-cut glass mosaic tiles in blue and sea-glass green with pale grout joints',
+      src: '/images/site/services/detail-06-1200.webp',
+      alt: 'Back-lit stained glass river panel with blue and grey ribbons of glass',
     },
   },
 } satisfies HeroProps

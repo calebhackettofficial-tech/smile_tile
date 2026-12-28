@@ -105,11 +105,12 @@
   gap: 1.7em;
   margin: 0;
   padding: 4px 4px 4px 1.6em;
-  border: none;
   border-radius: 100px;
   outline: none;
   /* backdrop blur is set through the component's styles.root */
-  background-color: var(--color-bg-blur-dark);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
   color: var(--color-white);
   font-family: var(--site-font-primary);
   font-size: var(--size-body);

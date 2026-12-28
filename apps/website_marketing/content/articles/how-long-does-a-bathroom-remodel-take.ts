@@ -49,7 +49,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     {
       question: 'How long do materials take to arrive?',
       answer:
-        'Standard fixtures and common tile often ship in days, but made-to-order tile, specialty mosaic, custom vanities, and cabinetry can each take weeks. Order them as soon as the design is approved. Shower glass is usually measured after the tile is set, so plan its delivery for the week after final tile and grout.',
+        'Standard fixtures and common tile often ship in days, but made-to-order tile, specialty tile, custom vanities, and cabinetry can each take weeks. Order them as soon as the design is approved. Shower glass is usually measured after the tile is set, so plan its delivery for the week after final tile and grout.',
     },
     {
       question: 'Can you use the bathroom during a remodel?',
@@ -191,7 +191,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content:
-          'Standard fixtures and common tile often ship in days. Custom and special-order items do not. Made-to-order tile, imported ceramic, specialty mosaic, custom vanities and cabinetry can each take weeks, and some cabinetry lead times run longer than that. Order these items as soon as the design is approved. A tile that is not on site when the setter is ready costs a crew day, and that day repeats every week the order is late.',
+          'Standard fixtures and common tile often ship in days. Custom and special-order items do not. Made-to-order tile, imported ceramic, specialty tile, custom vanities and cabinetry can each take weeks, and some cabinetry lead times run longer than that. Order these items as soon as the design is approved. A tile that is not on site when the setter is ready costs a crew day, and that day repeats every week the order is late.',
       },
       {
         type: 'paragraph',

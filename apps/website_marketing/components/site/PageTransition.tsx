@@ -12,7 +12,16 @@ import styles from './PageTransition.module.css'
  * the next page loads under them, then they lift away in the same wave. Internal link clicks are
  * caught in the capture phase (before next/link), so the cover is down before the route changes.
  * Back/forward, modified clicks, new tabs, hash links and reduced motion navigate normally.
+ *
+ * Look (owner 2026-12-07): honed travertine-look stone tiles in grout, each tile showing its own
+ * patch of grain. Tiles stay square; the bottom row runs past the screen edge.
  */
+
+/** Stable 0..1 value per tile, so shade and stone grain differ tile to tile but not render to render. */
+function noise(i: number, salt: number): number {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453
+  return x - Math.floor(x)
+}
 
 /** Target tile edge in CSS px; the grid fits whole tiles to the viewport. */
 const TILE = 132
@@ -23,10 +32,13 @@ const WAVE_OUT_S = 0.2
 /** Never leave the cover down if the route stalls. */
 const COVER_TIMEOUT_MS = 6000
 
-type Grid = { cols: number; rows: number }
+/** Square tiles of edge `cell`: rows of that height run past the bottom edge. */
+type Grid = { cols: number; rows: number; cell: number }
 
 function gridFor(width: number, height: number): Grid {
-  return { cols: Math.max(4, Math.round(width / TILE)), rows: Math.max(3, Math.round(height / TILE)) }
+  const cols = Math.max(4, Math.round(width / TILE))
+  const cell = width / cols
+  return { cols, rows: Math.ceil(height / cell), cell }
 }
 
 function internalHref(event: MouseEvent): string | null {
@@ -39,7 +51,8 @@ function internalHref(event: MouseEvent): string | null {
   const url = new URL(anchor.href, window.location.href)
   if (url.origin !== window.location.origin) return null
   // Same page (or only the hash differs): let the browser scroll.
-  if (url.pathname === window.location.pathname && url.search === window.location.search) return null
+  if (url.pathname === window.location.pathname && url.search === window.location.search)
+    return null
   return url.pathname + url.search + url.hash
 }
 
@@ -63,7 +76,9 @@ export function PageTransition() {
       const grid = gridRef.current
       if (!root || !grid) return
       gsap.to(tiles(), {
-        scale: 0,
+        scale: 0.86,
+        opacity: 0,
+        y: 10,
         duration: OUT_S,
         ease: 'power3.inOut',
         stagger: { grid: [grid.rows, grid.cols], from: 'start', amount: WAVE_OUT_S },
@@ -99,16 +114,18 @@ export function PageTransition() {
         gsap.killTweensOf(tiles())
         gsap.fromTo(
           tiles(),
-          { scale: 0 },
+          { scale: 1.18, opacity: 0, y: -12 },
           {
             scale: 1,
-            duration: IN_S,
+            opacity: 1,
+            y: 0,
+            duration: IN_S + 0.06,
             ease: 'power3.out',
             stagger: { grid: [next.rows, next.cols], from: 'start', amount: WAVE_IN_S },
             onComplete: () => {
               router.push(href)
               timeoutRef.current = window.setTimeout(() => {
-                gsap.to(tiles(), { scale: 0, duration: OUT_S, ease: 'power3.inOut' })
+                gsap.to(tiles(), { scale: 0, opacity: 0, duration: OUT_S, ease: 'power3.inOut' })
                 coveringRef.current = false
                 root.dataset['active'] = 'false'
               }, COVER_TIMEOUT_MS)
@@ -125,17 +142,30 @@ export function PageTransition() {
   }, [router])
 
   return (
-    <div ref={rootRef} className={styles.root} data-active="false" aria-hidden="true">
-      {grid && (
-        <div
-          className={styles.grid}
-          style={{ gridTemplateColumns: `repeat(${grid.cols}, 1fr)`, gridTemplateRows: `repeat(${grid.rows}, 1fr)` }}
-        >
-          {Array.from({ length: grid.cols * grid.rows }, (_, i) => (
-            <span key={i} className={styles.tile} />
-          ))}
-        </div>
-      )}
-    </div>
+    <>
+      <div ref={rootRef} className={styles.root} data-active="false" aria-hidden="true">
+        {grid && (
+          <div
+            className={styles.grid}
+            style={{
+              gridTemplateColumns: `repeat(${grid.cols}, 1fr)`,
+              gridTemplateRows: `repeat(${grid.rows}, ${grid.cell}px)`,
+            }}
+          >
+            {Array.from({ length: grid.cols * grid.rows }, (_, i) => (
+              <span
+                key={i}
+                className={styles.tile}
+                style={{
+                  ['--shade' as string]: noise(i, 1).toFixed(3),
+                  ['--grain-x' as string]: `${Math.round(noise(i, 2) * 100)}%`,
+                  ['--grain-y' as string]: `${Math.round(noise(i, 3) * 100)}%`,
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
   )
 }

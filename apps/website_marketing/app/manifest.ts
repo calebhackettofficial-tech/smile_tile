@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Smile Tile',
     short_name: 'Smile Tile',
-    description: 'Tile showers, bathroom remodeling, and mosaic and glass tile art in Lane County, Oregon.',
+    description: 'Tile showers, bathroom remodeling, and stained glass and tile art in Lane County, Oregon.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f0efe9',

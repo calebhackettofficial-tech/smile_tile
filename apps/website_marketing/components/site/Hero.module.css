@@ -137,12 +137,13 @@
   justify-content: center;
   height: auto;
   padding: 1.25em 1.6em;
-  border: none;
   border-radius: var(--radius-button);
   outline: none;
-  background-color: var(--color-bg-blur-dark);
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
+  background: var(--glass-bg);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
   color: var(--color-white);
   font-family: var(--site-font-primary);
   font-size: var(--size-body);
@@ -216,7 +217,7 @@
   margin: 0;
   color: inherit;
   font-family: var(--site-font-secondary);
-  font-size: var(--size-caption);
+  font-size: var(--size-eyebrow);
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: var(--line-height);
@@ -370,6 +371,15 @@
   .cornerCard {
     justify-content: space-between;
   }
+
+  /* Phone: the corner card ("Signature work") is left out (owner 2026-12-04). */
+  .right {
+    display: none;
+  }
+
+  .content {
+    padding-bottom: var(--margin-3xl);
+  }
 }
 
 /* A soft shade from the top-left corner behind the white logo, so it reads on any photo (owner 2026-12-02).
@@ -387,4 +397,18 @@
     transparent 46%
   );
   pointer-events: none;
+}
+
+/* Phones: everything centered (owner 2026-12-05). */
+@media (max-width: 767px) {
+  .content,
+  .left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .headline {
+    padding-right: 0;
+    text-align: center;
+  }
 }

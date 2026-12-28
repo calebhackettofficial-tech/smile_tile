@@ -8,7 +8,7 @@ import * as bathroomRemodelCostLaneCounty from '@/content/articles/bathroom-remo
 import * as bathroomRemodelPermitOregon from '@/content/articles/bathroom-remodel-permit-oregon'
 import * as curblessShowerGuide from '@/content/articles/curbless-shower-guide'
 import * as epoxyVsCementGrout from '@/content/articles/epoxy-vs-cement-grout'
-import * as glassMosaicTileShowers from '@/content/articles/glass-mosaic-tile-showers'
+import * as stainedGlassInShowers from '@/content/articles/stained-glass-in-showers'
 import * as howLongDoesABathroomRemodelTake from '@/content/articles/how-long-does-a-bathroom-remodel-take'
 import * as showerBenchIdeas from '@/content/articles/shower-bench-ideas'
 import * as showerNicheGuide from '@/content/articles/shower-niche-guide'
@@ -54,7 +54,7 @@ const ARTICLE_MODULES: readonly ArticleModule[] = [
   bathroomRemodelPermitOregon,
   curblessShowerGuide,
   epoxyVsCementGrout,
-  glassMosaicTileShowers,
+  stainedGlassInShowers,
   howLongDoesABathroomRemodelTake,
   showerBenchIdeas,
   showerNicheGuide,

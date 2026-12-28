@@ -7,11 +7,11 @@ import { quoteActions } from '@/content/pages/cta'
 import { routes } from '@/lib/routes'
 import { CITIES, site } from '@/lib/site'
 
-/* Service areas hub (/locations): headline, two-sentence intro, the twelve towns grouped, quote prefooter. */
+/* Service areas hub (/locations): headline, two-sentence intro, the towns grouped, quote prefooter. */
 
 export const locationsMeta = {
   title: 'Lane County tile and bathroom service areas',
-  description: `Smile Tile serves twelve Lane County, Oregon towns from Creswell: tile showers, bathroom and kitchen remodels. Oregon CCB #${site.license.number}.`,
+  description: `Smile Tile serves ${CITIES.length} Lane County, Oregon towns from Creswell: tile showers, bathroom and kitchen remodels. Oregon CCB #${site.license.number}.`,
   canonical: routes.locations,
 }
 
@@ -26,7 +26,7 @@ export const locationsHero = {
 } satisfies HeroProps
 
 export const locationsIntro = {
-  text: 'Smile Tile is based in Creswell, Lane County, and works from there across the county. We take tile shower, bathroom and kitchen work in these twelve towns, from Eugene and Springfield to Oakridge and Westfir on Highway 58.',
+  text: 'Smile Tile is based in Creswell, Lane County, and works from there across the county. We take tile shower, bathroom and kitchen work in these eight towns, from Eugene and Springfield to Cottage Grove and Lowell.',
   cta: { label: 'Start your project', href: routes.contact },
   afterHeadline: true,
 } satisfies TextModuleProps
@@ -34,9 +34,8 @@ export const locationsIntro = {
 const GROUPS: { heading: string; slugs: string[] }[] = [
   { heading: 'Eugene–Springfield metro', slugs: ['eugene-or', 'springfield-or'] },
   { heading: 'South county', slugs: ['creswell-or', 'cottage-grove-or', 'lowell-or'] },
-  { heading: 'West', slugs: ['veneta-or', 'florence-or', 'dunes-city-or'] },
+  { heading: 'West', slugs: ['veneta-or'] },
   { heading: 'North', slugs: ['coburg-or', 'junction-city-or'] },
-  { heading: 'Highway 58', slugs: ['oakridge-or', 'westfir-or'] },
 ]
 
 /** One block per group: a heading, then a row of city cards linking to each location page. */

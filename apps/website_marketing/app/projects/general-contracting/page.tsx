@@ -10,6 +10,7 @@ import { Prefooter } from '@/components/site/Prefooter'
 import { TextModule } from '@/components/site/TextModule'
 import {
   contractingDescription,
+  contractingGarage,
   contractingGroup,
   contractingHero,
   contractingIntro,
@@ -36,14 +37,13 @@ export default function GeneralContractingPage() {
         <Breadcrumbs crumbs={breadcrumbs.generalContracting()} />
         <HeroModule {...contractingHero} />
         <TextModule {...contractingIntro} />
-        {contractingGroup.cards.length > 0 && (
-          <MediaGroup layout={contractingGroup.layout}>
-            {contractingGroup.cards.map((card) => (
-              <MediaCard key={card.asset} {...card} />
-            ))}
-          </MediaGroup>
-        )}
         <TextModule {...contractingScope} />
+        <TextModule {...contractingGarage} />
+        <MediaGroup layout={contractingGroup.layout}>
+          {contractingGroup.cards.map((card) => (
+            <MediaCard key={card.asset} {...card} />
+          ))}
+        </MediaGroup>
         <Prefooter {...contractingPrefooter} />
       </main>
       <Footer />

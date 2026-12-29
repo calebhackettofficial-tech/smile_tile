@@ -12,20 +12,22 @@ import { site } from '@/lib/site'
  * keep it simple, so visitors can see Smile Tile also general contracts and has worked on building houses).
  *
  * Say "worked on building houses", never that Smile Tile builds whole houses, until the owner confirms it.
- * Photos: the owner is sending them. Real jobs only, never generated. Add each one to `contractingGroup.cards`;
- * the gallery stays off the page while the list is empty.
+ * Photos: real jobs only, never generated. These are one garage addition, the owner's own (2026-12-29), in build
+ * order, cropped by scripts/assets/level-photos.mjs from brand/house-builds (location data removed). Photos that show
+ * someone's face stay out until they say yes.
  */
+
+const IMG = '/images/projects'
 
 export const contractingTitle = 'General Contracting in Lane County'
 export const contractingDescription = `Smile Tile is a general contractor as well as a tile crew: remodels, framing, water damage repair and house builds in Lane County. Oregon CCB #${site.license.number}.`
 
 export const contractingHero = {
   mediaLabel: 'General contracting hero image',
-  // Stand-in from a real kitchen job until the owner's building photos arrive.
   image: {
-    src: '/images/projects/white-oak-kitchen-long-view.webp',
-    alt: 'Finished kitchen with a wood island, white cabinets and a tiled wall',
-    position: '50% 55%',
+    src: `${IMG}/garage-addition-roof-framing.webp`,
+    alt: 'Garage addition being framed onto a house, with the roof rafters up and the old shingle roof beside it',
+    position: '72% 40%',
     priority: true,
   },
   mediaAspect: 16 / 9,
@@ -45,8 +47,39 @@ export const contractingScope = {
 
 export const contractingGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
   layout: 'equal',
-  cards: [],
+  cards: [
+    {
+      asset: 'Garage addition, walls framed 1:1',
+      image: {
+        src: `${IMG}/garage-addition-walls-framed-1200.webp`,
+        alt: 'Garage addition with framed walls and a sheathed roof, tied into the side of a blue house',
+      },
+      caption: 'Walls framed and the roof sheathed.',
+    },
+    {
+      asset: 'Garage addition, roofing 1:1',
+      image: {
+        src: `${IMG}/garage-addition-roofing-1200.webp`,
+        alt: 'Crew laying shingles over white underlayment on the garage addition roof, on a foggy day',
+        position: '50% 30%',
+      },
+      caption: 'New shingles going on, tied into the old roof.',
+    },
+    {
+      asset: 'Garage addition, finished 1:1',
+      image: {
+        src: `${IMG}/garage-addition-finished-1200.webp`,
+        alt: 'Garage addition with tan siding, white trim and a concrete driveway, next to the blue house',
+      },
+      caption: 'Siding and trim up, with a concrete floor and drive.',
+    },
+  ],
 }
+
+export const contractingGarage = {
+  heading: 'Garage addition',
+  text: 'A garage added onto the side of a house, from framing and roofing to siding.',
+} satisfies TextModuleProps
 
 /** On /projects, the way in for people who land there first. */
 export const contractingTeaser = {
@@ -57,10 +90,10 @@ export const contractingTeaser = {
 
 export const contractingPrefooter = {
   heading: 'Remodeling or building? Tell us about the job.',
-  mediaLabel: 'Kitchen, wide photo',
+  mediaLabel: 'Garage addition, wide photo',
   image: {
-    src: '/images/projects/white-oak-kitchen-island-stools-1200.webp',
-    alt: 'Kitchen with a wood island, stools and white cabinets',
+    src: `${IMG}/garage-addition-finished-wide.webp`,
+    alt: 'Garage addition with tan lap siding, white trim and a new shingle roof',
   },
   ...quoteActions,
 } satisfies PrefooterProps

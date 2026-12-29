@@ -40,5 +40,10 @@
   {"out": "projects/stained-glass-peacock", "src": "brand/client-photos-2026-12-29/IMG_2724.JPEG", "width": 1700, "height": 956, "toSource": [0.9958999376, 0.06498050357, 1555.256291, 0.1553011642, 0.8981142391, 1294.574465, 0.00012232221, 5.076406859e-05, 1.0]},
   {"out": "projects/stained-glass-peacock-square", "src": "brand/client-photos-2026-12-29/IMG_2724.JPEG", "width": 1000, "height": 1000, "toSource": [0.9706110257, 0.06333045203, 1722.503778, 0.1513575979, 0.8753084019, 1293.940471, 0.0001192160791, 4.947501534e-05, 1.0]},
   {"out": "projects/tile-art-herringbone-letter", "src": "brand/client-photos-2026-12-29/herringbone-letter-a.jpg", "width": 1530, "height": 1530, "toSource": [1.229900763, -0.08348441877, 1441.795252, 0.4867632823, 0.8557274802, 1695.21888, 0.0001969008562, -0.0001029317588, 1.0]},
-  {"out": "projects/heated-floor-cable", "src": "brand/client-photos-2026-12-29/IMG_6967.JPEG", "width": 2736, "height": 3420, "toSource": [1.0, 0.0, 270.0, 0.0, 1.0, 424.0, 0.0, 0.0, 1.0]}
+  {"out": "projects/heated-floor-cable", "src": "brand/client-photos-2026-12-29/IMG_6967.JPEG", "width": 2736, "height": 3420, "toSource": [1.0, 0.0, 270.0, 0.0, 1.0, 424.0, 0.0, 0.0, 1.0]},
+  {"out": "projects/garage-addition-roof-framing", "src": "brand/house-builds/garage-addition-img-6062.jpg", "width": 2800, "height": 2100, "toSource": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]},
+  {"out": "projects/garage-addition-walls-framed", "src": "brand/house-builds/garage-addition-img-6079.jpg", "width": 1590, "height": 1590, "toSource": [1.0, 0.0, 500.0, 0.0, 1.0, 160.0, 0.0, 0.0, 1.0]},
+  {"out": "projects/garage-addition-roofing", "src": "brand/house-builds/garage-addition-img-6088.jpg", "width": 2100, "height": 2100, "toSource": [1.0, 0.0, 0.0, 0.0, 1.0, 500.0, 0.0, 0.0, 1.0]},
+  {"out": "projects/garage-addition-finished", "src": "brand/house-builds/garage-addition-img-6120.jpg", "width": 1950, "height": 1950, "toSource": [1.0, 0.0, 0.0, 0.0, 1.0, 850.0, 0.0, 0.0, 1.0]},
+  {"out": "projects/garage-addition-finished-wide", "src": "brand/house-builds/garage-addition-img-6121.jpg", "width": 2800, "height": 1823, "toSource": [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]}
 ]

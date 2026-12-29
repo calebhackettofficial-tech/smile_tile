@@ -1,4 +1,5 @@
 import type { HeroProps } from '@/components/site/Hero'
+import { artPhotos } from '@/content/stained-glass/stained-glass'
 import { routes } from '@/lib/routes'
 
 /** Each still is its video's exact first frame, so the switch from still to video does not jump. */
@@ -30,9 +31,6 @@ export const heroContent = {
     text: 'Light-up stained glass and tile art, set into the shower wall',
     link: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
     mediaLabel: 'Back-lit stained glass detail 1:1',
-    image: {
-      src: '/images/site/services/detail-06-1200.webp',
-      alt: 'Back-lit stained glass river panel with blue and grey ribbons of glass',
-    },
+    image: artPhotos.peacock,
   },
 } satisfies HeroProps

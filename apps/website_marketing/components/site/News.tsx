@@ -23,6 +23,7 @@ import {
   type CtaLink,
 } from '@/components/site/HeroShared'
 import { newsContent } from '@/content/home/news'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './News.module.css'
 
@@ -71,7 +72,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         />
       }
       eyebrow={<span>{item.date}</span>}
-      title={<h3>{item.title}</h3>}
+      title={<h3>{titleCase(item.title)}</h3>}
       classNames={{
         root: c('card'),
         content: c('cardContent'),
@@ -102,7 +103,7 @@ export function NewsModule({ heading, text, cta, items, id }: NewsProps) {
     <section id={id} className={c('section')}>
       <div className={c('inner')}>
         <RevealIn className={c('eyebrow')}>
-          <h2>{heading}</h2>
+          <h2>{titleCase(heading)}</h2>
         </RevealIn>
         <RevealIn motionDelay={200} className={c('content')}>
           {text && (

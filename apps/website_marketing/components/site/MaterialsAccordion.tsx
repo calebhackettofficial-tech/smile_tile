@@ -30,6 +30,7 @@ import {
 } from '@/components/site/MaterialsAccordionShared'
 import { materialsContent } from '@/content/home/materials'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './MaterialsAccordion.module.css'
 
@@ -149,7 +150,7 @@ export function MaterialsAccordionModule({
           <div className={c('accordions')}>
             {heading ? (
               <Motion {...REVEAL} className={c('heading')}>
-                <h2>{nl2br(heading)}</h2>
+                <h2>{nl2br(titleCase(heading))}</h2>
               </Motion>
             ) : null}
             {/* DS gap: Accordion.itemMotion (no per-item reveal), so the list reveals as one block */}

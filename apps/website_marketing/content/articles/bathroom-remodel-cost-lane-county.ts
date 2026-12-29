@@ -302,7 +302,7 @@ export const content: Omit<ArticleContent, 'related'> = {
       {
         type: 'paragraph',
         content: [
-          'Tile art, glow in the dark grout, and light-up stained glass art are labor-heavy. Each piece is set by hand, and glass needs a cleaner grout joint than a standard field tile. Smile Tile builds custom tile art and stained glass in showers, along with niche art and light-up stained glass art. Settle the art before framing starts, so the blocking, the wiring path, and the niche size go where the art needs them. See the ',
+          'Tile art, glow in the dark grout, and light-up stained glass art are labor-heavy. Each piece is cut and placed one at a time, and glass needs a cleaner grout joint than a standard field tile. Smile Tile builds custom tile art and stained glass in showers, along with niche art and light-up stained glass art. Settle the art before framing starts, so the blocking, the wiring path, and the niche size go where the art needs them. See the ',
           { text: 'custom tile showers service', href: routes.service('custom-tile-showers') },
           ' for how that work is scoped.',
         ],

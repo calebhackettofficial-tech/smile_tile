@@ -17,6 +17,7 @@ import { useContext } from 'react'
 import { Card, Tag } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
+import { titleCase } from '@/lib/title-case'
 
 import { MediaGroupSizesContext } from './MediaGroup'
 import styles from './MediaFormFactor.module.css'
@@ -86,7 +87,7 @@ export function MediaFormFactor({
           }
           title={
             <div className={c('headingRow')}>
-              <h2 className={c('heading')}>{heading}</h2>
+              <h2 className={c('heading')}>{titleCase(heading)}</h2>
               {headingTag && (
                 <Tag variant="outlined" size="md" className={c('headingTag')}>
                   {headingTag}

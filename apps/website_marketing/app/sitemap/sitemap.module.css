@@ -1,7 +1,7 @@
 /* HTML sitemap page. Plain layout on the site tokens; links are the DS Link. */
 
 .main {
-  padding: 0 0 120px;
+  padding: 0 0 var(--margin-6xl);
 }
 
 @media (max-width: 767px) {

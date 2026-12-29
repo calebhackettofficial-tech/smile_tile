@@ -27,6 +27,7 @@ import {
   refreshScrollTriggers,
   renderAccordionTitle,
 } from '@/components/site/MaterialsAccordionShared'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './MediaAccordion.module.css'
 
@@ -111,7 +112,7 @@ export function MediaAccordion({ id, scheme = 'light', heading, items }: MediaAc
           <div className={c('accordions')}>
             {heading ? (
               <div className={c('heading')}>
-                <h2>{nl2br(heading)}</h2>
+                <h2>{nl2br(titleCase(heading))}</h2>
               </div>
             ) : null}
             <Accordion

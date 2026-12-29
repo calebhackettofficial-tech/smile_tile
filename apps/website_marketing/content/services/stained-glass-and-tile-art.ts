@@ -7,7 +7,7 @@ export const service: ServiceCopy = {
     'Custom stained glass and tile art by Smile Tile: light-up stained-glass panels, shower windows, niche art and tile feature walls in Lane County.',
   headline: 'Stained glass and tile art',
   intro:
-    'Smile Tile builds stained glass and tile art into showers and walls: a niche lit from behind, a feature wall laid as one picture, a stained-glass panel set where light can reach it. Each piece is drawn for one wall and set by hand. Designs are agreed before any glass or tile is cut. The stained glass pages show how a panel is made, and the design study shows what is possible.',
+    'Smile Tile builds stained glass and tile art into showers and walls: a niche lit from behind, a feature wall laid as one picture, a stained-glass panel set where light can reach it. Each piece is drawn for the wall it goes on. Designs are agreed before any glass or tile is cut. The stained glass pages show more finished pieces and how a panel is made.',
   features: [
     {
       title: 'Light-up stained glass',

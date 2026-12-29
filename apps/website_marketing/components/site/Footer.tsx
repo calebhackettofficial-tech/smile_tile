@@ -6,6 +6,7 @@ import NextLink from 'next/link'
 import { Logo } from '@/components/site/Logo'
 import { routes } from '@/lib/routes'
 import { mailHref, SERVICES, site, telHref } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Footer.module.css'
 import { REVEAL, REVEAL_STAGGER } from './TextFormattedAnimate'
@@ -69,7 +70,7 @@ export function Footer() {
               motionDelay={revealDelay(columnIndex)}
               className={styles.column}
             >
-              <h2 className={styles.title}>{column.title}</h2>
+              <h2 className={styles.title}>{titleCase(column.title)}</h2>
               <ul className={styles.list}>
                 {column.links.map((link, linkIndex) => (
                   <li key={link.href}>
@@ -84,7 +85,7 @@ export function Footer() {
                         <span aria-hidden="true" className={styles.prefix}>
                           {columnIndex + 1}.{linkIndex + 1}
                         </span>{' '}
-                        {link.label}
+                        {titleCase(link.label)}
                       </span>
                     </Link>
                   </li>
@@ -174,11 +175,11 @@ export function Footer() {
                     linkComponent={NextLink}
                     className={styles.link}
                   >
-                    {link.label}
+                    {titleCase(link.label)}
                   </Link>
                 ) : (
                   <Link href={link.href} color="inherit" underline="never" className={styles.link}>
-                    {link.label}
+                    {titleCase(link.label)}
                   </Link>
                 )}
               </li>

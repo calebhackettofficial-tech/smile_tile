@@ -78,6 +78,13 @@
   :root {
     --pwx: 12px;
     --size-heading-xl: 52px;
+    /* Stacked sections add their paddings together, so phones use a tighter scale (owner 2026-12-29:
+       "weird gaps on mobile"): about 28px under a title, about 88px between two sections. */
+    --margin-3xl: 28px;
+    --margin-4xl: 40px;
+    --margin-5xl: 40px;
+    --margin-6xl: 44px;
+    --margin-7xl: 130px;
   }
 }
 

@@ -290,7 +290,11 @@
   }
 
   .head {
-    padding-top: var(--margin-5xl);
+    padding-top: var(--margin-6xl);
+  }
+
+  .page {
+    margin-bottom: var(--margin-6xl);
   }
 
   .featured {

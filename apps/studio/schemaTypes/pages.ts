@@ -92,11 +92,6 @@ export const stainedGlassPage = defineType({
         'The list under "What we make". Drag to reorder. If this list is empty the site keeps its current list.',
       of: [defineArrayMember({ type: 'titledText' })],
     }),
-    paragraphField(
-      'studiesNote',
-      'Design studies note',
-      'The note above the design study cards. Keep saying they are not installed jobs.'
-    ),
     defineField({
       name: 'howItIsMade',
       title: 'How a panel is made (steps)',

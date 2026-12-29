@@ -173,6 +173,10 @@
     overflow-wrap: anywhere;
   }
 
+  .steps {
+    margin-top: 0;
+  }
+
   .factLinks a {
     display: inline-flex;
     align-items: center;

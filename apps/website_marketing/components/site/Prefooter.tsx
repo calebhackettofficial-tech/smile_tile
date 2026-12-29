@@ -16,7 +16,7 @@ import { useState, type FormEvent } from 'react'
 import { Button, Input } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
-import { CtaAnchor, renderRich, RevealIn, type CtaLink, type RichText } from '@/components/site/HeroShared'
+import { CtaAnchor, renderRichTitle, RevealIn, type CtaLink, type RichText } from '@/components/site/HeroShared'
 
 import styles from './Prefooter.module.css'
 
@@ -107,7 +107,7 @@ export function Prefooter({
         <div className={c('inner')}>
           <div className={c('left')}>
             <RevealIn className={c('text')}>
-              <h2>{renderRich(heading)}</h2>
+              <h2>{renderRichTitle(heading)}</h2>
             </RevealIn>
           </div>
           <div className={c('right')}>

@@ -78,7 +78,6 @@ const docs: object[] = [
     whatWeMake: titled(
       stainedGlassHub.whatWeMake.items.map((item) => ({ title: item.title, text: item.description }))
     ),
-    studiesNote: stainedGlassHub.studiesNote,
     howItIsMade: [...stainedGlassHub.howItIsMade.steps],
     projectsText: stainedGlassHub.projectsText,
     faqs: faqs(stainedGlassHub.faqs),

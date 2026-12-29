@@ -2,6 +2,7 @@ import { SiteLink } from './SiteLink'
 
 import { type Crumb } from '@/lib/breadcrumbs'
 import { breadcrumbSchema } from '@/lib/schema'
+import { titleCase } from '@/lib/title-case'
 
 import { JsonLd } from './JsonLd'
 import styles from './Breadcrumbs.module.css'
@@ -23,7 +24,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: readonly Crumb[] }) {
               <li key={crumb.path} className={styles.item}>
                 {current ? (
                   <span aria-current="page" className={styles.current}>
-                    {crumb.name}
+                    {titleCase(crumb.name)}
                   </span>
                 ) : (
                   <SiteLink

@@ -130,7 +130,6 @@ export type CmsStainedGlassPage = {
   heroImage?: CmsImage
   intro?: string | null
   whatWeMake?: CmsTitledText[] | null
-  studiesNote?: string | null
   howItIsMade?: string[] | null
   projectsText?: string | null
   faqs?: CmsFaq[] | null
@@ -175,7 +174,7 @@ export function getServicePage(slug: string) {
 
 export function getStainedGlassPage() {
   return cmsQuery<CmsStainedGlassPage>(
-    `*[_id == "stainedGlassPage"][0]{ ${SEO}, headline, ${HERO_IMAGE}, intro, whatWeMake[]${TITLED}, studiesNote, howItIsMade, projectsText, faqs[]${FAQ} }`
+    `*[_id == "stainedGlassPage"][0]{ ${SEO}, headline, ${HERO_IMAGE}, intro, whatWeMake[]${TITLED}, howItIsMade, projectsText, faqs[]${FAQ} }`
   )
 }
 

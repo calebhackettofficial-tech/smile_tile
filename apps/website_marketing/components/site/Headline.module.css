@@ -100,7 +100,12 @@
 
 @media (max-width: 767px) {
   .section {
-    padding: var(--margin-6xl) var(--pwx);
+    padding: var(--margin-6xl) var(--pwx) 0;
+  }
+
+  /* The title belongs to what follows it: one 28px gap, whatever module comes next. */
+  main > .section.section + * {
+    padding-top: var(--margin-3xl);
   }
 
   .first {

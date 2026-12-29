@@ -22,6 +22,7 @@ import type { ReactNode } from 'react'
 import { CtaAnchor, renderRich, RevealIn, type CtaLink } from '@/components/site/HeroShared'
 import { MediaGroupSizesContext } from '@/components/site/MediaGroup'
 import { missionTextContent, supplyChainTextContent } from '@/content/home/text'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './TextModule.module.css'
 
@@ -96,11 +97,11 @@ export function TextModule({
           </RevealIn>
         ) : (
           <RevealIn motionDelay={delay} className={c('eyebrow')}>
-            {heading && <HeadingTag>{heading}</HeadingTag>}
+            {heading && <HeadingTag>{titleCase(heading)}</HeadingTag>}
           </RevealIn>
         )}
         <RevealIn motionDelay={delay + 100} className={c('content')}>
-          {title && <HeadingTag className={c('title')}>{title}</HeadingTag>}
+          {title && <HeadingTag className={c('title')}>{titleCase(title)}</HeadingTag>}
           {text && (
             <div className={c('text')}>
               <p>{renderRich(text)}</p>

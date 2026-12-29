@@ -7,7 +7,6 @@
  */
 
 import { CASE_STUDY_SLUGS } from '@/content/projects/case-studies'
-import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 
 import { CITIES, SERVICES } from './site'
 
@@ -49,7 +48,6 @@ export const routes = {
   project: (slug: string) => `/projects/${slug}`,
   stainedGlass: '/stained-glass',
   stainedGlassProcess: '/stained-glass/process',
-  stainedGlassDesign: (slug: string) => `/stained-glass/${slug}`,
   contact: '/contact',
   sitemapPage: '/sitemap',
   blog: '/blog',
@@ -61,9 +59,6 @@ export const routes = {
   /** The crew's private posting page. Not in allRoutes: never linked or listed. */
   post: '/post',
 } as const
-
-/** The design-study slugs, from content/stained-glass/stained-glass.ts. */
-const DESIGN_STUDY_SLUGS = stainedGlassDesignStudies.map((study) => study.slug)
 
 /** Every canonical page, for the sitemap and link checks. */
 export const allRoutes: string[] = [
@@ -78,7 +73,6 @@ export const allRoutes: string[] = [
   ...CASE_STUDY_SLUGS.map(routes.project),
   routes.stainedGlass,
   routes.stainedGlassProcess,
-  ...DESIGN_STUDY_SLUGS.map(routes.stainedGlassDesign),
   routes.contact,
   routes.sitemapPage,
   routes.blog,

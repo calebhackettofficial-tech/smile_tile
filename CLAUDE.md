@@ -26,10 +26,23 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
   Phone photos from the client are levelled first, upright walls and straight tile joints (owner 2026-12-29):
   `scripts/assets/level-photos.mjs`.
+  Stained glass is shown with real photos only, never generated images or design studies (owner 2026-12-29): use
+  `artPhotos` in `content/stained-glass/stained-glass.ts`. The dove video on the stained glass pages is made from the
+  client's own dove photos by `scripts/assets/dove-dimming.py`; only the light changes.
   Generated images never pose as a specific real job. Every generated scene must read as a bathroom at a glance (owner 2026-12-02):
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,
   shower head). Kitchen services and the Sunrise design are the only kitchen scenes. Logo: the client's own artwork (`brand/IMG_2278.PNG`), traced with its
   exact gradients and aqua to `brand/logo/smile-tile-*.svg` (site copies in `public/brand`); never redesign, flatten or recolour it.
+- Phone spacing (owner 2026-12-29, "weird gaps on mobile"): stacked sections add their paddings together, so phones use
+  the tighter `--margin-3xl` to `--margin-7xl` set in `app/globals.css`. Use those tokens, never a fixed 100px+ gap, and
+  keep about 28px between a title and what it introduces.
+
+## Title capitals
+
+Titles, menu items, links outside paragraphs and buttons capitalize every word except small ones ("Layer by Layer in Lane
+County", owner 2026-12-29). `apps/website_marketing/lib/title-case.ts` does it at render time, so copy can be typed in any
+case. A new component that shows a title or a button wraps its text in `titleCase` (or `renderRichTitle`). Form questions,
+form choices, body text and browser-tab titles stay as typed.
 
 ## CMS (Sanity)
 

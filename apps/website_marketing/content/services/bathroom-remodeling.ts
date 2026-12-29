@@ -34,6 +34,10 @@ export const service: ServiceCopy = {
       title: 'Skylights and light',
       text: 'A skylight can bring daylight into a windowless bathroom. Its flashing is built into the roof and wall work and checked before the tile goes on.',
     },
+    {
+      title: 'Heated floors',
+      text: 'A heating cable is laid in a mat under the tile, so the floor is warm when you step on it. It is planned with the floor, before any tile is set.',
+    },
   ],
   process: [
     {

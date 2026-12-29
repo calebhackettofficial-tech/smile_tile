@@ -4,6 +4,7 @@
  * details line. Server components; no interaction.
  */
 
+import { titleCase } from '@/lib/title-case'
 import styles from './ArticleBlocks.module.css'
 
 const c = (name: string): string => styles[name] ?? ''
@@ -39,7 +40,7 @@ export function ArticleFaq({ items }: { items: readonly { question: string; answ
       <div className={c('faqList')}>
         {items.map((item) => (
           <div key={item.question} className={c('faqItem')}>
-            <h3 className={c('faqQuestion')}>{item.question}</h3>
+            <h3 className={c('faqQuestion')}>{titleCase(item.question)}</h3>
             <p className={`${c('faqAnswer')} faq-answer`}>{item.answer}</p>
           </div>
         ))}

@@ -25,6 +25,7 @@ import { Button, Card, Link } from '@otesse/design-system'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { LinkLabel } from '@/components/site/LinkLabel'
+import { titleCase } from '@/lib/title-case'
 
 import { MediaGroupSizesContext } from './MediaGroup'
 import styles from './MediaCard.module.css'
@@ -125,7 +126,7 @@ export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: 
             )
           }
         >
-          {value.label}
+          {titleCase(value.label)}
         </Button>
       )
     }
@@ -138,7 +139,7 @@ export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: 
           className={c('ctaIcon')}
           style={PILL_BLUR}
         >
-          {value.label}
+          {titleCase(value.label)}
           <span className={c('iconWrapper')}>
             <ArrowRight />
           </span>
@@ -162,7 +163,7 @@ export function MediaCard({ asset, image, cta, caption, shape = 'square', id }: 
         classNames={{ icon: c('iconWrapper') }}
         styles={{ root: PILL_BLUR }}
       >
-        <LinkLabel external={value.external ?? false}>{value.label}</LinkLabel>
+        <LinkLabel external={value.external ?? false}>{titleCase(value.label)}</LinkLabel>
       </Link>
     )
   }

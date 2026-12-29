@@ -1,5 +1,6 @@
 // Builds the default Open Graph / Twitter share image for apps/website_marketing.
 // Run from the repo root: node scripts/assets/og.mjs
+// The photo is the client's real dove niche: stained glass is only shown with real photos (Caleb, 2026-12-29).
 // Composition: hero photo (cover crop) + bottom-left darkening gradient + logo + tagline (SVG text overlay).
 import { readFile, stat, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -18,7 +19,7 @@ const LOGO_WIDTH = 280
 const LOGO_GAP = 36
 const FONT_SIZE = 28
 
-const heroPath = path.join(siteDir, 'public/images/site/services/pair-01-wide.webp')
+const heroPath = path.join(siteDir, 'public/images/stained-glass/dove-light-wide-poster.jpg')
 const logoPath = path.join(siteDir, 'public/brand/smile-tile-logo-light.svg')
 const outputs = [
   // Served at /og/default.png; lib/seo.ts socialMetadata() points every page at it.

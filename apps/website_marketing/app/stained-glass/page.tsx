@@ -7,13 +7,12 @@ import { HeroModule } from '@/components/site/Hero'
 import { Headline } from '@/components/site/Headline'
 import { JsonLd } from '@/components/site/JsonLd'
 import { MaterialsAccordionModule } from '@/components/site/MaterialsAccordion'
-import { MediaCard } from '@/components/site/MediaCard'
 import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
 import {
-  DESIGN_STUDY_LABEL,
-  stainedGlassDesignStudies,
+  artPhotos,
+  doveHero,
   stainedGlassHub,
   stainedGlassHubMeta,
 } from '@/content/stained-glass/stained-glass'
@@ -41,11 +40,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     alternates: { canonical: routes.stainedGlass },
     // Share images must be local files; a Sanity hero does not replace the share image.
-    ...socialMetadata(title, description, routes.stainedGlass, stainedGlassHub.heroImage.src),
+    ...socialMetadata(title, description, routes.stainedGlass, '/images/guides/dove-niche-wide.webp'),
   }
 }
 
-/** Each design study is a CreativeWork; the hub's WebPage names the studies as its parts. */
 const webPage: JsonLdNode = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -53,17 +51,11 @@ const webPage: JsonLdNode = {
   description: stainedGlassHubMeta.description,
   url: absoluteUrl(routes.stainedGlass),
   about: { '@type': 'Thing', name: 'Stained glass and tile art' },
-  hasPart: stainedGlassDesignStudies.map((study) => ({
-    '@type': 'CreativeWork',
-    name: study.title,
-    url: absoluteUrl(routes.stainedGlassDesign(study.slug)),
-    genre: DESIGN_STUDY_LABEL,
-  })),
 }
 
 export default async function StainedGlassHubPage() {
   const cms = await getStainedGlassPage()
-  const heroImage = image(cms?.heroImage, stainedGlassHub.heroImage)
+  const heroImage = image(cms?.heroImage, doveHero.image)
   const faqs = list(cms?.faqs, hasQuestionAndAnswer, stainedGlassHub.faqs).map((faq) => ({
     q: faq.q ?? '',
     a: faq.a ?? '',
@@ -87,8 +79,12 @@ export default async function StainedGlassHubPage() {
         <HeroModule
           isFirst
           headline={headline(cms?.headline, stainedGlassHub.headline)}
+          // The button also keeps the headline clear of the video's pause button on phones.
+          cta={{ label: 'See what we make', action: 'scroll-next' }}
           mediaLabel={heroImage.alt}
           image={{ ...heroImage, priority: true }}
+          // The video opens on the code still; a top photo set in the Studio replaces both.
+          video={cms?.heroImage?.url ? undefined : doveHero.video}
         />
         <TextModule text={text(cms?.intro, stainedGlassHub.intro)} />
 
@@ -96,10 +92,13 @@ export default async function StainedGlassHubPage() {
         <MaterialsAccordionModule
           items={
             whatWeMake.length > 0
-              ? whatWeMake.map((item, i) => {
-                  const image = stainedGlassHub.whatWeMake.items[i]?.image
-                  return image ? { ...item, image } : item
-                })
+              ? // Photos are matched by title, so items can be added or reordered in the Studio.
+                whatWeMake.map((item) => ({
+                  ...item,
+                  image:
+                    stainedGlassHub.whatWeMake.items.find(({ title }) => title === item.title)?.image ??
+                    artPhotos.doveNiche,
+                }))
               : stainedGlassHub.whatWeMake.items.map((item) => ({
                   title: item.title,
                   description: item.description,
@@ -107,22 +106,6 @@ export default async function StainedGlassHubPage() {
                 }))
           }
         />
-
-        {stainedGlassDesignStudies.map((study) => (
-          <TextModule
-            key={study.slug}
-            title={stainedGlassHub.studiesHeading}
-            text={text(cms?.studiesNote, stainedGlassHub.studiesNote)}
-            media={
-              <MediaCard
-                asset={`${DESIGN_STUDY_LABEL}: ${study.shortName}`}
-                image={study.hero}
-                cta={{ label: study.shortName, href: routes.stainedGlassDesign(study.slug) }}
-                caption={DESIGN_STUDY_LABEL}
-              />
-            }
-          />
-        ))}
 
         <Headline headline={stainedGlassHub.howItIsMade.heading} />
         <TextFormatted
@@ -143,8 +126,8 @@ export default async function StainedGlassHubPage() {
 
         <Prefooter
           heading="Start with a sketch of the wall."
-          mediaLabel={stainedGlassHub.heroImage.alt}
-          image={stainedGlassHub.heroImage}
+          mediaLabel={artPhotos.vineTile.alt}
+          image={{ src: '/images/projects/shower-niche-vine-tile.webp', alt: artPhotos.vineTile.alt }}
           {...quoteActions}
         />
       </main>

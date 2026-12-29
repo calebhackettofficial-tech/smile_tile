@@ -19,6 +19,7 @@ import { Accordion, Link } from '@otesse/design-system'
 import { CtaAnchor } from '@/components/site/HeroShared'
 import { scrollToAnchor } from '@/components/site/scroll/anchorScroll'
 import { phoneCta, quoteCta } from '@/content/pages/cta'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './ArticleToc.module.css'
 
@@ -54,7 +55,7 @@ function TocList({ items, activeId, onNavigate }: TocListProps) {
                 onNavigate(item.id)
               }}
             >
-              {item.text}
+              {titleCase(item.text)}
             </Link>
           </li>
         )
@@ -153,7 +154,7 @@ export function ArticleToc({
   return (
     <>
       <div className={c('panel')}>
-        <p className={c('eyebrow')}>On this page</p>
+        <p className={c('eyebrow')}>On This Page</p>
         <div className={c('progress')} aria-hidden="true">
           <div ref={fillRef} className={c('progressFill')} />
         </div>
@@ -175,7 +176,7 @@ export function ArticleToc({
           items={[
             {
               id: 'on-this-page',
-              title: 'On this page',
+              title: 'On This Page',
               content: (
                 <nav aria-label="On this page">
                   <TocList items={items} activeId={activeId} onNavigate={navigate} />

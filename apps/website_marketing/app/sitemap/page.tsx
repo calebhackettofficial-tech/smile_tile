@@ -6,7 +6,6 @@ import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { SiteLink } from '@/components/site/SiteLink'
 import { getBlogGuides } from '@/content/pages/cms-posts'
-import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 import { legalHeroImage } from '@/content/pages/legal'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
@@ -14,6 +13,7 @@ import { socialMetadata } from '@/lib/seo'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
 import { getProjectEntries } from '@/content/projects/cms-projects'
 import { CITIES, SERVICES } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './sitemap.module.css'
 
@@ -64,10 +64,6 @@ const sitemapGroups = (
     links: [
       { label: 'Stained glass and tile art', href: routes.stainedGlass },
       { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
-      ...stainedGlassDesignStudies.map((study) => ({
-        label: `${study.shortName} (design study)`,
-        href: routes.stainedGlassDesign(study.slug),
-      })),
     ],
   },
   {
@@ -120,7 +116,7 @@ export default async function SitemapPage() {
               aria-labelledby={`sitemap-${group.title}`}
             >
               <h2 id={`sitemap-${group.title}`} className={styles.groupTitle}>
-                {group.title}
+                {titleCase(group.title)}
               </h2>
               <ul className={styles.list}>
                 {group.links.map((link) => (

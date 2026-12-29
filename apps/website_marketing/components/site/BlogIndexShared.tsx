@@ -18,6 +18,7 @@ import type { ReactNode } from 'react'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './BlogIndexShared.module.css'
 
@@ -85,12 +86,12 @@ export function BlogTags({ tags, className }: BlogTagsProps) {
               classNames={{ root: c('tagLink') }}
             >
               <Tag variant="filled" size="sm" classNames={{ root: c('tag') }}>
-                {tag.label}
+                {titleCase(tag.label)}
               </Tag>
             </Link>
           ) : (
             <Tag variant="filled" size="sm" classNames={{ root: c('tag') }}>
-              {tag.label}
+              {titleCase(tag.label)}
             </Tag>
           )}
         </li>
@@ -185,7 +186,7 @@ export function BlogCard({
       }
       title={
         <PlainLink href={href}>
-          <HeadingTag className={c('cardTitle')}>{post.title}</HeadingTag>
+          <HeadingTag className={c('cardTitle')}>{titleCase(post.title)}</HeadingTag>
         </PlainLink>
       }
       footer={<BlogTags tags={post.tags} />}
@@ -239,7 +240,7 @@ export function BlogRelatedPosts({ title, posts }: BlogRelatedPostsProps) {
   return (
     <section className={c('related')}>
       <div className={c('relatedInner')}>
-        <h2 className={c('relatedTitle')}>{title}</h2>
+        <h2 className={c('relatedTitle')}>{titleCase(title)}</h2>
         {/* Phones swipe a row of 85vw cards (BlogIndexShared.module.css), so they ask for 85vw. */}
         <BlogGrid
           posts={items}

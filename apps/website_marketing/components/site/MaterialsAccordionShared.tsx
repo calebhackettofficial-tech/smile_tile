@@ -12,6 +12,7 @@ import type { CSSProperties, ReactNode, TransitionEvent } from 'react'
 import type { MotionComponentProps } from '@otesse/design-system'
 
 import { ScrollTrigger } from '@/lib/gsap'
+import { titleCase } from '@/lib/title-case'
 
 /**
  * v-animate-in as a design-system Motion: rise 40px and fade in over 0.75s (power4.out-like ease),
@@ -68,9 +69,9 @@ export function refreshScrollTriggers(afterMs = 0): void {
 export type AccordionTitle = string | ReadonlyArray<string | { sub: string } | { sup: string }>
 
 export function renderAccordionTitle(title: AccordionTitle): ReactNode {
-  if (typeof title === 'string') return title
+  if (typeof title === 'string') return titleCase(title)
   return title.map((part, i) => {
-    if (typeof part === 'string') return <Fragment key={i}>{part}</Fragment>
+    if (typeof part === 'string') return <Fragment key={i}>{titleCase(part)}</Fragment>
     if ('sub' in part) return <sub key={i}>{part.sub}</sub>
     return <sup key={i}>{part.sup}</sup>
   })

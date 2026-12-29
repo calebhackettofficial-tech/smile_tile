@@ -18,6 +18,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
+import { titleCase } from '@/lib/title-case'
 
 import { type BlogPost, BlogTags } from './BlogIndexShared'
 import styles from './BlogIndex.module.css'
@@ -164,7 +165,7 @@ function FeaturedGuide({ guide, visible }: { guide: GuideEntry; visible: boolean
           eyebrow={metaLine(guide)}
           title={
             <PlainLink href={routes.article(guide.slug)}>
-              <h2 className={c('featuredTitle')}>{guide.title}</h2>
+              <h2 className={c('featuredTitle')}>{titleCase(guide.title)}</h2>
             </PlainLink>
           }
           description={<p className={c('dek')}>{guide.dek}</p>}
@@ -201,7 +202,7 @@ function GridGuide({ guide, index, visible }: { guide: GuideEntry; index: number
           eyebrow={metaLine(guide)}
           title={
             <PlainLink href={routes.article(guide.slug)}>
-              <h2 className={c('cardTitle')}>{guide.title}</h2>
+              <h2 className={c('cardTitle')}>{titleCase(guide.title)}</h2>
             </PlainLink>
           }
           description={<p className={c('dek')}>{guide.dek}</p>}
@@ -224,7 +225,7 @@ export function BlogIndex({ title, intro, featuredSlug, guides, hasHero = false 
   const topicTabs = useMemo<TabItem[]>(
     () => [
       { id: ALL_TOPICS, label: 'All' },
-      ...topicsOf(guides).map((label) => ({ id: label, label })),
+      ...topicsOf(guides).map((label) => ({ id: label, label: titleCase(label) })),
     ],
     [guides]
   )
@@ -240,7 +241,7 @@ export function BlogIndex({ title, intro, featuredSlug, guides, hasHero = false 
           </div>
         ) : (
           <header className={c('head')} data-hero="true">
-            <h1 className={c('title')}>{title}</h1>
+            <h1 className={c('title')}>{titleCase(title)}</h1>
             <p className={c('lead')}>{intro}</p>
           </header>
         )}

@@ -25,9 +25,13 @@ import { LinkLabel } from './LinkLabel'
 import { Fragment, type ReactNode } from 'react'
 
 import { withHeadingIds } from '@/lib/article'
+import { titleCase } from '@/lib/title-case'
 
 import { REVEAL } from './TextFormattedAnimate'
 import styles from './TextFormatted.module.css'
+
+/** A guide opens on a large heading that is a full summary sentence; past this many characters it stays as typed. */
+const SENTENCE_HEADING = 100
 
 const c = (name: string): string => styles[name] ?? ''
 
@@ -94,10 +98,10 @@ function renderBlock(block: RichBlock, key: number): ReactNode {
     case 'heading':
       return block.level === 2 ? (
         <h2 key={key} id={block.id}>
-          {block.text}
+          {titleCase(block.text)}
         </h2>
       ) : (
-        <h3 key={key}>{block.text}</h3>
+        <h3 key={key}>{titleCase(block.text)}</h3>
       )
     case 'list': {
       const items = block.items.map((item, i) => <li key={i}>{renderInline(item)}</li>)
@@ -173,7 +177,7 @@ export function TextFormatted({
         >
           {heading ? (
             <Heading className={c('heading')} data-hero={isFirst ? 'true' : undefined}>
-              {heading}
+              {heading.length > SENTENCE_HEADING ? heading : titleCase(heading)}
             </Heading>
           ) : null}
         </Motion>
@@ -198,7 +202,7 @@ export function TextFormatted({
               linkComponent={cta.external ? 'a' : NextLink}
               classNames={{ root: c('cta') }}
             >
-              <LinkLabel external={cta.external ?? false}>{cta.label}</LinkLabel>
+              <LinkLabel external={cta.external ?? false}>{titleCase(cta.label)}</LinkLabel>
             </Link>
           ) : null}
         </Motion>

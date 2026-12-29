@@ -159,7 +159,7 @@ export const brief = {
   },
 
   done: {
-    heading: (firstName: string) => (firstName ? `Thank you, ${firstName}.` : 'Thank you.'),
+    heading: (firstName: string) => (firstName ? `Thank You, ${firstName}.` : 'Thank You.'),
     text: 'Your project details are with us.',
     nextHeading: 'What happens next',
     next: [

@@ -17,6 +17,7 @@ import { Fragment, useEffect, useId, useState } from 'react'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { OVERLAY_OPEN_EVENT, type OverlayOpenDetail } from '@/components/site/MediaCard'
+import { titleCase } from '@/lib/title-case'
 
 export type ProductOverlayItem = {
   /** Matches the MediaCard overlay CTA's `overlay` slug. */
@@ -152,7 +153,7 @@ export function ProductOverlay({ items }: ProductOverlayProps) {
                 id={titleId}
                 className="mb-[24px] text-[length:var(--size-heading-md)] font-light leading-[1.1]"
               >
-                {current.title}
+                {titleCase(current.title)}
               </h2>
               <div className="text-[length:var(--size-body-md)] leading-[var(--line-height)]">
                 {paragraphs(current.text)}

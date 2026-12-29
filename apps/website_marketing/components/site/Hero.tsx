@@ -24,13 +24,14 @@ import { Button, Card } from '@otesse/design-system'
 import { AssetPlaceholder, PHONE_QUERY, type SiteImage } from '@/components/site/AssetPlaceholder'
 import {
   CtaAnchor,
-  renderRich,
+  renderRichTitle,
   RevealIn,
   type CtaLink,
   type RichText,
 } from '@/components/site/HeroShared'
 import { heroContent } from '@/content/home/hero'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Hero.module.css'
 
@@ -274,7 +275,7 @@ export function HeroModule({
             <div className={c('left')}>
               {headline !== undefined && (
                 <RevealIn as={HeadlineTag} motionDelay={delay} className={c('headline')}>
-                  {renderRich(headline)}
+                  {renderRichTitle(headline)}
                 </RevealIn>
               )}
               {cta && (
@@ -287,7 +288,7 @@ export function HeroModule({
                       className={c('cta')}
                       onClick={handleScrollNext}
                     >
-                      {cta.label}
+                      {titleCase(cta.label)}
                     </Button>
                   ) : (
                     <CtaAnchor cta={cta} variant="pill" className={c('cta')}>
@@ -317,7 +318,7 @@ export function HeroModule({
                           />
                         </div>
                       }
-                      eyebrow={<h2 className={c('cornerHeadingText')}>{corner.heading}</h2>}
+                      eyebrow={<h2 className={c('cornerHeadingText')}>{titleCase(corner.heading)}</h2>}
                       description={corner.text}
                       classNames={{
                         root: c('cornerCard'),

@@ -12,6 +12,7 @@ import { Fragment, type ReactNode, type Ref } from 'react'
 import { Link, Motion, type MotionComponentProps } from '@otesse/design-system'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
+import { titleCase, titleCaseParts } from '@/lib/title-case'
 
 import { LinkLabel } from './LinkLabel'
 
@@ -46,6 +47,18 @@ export function renderRich(text: RichText): ReactNode {
     ) : (
       <strong key={i}>{withBreaks(part.strong, `s${i}`)}</strong>
     )
+  )
+}
+
+/** renderRich for titles: the whole title in title capitals (lib/title-case.ts). */
+export function renderRichTitle(text: RichText): ReactNode {
+  if (typeof text === 'string') return renderRich(titleCase(text))
+  const cased = titleCaseParts(text.map((part) => (typeof part === 'string' ? part : part.strong)))
+  return renderRich(
+    text.map((part, i) => {
+      const value = cased[i] ?? ''
+      return typeof part === 'string' ? value : { strong: value }
+    })
   )
 }
 
@@ -89,7 +102,9 @@ export function CtaAnchor({
       className={`focus:ring-0 focus-visible:ring-2 ${className}`}
       {...rest}
     >
-      <LinkLabel external={external}>{children}</LinkLabel>
+      <LinkLabel external={external}>
+        {typeof children === 'string' ? titleCase(children) : children}
+      </LinkLabel>
     </Link>
   )
 }

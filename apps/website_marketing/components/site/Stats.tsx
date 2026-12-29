@@ -21,6 +21,7 @@ import {
   type CtaLink,
 } from '@/components/site/HeroShared'
 import { statsContent } from '@/content/home/stats'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Stats.module.css'
 
@@ -60,7 +61,7 @@ export function StatsModule({ heading, text, cta, stats, mediaLabel, image, id }
     <section id={id} className={c('section')}>
       <div className={c('inner')}>
         <RevealIn className={c('eyebrow')}>
-          <h2>{heading}</h2>
+          <h2>{titleCase(heading)}</h2>
         </RevealIn>
         <RevealIn motionDelay={300} className={c('content')}>
           {text && (

@@ -34,6 +34,13 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   the tighter `--margin-3xl` to `--margin-7xl` set in `app/globals.css`. Use those tokens, never a fixed 100px+ gap, and
   keep about 28px between a title and what it introduces.
 
+## Title capitals
+
+Titles, menu items, links outside paragraphs and buttons capitalize every word except small ones ("Layer by Layer in Lane
+County", owner 2026-12-29). `apps/website_marketing/lib/title-case.ts` does it at render time, so copy can be typed in any
+case. A new component that shows a title or a button wraps its text in `titleCase` (or `renderRichTitle`). Form questions,
+form choices, body text and browser-tab titles stay as typed.
+
 ## CMS (Sanity)
 
 `apps/studio` edits page copy and top photos for home, service pages, stained glass, projects and contact. It is

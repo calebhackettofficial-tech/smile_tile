@@ -20,6 +20,7 @@ import { REVEAL } from '@/components/site/MaterialsAccordionShared'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 
 import { homeCarousel } from '@/content/home/carousel'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Carousel.module.css'
 
@@ -157,7 +158,7 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
         <div className={c('content')}>
           {heading && (
             <Motion {...REVEAL} as="h2" className={c('heading')}>
-              {heading}
+              {titleCase(heading)}
             </Motion>
           )}
           {activeText && (
@@ -220,7 +221,7 @@ export function CarouselModule({ heading, text, items, showNav = true, id }: Car
                       aria-pressed={activeIndex === i}
                       onClick={() => goToIndex(i)}
                     >
-                      {item.title || 'Untitled'}
+                      {titleCase(item.title || 'Untitled')}
                     </Button>
                   ))}
                   <span ref={markerRef} className={c('marker')} aria-hidden="true" />

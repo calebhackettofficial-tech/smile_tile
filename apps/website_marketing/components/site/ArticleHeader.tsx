@@ -17,6 +17,7 @@ import type { ReactNode } from 'react'
 
 import { AssetPlaceholder, type SiteImage } from '@/components/site/AssetPlaceholder'
 import { routes } from '@/lib/routes'
+import { titleCase } from '@/lib/title-case'
 
 import { type BlogTag, BlogTags, formatShortDate } from './BlogIndexShared'
 import styles from './ArticleHeader.module.css'
@@ -74,7 +75,7 @@ export function ArticleHeader({
       )}
       <div className={c('inner')}>
         <div className={c('left')}>
-          <h1 className={c('title')}>{title}</h1>
+          <h1 className={c('title')}>{titleCase(title)}</h1>
           {details ? <div className={c('details')}>{details}</div> : null}
           <Link
             href={backHref}
@@ -83,7 +84,7 @@ export function ArticleHeader({
             linkComponent={NextLink}
             classNames={{ root: c('back') }}
           >
-            {backLabel}
+            {titleCase(backLabel)}
           </Link>
         </div>
         <div className={c('right')}>

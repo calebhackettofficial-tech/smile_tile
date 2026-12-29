@@ -13,7 +13,7 @@
 
 import {
   CtaAnchor,
-  renderRich,
+  renderRichTitle,
   RevealIn,
   type CtaLink,
   type RichText,
@@ -49,7 +49,7 @@ export function Headline({ headline, cta, isFirst = false, id }: HeadlineProps) 
     >
       <RevealIn motionDelay={isFirst ? 250 : 0} className={c('inner')}>
         <div className={c('headline')}>
-          <HeadingTag>{renderRich(headline)}</HeadingTag>
+          <HeadingTag>{renderRichTitle(headline)}</HeadingTag>
         </div>
         {cta && (
           <CtaAnchor cta={cta} variant="pill" className={c('cta')}>

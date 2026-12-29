@@ -14,6 +14,7 @@ import { socialMetadata } from '@/lib/seo'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
 import { getProjectEntries } from '@/content/projects/cms-projects'
 import { CITIES, SERVICES } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './sitemap.module.css'
 
@@ -119,7 +120,7 @@ export default async function SitemapPage() {
               aria-labelledby={`sitemap-${group.title}`}
             >
               <h2 id={`sitemap-${group.title}`} className={styles.groupTitle}>
-                {group.title}
+                {titleCase(group.title)}
               </h2>
               <ul className={styles.list}>
                 {group.links.map((link) => (

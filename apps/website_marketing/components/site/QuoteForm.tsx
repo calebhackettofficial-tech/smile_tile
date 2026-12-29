@@ -52,6 +52,7 @@ import {
 } from '@/lib/quote'
 import { routes } from '@/lib/routes'
 import { CITIES, mailHref, publicAddress, site, telHref } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './QuoteForm.module.css'
 
@@ -410,7 +411,7 @@ export function QuoteModule() {
                 {brief.done.heading(firstName)}
               </h2>
               <p className={styles.lead}>{brief.done.text}</p>
-              <h3 className={styles.nextHeading}>{brief.done.nextHeading}</h3>
+              <h3 className={styles.nextHeading}>{titleCase(brief.done.nextHeading)}</h3>
               <ol className={styles.nextList}>
                 {brief.done.next.map((item) => (
                   <li key={item}>{item}</li>
@@ -424,7 +425,7 @@ export function QuoteModule() {
 
               <Motion key={step} motion="fade-up" className={styles.stepBody}>
                 <h2 ref={headingRef} tabIndex={-1} className={styles.stepHeading}>
-                  {brief.steps[step]?.title}
+                  {titleCase(brief.steps[step]?.title ?? '')}
                 </h2>
 
                 {summaryEntries.length > 0 ? (
@@ -723,7 +724,7 @@ export function QuoteModule() {
               <div className={styles.actions}>
                 {step > 0 ? (
                   <Button type="button" variant="secondary" onClick={goBack} disabled={sending}>
-                    {brief.actions.back}
+                    {titleCase(brief.actions.back)}
                   </Button>
                 ) : null}
                 <Button
@@ -733,7 +734,7 @@ export function QuoteModule() {
                   loadingLabel={brief.actions.sending}
                   disabled={sending}
                 >
-                  {isLastStep(step) ? brief.actions.submit : brief.actions.next}
+                  {titleCase(isLastStep(step) ? brief.actions.submit : brief.actions.next)}
                 </Button>
               </div>
 
@@ -758,7 +759,7 @@ export function QuoteModule() {
             {compact ? (
               <div aria-live="polite">
                 <Accordion
-                  items={[{ id: 'project', title: brief.summary.heading, content: summaryBody }]}
+                  items={[{ id: 'project', title: titleCase(brief.summary.heading), content: summaryBody }]}
                   mode="single"
                   defaultOpen={[]}
                   ariaLabel={brief.summary.heading}
@@ -766,7 +767,7 @@ export function QuoteModule() {
               </div>
             ) : (
               <>
-                <h2 className={styles.summaryHeading}>{brief.summary.heading}</h2>
+                <h2 className={styles.summaryHeading}>{titleCase(brief.summary.heading)}</h2>
                 <div aria-live="polite">{summaryBody}</div>
               </>
             )}
@@ -817,7 +818,7 @@ export function ContactDetails() {
             {contactDetails.areaText}
             <br />
             <Link href={routes.locations} color="inherit" underline="always">
-              {contactDetails.areaLinkLabel}
+              {titleCase(contactDetails.areaLinkLabel)}
             </Link>
           </dd>
         </div>

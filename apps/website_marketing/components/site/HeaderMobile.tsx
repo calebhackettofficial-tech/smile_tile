@@ -11,6 +11,7 @@ import { handoffScrollY } from '@/components/site/headerHandoff'
 import { Logo } from '@/components/site/Logo'
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 import { mailHref, site, telHref } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Header.module.css'
 import { scrollToTop } from './HeaderDesktop'
@@ -268,7 +269,7 @@ export function HeaderMobile() {
             linkComponent={NextLink}
             className={`${styles.cta} ${styles.ctaPrimary}`}
           >
-            <span className={styles.ctaText}>{NAV_QUOTE.label}</span>
+            <span className={styles.ctaText}>{titleCase(NAV_QUOTE.label)}</span>
           </Link>
           <Button
             ref={toggleRef}
@@ -317,7 +318,7 @@ export function HeaderMobile() {
               return (
                 <li key={item.label} className={styles.mNavItem} data-open={open}>
                   <NextLink href={item.href} className={styles.mNavLink}>
-                    <div className={styles.textWrapper}>{item.label}</div>
+                    <div className={styles.textWrapper}>{titleCase(item.label)}</div>
                   </NextLink>
                   {hasSubmenu ? (
                     <Button
@@ -345,7 +346,7 @@ export function HeaderMobile() {
                         {item.submenu?.map((sub) => (
                           <li key={sub.label}>
                             <NextLink href={sub.href}>
-                              <div className={styles.textWrapper}>{sub.label}</div>
+                              <div className={styles.textWrapper}>{titleCase(sub.label)}</div>
                             </NextLink>
                           </li>
                         ))}
@@ -365,11 +366,11 @@ export function HeaderMobile() {
                         <li key={link.label}>
                           {link.href.startsWith('/') ? (
                             <NextLink href={link.href}>
-                              <div className={styles.textWrapper}>{link.label}</div>
+                              <div className={styles.textWrapper}>{titleCase(link.label)}</div>
                             </NextLink>
                           ) : (
                             <a href={link.href}>
-                              <div className={styles.textWrapper}>{link.label}</div>
+                              <div className={styles.textWrapper}>{titleCase(link.label)}</div>
                             </a>
                           )}
                         </li>

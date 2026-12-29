@@ -16,6 +16,7 @@ import { usePathname } from 'next/navigation'
 
 import { gsap, prefersReducedMotion } from '@/lib/gsap'
 import { site } from '@/lib/site'
+import { titleCase } from '@/lib/title-case'
 
 import styles from './Header.module.css'
 import { NAV_EMAIL, NAV_PHONE, NAV_QUOTE, navItemsFor } from './HeaderNavData'
@@ -259,7 +260,7 @@ export function HeaderDesktop() {
               >
                 <NextLink href={item.href} className={styles.navItemLink}>
                   <div className={styles.textWrapper}>
-                    {item.label}
+                    {titleCase(item.label)}
                     {item.submenu?.length ? <span className={styles.menuDot} aria-hidden="true" /> : null}
                   </div>
                 </NextLink>
@@ -274,7 +275,7 @@ export function HeaderDesktop() {
                     {item.submenu.map((sub) => (
                       <li key={sub.label} className={styles.submenuItem}>
                         <NextLink href={sub.href}>
-                          <div className={styles.textWrapper}>{sub.label}</div>
+                          <div className={styles.textWrapper}>{titleCase(sub.label)}</div>
                         </NextLink>
                       </li>
                     ))}
@@ -317,7 +318,7 @@ export function HeaderDesktop() {
               linkComponent={NextLink}
               className={`${styles.cta} ${styles.ctaPrimary}`}
             >
-              <span className={styles.ctaText}>{NAV_QUOTE.label}</span>
+              <span className={styles.ctaText}>{titleCase(NAV_QUOTE.label)}</span>
             </Link>
           </div>
         </nav>

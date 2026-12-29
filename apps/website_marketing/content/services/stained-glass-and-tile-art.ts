@@ -15,7 +15,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Stained-glass shower windows',
-      text: 'A leaded panel set into the shower wall, backed or laminated with safety glass so it meets code beside the water.',
+      text: 'A stained-glass panel set into the shower wall, backed or laminated with safety glass so it meets code beside the water.',
     },
     {
       title: 'Niche art',

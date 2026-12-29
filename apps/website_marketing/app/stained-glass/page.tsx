@@ -8,7 +8,6 @@ import { Headline } from '@/components/site/Headline'
 import { JsonLd } from '@/components/site/JsonLd'
 import { MaterialsAccordionModule } from '@/components/site/MaterialsAccordion'
 import { MediaCard } from '@/components/site/MediaCard'
-import { MediaGroup } from '@/components/site/MediaGroup'
 import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
@@ -109,19 +108,21 @@ export default async function StainedGlassHubPage() {
           }
         />
 
-        <Headline headline={stainedGlassHub.studiesHeading} />
-        <TextModule text={text(cms?.studiesNote, stainedGlassHub.studiesNote)} />
-        <MediaGroup>
-          {stainedGlassDesignStudies.map((study) => (
-            <MediaCard
-              key={study.slug}
-              asset={`${DESIGN_STUDY_LABEL}: ${study.shortName}`}
-              image={study.hero}
-              cta={{ label: study.shortName, href: routes.stainedGlassDesign(study.slug) }}
-              caption={DESIGN_STUDY_LABEL}
-            />
-          ))}
-        </MediaGroup>
+        {stainedGlassDesignStudies.map((study) => (
+          <TextModule
+            key={study.slug}
+            title={stainedGlassHub.studiesHeading}
+            text={text(cms?.studiesNote, stainedGlassHub.studiesNote)}
+            media={
+              <MediaCard
+                asset={`${DESIGN_STUDY_LABEL}: ${study.shortName}`}
+                image={study.hero}
+                cta={{ label: study.shortName, href: routes.stainedGlassDesign(study.slug) }}
+                caption={DESIGN_STUDY_LABEL}
+              />
+            }
+          />
+        ))}
 
         <Headline headline={stainedGlassHub.howItIsMade.heading} />
         <TextFormatted

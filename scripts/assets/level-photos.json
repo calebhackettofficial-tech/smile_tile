@@ -1,6 +1,8 @@
 [
   {"out": "guides/dove-niche-wide", "src": "brand/oldsite-picks/img_1952.jpeg", "width": 2546, "height": 1432, "toSource": [1.412224218, 0.198649373, 7.301441345, 0.1553099907, 1.537969045, 236.4958291, 0.0001098845957, 0.0001961435631, 1.0]},
   {"out": "guides/dove-shower-niche", "src": "brand/oldsite-picks/img_1951.jpeg", "width": 2820, "height": 2117, "toSource": [1.346367883, 0.279994644, 4.167146003, 0.01669927222, 1.433016294, 800.5561545, 0.0001041323143, 0.0001235768898, 1.0]},
+  {"out": "guides/dove-niche-square", "src": "brand/oldsite-picks/img_1951.jpeg", "width": 1351, "height": 1351, "toSource": [1.227162598, 0.2552043606, 609.2499905, 0.01522074504, 1.306139295, 1322.221019, 9.491260371e-05, 0.0001126355872, 1.0]},
+  {"out": "guides/dove-glass-square", "src": "brand/oldsite-picks/img_1945.jpeg", "width": 2400, "height": 2400, "toSource": [1.124266533, 0.05983631933, 135.4150426, 0.08510757617, 1.26903262, 523.9472829, 3.257391608e-06, 9.151917594e-05, 1.0]},
   {"out": "guides/open-wall-plumbing", "src": "brand/oldsite-picks/06369176-1fa2-434d-a8ab-8e51dfa105b2.jpeg", "width": 1261, "height": 946, "toSource": [1.121281293, 0.1983159731, 13.41626445, -0.0524705532, 1.282370054, 913.8170642, -4.544651936e-06, 0.000208562655, 1.0]},
   {"out": "guides/tile-setting-corner", "src": "brand/oldsite-picks/img_9945.jpeg", "width": 2751, "height": 2066, "toSource": [1.088725132, 0.2008620042, 7.198034103, -0.04431741379, 1.257428476, 1051.610217, -2.002920415e-06, 0.0001062053426, 1.0]},
   {"out": "guides/red-membrane-shower", "src": "brand/oldsite-picks/img_6607.jpeg", "width": 2751, "height": 2066, "toSource": [1.035712037, 0.1667012419, 3.505030629, -0.08196003547, 1.193464021, 1461.9207, -1.994754404e-05, 7.475516808e-05, 1.0]},

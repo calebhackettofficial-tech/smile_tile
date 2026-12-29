@@ -207,3 +207,50 @@
     padding-right: 0;
   }
 }
+
+/* A small card beside the title and text (owner 2026-12-29); never taller than most of the screen. */
+.withMedia {
+  align-items: center;
+}
+
+.mediaColumn {
+  width: 50%;
+}
+
+.media {
+  width: min(85%, 56vh);
+}
+
+.media > * {
+  margin: 0;
+  padding: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--size-heading-lg);
+  font-weight: 300;
+  letter-spacing: normal;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .withMedia {
+    flex-direction: column-reverse;
+  }
+
+  .mediaColumn {
+    width: 100%;
+  }
+
+  .media {
+    width: min(100%, 320px);
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: var(--size-heading-md);
+    line-height: 1.2;
+  }
+}

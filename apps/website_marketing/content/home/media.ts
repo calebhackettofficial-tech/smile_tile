@@ -17,8 +17,8 @@ export const homeMediaGroup: { layout: MediaGroupLayout; cards: MediaCardProps[]
     {
       asset: 'Stained glass and tile art 1:1',
       image: {
-        src: '/images/stained-glass/process/step-8-light-1200.webp',
-        alt: 'Design study: a lit stained-glass panel above a tiled shower bench',
+        src: '/images/guides/dove-niche-square-1200.webp',
+        alt: 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche',
       },
       cta: { label: 'Stained glass and tile art', href: routes.service('stained-glass-and-tile-art') },
     },

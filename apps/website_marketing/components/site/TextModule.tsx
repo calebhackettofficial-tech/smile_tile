@@ -17,7 +17,10 @@
  * The CSS also supports `align-left` and `align-center` (stacked eyebrow over content).
  */
 
+import type { ReactNode } from 'react'
+
 import { CtaAnchor, renderRich, RevealIn, type CtaLink } from '@/components/site/HeroShared'
+import { MediaGroupSizesContext } from '@/components/site/MediaGroup'
 import { missionTextContent, supplyChainTextContent } from '@/content/home/text'
 
 import styles from './TextModule.module.css'
@@ -29,6 +32,13 @@ const c = (name: string): string => styles[name] ?? ''
 export type TextModuleProps = {
   /** Caption eyebrow with the square marker. Omit for a quote (the eyebrow column stays empty). */
   heading?: string
+  /** Large section heading above the text, the size of a Headline. Use instead of `heading`. */
+  title?: string
+  /**
+   * One small MediaCard in the left half, beside the title and text, sized so the whole section fits
+   * on one screen (owner 2026-12-29). Phones show it under the text.
+   */
+  media?: ReactNode
   /** Large text; `\n` is a line break, `\n\n` a paragraph gap (the reference's nl2br). */
   text?: string
   /** Caption line under the text, e.g. a quote attribution. */
@@ -54,6 +64,8 @@ export type TextModuleProps = {
  */
 export function TextModule({
   heading,
+  title,
+  media,
   text,
   footer,
   cta,
@@ -67,17 +79,28 @@ export function TextModule({
   const HeadingTag = isFirst ? 'h1' : 'h2'
 
   const sectionClass = `${c('section')} ${isFirst ? c('first') : ''}`
-  const innerClass = `${c('inner')} ${alignment === 'right' ? '' : c('stacked')} ${
+  const innerClass = `${c('inner')} ${alignment === 'right' ? '' : c('stacked')} ${media ? c('withMedia') : ''} ${
     alignment === 'center' ? c('alignCenter') : ''
   }`
 
   return (
     <section id={id} className={sectionClass}>
       <div className={innerClass}>
-        <RevealIn motionDelay={delay} className={c('eyebrow')}>
-          {heading && <HeadingTag>{heading}</HeadingTag>}
-        </RevealIn>
+        {media ? (
+          <RevealIn motionDelay={delay} className={c('mediaColumn')}>
+            <div className={c('media')}>
+              <MediaGroupSizesContext.Provider value="(min-width: 768px) 40vw, 320px">
+                {media}
+              </MediaGroupSizesContext.Provider>
+            </div>
+          </RevealIn>
+        ) : (
+          <RevealIn motionDelay={delay} className={c('eyebrow')}>
+            {heading && <HeadingTag>{heading}</HeadingTag>}
+          </RevealIn>
+        )}
         <RevealIn motionDelay={delay + 100} className={c('content')}>
+          {title && <HeadingTag className={c('title')}>{title}</HeadingTag>}
           {text && (
             <div className={c('text')}>
               <p>{renderRich(text)}</p>

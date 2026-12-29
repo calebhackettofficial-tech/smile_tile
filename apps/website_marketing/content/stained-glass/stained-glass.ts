@@ -62,13 +62,13 @@ export const stainedGlassHub = {
           alt: 'Lit stained-glass panel with blue Hebrew letters set in a tiled shower niche',
         },
         description:
-          'Leaded or fused glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes. A licensed electrician makes any connection to household wiring.',
+          'Stained-glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes. A licensed electrician makes any connection to household wiring.',
       },
       {
         title: 'Stained-glass shower windows',
         image: designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
         description:
-          'A leaded panel set into a framed opening in the shower wall, backed or laminated with safety glass so it meets code beside the water.',
+          'A stained-glass panel set into a framed opening in the shower wall, backed or laminated with safety glass so it meets code beside the water.',
       },
       {
         title: 'Niche art',
@@ -101,7 +101,7 @@ export const stainedGlassHub = {
     heading: 'How a stained-glass panel is made',
     steps: [
       'The design: a drawing and colour study, held against glass samples in the room’s light.',
-      'Cutting and leading: glass cut to the pattern and joined with lead came.',
+      'Cutting and joining: glass cut to the pattern and joined into one panel.',
       'The wall behind it: a waterproofed backer with a recessed LED channel.',
       'Setting the panel: the panel fixed in its frame and the tile finished around it.',
       'Light: the panel checked lit and unlit before the walkthrough.',
@@ -169,7 +169,7 @@ export const stainedGlassProcess: {
     {
       title: 'Cutting and leading',
       text: 'Glass is cut to the pattern and joined with lead came. The joints are soldered on both sides and the panel is cemented so it stays rigid in its frame.',
-      image: designDetail('leaded-light-panel', 1, 'Design study: a leaded panel in amber and blue, lit from behind'),
+      image: designDetail('leaded-light-panel', 1, 'Design study: a backlit stained-glass panel in amber and blue'),
     },
     {
       title: 'The wall behind it',
@@ -239,15 +239,15 @@ export type StainedGlassDesignStudy = {
 
 export const stainedGlassDesignStudies: readonly StainedGlassDesignStudy[] = [
   {
-    slug: 'leaded-light-panel',
-    title: 'Leaded light: a backlit stained-glass shower window',
-    metaTitle: 'Leaded light shower window, design study',
+    slug: 'backlit-stained-glass',
+    title: 'A backlit stained-glass shower window',
+    metaTitle: 'Backlit stained-glass window, design study',
     metaDescription:
-      'A design study for a backlit leaded stained-glass panel set in a tiled shower wall, lit by low-voltage LED. Shows a light-up panel in a bathroom.',
-    shortName: 'Leaded light',
-    idea: 'Leaded panels of amber, blue and clear glass sit in a frame set into the shower wall. A low-voltage LED strip behind the panel lights the glass, so the lead lines read dark against the warm colour.',
+      'A design study for a backlit stained-glass panel set in a tiled shower wall, lit by low-voltage LED. Shows a light-up panel in a bathroom.',
+    shortName: 'Backlit stained glass',
+    idea: 'Panels of amber, blue and clear stained glass sit in a frame set into the shower wall. A low-voltage LED strip behind the panel lights the glass, so the lines between the pieces read dark against the warm colour.',
     materials: [
-      { label: 'Glass type', value: 'Amber, blue and clear leaded stained glass, backed with tempered safety glass' },
+      { label: 'Glass type', value: 'Amber, blue and clear stained glass, backed with tempered safety glass' },
       { label: 'Grout', value: 'Sanded grout in a warm grey around the frame' },
       { label: 'Size', value: 'Panel 24 in. by 36 in. (610 mm by 914 mm)' },
       { label: 'Setting', value: 'Recessed in a framed opening; low-voltage LED. A licensed electrician makes any connection to household wiring' },
@@ -255,7 +255,7 @@ export const stainedGlassDesignStudies: readonly StainedGlassDesignStudy[] = [
     whereItWorks: ['Shower wall, above the bench', 'Wall beside a window in a bathroom'],
     hero: designHero('leaded-light-panel', 'Design study: a backlit stained-glass shower window'),
     details: [
-      designDetail('leaded-light-panel', 1, 'Design study: a leaded panel in amber and blue, lit from behind'),
+      designDetail('leaded-light-panel', 1, 'Design study: a backlit stained-glass panel in amber and blue'),
       designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
     ],
   },

@@ -90,6 +90,8 @@ function toEntry(cms: CmsPost): PostEntry {
   const date = day(cms.createdAt)
   const updated = day(cms.updatedAt)
   const tags = cms.topic ? [{ label: cms.topic }] : []
+  // Posts from the daily blog pipeline (autoblog/) carry the guide author's byline, like the written guides.
+  const authorName = cms.byline === 'guide' ? site.guideAuthor.name : site.name
   const firstText = (cms.body ?? [])
     .filter((block) => block._type === 'block' && block.style !== 'h2' && !block.listItem)
     .map(plainText)
@@ -99,12 +101,12 @@ function toEntry(cms: CmsPost): PostEntry {
     slug,
     title,
     date,
-    author: { name: site.name },
+    author: { name: authorName },
     tags,
     ...(image ? { image } : {}),
   }
   const content: ArticleContent = {
-    header: { title, date, authorName: site.name, tags, ...(image ? { image } : {}) },
+    header: { title, date, authorName, tags, ...(image ? { image } : {}) },
     summary: { blocks: [] },
     quote: { text: '' },
     body: { blocks: toRichBlocks(cms.body ?? []) },

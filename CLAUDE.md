@@ -53,6 +53,16 @@ and few boxes; new options belong in the Studio. UI in `components/post/`, rules
 `POST_PASSCODE` (one team passcode, 12 or more letters and numbers) and `SANITY_API_WRITE_TOKEN` (Sanity token, Editor).
 Both are server-only: never `NEXT_PUBLIC_`, never in the repo. Changing the passcode signs every phone out.
 
+## Daily blog posts (autoblog)
+
+`autoblog/` and `scripts/autoblog/` run the daily blog (owner 2026-12-28): a weekly GitHub Action has Claude write
+a batch into `autoblog/posts/` as one pull request labelled `autoblog`; merging it into the default branch is the
+approval, and a daily Action publishes the oldest approved post to Sanity as a normal `blogPost` (id `autoblog-<hash>`,
+`byline: guide`). Both stay off until the repo variable `AUTOBLOG_ENABLED` is `true`. Voice rules live in
+`autoblog/writing-rules.md` and are checked by `scripts/autoblog/lib.mjs` checkPost. The scripts read business facts
+from `lib/site.ts` with Node type stripping; never copy those facts into autoblog files. `scripts/autoblog` installs on
+its own with npm, outside the pnpm workspace. See `autoblog/README.md`.
+
 ## URLs (BINDING)
 
 Routes follow `vs_code/seo_strategy/frameworks/url-architecture.md`: lowercase, hyphenated, no trailing slash,

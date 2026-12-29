@@ -98,6 +98,8 @@ export type CmsPost = {
   photo?: CmsImage
   body?: CmsBlock[] | null
   topic?: string | null
+  /** "guide" shows the guide author's name (lib/site.ts guideAuthor); empty shows the business name. */
+  byline?: string | null
   seo?: CmsSeo
 }
 
@@ -215,7 +217,7 @@ export function getCmsProjects() {
 /** Every published blog post, newest first. */
 export function getCmsPosts() {
   return cmsEntries<CmsPost>(
-    `*[_type == "blogPost" && defined(title)] | order(_createdAt desc){ ${ENTRY}, title, photo${IMAGE_PROJECTION}, body[]{ _type, style, listItem, children[]{ text, marks }, markDefs[]{ _key, _type, href } }, topic, ${SEO} }`
+    `*[_type == "blogPost" && defined(title)] | order(_createdAt desc){ ${ENTRY}, title, photo${IMAGE_PROJECTION}, body[]{ _type, style, listItem, children[]{ text, marks }, markDefs[]{ _key, _type, href } }, topic, byline, ${SEO} }`
   )
 }
 

@@ -190,6 +190,20 @@ export const blogPost = defineType({
       description: 'Adds the post to one of the filters on the blog page.',
       options: { list: TOPICS },
     }),
+    defineField({
+      name: 'byline',
+      title: 'Whose name is on it?',
+      type: 'string',
+      fieldset: 'extras',
+      description: 'Leave empty to show "Smile Tile". The daily blog posts use the guide author, like the written guides.',
+      options: {
+        list: [
+          { title: 'Smile Tile', value: '' },
+          { title: 'The guide author', value: 'guide' },
+        ],
+        layout: 'radio',
+      },
+    }),
     defineField({ name: 'seo', title: 'Google listing', type: 'seo', fieldset: 'extras' }),
   ],
   orderings: [

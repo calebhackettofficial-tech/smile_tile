@@ -34,6 +34,12 @@ const STAINED_GLASS_LINKS: NavLink[] = [
   { label: 'Stained glass service', href: routes.service(STAINED_GLASS_SERVICE) },
 ]
 
+/* General contracting has its own tab under Projects, so people can find it (owner 2026-12-29). */
+const PROJECT_LINKS: NavLink[] = [
+  { label: 'Tile and bathrooms', href: routes.projects },
+  { label: 'General contracting', href: routes.generalContracting },
+]
+
 /** First item on every page except home (owner 2026-12-02); the logo stays leftmost. */
 export const NAV_HOME: NavItem = { label: 'Home', href: routes.home }
 
@@ -47,7 +53,7 @@ export function navItemsFor(pathname: string): NavItem[] {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Services', href: routes.services, submenu: SERVICE_LINKS },
-  { label: 'Projects', href: routes.projects },
+  { label: 'Projects', href: routes.projects, submenu: PROJECT_LINKS },
   { label: 'Stained glass', href: routes.stainedGlass, submenu: STAINED_GLASS_LINKS },
   { label: 'About', href: routes.about },
   { label: 'Guides', href: routes.blog },
@@ -75,6 +81,7 @@ export const NAV_FOOTER: NavFooterSection[] = [
       { label: 'About', href: routes.about },
       { label: 'Service locations', href: routes.locations },
       { label: 'Projects', href: routes.projects },
+      { label: 'General contracting', href: routes.generalContracting },
       { label: 'Guides', href: routes.blog },
       { label: 'Contact', href: routes.contact },
     ],

@@ -74,6 +74,7 @@ const sitemapGroups = (
     title: 'Projects',
     links: [
       { label: 'All projects', href: routes.projects },
+      { label: 'General contracting', href: routes.generalContracting },
       ...[...projects, ...CASE_STUDIES].map((project) => ({
         label: project.title,
         href: routes.project(project.slug),

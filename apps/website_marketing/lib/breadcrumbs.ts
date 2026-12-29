@@ -36,6 +36,9 @@ export const breadcrumbs = {
   /** `/blog/{slug}` */
   article: (title: string, slug: string): Crumb[] =>
     trail(GUIDES_CRUMB, { name: title, path: routes.article(slug) }),
+  /** `/projects/general-contracting` */
+  generalContracting: (): Crumb[] =>
+    trail(PROJECTS_CRUMB, { name: 'General contracting', path: routes.generalContracting }),
   /** `/projects/{slug}`: Home, Projects, then the case study title. */
   project: (title: string, slug: string): Crumb[] =>
     trail(PROJECTS_CRUMB, { name: title, path: routes.project(slug) }),

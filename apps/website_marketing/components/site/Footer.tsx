@@ -28,6 +28,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: 'About', href: routes.about },
       { label: 'Service locations', href: routes.locations },
       { label: 'Projects', href: routes.projects },
+      { label: 'General contracting', href: routes.generalContracting },
       { label: 'Guides', href: routes.blog },
       { label: 'Contact', href: routes.contact },
     ],

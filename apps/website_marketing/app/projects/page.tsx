@@ -24,6 +24,7 @@ import {
   projectsPrefooter,
   projectsTitle,
 } from '@/content/pages/projects'
+import { contractingTeaser } from '@/content/pages/general-contracting'
 import { getProjectEntries, projectCard } from '@/content/projects/cms-projects'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { getProjectsPage, headline, image, text } from '@/lib/cms'
@@ -71,6 +72,7 @@ export default async function ProjectsPage() {
             <MediaCard key={card.cta && 'href' in card.cta ? card.cta.href : card.asset} {...card} />
           ))}
         </MediaGroup>
+        <TextModule {...contractingTeaser} />
         <TextModule {...section(cms?.oakridge, oakridgeText)} />
         <MediaGroup layout={oakridgeGroup.layout}>
           {oakridgeGroup.cards.map((card) => (

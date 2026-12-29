@@ -188,6 +188,10 @@
 /* Phones: one column stack at 320 (2 columns from 480). Columns carry no side padding, so the text lines up
    with the logo and copyright below. Every link row is a 44px tap target. */
 @media (max-width: 767px) {
+  .inner {
+    padding-top: var(--margin-3xl);
+  }
+
   .nav {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -221,8 +225,8 @@
 
   .bottom {
     flex-direction: column;
-    gap: 64px;
-    margin-top: 96px;
+    gap: var(--margin-4xl);
+    margin-top: var(--margin-6xl);
   }
 
   .logo {

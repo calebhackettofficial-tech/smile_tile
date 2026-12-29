@@ -366,3 +366,11 @@
     text-align: center;
   }
 }
+
+/* Phones stack the label over the text: a section without a label must not leave its empty box and gap. */
+@media (max-width: 767px) {
+  .eyebrow:empty,
+  .content:empty {
+    display: none;
+  }
+}

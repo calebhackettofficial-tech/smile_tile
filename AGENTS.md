@@ -30,6 +30,9 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,
   shower head). Kitchen services and the Sunrise design are the only kitchen scenes. Logo: the client's own artwork (`brand/IMG_2278.PNG`), traced with its
   exact gradients and aqua to `brand/logo/smile-tile-*.svg` (site copies in `public/brand`); never redesign, flatten or recolour it.
+- Phone spacing (owner 2026-12-29, "weird gaps on mobile"): stacked sections add their paddings together, so phones use
+  the tighter `--margin-3xl` to `--margin-7xl` set in `app/globals.css`. Use those tokens, never a fixed 100px+ gap, and
+  keep about 28px between a title and what it introduces.
 
 ## CMS (Sanity)
 

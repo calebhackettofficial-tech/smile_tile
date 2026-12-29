@@ -16,6 +16,12 @@
   .group {
     padding: var(--gutter) var(--pwx);
   }
+
+  /* The text above already leaves its own space; the photos belong to it. */
+  .group[data-total='3'],
+  .group[data-total='4'] {
+    padding-top: var(--gutter);
+  }
 }
 
 .group.ptNone {

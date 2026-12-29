@@ -225,7 +225,7 @@
   }
 
   .related {
-    margin-top: 130px;
+    margin-top: var(--margin-6xl);
   }
 
   .relatedInner {

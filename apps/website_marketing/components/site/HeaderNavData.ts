@@ -21,15 +21,17 @@ export type NavFooterSection = {
 }
 
 /* No "All services" item in the dropdown (owner 2026-12-04); the Services label itself links to the overview. */
-const SERVICE_LINKS: NavLink[] = SERVICES.map((service) => ({
-  label: service.name,
-  href: routes.service(service.slug),
-}))
+/* The stained glass service sits under "Stained glass" only, so the menu names it once (owner 2026-12-29). */
+const STAINED_GLASS_SERVICE = 'stained-glass-and-tile-art'
+
+const SERVICE_LINKS: NavLink[] = SERVICES.filter((service) => service.slug !== STAINED_GLASS_SERVICE).map(
+  (service) => ({ label: service.name, href: routes.service(service.slug) }),
+)
 
 const STAINED_GLASS_LINKS: NavLink[] = [
-  { label: 'Stained glass and tile art', href: routes.stainedGlass },
+  { label: 'What we make', href: routes.stainedGlass },
   { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
-  { label: 'Stained glass and tile art service', href: routes.service('stained-glass-and-tile-art') },
+  { label: 'Stained glass service', href: routes.service(STAINED_GLASS_SERVICE) },
 ]
 
 /** First item on every page except home (owner 2026-12-02); the logo stays leftmost. */
@@ -64,7 +66,6 @@ export const NAV_FOOTER: NavFooterSection[] = [
     links: [
       { label: 'All services', href: routes.services },
       ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
-      { label: 'Stained glass', href: routes.stainedGlass },
     ],
   },
   {

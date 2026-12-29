@@ -2,18 +2,18 @@ import type { StatsProps } from '@/components/site/Stats'
 import { routes } from '@/lib/routes'
 
 /**
- * Homepage "stats" (owner 2026-12-02): not credentials or numbers but what the finished room feels like
- * to the person who lives with it. Every line rests on brand/company_info.txt (tear-out, framing and
+ * Homepage "stats" (owner 2026-12-02): three plain facts about how the work is done, no
+ * mood words or slogans (owner 2026-12-29). Every line rests on brand/company_info.txt (tear-out, framing and
  * water-damage repair through tile; benches, niches, curbless entries; custom tile art and stained glass).
  */
 export const statsContent = {
   heading: 'Smile Tile',
-  text: 'Showers, bathrooms and tile art built around how you live.\nFrom tear-out to the last grout line, across Lane County.',
+  text: 'Custom showers, bathrooms and tile art in Lane County.\nWe handle the whole job, from tear-out to the last grout line.',
   cta: { label: 'About us', href: routes.about },
   stats: [
-    { number: 'Easy', caption: 'One team from tear-out to the last grout line' },
-    { number: 'Calm', caption: 'A shower you look forward to, morning and night' },
-    { number: 'Yours', caption: 'Stained glass and tile art made for your wall, never from a catalog' },
+    { number: 'One crew', caption: 'The same team does the demo, the framing and the tile.' },
+    { number: 'Dry walls', caption: 'Waterproofed and flood-tested before any tile goes on.' },
+    { number: 'Your art', caption: 'Stained glass and tile art made and cut for your wall.' },
   ],
   mediaLabel: 'Finished walk-in shower 1:1',
   image: {

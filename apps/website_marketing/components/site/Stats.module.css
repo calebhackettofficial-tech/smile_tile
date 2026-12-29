@@ -151,7 +151,7 @@
 
 .statCaption {
   max-width: 36.6em;
-  /* Clears the descender of the big word above ("Easy", owner 2026-12-04). */
+  /* Clears the descender of the big word above ("Your art", owner 2026-12-04). */
   margin-top: 1.5em;
   font-family: var(--site-font-secondary);
   font-size: var(--size-caption);
@@ -205,7 +205,7 @@
     gap: var(--margin-3xl);
   }
 
-  /* The stat words ("Calm", "Yours", "Easy") scale with the phone width: 44px at 320, 52px from 371px. */
+  /* The stat words ("One crew", "Dry walls", "Your art") scale with the phone width: 44px at 320, 52px from 371px. */
   .statWrapper {
     font-size: clamp(44px, 14vw, 52px);
   }

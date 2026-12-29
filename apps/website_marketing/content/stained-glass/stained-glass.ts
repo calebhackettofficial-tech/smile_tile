@@ -41,7 +41,12 @@ export const stainedGlassHubMeta = {
 
 export const stainedGlassHub = {
   headline: 'Stained glass and tile art, set by hand',
-  heroImage: designHero('leaded-light-panel', 'Design study: a backlit stained-glass shower window'),
+  /** A finished Smile Tile job (the client's own photos): the niche on wide screens, the panel up close on phones. */
+  heroImage: {
+    src: '/images/guides/dove-niche-wide.webp',
+    phoneSrc: '/images/guides/dove-panel-tall.webp',
+    alt: 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche',
+  },
   intro:
     'Smile Tile builds stained glass and tile art into showers, niches and kitchen walls. Each piece is drawn for one wall and set by hand.\n\nEvery installation is built to Oregon code: the wall behind the art is waterproofed and flood tested like the rest of the shower, glass near a shower is set behind or laminated to safety glass, and any lighting is wired by a licensed electrician.',
   /** Design-study note: the study shows what is possible; installed work is on /projects. */
@@ -109,8 +114,8 @@ export const stainedGlassHub = {
   faqHeading: 'Questions about stained glass and tile art',
   faqs: [
     {
-      q: 'Is the design on this page an installed job?',
-      a: 'No. The design page is a design study, generated to show what stained glass can do in a bathroom. It is not a Smile Tile job or a client home. Installed work is shown on the projects page.',
+      q: 'Is the design study on this page an installed job?',
+      a: 'No. The design study is generated to show what stained glass can do in a bathroom. It is not a Smile Tile job or a client home. The lit dove at the top of this page is a finished Smile Tile job, and more installed work is on the projects page.',
     },
     {
       q: 'Can you design stained glass or tile art for my shower?',

@@ -169,7 +169,7 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: site.guideAuthor.name },
   tags: TAGS,
-  mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
+  mediaLabel: 'Bathroom wall opened to the studs with the old shower plumbing exposed',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -222,7 +222,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: post.author.name,
     tags: TAGS,
-    mediaLabel: 'A bathroom ready for inspection: shower membrane and drain in place, a valve rough-in on new blocking',
+    mediaLabel: 'Bathroom wall opened to the studs with the old shower plumbing exposed',
   },
   summary: {
     heading:

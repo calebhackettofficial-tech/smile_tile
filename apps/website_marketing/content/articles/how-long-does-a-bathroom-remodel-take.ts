@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-09-22',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
-  mediaLabel: 'Bathroom under renovation: open studs with a shower valve rough-in, a wrapped freestanding tub, tile boxes by the window',
+  mediaLabel: 'Shower walls during a remodel, new tile held level with yellow spacers around the valve opening',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -67,7 +67,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: '2026-09-22',
     authorName: post.author.name,
     tags: [{ label: 'Planning' }, { label: 'Costs and permits' }],
-    mediaLabel: 'Bathroom under renovation: open studs with a shower valve rough-in, a wrapped freestanding tub, tile boxes by the window',
+    mediaLabel: 'Shower walls during a remodel, new tile held level with yellow spacers around the valve opening',
   },
   summary: {
     heading:

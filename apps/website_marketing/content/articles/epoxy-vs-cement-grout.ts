@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-09-16',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Materials' }, { label: 'Showers' }],
-  mediaLabel: 'Shower wall tiles with light grout lines beside a glass enclosure',
+  mediaLabel: 'White subway tile around a bathtub with dark grout lines',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -63,7 +63,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Shower wall tiles with light grout lines beside a glass enclosure',
+    mediaLabel: 'White subway tile around a bathtub with dark grout lines',
   },
   summary: {
     heading:

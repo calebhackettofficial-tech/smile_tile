@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-10-21',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Stained glass and tile art' }, { label: 'Materials' }],
-  mediaLabel: 'A stained-glass window in amber, blue and clear glass set in a tiled shower wall',
+  mediaLabel: 'Lit stained-glass dove panel set in a recessed niche of a marble-look tile shower',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -57,7 +57,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'A stained-glass window in amber, blue and clear glass set in a tiled shower wall',
+    mediaLabel: 'Lit stained-glass dove panel set in a recessed niche of a marble-look tile shower',
   },
   summary: {
     heading:

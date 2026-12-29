@@ -57,12 +57,13 @@ export default async function BlogPage() {
         <HeroModule
           mediaLabel="Guides hero image"
           image={{
-            src: '/images/site/blog/hero.webp',
-            alt: 'Walk-in tile shower with a niche, a stone bench holding an open tile sample book, and a window',
-            position: '50% 50%',
+            src: '/images/projects/white-oak-tub-shower-zellige.webp',
+            alt: 'Tub and shower with white handmade wall tile, a recessed niche and a brass rain shower head',
+            position: '50% 35%',
             priority: true,
           }}
           mediaAspect={16 / 9}
+          shade
           headline={blogIndexContent.title}
           isFirst
         />
@@ -75,10 +76,10 @@ export default async function BlogPage() {
         />
         <Prefooter
           heading="Start with the shower you want to change."
-          mediaLabel="Curbless tile shower with a long niche, a linear drain and a glass door"
+          mediaLabel="Walk-in shower with a glass door, two brass shower heads and white handmade wall tile"
           image={{
-            src: '/images/site/services/pair-05-wide.webp',
-            alt: 'Curbless tile shower with a long niche, a linear drain and a glass door',
+            src: '/images/projects/white-oak-shower-glass-door-double.webp',
+            alt: 'Walk-in shower with a glass door, two brass shower heads and white handmade wall tile',
           }}
           {...quoteActions}
         />

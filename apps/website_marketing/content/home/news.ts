@@ -33,18 +33,18 @@ export const newsContent = {
       mediaLabel: 'Shower membrane 1:1',
       link: { href: routes.article('shower-waterproofing-explained') },
       image: {
-        src: '/images/site/articles/shower-waterproofing-explained-1200.webp',
-        alt: 'Grey liquid waterproofing rolled onto the walls and floor at an inside corner of a shower',
+        src: '/images/guides/red-membrane-shower-1200.webp',
+        alt: 'Smile Tile crew member kneeling in a shower coated in red waterproofing membrane',
       },
     },
     {
       date: 'Design',
       title: 'Stained glass in showers',
-      mediaLabel: 'Stained-glass shower window 1:1',
+      mediaLabel: 'Stained-glass shower panel 1:1',
       link: { href: routes.article('stained-glass-in-showers') },
       image: {
-        src: '/images/site/articles/stained-glass-in-showers-1200.webp',
-        alt: 'Design study: a stained-glass window in amber, blue and clear glass in a tiled shower wall',
+        src: '/images/guides/dove-shower-niche-1200.webp',
+        alt: 'Lit stained-glass dove panel set in a recessed niche of a marble-look tile shower',
       },
     },
   ],

@@ -28,7 +28,7 @@ type CitySlug = (typeof CITY_SLUGS)[number]
 const WORK = {
   hexFloor: { src: '/images/site/services/detail-01-1200.webp', alt: 'Bathroom with a grey hex tile floor, a wood vanity and a window' },
   zellige: { src: '/images/site/services/detail-03-1200.webp', alt: 'Sage-green handmade zellige tile with uneven edges and pale grout' },
-  niche: { src: '/images/site/articles/shower-niche-guide-1200.webp', alt: 'Recessed shower niche with a shelf in large-format grey tile' },
+  niche: { src: '/images/guides/niche-accent-band-1200.webp', alt: 'Recessed shower niche in a band of accent tile between marble-look walls' },
   fernGlass: { src: '/images/site/services/detail-05-1200.webp', alt: 'Back-lit stained glass fern panel in amber and green' },
   riverGlass: { src: '/images/site/services/detail-06-1200.webp', alt: 'Back-lit stained glass panel with blue and grey ribbons of glass' },
   curbless: { src: '/images/site/services/detail-07-1200.webp', alt: 'Brushed brass linear drain set into a curbless porcelain shower floor' },
@@ -74,7 +74,7 @@ const CITY_HEROES: Record<CitySlug, SiteImage> = {
 }
 
 const PREFOOTERS: readonly SiteImage[] = [
-  { src: '/images/site/services/pair-05-wide.webp', alt: 'Wide view of a curbless tile shower with a long niche, a linear drain and a glass door' },
+  { src: '/images/projects/white-oak-shower-glass-door-double.webp', alt: 'Walk-in shower with a glass door, two brass shower heads and white handmade wall tile' },
   { src: '/images/site/prefooter/w2.webp', alt: 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside' },
 ]
 
@@ -92,7 +92,7 @@ const cityEntries = CITY_SLUGS.map((slug, cityIndex): [string, Partial<Record<st
 /** Hub cards: each town's own hero photo, so no two cards show the same bathroom. */
 const hubSlots: Partial<Record<string, SiteImage>> = {
   hero: { src: '/images/site/cities/hero-02.webp', alt: 'Square white tile shower with a wood-framed window onto conifers' },
-  prefooter: { src: '/images/site/services/pair-05-wide.webp', alt: 'Wide view of a curbless tile shower with a long niche, a linear drain and a glass door' },
+  prefooter: { src: '/images/projects/white-oak-shower-glass-door-double.webp', alt: 'Walk-in shower with a glass door, two brass shower heads and white handmade wall tile' },
 }
 CITY_SLUGS.forEach((slug) => {
   hubSlots[`card-${slug}`] = CITY_HEROES[slug]

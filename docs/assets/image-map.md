@@ -157,3 +157,10 @@ Rejected first renders (kept in `scripts/assets/ledger.jsonl`, files overwritten
 Oakridge large-format step and curb step (dark marble and pebbles instead of the spec materials), both
 black-veined steps 3 and 4 (white tile instead of black-veined), and both palette boards (dark marble on the
 Oakridge board, white marble on the black-veined board). Each was regenerated once with explicit material wording.
+
+## Real photos on guides and stained glass (client texts, 2026-12-29)
+
+`public/images/guides/*` are the client's own job photos, made by `scripts/assets/prepare-guide-photos.mjs` from
+`brand/oldsite-picks/`. They replaced the generated covers of eight guides (`content/pages/article-images.ts` has the
+list) and the stained glass hero (the dove). The client is sending better photos for the permit, remodel time and
+waterproofing guides, and may send one for the guides banner.

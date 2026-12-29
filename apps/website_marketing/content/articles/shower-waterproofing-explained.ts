@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-07-14',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Showers' }, { label: 'Materials' }],
-  mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
+  mediaLabel: 'Smile Tile crew member kneeling in a shower coated in red waterproofing membrane',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -63,7 +63,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: '2026-07-14',
     authorName: post.author.name,
     tags: [{ label: 'Showers' }, { label: 'Materials' }],
-    mediaLabel: 'Grey liquid membrane rolled onto shower walls and a corner, with a roller on a sheet-covered floor',
+    mediaLabel: 'Smile Tile crew member kneeling in a shower coated in red waterproofing membrane',
   },
   summary: {
     heading:

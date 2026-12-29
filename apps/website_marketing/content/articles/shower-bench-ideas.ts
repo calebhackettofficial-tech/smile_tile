@@ -158,7 +158,7 @@ export const post: BlogPost = {
   date: DATE,
   author: { name: site.guideAuthor.name },
   tags: TAGS,
-  mediaLabel: 'Built-in tiled shower bench beside a stained-glass window',
+  mediaLabel: 'Rounded stone-topped bench in the corner of a tiled shower with brass fixtures',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -212,7 +212,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: DATE,
     authorName: post.author.name,
     tags: TAGS,
-    mediaLabel: 'Built-in tiled shower bench beside a stained-glass window',
+    mediaLabel: 'Rounded stone-topped bench in the corner of a tiled shower with brass fixtures',
   },
   summary: {
     heading:

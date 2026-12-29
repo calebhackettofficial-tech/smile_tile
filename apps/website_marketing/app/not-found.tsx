@@ -21,8 +21,8 @@ export default function NotFound() {
           mediaLabel="Curbless tile shower, 16:9"
           mediaAspect={16 / 9}
           image={{
-            src: '/images/site/services/pair-05-wide.webp',
-            alt: 'Curbless tile shower with a long niche, a linear drain and a glass door',
+            src: '/images/projects/white-oak-shower-glass-door-double.webp',
+            alt: 'Walk-in shower with a glass door, two brass shower heads and white handmade wall tile',
             priority: true,
           }}
           headline="This page has moved or never existed"

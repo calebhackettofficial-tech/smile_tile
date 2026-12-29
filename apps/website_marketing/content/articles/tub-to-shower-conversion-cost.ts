@@ -9,7 +9,7 @@ export const post: BlogPost = {
   date: '2026-10-06',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Costs and permits' }, { label: 'Showers' }],
-  mediaLabel: 'Tiled shower with a glass door, a window and a wall-mounted shower head',
+  mediaLabel: 'Corner glass shower with marble-look tile walls and two corner shelves',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -62,7 +62,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Tiled shower with a glass door, a window and a wall-mounted shower head',
+    mediaLabel: 'Corner glass shower with marble-look tile walls and two corner shelves',
   },
   summary: {
     heading:

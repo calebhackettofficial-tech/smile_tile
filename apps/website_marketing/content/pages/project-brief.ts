@@ -33,6 +33,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
   shower: [
     { value: 'curbless', label: 'Curbless entry' },
     { value: 'bench', label: 'A bench' },
+    { value: 'stained-glass-niche', label: 'Stained glass niche' },
     { value: 'niche', label: 'Niches or pocket shelves' },
     { value: 'glass', label: 'Glass door or panel' },
     { value: 'tile-art-accent', label: 'A tile art accent' },
@@ -44,6 +45,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
     { value: 'tub-to-shower', label: 'Tub to shower' },
     { value: 'curbless', label: 'Curbless entry' },
     { value: 'bench', label: 'A bench' },
+    { value: 'stained-glass-niche', label: 'Stained glass niche' },
     { value: 'niche', label: 'Niches or pocket shelves' },
     { value: 'floor', label: 'New floor tile' },
     { value: 'glass', label: 'Glass door or panel' },

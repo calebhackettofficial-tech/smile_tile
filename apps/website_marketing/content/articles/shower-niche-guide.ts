@@ -11,7 +11,7 @@ export const post: BlogPost = {
   date: '2026-08-19',
   author: { name: site.guideAuthor.name },
   tags: [{ label: 'Showers' }],
-  mediaLabel: 'Recessed shower niche with a shelf in large-format grey tile beside a window',
+  mediaLabel: 'Recessed shower niche in a band of accent tile between marble-look walls',
 }
 
 export const content: Omit<ArticleContent, 'related'> = {
@@ -64,7 +64,7 @@ export const content: Omit<ArticleContent, 'related'> = {
     date: post.date,
     authorName: post.author.name,
     tags: post.tags,
-    mediaLabel: 'Recessed shower niche with a shelf in large-format grey tile beside a window',
+    mediaLabel: 'Recessed shower niche in a band of accent tile between marble-look walls',
   },
   summary: {
     heading:

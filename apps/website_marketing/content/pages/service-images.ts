@@ -121,6 +121,6 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'card-stained-glass-and-tile-art': { src: '/images/stained-glass/process/step-8-light-1200.webp', alt: 'Design study: a lit stained-glass panel above a tiled shower bench' },
     'card-backsplash-installation': { src: '/images/projects/white-oak-kitchen-sink-window-view-1200.webp', alt: 'Kitchen sink under a window with a white handmade tile backsplash and quartz counters', position: '35% 50%' },
     'card-kitchen-remodeling': { src: '/images/projects/white-oak-kitchen-island-stools-1200.webp', alt: 'Kitchen with a wood island, three upholstered stools, a white tile backsplash and open shelves', position: '50% 50%' },
-    prefooter: full('services/pair-05-wide', 'Wide view of a curbless tile shower with a long niche, a linear drain and a glass door'),
+    prefooter: { src: '/images/projects/white-oak-shower-glass-door-double.webp', alt: 'Walk-in shower with a glass door, two brass shower heads and white handmade wall tile' },
   },
 }

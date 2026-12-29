@@ -66,7 +66,9 @@ const RELATED_COUNT = 4
 
 /** The cover for a slug, once its image file is listed in article-images.ts. */
 function coverImage(slug: string, alt: string): SiteImage | undefined {
-  return ARTICLE_IMAGE_READY[slug] ? { src: `/images/site/articles/${slug}.webp`, alt } : undefined
+  const cover = ARTICLE_IMAGE_READY[slug]
+  if (!cover) return undefined
+  return { src: cover === true ? `/images/site/articles/${slug}.webp` : cover, alt }
 }
 
 const articles = ARTICLE_MODULES.map(({ post, content }) => {

@@ -48,6 +48,7 @@ export const DETAILS: Readonly<Record<RoomValue, readonly BriefChoice[]>> = {
     { value: 'stained-glass-niche', label: 'Stained glass niche' },
     { value: 'niche', label: 'Niches or pocket shelves' },
     { value: 'floor', label: 'New floor tile' },
+    { value: 'heated-floor', label: 'Heated floor' },
     { value: 'glass', label: 'Glass door or panel' },
     { value: 'skylight', label: 'A skylight' },
     { value: 'grab-bars', label: 'Grab bars' },

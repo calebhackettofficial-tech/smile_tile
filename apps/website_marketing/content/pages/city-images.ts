@@ -1,4 +1,5 @@
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
+import { artPhotos } from '@/content/stained-glass/stained-glass'
 
 /**
  * Real images for the location pages and the service-area hub, keyed by slug, then by slot.
@@ -29,8 +30,8 @@ const WORK = {
   hexFloor: { src: '/images/site/services/detail-01-1200.webp', alt: 'Bathroom with a grey hex tile floor, a wood vanity and a window' },
   zellige: { src: '/images/site/services/detail-03-1200.webp', alt: 'Sage-green handmade zellige tile with uneven edges and pale grout' },
   niche: { src: '/images/guides/niche-accent-band-1200.webp', alt: 'Recessed shower niche in a band of accent tile between marble-look walls' },
-  fernGlass: { src: '/images/site/services/detail-05-1200.webp', alt: 'Back-lit stained glass fern panel in amber and green' },
-  riverGlass: { src: '/images/site/services/detail-06-1200.webp', alt: 'Back-lit stained glass panel with blue and grey ribbons of glass' },
+  doveGlass: artPhotos.doveNiche,
+  peacockGlass: artPhotos.peacock,
   curbless: { src: '/images/site/services/detail-07-1200.webp', alt: 'Brushed brass linear drain set into a curbless porcelain shower floor' },
   valve: { src: '/images/site/services/detail-08-1200.webp', alt: 'Matte black shower valve trim on a porcelain wall' },
   bench: { src: '/images/site/services/detail-10-1200.webp', alt: 'Tiled shower bench edge with a bullnose porcelain edge beside a glass screen' },
@@ -51,14 +52,14 @@ type WorkKey = keyof typeof WORK
  * glass get a niche or glass panel, curbless entries get the linear drain.
  */
 const WORK_PICKS: Record<CitySlug, [WorkKey, WorkKey, WorkKey, WorkKey]> = {
-  'coburg-or': ['preSlope', 'curbless', 'rot', 'fernGlass'],
+  'coburg-or': ['preSlope', 'curbless', 'rot', 'doveGlass'],
   'cottage-grove-or': ['flood', 'framing', 'valve', 'bench'],
   'creswell-or': ['preSlope', 'rot', 'pocketNiche', 'curbless'],
-  'eugene-or': ['preSlope', 'hexFloor', 'zellige', 'riverGlass'],
-  'junction-city-or': ['flood', 'rot', 'pocketNiche', 'fernGlass'],
-  'lowell-or': ['preSlope', 'curbless', 'bench', 'riverGlass'],
+  'eugene-or': ['preSlope', 'hexFloor', 'zellige', 'peacockGlass'],
+  'junction-city-or': ['flood', 'rot', 'pocketNiche', 'doveGlass'],
+  'lowell-or': ['preSlope', 'curbless', 'bench', 'peacockGlass'],
   'springfield-or': ['hexFloor', 'rot', 'curbless', 'valve'],
-  'veneta-or': ['valve', 'niche', 'curbless', 'riverGlass'],
+  'veneta-or': ['valve', 'niche', 'curbless', 'peacockGlass'],
 }
 
 /** Hero image per city: one generated 16:9 bathroom photo each, rendered as the page's first module. */
@@ -69,7 +70,7 @@ const CITY_HEROES: Record<CitySlug, SiteImage> = {
   'eugene-or': { src: '/images/site/cities/hero-06.webp', alt: 'Tile shower with a half-height tiled wall and a glass screen beside a wood-framed window', priority: true },
   'junction-city-or': { src: '/images/site/cities/hero-junction-city-or.webp', alt: 'Walk-in tile shower with a linear drain beside a window over valley farmland', priority: true },
   'lowell-or': { src: '/images/site/services/pair-06-wide.webp', alt: 'Large-format tile shower with a half-height wall, a glass screen and two windows', priority: true },
-  'springfield-or': { src: '/images/site/cities/hero-springfield-or.webp', alt: 'Warm stone-look tile shower with a small back-lit stained-glass panel beside a window', priority: true },
+  'springfield-or': { src: '/images/projects/white-oak-bath-black-wall-shower.webp', alt: 'Bathroom with a glass walk-in shower in white handmade tile, a wood vanity and a marble basketweave floor', priority: true },
   'veneta-or': { src: '/images/site/cities/hero-veneta-or.webp', alt: 'Glass-walled shower beside a wood vanity and a window over trees and hills', priority: true },
 }
 

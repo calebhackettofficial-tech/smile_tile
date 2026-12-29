@@ -27,8 +27,10 @@ const config = {
     return [
       { source: '/mosaic', destination: '/stained-glass', permanent: true },
       { source: '/mosaic/process', destination: '/stained-glass/process', permanent: true },
-      { source: '/mosaic/leaded-light-panel', destination: '/stained-glass/backlit-stained-glass', permanent: true },
-      { source: '/stained-glass/leaded-light-panel', destination: '/stained-glass/backlit-stained-glass', permanent: true },
+      { source: '/mosaic/leaded-light-panel', destination: '/stained-glass', permanent: true },
+      // Owner 2026-12-29: real photos only for stained glass, so the generated design study is gone.
+      { source: '/stained-glass/leaded-light-panel', destination: '/stained-glass', permanent: true },
+      { source: '/stained-glass/backlit-stained-glass', destination: '/stained-glass', permanent: true },
       ...STAINED_GLASS_DROPPED_STUDIES.map((slug) => ({ source: `/mosaic/${slug}`, destination: '/stained-glass', permanent: true })),
       { source: '/services/mosaic-and-glass-tile-art', destination: '/services/stained-glass-and-tile-art', permanent: true },
       { source: '/blog/glass-mosaic-tile-showers', destination: '/blog/stained-glass-in-showers', permanent: true },

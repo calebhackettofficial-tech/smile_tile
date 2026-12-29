@@ -1,102 +1,103 @@
 /**
- * Copy and image slots for the stained glass and tile art section: /stained-glass (hub),
- * /stained-glass/process and the design study at /stained-glass/{slug}.
+ * Copy and image slots for the stained glass and tile art section: /stained-glass (hub) and
+ * /stained-glass/process.
  *
- * HONESTY RULE: every design study is a generated design study. The pages label them "Design
- * study" in visible text and never present them as an installed Smile Tile job or a client home.
- * Installed work lives on /projects.
+ * REAL PHOTOS ONLY (Caleb, 2026-12-29): every picture here is Smile Tile's own work. No generated
+ * images and no design studies.
  */
 
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
+import type { HeroVideo } from '@/components/site/Hero'
 import type { RichBlock } from '@/components/site/TextFormatted'
 
-/** Design-study label, shown in visible text on every design page and card. */
-export const DESIGN_STUDY_LABEL = 'Design study'
+/** A real job photo at card size, from public/images/projects or public/images/guides. */
+const photo = (path: string, alt: string): SiteImage => ({ src: `/images/${path}-1200.webp`, alt })
 
-const processImg = (name: string, alt: string): SiteImage => ({
-  src: `/images/stained-glass/process/${name}-1200.webp`,
-  alt,
-})
-// Heroes fill the screen, so they use the full-size file.
-const designHero = (slug: string, alt: string): SiteImage => ({
-  src: `/images/stained-glass/designs/${slug}-hero.webp`,
-  alt,
-})
-const designDetail = (slug: string, n: 1 | 2, alt: string): SiteImage => ({
-  src: `/images/stained-glass/designs/${slug}-detail-${n}-1200.webp`,
-  alt,
-})
-const siteImg = (name: string, alt: string): SiteImage => ({
-  src: `/images/site/${name}-1200.webp`,
-  alt,
-})
+/** The client's own stained glass and tile art, shared by the pages that show it. */
+export const artPhotos = {
+  doveNiche: photo('guides/dove-niche-square', 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche'),
+  doveClose: photo('guides/dove-glass-square', 'Close view of a stained-glass dove and olive branch, lit from behind'),
+  peacock: photo('projects/stained-glass-peacock-square', 'Backlit stained-glass peacock in blue, teal and purple, set in black subway tile'),
+  hebrewPanel: photo('projects/work-16-hebrew-lit-panel', 'Lit stained-glass panel with blue Hebrew letters set in a tiled shower wall'),
+  latticeNiche: photo('projects/work-04-stone-border-niche', 'Shower niche with a white lattice tile panel inside a border of stone diamonds'),
+  letterFloor: photo('projects/tile-art-herringbone-letter', 'Herringbone stone floor with a large letter A set into the pattern'),
+  vineTile: photo('projects/shower-niche-vine-tile', 'Tile shower with a raised vine pattern running up the wall and through a three-shelf niche'),
+  lanternBacksplash: photo('projects/kitchen-lantern-backsplash', 'Kitchen backsplash in white lantern-shaped tile with dark grout, above a quartz counter'),
+} satisfies Record<string, SiteImage>
+
+/**
+ * The dove's light turning down and up: made from the client's own photos (scripts/assets/dove-dimming.py), one cut
+ * for computers and an upright one for phones. Each still is its video's exact first frame.
+ */
+const doveStill = '/images/stained-glass/dove-light-wide-poster.jpg'
+const dovePhoneStill = '/images/stained-glass/dove-light-phone-poster.jpg'
+export const doveHero = {
+  image: {
+    src: doveStill,
+    phoneSrc: dovePhoneStill,
+    alt: 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche',
+  },
+  video: {
+    src: '/videos/dove-light-wide.mp4',
+    phoneSrc: '/videos/dove-light-phone.mp4',
+    poster: doveStill,
+    phonePoster: dovePhoneStill,
+  },
+} satisfies { image: SiteImage; video: HeroVideo }
 
 /* ---------------------------------------------------------------- hub: /stained-glass */
 
 export const stainedGlassHubMeta = {
   title: 'Stained glass and tile art',
   description:
-    'Light-up stained-glass panels, stained-glass shower windows and custom tile art, built into showers and walls by hand in Lane County.',
+    'Light-up stained-glass panels, stained-glass shower windows and custom tile art, built into showers and walls in Lane County.',
 } as const
 
 export const stainedGlassHub = {
-  headline: 'Stained glass and tile art, set by hand',
-  /** A finished Smile Tile job (the client's own photos): the niche on wide screens, the panel up close on phones. */
-  heroImage: {
-    src: '/images/guides/dove-niche-wide.webp',
-    phoneSrc: '/images/guides/dove-panel-tall.webp',
-    alt: 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche',
-  },
+  headline: 'Stained glass and tile art',
   intro:
-    'Smile Tile builds stained glass and tile art into showers, niches and kitchen walls. Each piece is drawn for one wall and set by hand.\n\nEvery installation is built to Oregon code: the wall behind the art is waterproofed and flood tested like the rest of the shower, glass near a shower is set behind or laminated to safety glass, and any lighting is wired by a licensed electrician.',
-  /** Design-study note: the study shows what is possible; installed work is on /projects. */
-  studiesNote:
-    'This is a design study, made to show what is possible in stained glass and tile. It is not an installed job. Installed work is on the projects page.',
+    'Smile Tile builds stained glass and tile art into showers, niches and kitchen walls. Each piece is drawn for the wall it goes on.\n\nEvery installation is built to Oregon code: the wall behind the art is waterproofed and flood tested like the rest of the shower, glass near a shower is set behind or laminated to safety glass, and any lighting is wired by a licensed electrician.',
   whatWeMake: {
     heading: 'What we make',
     items: [
       {
         title: 'Light-up stained-glass panels',
-        image: {
-          src: '/images/projects/work-16-hebrew-lit-panel-1200.webp',
-          alt: 'Lit stained-glass panel with blue Hebrew letters set in a tiled shower niche',
-        },
+        image: artPhotos.hebrewPanel,
         description:
           'Stained-glass panels lit from behind by a recessed LED channel and a diffuser. The panel is planned before the wall closes. A licensed electrician makes any connection to household wiring.',
       },
       {
         title: 'Stained-glass shower windows',
-        image: designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
+        image: artPhotos.peacock,
         description:
           'A stained-glass panel set into a framed opening in the shower wall, backed or laminated with safety glass so it meets code beside the water.',
       },
       {
         title: 'Niche art',
-        image: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
+        image: artPhotos.latticeNiche,
         description:
           'A niche framed and waterproofed to hold a stained-glass or tile panel, so it reads as part of the wall.',
       },
       {
         title: 'Tile art feature walls',
-        image: siteImg('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
+        image: artPhotos.vineTile,
         description:
           'Handmade and patterned tile laid out as one picture across a shower wall, a bath surround or a fireplace.',
       },
       {
         title: 'Backsplash art',
-        image: siteImg('services/detail-05', 'Back-lit stained glass fern panel in amber and green'),
+        image: artPhotos.lanternBacksplash,
         description:
           'A stained-glass or tile art panel over a range or sink, planned around the outlets and hood and grouted to match the countertop.',
       },
       {
-        title: 'Glow-in-the-dark grout',
-        image: siteImg('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
+        title: 'Tile art floors',
+        image: artPhotos.letterFloor,
         description:
-          'Grout that stores light from a lamp or daylight and releases it slowly in the dark. It is an accent in the design, not a night light.',
+          'A patterned stone or tile floor with an initial or a shape set into it, cut so the pattern runs right up to the edge.',
       },
     ],
   },
-  studiesHeading: 'Design study',
   howItIsMade: {
     heading: 'How a stained-glass panel is made',
     steps: [
@@ -114,8 +115,8 @@ export const stainedGlassHub = {
   faqHeading: 'Questions about stained glass and tile art',
   faqs: [
     {
-      q: 'Is the design study on this page an installed job?',
-      a: 'No. The design study is generated to show what stained glass can do in a bathroom. It is not a Smile Tile job or a client home. The lit dove at the top of this page is a finished Smile Tile job, and more installed work is on the projects page.',
+      q: 'Are the photos on this page real Smile Tile work?',
+      a: 'Yes. Every photo here is stained glass or tile art made by Smile Tile, including the lit dove at the top of the page. More finished work is on the projects page.',
     },
     {
       q: 'Can you design stained glass or tile art for my shower?',
@@ -155,36 +156,38 @@ export const stainedGlassProcess: {
 } = {
   headline: 'How a Smile Tile stained-glass panel is made',
   heroImage: {
-    src: '/images/stained-glass/process/step-8-light.webp',
-    alt: 'Design study: a lit stained-glass panel in a dark shower niche',
+    src: '/images/projects/stained-glass-peacock.webp',
+    alt: artPhotos.peacock.alt,
+    // Keeps the bird in view on a tall phone screen.
+    position: '42% 50%',
   },
   intro:
-    'A stained-glass panel is drawn, cut and planned into the wall before anything is set. Each step is checked before the next one starts. The steps below are the same for a shower window, a niche or a backsplash. The images on this page illustrate each step; they are not photos of a Smile Tile job.',
+    'A stained-glass panel is drawn, cut and planned into the wall before anything is set. Each step is checked before the next one starts. The steps below are the same for a shower window, a niche or a backsplash. The photos are all Smile Tile work.',
   steps: [
     {
       title: 'The design',
       text: 'A drawing and a colour study are made to the size of the opening. Glass samples are held against the drawing in the room’s light, at the hour the room is used.',
-      image: siteImg('services/detail-06', 'A back-lit stained glass river panel with blue and grey ribbons of glass'),
+      image: artPhotos.latticeNiche,
     },
     {
       title: 'Cutting and leading',
       text: 'Glass is cut to the pattern and joined with lead came. The joints are soldered on both sides and the panel is cemented so it stays rigid in its frame.',
-      image: designDetail('leaded-light-panel', 1, 'Design study: a backlit stained-glass panel in amber and blue'),
+      image: artPhotos.doveClose,
     },
     {
       title: 'The wall behind it',
       text: 'The backer is cement board with a waterproof membrane, seamed and sealed at every corner. For a lit panel, a recessed LED channel and a diffuser are set into the wall first.',
-      image: processImg('step-5-backer', 'Process illustration: waterproofed backer with a recessed LED channel and diffuser'),
+      image: photo('guides/red-membrane-shower', 'Shower walls and pan coated in red waterproofing membrane before tile'),
     },
     {
       title: 'Setting the panel',
       text: 'The panel is fixed in a frame behind or laminated to safety glass, and the frame is sealed into the waterproofing. The tile is finished tight to the frame and grouted.',
-      image: designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
+      image: artPhotos.hebrewPanel,
     },
     {
       title: 'Light',
       text: 'A lit panel is checked in the dark. A licensed electrician makes any connection to household wiring, and the LED driver is tested. The panel is shown lit and unlit at the walkthrough.',
-      image: processImg('step-8-light', 'Design study: a lit stained-glass panel in a dark shower niche'),
+      image: artPhotos.doveNiche,
     },
   ],
   careHeading: 'Care notes',
@@ -215,52 +218,4 @@ export const stainedGlassProcess: {
     },
   ],
   prefooterHeading: 'Send a sketch or a photo of the wall.',
-}
-
-/* ---------------------------------------------------------------- design studies: /stained-glass/{slug} */
-
-export type StainedGlassDesignStudy = {
-  slug: string
-  /** Visible h1. */
-  title: string
-  /** Title tag before the " | Smile Tile" suffix; 52 characters or fewer. */
-  metaTitle: string
-  metaDescription: string
-  /** Short name used on the hub card and the breadcrumb tail. */
-  shortName: string
-  idea: string
-  /** Spec list: glass type, grout, size, setting. Design-study specs, not a quote. */
-  materials: readonly { label: string; value: string }[]
-  /** Where the design works. */
-  whereItWorks: readonly string[]
-  hero: SiteImage
-  details: readonly [SiteImage, SiteImage]
-}
-
-export const stainedGlassDesignStudies: readonly StainedGlassDesignStudy[] = [
-  {
-    slug: 'backlit-stained-glass',
-    title: 'A backlit stained-glass shower window',
-    metaTitle: 'Backlit stained-glass window, design study',
-    metaDescription:
-      'A design study for a backlit stained-glass panel set in a tiled shower wall, lit by low-voltage LED. Shows a light-up panel in a bathroom.',
-    shortName: 'Backlit stained glass',
-    idea: 'Panels of amber, blue and clear stained glass sit in a frame set into the shower wall. A low-voltage LED strip behind the panel lights the glass, so the lines between the pieces read dark against the warm colour.',
-    materials: [
-      { label: 'Glass type', value: 'Amber, blue and clear stained glass, backed with tempered safety glass' },
-      { label: 'Grout', value: 'Sanded grout in a warm grey around the frame' },
-      { label: 'Size', value: 'Panel 24 in. by 36 in. (610 mm by 914 mm)' },
-      { label: 'Setting', value: 'Recessed in a framed opening; low-voltage LED. A licensed electrician makes any connection to household wiring' },
-    ],
-    whereItWorks: ['Shower wall, above the bench', 'Wall beside a window in a bathroom'],
-    hero: designHero('leaded-light-panel', 'Design study: a backlit stained-glass shower window'),
-    details: [
-      designDetail('leaded-light-panel', 1, 'Design study: a backlit stained-glass panel in amber and blue'),
-      designDetail('leaded-light-panel', 2, 'Design study: a stained-glass shower window beside a shower bench'),
-    ],
-  },
-] as const
-
-export function getStainedGlassDesignStudy(slug: string): StainedGlassDesignStudy | undefined {
-  return stainedGlassDesignStudies.find((study) => study.slug === slug)
 }

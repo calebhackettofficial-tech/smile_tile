@@ -44,9 +44,6 @@ export const breadcrumbs = {
   /** `/stained-glass/process` */
   stainedGlassProcess: (): Crumb[] =>
     trail(STAINED_GLASS_CRUMB, { name: 'How it is made', path: routes.stainedGlassProcess }),
-  /** `/stained-glass/{slug}`: Home, Stained glass, then the design study title. */
-  stainedGlassDesign: (title: string, slug: string): Crumb[] =>
-    trail(STAINED_GLASS_CRUMB, { name: title, path: routes.stainedGlassDesign(slug) }),
   /** A top-level page, e.g. `/about`, `/privacy`. */
   page: (name: string, path: string): Crumb[] => trail({ name, path }),
 }

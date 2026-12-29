@@ -11,7 +11,7 @@ function buildLlmsTxt(): string {
     '',
     'Smile Tile builds custom tile showers, bathrooms, kitchens and backsplashes, and makes custom stained glass and tile art. Its signature work is custom tile art and stained glass in showers.',
     '',
-    'Work includes demolition of old showers and backsplashes, framing, repair of old water damage to wood, pony walls, curbs, benches, shelves, curbless (zero-entry) floors, pocket shelves, niche art, glow-in-the-dark grout, skylights, backsplash art, grab bars, shower fixtures, shower doors and separators, custom tile art tile, and light-up stained-glass art.',
+    'Work includes demolition of old showers and backsplashes, framing, repair of old water damage to wood, pony walls, curbs, benches, shelves, curbless (zero-entry) floors, heated tile floors, pocket shelves, niche art, glow-in-the-dark grout, skylights, backsplash art, grab bars, shower fixtures, shower doors and separators, custom tile art tile, and light-up stained-glass art.',
     '',
     '## Business facts',
     '',

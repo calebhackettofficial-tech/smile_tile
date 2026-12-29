@@ -7,6 +7,7 @@ import type { HeadlineProps } from '@/components/site/Headline'
 import type { TextModuleProps } from '@/components/site/TextModule'
 import { quoteActions } from '@/content/pages/cta'
 import { CASE_STUDIES } from '@/content/projects/case-studies'
+import { artPhotos } from '@/content/stained-glass/stained-glass'
 import { routes } from '@/lib/routes'
 
 /**
@@ -114,6 +115,29 @@ export const galleryText = {
 export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] } = {
   layout: 'equal',
   cards: [
+    {
+      asset: 'stained-glass peacock 1:1',
+      image: artPhotos.peacock,
+      caption: 'Backlit stained-glass peacock in black subway tile, on a dimmer.',
+    },
+    {
+      asset: 'herringbone floor letter 1:1',
+      image: artPhotos.letterFloor,
+      caption: 'Stone herringbone floor with a letter A set into it.',
+    },
+    {
+      asset: 'vine tile shower 1:1',
+      image: artPhotos.vineTile,
+      caption: 'Three-shelf niche and a raised vine tile band.',
+    },
+    {
+      asset: 'heated floor 1:1',
+      image: {
+        src: `${IMG}/heated-floor-cable-1200.webp`,
+        alt: 'Bathroom floor with yellow heating cable laid in a blue mat, the first floor tiles going on top',
+      },
+      caption: 'Heated floor going in: heating cable in a mat, tile on top.',
+    },
     {
       asset: 'white-oak powder room 1:1',
       image: {

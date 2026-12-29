@@ -10,7 +10,7 @@ import { MediaAccordion } from '@/components/site/MediaAccordion'
 import { Prefooter } from '@/components/site/Prefooter'
 import { TextFormatted } from '@/components/site/TextFormatted'
 import { TextModule } from '@/components/site/TextModule'
-import { stainedGlassProcess, stainedGlassProcessMeta } from '@/content/stained-glass/stained-glass'
+import { artPhotos, stainedGlassProcess, stainedGlassProcessMeta } from '@/content/stained-glass/stained-glass'
 import { quoteActions } from '@/content/pages/cta'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
@@ -65,8 +65,8 @@ export default function StainedGlassProcessPage() {
 
         <Prefooter
           heading={stainedGlassProcess.prefooterHeading}
-          mediaLabel={stainedGlassProcess.heroImage.alt}
-          image={stainedGlassProcess.heroImage}
+          mediaLabel={artPhotos.doveNiche.alt}
+          image={{ src: '/images/guides/dove-niche-wide.webp', alt: artPhotos.doveNiche.alt }}
           {...quoteActions}
         />
       </main>

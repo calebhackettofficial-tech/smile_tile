@@ -1,4 +1,5 @@
 import type { SiteImage } from '@/components/site/AssetPlaceholder'
+import { artPhotos, doveHero } from '@/content/stained-glass/stained-glass'
 
 /**
  * Real images for the services hub and the service pages, keyed by slug, then by slot.
@@ -13,6 +14,9 @@ import type { SiteImage } from '@/components/site/AssetPlaceholder'
 const full = (path: string, alt: string): SiteImage => ({ src: `/images/site/${path}.webp`, alt })
 /** 1200px file for card slots (features, steps, materials, hub cards). `path` has no extension. */
 const card = (path: string, alt: string): SiteImage => ({ src: `/images/site/${path}-1200.webp`, alt })
+
+/** Real job photo at card size. Stained glass is only ever shown with real photos (Caleb, 2026-12-29). */
+const job = (path: string, alt: string): SiteImage => ({ src: `/images/${path}-1200.webp`, alt })
 
 export const serviceImages: Partial<Record<string, Partial<Record<string, SiteImage>>>> = {
   'custom-tile-showers': {
@@ -44,6 +48,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'feature-4': card('services/detail-07', 'Linear drain with a brushed brass grate in a curbless porcelain floor'),
     'feature-5': card('process/pre-slope', 'Grey mortar bed sloping to a square drain in a shower floor, with a level on the edge'),
     'feature-6': card('services/shower-skylight', 'A walk-in tile shower lit from above by a square skylight in a tiled ceiling'),
+    'feature-7': job('projects/heated-floor-cable', 'Bathroom floor with yellow heating cable laid in a blue mat, the first floor tiles going on top'),
     'step-1': card('services/bathroom-measure', 'First visit: a tape measure across an old tiled shower wall beside the valve, a level on the tub edge'),
     'step-2': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
     'step-3': card('process/step-1', 'Old shower stripped to studs with cut framing, a demolition bar and a debris bucket'),
@@ -57,33 +62,29 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
   },
   'stained-glass-and-tile-art': {
-    hero: {
-      src: '/images/guides/dove-niche-wide.webp',
-      phoneSrc: '/images/guides/dove-panel-tall.webp',
-      alt: 'Lit stained-glass dove carrying an olive branch, set in a tiled shower niche',
-    },
-    'feature-1': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: a backlit stained-glass panel in amber and blue' },
-    'feature-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-2-1200.webp', alt: 'Design study: a stained-glass shower window beside a shower bench' },
-    'feature-3': { src: '/images/projects/work-01-niche-glass-bench-1200.webp', alt: 'Tiled shower with a lit stained-glass dove in the niche and a built-in bench' },
-    'feature-4': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
-    'feature-5': card('services/detail-05', 'Back-lit stained glass fern panel in amber and green'),
-    'step-1': card('services/bathroom-measure', 'First visit: a tape measure across an old tiled shower wall beside the valve, a level on the tub edge'),
-    'step-2': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
-    'step-3': card('process/framing', 'Bathroom wall framing with fir studs, grab-bar blocking and a shower valve rough-in, square and plumb'),
-    'step-4': card('process/flood-test', 'Shallow water standing on a shower pan over a drain plug, with a water line marked on the wall'),
-    'step-5': { src: '/images/stained-glass/process/step-5-backer-1200.webp', alt: 'Process illustration: waterproofed backer with a recessed LED channel and diffuser' },
-    'step-6': card('process/grout-joint', 'Freshly grouted porcelain on a shower wall beside the valve trim, a rubber float resting on the tile'),
-    'material-1': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
-    'material-2': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
-    'material-3': { src: '/images/guides/dove-glass-square-1200.webp', alt: 'Close view of a stained-glass dove and olive branch, lit from behind' },
-    prefooter: full('prefooter/w2', 'Wide view of a bathroom with a glass shower enclosure, a stone bench and a window with greenery outside'),
+    hero: doveHero.image,
+    'feature-1': artPhotos.peacock,
+    'feature-2': artPhotos.hebrewPanel,
+    'feature-3': artPhotos.latticeNiche,
+    'feature-4': artPhotos.letterFloor,
+    'feature-5': artPhotos.doveClose,
+    'step-1': artPhotos.vineTile,
+    'step-2': artPhotos.doveClose,
+    'step-3': job('guides/open-wall-plumbing', 'Shower wall opened to the studs with new plumbing lines'),
+    'step-4': job('guides/red-membrane-shower', 'Shower walls and pan coated in red waterproofing membrane before tile'),
+    'step-5': job('guides/tile-setting-corner', 'Marble-look wall tile being set in a shower corner with spacers'),
+    'step-6': artPhotos.doveNiche,
+    'material-1': artPhotos.peacock,
+    'material-2': artPhotos.letterFloor,
+    'material-3': artPhotos.doveClose,
+    prefooter: { src: '/images/projects/shower-niche-vine-tile.webp', alt: artPhotos.vineTile.alt },
   },
   'backsplash-installation': {
     hero: { src: '/images/projects/white-oak-kitchen-sink-window-view.webp', alt: 'Kitchen sink under a window with a white handmade tile backsplash and quartz counters', position: '40% 50%' },
     'feature-1': card('services/kitchen-backsplash-demo', 'Old ceramic backsplash pried off above a covered countertop, a pry bar and a bucket of broken tile'),
     'feature-2': card('services/kitchen-sink-wall-repair', 'Water-stained drywall cut out behind a kitchen sink and replaced with cement backer board'),
     'feature-3': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
-    'feature-4': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
+    'feature-4': artPhotos.lanternBacksplash,
     'feature-5': card('services/kitchen-backsplash-outlet', 'An outlet cut cleanly into a tiled kitchen backsplash, tile tight to the cover plate'),
     'feature-6': card('services/kitchen-backsplash-shelf', 'A tiled pocket shelf in a kitchen backsplash beside the range, holding oil and salt'),
     'step-1': card('services/kitchen-measure', 'A tape measure across a bare kitchen backsplash wall, a level on the counter'),
@@ -92,7 +93,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'step-4': card('services/kitchen-backsplash-setting', 'Subway tile set in thinset with spacers on a kitchen backsplash, the counter under a drop cloth'),
     'step-5': { src: '/images/projects/white-oak-kitchen-sink-zellige-window-1200.webp', alt: 'A finished white handmade tile backsplash meeting a quartz counter beside a kitchen sink and window', position: '60% 50%' },
     'material-1': card('services/material-clay', 'Unglazed clay terracotta tile samples on a pale wood board'),
-    'material-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: backlit stained glass in amber and blue' },
+    'material-2': artPhotos.doveClose,
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout color swatches on a tile sample board in pale, grey and charcoal'),
     prefooter: { src: '/images/projects/white-oak-kitchen-long-view.webp', alt: 'Long view of a white kitchen with a wood island, a white handmade tile wall, open shelves and pendant lights', position: '50% 50%' },
@@ -101,7 +102,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     hero: { src: '/images/projects/white-oak-kitchen-island-stools.webp', alt: 'Kitchen with a wood island, three upholstered stools, a white tile backsplash and open shelves', position: '50% 50%' },
     'feature-1': card('services/kitchen-floor', 'Large-format porcelain floor tile running under a wood kitchen island'),
     'feature-2': card('services/detail-03', 'Zellige tile in sage glaze with uneven handmade edges and pale grout'),
-    'feature-3': card('services/detail-06', 'Back-lit stained glass river panel with blue and grey ribbons of glass'),
+    'feature-3': artPhotos.lanternBacksplash,
     'feature-4': card('services/kitchen-demo', 'A kitchen taken out to the subfloor, cabinets removed and the sink plumbing capped'),
     'feature-5': card('services/kitchen-sink-wall-repair', 'Water-stained drywall cut out behind a kitchen sink and replaced with cement backer board'),
     'feature-6': card('services/kitchen-framing', 'Framed interior wall with a window, a new header over a doorway, and blue electrical boxes set in the studs'),
@@ -111,7 +112,7 @@ export const serviceImages: Partial<Record<string, Partial<Record<string, SiteIm
     'step-4': card('services/kitchen-floor-setting', 'Large porcelain floor tile set in thinset with leveling clips around the kitchen island base'),
     'step-5': { src: '/images/projects/white-oak-kitchen-sink-zellige-window-1200.webp', alt: 'A finished white handmade tile backsplash meeting a quartz counter beside a kitchen sink and window', position: '60% 50%' },
     'material-1': card('services/material-clay', 'Unglazed clay terracotta tile samples on a pale wood board'),
-    'material-2': { src: '/images/stained-glass/designs/leaded-light-panel-detail-1-1200.webp', alt: 'Design study: backlit stained glass in amber and blue' },
+    'material-2': artPhotos.doveClose,
     'material-3': card('services/material-stone', 'Honed travertine and limestone samples stacked on a board'),
     'material-4': card('services/material-grout', 'Grout color swatches on a tile sample board in pale, grey and charcoal'),
     prefooter: { src: '/images/projects/white-oak-kitchen-long-view.webp', alt: 'Long view of a white kitchen with a wood island, a white handmade tile wall, open shelves and pendant lights', position: '50% 50%' },

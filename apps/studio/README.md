@@ -5,8 +5,8 @@ an empty field keeps what the site already shows (the copy in `apps/website_mark
 
 Editable now: Home, the five service pages (incl. Custom tile showers), Stained glass, Projects, Contact.
 Per page: big headline (`*asterisks*` = grey words), top photo, intro and section text, lists
-(features, steps, materials, FAQs) and the Google title/description. Project photos, captions and
-design studies stay in code (owner caveats on what each photo may claim).
+(features, steps, materials, FAQs) and the Google title/description. Project photos, and captions
+stay in code (owner caveats on what each photo may claim).
 
 ## Adding a project or a blog post
 

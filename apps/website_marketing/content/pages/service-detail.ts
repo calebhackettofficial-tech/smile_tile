@@ -23,6 +23,7 @@ import { post as showerBenchIdeasPost } from '@/content/articles/shower-bench-id
 import { post as showerNicheGuidePost } from '@/content/articles/shower-niche-guide'
 import { post as showerWaterproofingPost } from '@/content/articles/shower-waterproofing-explained'
 import { post as tubToShowerCostPost } from '@/content/articles/tub-to-shower-conversion-cost'
+import { doveHero } from '@/content/stained-glass/stained-glass'
 import { serviceImages } from '@/content/pages/service-images'
 import { service as backsplashInstallationCopy } from '@/content/services/backsplash-installation'
 import { service as bathroomRemodelingCopy } from '@/content/services/bathroom-remodeling'
@@ -222,6 +223,8 @@ export function buildServiceDetail(
       cta: QUOTE_CTA,
       isFirst: true,
       ...withImage(heroImage),
+      // The dove video opens on the code still; a top photo set in the Studio replaces both.
+      ...(service.slug === 'stained-glass-and-tile-art' && !cms?.heroImage?.url ? { video: doveHero.video } : {}),
     },
     intro: { text: copy.intro, cta: QUOTE_CTA },
     // An intro edited in Sanity may drop the linked phrase; it then renders as plain text.

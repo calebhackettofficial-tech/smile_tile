@@ -6,7 +6,6 @@ import { Header } from '@/components/site/Header'
 import { HeroModule } from '@/components/site/Hero'
 import { SiteLink } from '@/components/site/SiteLink'
 import { getBlogGuides } from '@/content/pages/cms-posts'
-import { stainedGlassDesignStudies } from '@/content/stained-glass/stained-glass'
 import { legalHeroImage } from '@/content/pages/legal'
 import { breadcrumbs } from '@/lib/breadcrumbs'
 import { routes } from '@/lib/routes'
@@ -65,10 +64,6 @@ const sitemapGroups = (
     links: [
       { label: 'Stained glass and tile art', href: routes.stainedGlass },
       { label: 'How a stained-glass panel is made', href: routes.stainedGlassProcess },
-      ...stainedGlassDesignStudies.map((study) => ({
-        label: `${study.shortName} (design study)`,
-        href: routes.stainedGlassDesign(study.slug),
-      })),
     ],
   },
   {

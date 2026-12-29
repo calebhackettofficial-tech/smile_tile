@@ -59,13 +59,14 @@ export const NAV_PHONE: NavLink = { label: site.phone.display, href: telHref }
 export const NAV_EMAIL: NavLink = { label: 'Email', href: mailHref }
 export const NAV_QUOTE: NavLink = { label: 'Start your project', href: routes.contact }
 
-/* Same sections and labels as the main footer (components/site/Footer.tsx). */
+/* Small links under the phone menu. Same sections as the main footer (components/site/Footer.tsx), but the
+   services match the menu above them, so stained glass is not listed twice. */
 export const NAV_FOOTER: NavFooterSection[] = [
   {
     title: 'Services',
     links: [
       { label: 'All services', href: routes.services },
-      ...SERVICES.map((service) => ({ label: service.name, href: routes.service(service.slug) })),
+      ...SERVICE_LINKS,
     ],
   },
   {

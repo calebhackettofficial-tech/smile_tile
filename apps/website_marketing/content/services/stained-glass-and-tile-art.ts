@@ -4,7 +4,7 @@ export const service: ServiceCopy = {
   slug: 'stained-glass-and-tile-art',
   metaTitle: 'Custom stained glass and tile art',
   metaDescription:
-    'Custom stained glass and tile art by Smile Tile: light-up stained-glass panels, shower windows, niche art and glow-in-the-dark grout in Lane County.',
+    'Custom stained glass and tile art by Smile Tile: light-up stained-glass panels, shower windows, niche art and tile feature walls in Lane County.',
   headline: 'Stained glass and tile art',
   intro:
     'Smile Tile builds stained glass and tile art into showers and walls: a niche lit from behind, a feature wall laid as one picture, a stained-glass panel set where light can reach it. Each piece is drawn for one wall and set by hand. Designs are agreed before any glass or tile is cut. The stained glass pages show how a panel is made, and the design study shows what is possible.',
@@ -24,10 +24,6 @@ export const service: ServiceCopy = {
     {
       title: 'Tile art feature walls',
       text: 'Handmade and patterned tile laid out as one picture, drawn to the room’s dimensions and set against the layout.',
-    },
-    {
-      title: 'Glow-in-the-dark grout',
-      text: 'Used in the joints of a design, it glows after light has charged it, and the glow fades. It is an accent, not a light source.',
     },
     {
       title: 'Glass options',
@@ -53,7 +49,7 @@ export const service: ServiceCopy = {
     },
     {
       title: 'Set and grout',
-      text: 'Tile art is set piece by piece and glass panels are fixed in their frame. Glow grout goes only in the joints the design calls for.',
+      text: 'Tile art is set piece by piece and glass panels are fixed in their frame.',
     },
     {
       title: 'Walkthrough',
@@ -70,10 +66,6 @@ export const service: ServiceCopy = {
       text: 'Zellige, glazed ceramic and cut stone laid out as a picture. The tile is chosen for wet areas and for the cleaning the owner will accept.',
     },
     {
-      title: 'Glow-in-the-dark grout',
-      text: 'A grout that absorbs light and releases it slowly in the dark. Its brightness depends on the light it received before.',
-    },
-    {
       title: 'LED lighting and wiring',
       text: 'LED strips sit behind the panel, with the driver and wiring chosen for the room and run within the electrical rules.',
     },
@@ -86,10 +78,6 @@ export const service: ServiceCopy = {
     {
       q: 'Is stained glass safe in a shower?',
       a: 'Yes, when it is built for it. Glass next to a shower or tub must be safety glazing under the residential code, so a stained-glass panel is set behind tempered glass or laminated to it. The frame is sealed into the waterproofing like any other opening.',
-    },
-    {
-      q: 'Does glow-in-the-dark grout glow on its own?',
-      a: 'No. The grout stores light from a lamp or daylight and releases it slowly in the dark. The glow is strongest soon after exposure and fades over the night. It works as an accent in the design, not as a night light.',
     },
     {
       q: 'Is power planned for a lit panel?',

@@ -9,6 +9,7 @@
  *
  * Crop boxes are in PIXELS of the EXIF-corrected image (after rotation). A null box keeps the whole
  * frame. Crops only remove clutter at the edges; nothing is retouched beyond the shared grade.
+ * These are the unlevelled versions: run level-photos.mjs afterwards (owner 2026-12-29).
  */
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'

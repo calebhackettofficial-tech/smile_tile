@@ -160,7 +160,7 @@ Oakridge board, white marble on the black-veined board). Each was regenerated on
 
 ## Real photos on guides and stained glass (client texts, 2026-12-29)
 
-`public/images/guides/*` are the client's own job photos, made by `scripts/assets/prepare-guide-photos.mjs` from
+`public/images/guides/*` are the client's own job photos, made by `scripts/assets/level-photos.mjs` from
 `brand/oldsite-picks/`. They replaced the generated covers of eight guides (`content/pages/article-images.ts` has the
 list) and the stained glass hero (the dove). The client is sending better photos for the permit, remodel time and
 waterproofing guides, and may send one for the guides banner.

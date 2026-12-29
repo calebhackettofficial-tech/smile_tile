@@ -1,7 +1,7 @@
 /**
  * Article covers, by slug; content/pages/blog.ts sets `image` on the post and on the article header, with the
  * header's mediaLabel as alt. Unlisted slugs keep the placeholder cover.
- * - A path is a real Smile Tile job photo (client texts, 2026-12-29), made by scripts/assets/prepare-guide-photos.mjs.
+ * - A path is a real Smile Tile job photo (client texts, 2026-12-29), made by scripts/assets/level-photos.mjs.
  * - `true` is the generated cover at public/images/site/articles/<slug>.webp.
  * The client is sending better photos for the permit, remodel time and waterproofing guides.
  */

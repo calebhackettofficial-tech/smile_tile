@@ -56,8 +56,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Large-format onyx-look porcelain, a taupe hex tile floor and a tiled curb, with the window kept in the back wall.',
     hero: {
       src: `${P}/oakridge-onyx-shower-2.webp`,
-      alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
-      position: '50% 60%',
+      alt: 'Shower floor of taupe hex tile with onyx-look wall tile behind it',
+      position: '50% 35%',
       priority: true,
     },
     brief: {
@@ -138,7 +138,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         },
         {
           src: `${P}/oakridge-onyx-shower-2.webp`,
-          alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
+          alt: 'Shower floor of taupe hex tile with onyx-look wall tile behind it',
         },
       ],
     },
@@ -170,9 +170,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       'One dark tile carried across the floor and the shower walls, with a pebble tile shower floor and twin glass vessel sinks.',
     hero: {
-      src: `${P}/black-marble-bath-2.webp`,
-      alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
-      position: '50% 72%',
+      src: `${P}/black-marble-bath-3.webp`,
+      alt: 'Shower with a glass sliding door, black veined wall tile and a pebble tile floor',
+      position: '50% 78%',
       priority: true,
     },
     brief: {
@@ -244,8 +244,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       ],
       gallery: [
         {
-          src: `${P}/black-marble-bath-3.webp`,
-          alt: 'Shower with a glass sliding door, black veined wall tile and a pebble tile floor',
+          src: `${P}/black-marble-bath-2.webp`,
+          alt: 'Vanity with two glass vessel sinks, a wood slat wainscot wall and a black veined tile floor',
         },
         {
           src: `${P}/black-marble-bath-1.webp`,

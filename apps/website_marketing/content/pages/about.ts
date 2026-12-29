@@ -32,8 +32,8 @@ export const aboutHero = {
   mediaLabel: 'About hero image',
   image: {
     src: '/images/projects/oakridge-onyx-shower-2.webp',
-    alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
-    position: '50% 60%',
+    alt: 'Shower floor of taupe hex tile with onyx-look wall tile behind it',
+    position: '50% 35%',
     priority: true,
   },
   mediaAspect: 16 / 9,
@@ -77,7 +77,7 @@ export const aboutHowWeWork = {
         'Pony walls, curbs, benches, pocket shelves and niches are framed and checked before the tile goes on.',
       image: {
         src: '/images/projects/work-10-marble-niche-bench-1200.webp',
-        alt: 'Shower with a built-in white stone bench and a recessed niche on marble-look tile',
+        alt: 'Shower with a built-in white stone bench and marble-look wall tile',
       },
     },
     {
@@ -86,7 +86,7 @@ export const aboutHowWeWork = {
         'Prep and waterproofing are finished and checked right before any tile is set.',
       image: {
         src: '/images/projects/work-15-hex-floor-niche-1200.webp',
-        alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
+        alt: 'Shower with a grey hex tile floor and marble-look wall tile',
       },
     },
     {
@@ -151,7 +151,7 @@ export const aboutPrefooter = {
   mediaLabel: 'Finished shower, wide photo',
   image: {
     src: '/images/projects/work-15-hex-floor-niche-1200.webp',
-    alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
+    alt: 'Shower with a grey hex tile floor and marble-look wall tile',
   },
   ...quoteActions,
 } satisfies PrefooterProps

@@ -24,6 +24,8 @@ pnpm workspace (`apps/*`, `packages/*`), Next.js 16, React 19, Tailwind 3, stric
   videos, wide and 9:16 for phones, and their stills are Caleb's own edits of real job footage, 2026-12-28. Use them as
   delivered, never recut or regraded, so each still stays its video's exact first frame)
   via `scripts/assets/generate.mjs`, and EVERY image passes the one grade in `scripts/assets/grade.mjs`.
+  Phone photos from the client are levelled first, upright walls and straight tile joints (owner 2026-12-29):
+  `scripts/assets/level-photos.mjs`.
   Generated images never pose as a specific real job. Every generated scene must read as a bathroom at a glance (owner 2026-12-02):
   the prompt names at least one bathroom fixture in frame (shower valve, drain, toilet flange, tub, vanity,
   shower head). Kitchen services and the Sunrise design are the only kitchen scenes. Logo: the client's own artwork (`brand/IMG_2278.PNG`), traced with its

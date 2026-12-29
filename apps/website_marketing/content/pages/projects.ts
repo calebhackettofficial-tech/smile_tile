@@ -66,10 +66,10 @@ export const oakridgeGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] 
       asset: 'Oakridge shower floor 1:1',
       image: {
         src: `${IMG}/oakridge-onyx-shower-2-1200.webp`,
-        alt: 'Shower floor of taupe hex tile with a tiled curb and onyx-look wall tile above it',
-        position: '50% 70%',
+        alt: 'Shower floor of taupe hex tile with onyx-look wall tile behind it',
+        position: '50% 35%',
       },
-      caption: 'Taupe hex tile floor, tiled curb with onyx-look trim, square chrome drain.',
+      caption: 'Taupe hex tile floor, onyx-look wall tile, square chrome drain.',
     },
   ],
 }
@@ -246,9 +246,9 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       asset: 'work-10 marble niche bench 1:1',
       image: {
         src: `${IMG}/work-10-marble-niche-bench-1200.webp`,
-        alt: 'Shower with a built-in white stone bench and a recessed niche on marble-look tile',
+        alt: 'Shower with a built-in white stone bench and marble-look wall tile',
       },
-      caption: 'White stone bench top, recessed niche, hex tile floor.',
+      caption: 'White stone bench top, marble-look wall tile.',
     },
     {
       asset: 'work-11 black hand shower 1:1',
@@ -278,9 +278,9 @@ export const galleryGroup: { layout: MediaGroupLayout; cards: MediaCardProps[] }
       asset: 'work-15 hex floor niche 1:1',
       image: {
         src: `${IMG}/work-15-hex-floor-niche-1200.webp`,
-        alt: 'Shower with a grey hex tile floor and a recessed niche on marble-look tile',
+        alt: 'Shower with a grey hex tile floor and marble-look wall tile',
       },
-      caption: 'Grey hex tile floor, recessed niche.',
+      caption: 'Grey hex tile floor, marble-look wall tile.',
     },
   ],
 }

@@ -8,6 +8,7 @@
  *
  * Crop boxes are in PIXELS of the EXIF-corrected image (after rotation), so they are stable
  * across re-runs. Originals are read only; duplicates "(1)"/"(2)" are byte copies and are not used.
+ * These are the unlevelled versions: run level-photos.mjs afterwards (owner 2026-12-29).
  */
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
